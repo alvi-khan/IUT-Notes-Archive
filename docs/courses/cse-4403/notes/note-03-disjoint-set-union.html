@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Disjoint-Set Union - CSE 4403 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4403</a><span>/</span><span class="current">03. Disjoint-Set Union</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4403: Algorithms</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-advanced-dynamic-programming.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Advanced Dynamic Programming</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-complexity-classes.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Complexity Classes</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-disjoint-set-union.html" class="nav-link active">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Disjoint-Set Union</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-divide-and-conquer.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Divide and Conquer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-dynamic-programming.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Dynamic Programming</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-graph-traversal-algorithms.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Graph Traversal Algorithms</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-greedy-algorithms.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Greedy Algorithms</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-incremental-improvement-algorithms.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Incremental Improvement</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-randomized-algorithms.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Randomized Algorithms</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-recursion-trees.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Recursion Trees</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 03</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4403</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2004/CSE%204403%20%28Algorithms%29/Notes/Disjoint-Set%20Union.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Disjoint-Set Union</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (3 sections)</summary>
+  <ul>
+    <li ><a href="#operations">Operations</a></li>
+<li ><a href="#inefficiencies">Inefficiencies</a></li>
+<li ><a href="#applications">Applications</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>The next algorithm we will be learning to solve MSTs is Kruskal’s algorithm. However, it uses the disjoint-set union data structure, so we need to learn that first. We will not be going into details, but will rather be gathering a brief idea of the data structure.</p>
+<p>Another name for disjoint-set union (DSU) is union find. Say we have a social network and we want to keep track of groups of friends, i.e. for each user we want to keep track of who is friends with whom.</p>
+<figure class="note-figure"><img src="../images/note-03/image2.svg" alt="Picture 16" loading="lazy" class="note-img" width="244" height="45" style="width: min(100%, 244px); aspect-ratio: 244 / 45;" /></figure>
+<p>Say user <code><span style="color:#AE81FF;">1</span></code> and <code><span style="color:#AE81FF;">2</span></code> become friends. To show this, we draw a directed edge from <code><span style="color:#AE81FF;">2</span></code> to <code><span style="color:#AE81FF;">1</span></code>.</p>
+<figure class="note-figure"><img src="../images/note-03/image4.svg" alt="Picture 17" loading="lazy" class="note-img" width="188" height="113" style="width: min(100%, 188px); aspect-ratio: 188 / 113;" /></figure>
+<p>Next, <code><span style="color:#AE81FF;">3</span></code> and <code><span style="color:#AE81FF;">4</span></code> become friends, so we draw another directed edge.</p>
+<figure class="note-figure"><img src="../images/note-03/image6.svg" alt="Picture 18" loading="lazy" class="note-img" width="136" height="135" style="width: min(100%, 136px); aspect-ratio: 136 / 135;" /></figure>
+<p>Let’s say the rule we are following here is that we draw edges from higher values to lower values. For now, the direction does not actually matter. Imagine that we just randomly decided on this rule.</p>
+<p>Next, say <code><span style="color:#AE81FF;">3</span></code> and <code><span style="color:#AE81FF;">2</span></code> become friends.</p>
+<figure class="note-figure"><img src="../images/note-03/image8.svg" alt="Picture 19" loading="lazy" class="note-img" width="128" height="170" style="width: min(100%, 128px); aspect-ratio: 128 / 170;" /></figure>
+<p>Notice now that we did not draw an edge from <code><span style="color:#AE81FF;">3</span></code> to <code><span style="color:#AE81FF;">2</span></code>, but rather from <code><span style="color:#AE81FF;">3</span></code> to <code><span style="color:#AE81FF;">1</span></code>. This is where DSU comes in. In DSU, we create sets and assign a representative to each set. What is happening here is that whenever two users become friends, we put them in the same set.</p>
+<p>When <code><span style="color:#AE81FF;">1</span></code> and <code><span style="color:#AE81FF;">2</span></code> became friends, we put them in the same set and assigned <code><span style="color:#AE81FF;">1</span></code> as the representative. When users from two different sets become friends, as in the case of <code><span style="color:#AE81FF;">3</span></code> and <code><span style="color:#AE81FF;">2</span></code>, we draw a directed edge from the representative of one set to the representative of another set. This means that if <code><span style="color:#AE81FF;">2</span></code> and <code><span style="color:#AE81FF;">4</span></code> now become friends, there will be no change to the graph. Initially, it was like all four users were in separate sets, each being the representative for its own set.</p>
+<p>The way we keep track of all of this in programming is by having a parent array of size <span class="math-inline"><span class="math-run math-style-p">V</span></span>. Thus, for the set where <code>1</code> and <code>2</code> are friends, <code>parent<span class="highlight-magenta">[</span><span style="color:#AE81FF;">2</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> <span style="color:#AE81FF;">1</span></code>. Later, when <code><span style="color:#AE81FF;">3</span></code> and <code><span style="color:#AE81FF;">2</span></code> became friends, we changed <code>parent<span class="highlight-magenta">[</span><span style="color:#AE81FF;">3</span><span class="highlight-magenta">]</span></code> to <code><span style="color:#AE81FF;">1</span></code>. The parent of the representative is itself, so <code>parent<span class="highlight-magenta">[</span><span style="color:#AE81FF;">1</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> <span style="color:#AE81FF;">1</span></code>.</p>
+
+<h2 id="operations" class="note-heading">Operations <a href="#operations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are a few operations we need to cover now. Firstly, creating new users. In DSU, this is done using <code>make_set<span class="highlight-magenta">(</span><span style="color:#AE81FF;">v</span><span class="highlight-magenta">)</span></code>, where <code>v</code> is the value of the new vertex. This creates a new set and sets the parent of <code><span style="color:#AE81FF;">v</span></code> to itself.</p>
+<p>Two users are made friends using <code>union_set<span class="highlight-magenta">(</span><span style="color:#AE81FF;">a</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">b</span><span class="highlight-magenta">)</span></code>. The parent of the representative of <code><span style="color:#AE81FF;">b</span></code> is set to the representative of <code><span style="color:#AE81FF;">a</span></code>.</p>
+<p>We can find the representative for the set in which a vertex lies using <code>find_set<span class="highlight-magenta">(</span><span style="color:#AE81FF;">v</span><span class="highlight-magenta">)</span></code>. If we ran <code>find_set<span class="highlight-magenta">(</span><span style="color:#AE81FF;">2</span><span class="highlight-magenta">)</span></code> on the example above, we would get <code><span style="color:#AE81FF;">1</span></code> in return. This is useful in situations where we want to check if two vertices are from the same set. In the previous example, if <code><span style="color:#AE81FF;">2</span></code> and <code><span style="color:#AE81FF;">4</span></code> wanted to become friends, we would end up trying to make an edge from <code><span style="color:#AE81FF;">1</span></code> to <code><span style="color:#AE81FF;">1</span></code>, which is not helpful. Thus, we need to use <code>find_set<span class="highlight-magenta">(</span><span style="color:#AE81FF;">v</span><span class="highlight-magenta">)</span></code> to check the representatives first. If <code>find_set<span class="highlight-magenta">(</span><span style="color:#AE81FF;">2</span><span class="highlight-magenta">)</span> <span class="highlight-magenta">!=</span> find_set<span class="highlight-magenta">(</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">)</span></code>, then they are part of different sets and we can make the edge.</p>
+<p>Note that the fact that <code><span style="color:#AE81FF;">2</span></code> and <code><span style="color:#AE81FF;">4</span></code> cannot have an edge between them does not mean that they cannot become friends. They can become friends, but we will not make an edge between them. This is because we are only trying to keep track of friend groups. The fact that they both have the same representative already tells us that they are from the same friend group.</p>
+<p><br></p>
+
+<h2 id="inefficiencies" class="note-heading">Inefficiencies <a href="#inefficiencies" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Say we have <span class="math-inline"><span class="math-run math-style-p">n</span></span> elements and we connect them in a chain, with each element being connected to the element just before it.</p>
+<figure class="note-figure"><img src="../images/note-03/image10.svg" alt="Picture 1" loading="lazy" class="note-img" width="212" height="212" style="width: min(100%, 212px); aspect-ratio: 212 / 212;" /></figure>
+<p>In this tree, every call to the <code>find_set</code> function will have a time complexity of <span class="math-inline"><span class="math-run math-style-p">O</span>(<span class="math-run math-style-p">n</span>)</span>. We use this function inside the <code>union_set</code> function as well, which means that will have the same time complexity, since everything else is trivial.</p>
+<p>The first optimization we will make is to change the parent of each element directly to its representative. In this way, we will not have to recursively search through the entire tree, but rather just return the parent. To do this, we still have to perform a recursive call, just like before, but this time, we will change the parent on the way back. Think of this like memoizing the values. Any future calls will thus be able to use the memoized values. The code for this could look something like this:</p>
+<p><code><span class="highlight-magenta"><br></span></code></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">int find_set (int v)
+{
+    if (parent[v] == v)    return v;   // current element is representative
+    else
+    {
+        if (parent[parent[v]] != parent[v]) parent[v] = find_set(parent[v]);
+        // if current parent of element is not a representative,
+        // find the representative and set the parent (memoizing)
+        return parent[v];  // return representative
+    }
+}</code></pre>
+</div>
+<p>To make this clearer, consider the graph below:</p>
+<figure class="note-figure"><img src="../images/note-03/image12.svg" alt="Picture 2" loading="lazy" class="note-img" width="126" height="252" style="width: min(100%, 126px); aspect-ratio: 126 / 252;" /></figure>
+<p>If we make a call to <code>find_set<span class="highlight-magenta">(</span><span style="color:#AE81FF;">7</span><span class="highlight-magenta">)</span></code>, we will find that its current parent is not a representative, so there will be a recursive call to <code>find_set<span class="highlight-magenta">(</span><span style="color:#AE81FF;">5</span><span class="highlight-magenta">)</span></code>. There, we will find the same thing and perform another recursive call. This will continue all the way up until we find that the parent of <code><span style="color:#AE81FF;">2</span></code> is a representative, <code><span style="color:#AE81FF;">1</span></code>. We will return the representative. This return will be propagated through the tree and every other element that was recursively called will also have their parent set to <code><span style="color:#AE81FF;">1</span></code>. Any future calls for those elements will then immediately return the value, since they will find that the parent is a representative. The result is that the graph becomes like this:</p>
+<figure class="note-figure"><img src="../images/note-03/image14.svg" alt="Picture 3" loading="lazy" class="note-img" width="209" height="209" style="width: min(100%, 209px); aspect-ratio: 209 / 209;" /></figure>
+<p>This makes no difference to our ultimate purpose, since every element is still part of the same group. We are not concerned about individual connections, just the group as a whole.</p>
+<p>Since the first call still has a time complexity of <span class="math-inline"><span class="math-run math-style-p">O</span>(<span class="math-run math-style-p">n</span>)</span>, but future calls take constant time, on average, the time complexity becomes <span class="math-inline"><span class="math-run math-style-p">O</span>(<span class="math-func"><span class="math-run math-style-p">log</span></span> <span class="math-run math-style-p">n</span>)</span>. We will not get into details of how this works out mathematically.</p>
+<p>The second optimization is related to the <code>union_set</code> function. So far, every time we made a connection, we just said that we would connect the representative of one set with the representative of another. However, the connections are directed, so which way should the arrow point? In the diagrams and examples, an arbitrary rule was followed, we pointed it from the larger element to the smaller one. However, this might not always be the best thing to do.</p>
+<p><br></p>
+<p>Consider this tree:</p>
+<figure class="note-figure"><img src="../images/note-03/image16.svg" alt="Picture 4" loading="lazy" class="note-img" width="276" height="254" style="width: min(100%, 276px); aspect-ratio: 276 / 254;" /></figure>
+<p>If we perform <code>union_set<span class="highlight-magenta">(</span><span style="color:#AE81FF;">2</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">11</span><span class="highlight-magenta">)</span></code>, we will need to make an edge between <code><span style="color:#AE81FF;">10</span></code> and <code><span style="color:#AE81FF;">1</span></code>. Following the previous arbitrary rule, the edge would be from <code><span style="color:#AE81FF;">10</span></code> to <code><span style="color:#AE81FF;">1</span></code>. However, our main concern should be about the sizes of the trees, since having smaller sizes will help us reduce the time complexity of operations. With this in mind, say we make the edge from the representative with the larger tree to the representative of the smaller tree. This means the edge will go from <code><span style="color:#AE81FF;">1</span></code> to <code><span style="color:#AE81FF;">10</span></code> in this case. The result is this tree:</p>
+<figure class="note-figure"><img src="../images/note-03/image18.svg" alt="Picture 5" loading="lazy" class="note-img" width="212" height="225" style="width: min(100%, 212px); aspect-ratio: 212 / 225;" /></figure>
+<p>The size of this new tree can be found as <code>size<span class="highlight-magenta">[</span><span style="color:#AE81FF;">10</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">+=</span> size<span class="highlight-magenta">[</span><span style="color:#AE81FF;">1</span><span class="highlight-magenta">]</span></code>. The total size is now <span class="math-inline"><span class="math-run math-style-p">10</span></span>. Whenever we do this, we need to change the parent (which is the representative) for every node on the tree that had its parent set to <code><span style="color:#AE81FF;">1</span></code>. In this case, this means changing <span class="math-inline"><span class="math-run math-style-p">8</span></span> different values.</p>
+<p>On the other hand, if we had made the edge from the smaller tree to the larger tree, i.e. from <code><span style="color:#AE81FF;">10</span></code> to <code><span style="color:#AE81FF;">1</span></code>, we would end up with this tree:</p>
+<figure class="note-figure"><img src="../images/note-03/image20.svg" alt="Picture 6" loading="lazy" class="note-img" width="274" height="216" style="width: min(100%, 274px); aspect-ratio: 274 / 216;" /></figure>
+<p>The size of the resulting tree is still the same, but we only need to update the parent for <span class="math-inline"><span class="math-run math-style-p">2</span></span> elements in this case. Thus, this has far less cost. This trick is called Union by Size.</p>
+<p>There is another approach to optimizing the <code>union_set</code> function, which considers the maximum depth of the trees.</p>
+<figure class="note-figure"><img src="../images/note-03/image16.svg" alt="Picture 7" loading="lazy" class="note-img" width="251" height="232" style="width: min(100%, 251px); aspect-ratio: 251 / 232;" /></figure>
+<p>We have the same two trees, but this time, we will concentrate on the maximum depth, denoted as the rank of the representative. The rank for <code><span style="color:#AE81FF;">1</span></code> is <span class="math-inline"><span class="math-run math-style-p">3</span></span> and the rank for <code><span style="color:#AE81FF;">10</span></code> is <span class="math-inline"><span class="math-run math-style-p">1</span></span>.</p>
+<p>If we make an edge from the representative with the smaller rank to the representative of the larger rank, the resulting tree for our example looks like this:</p>
+<figure class="note-figure"><img src="../images/note-03/image20.svg" alt="Picture 8" loading="lazy" class="note-img" width="263" height="207" style="width: min(100%, 263px); aspect-ratio: 263 / 207;" /></figure>
+<p>Again, this is the right way to go about things, since we just have to change the representative for <span class="math-inline"><span class="math-run math-style-p">2</span></span> elements as opposed to the <span class="math-inline"><span class="math-run math-style-p">8</span></span> changes we would have to make the other way around. This method is called Union by Rank.</p>
+<p>Notice that the rank for the representative of the resulting tree cannot change. Since we are connecting the smaller ranked branch to the larger ranked branch, the new subtree cannot have a larger depth.</p>
+<p>The only time the rank changes is when we connect two trees of the same rank. Since they have the same rank, we can connect either way.</p>
+<figure class="note-figure"><img src="../images/note-03/image6.svg" alt="Picture 10" loading="lazy" class="note-img" width="119" height="119" style="width: min(100%, 119px); aspect-ratio: 119 / 119;" /></figure>
+<p>The resulting tree will have a rank that is <span class="math-inline"><span class="math-run math-style-p">1</span></span> more than the previous rank, due to the new edge.</p>
+<figure class="note-figure"><img src="../images/note-03/image8.svg" alt="Picture 11" loading="lazy" class="note-img" width="125" height="166" style="width: min(100%, 125px); aspect-ratio: 125 / 166;" /></figure>
+<p>The complexities for both approaches are similar on average, which means we can use either approach. The time complexity is <span class="math-inline"><span class="math-run math-style-p">O</span>(<span class="math-run math-style-p">α</span>(<span class="math-run math-style-p">n</span>))</span>. <span class="math-inline"><span class="math-run math-style-p">α</span>(<span class="math-run math-style-p">n</span>)</span> is an Inverse Ackermann function. Such functions grow extremely slowly. This means that the complexity is not constant, but it is very close to being constant. We do not need to know more about this. The space complexity is <span class="math-inline"><span class="math-run math-style-p">O</span>(<span class="math-run math-style-p">n</span>)</span>.</p>
+<p><br></p>
+
+<h2 id="applications" class="note-heading">Applications <a href="#applications" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Applications for DSU include:</p>
+
+<ul class="note-list">
+  <li>Connected components in a graph
+  </li>
+  <li>Connected components in an image
+  </li>
+  <li>Store additional information for each set (e.g. size in Union by Size)
+  </li>
+  <li>Arpa’s trick (Offline RMQ)
+  </li>
+</ul>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-02-complexity-classes.html" class="prev">&larr; 02. Complexity Classes</a>
+  <a href="note-04-divide-and-conquer.html" class="next">04. Divide and Conquer &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

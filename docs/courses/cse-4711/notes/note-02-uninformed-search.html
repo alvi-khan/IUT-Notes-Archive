@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Uninformed Search - CSE 4711 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4711</a><span>/</span><span class="current">02. Uninformed Search</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4711: Artificial Intelligence</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-uninformed-search.html" class="nav-link active">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Uninformed Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-informed-search.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Informed Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-constraint-satisfaction-problems-i.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Constraint Satisfaction Problems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-constraint-satisfaction-problems-ii.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Constraint Satisfaction Problems II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-adversarial-search.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Adversarial Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-uncertainty-and-utilities.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Uncertainty and Utilities</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-markov-decision-processes-i.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Markov Decision Processes I</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-markov-decision-processes-ii.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Markov Decision Processes II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-reinforcement-learning-i.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Reinforcement Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-reinforcement-learning-ii.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Reinforcement Learning II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-probability.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Probability</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 02</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4711</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204711%20%28Artificial%20Intelligence%29/Notes/02.%20Uninformed%20Search.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Uninformed Search</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (14 sections)</summary>
+  <ul>
+    <li ><a href="#reflex-and-planning-agents">Reflex and Planning Agents</a></li>
+<li ><a href="#mapping-real-world-problems">Mapping Real World Problems</a></li>
+<li ><a href="#state-spaces">State Spaces</a></li>
+<li ><a href="#search-trees">Search Trees</a></li>
+<li ><a href="#search-tree-algorithms">Search Tree Algorithms</a></li>
+<li ><a href="#algorithm-properties">Algorithm Properties</a></li>
+<li ><a href="#depth-first-search">Depth First Search</a></li>
+<li style="padding-left: 1rem;"><a href="#properties">Properties</a></li>
+<li ><a href="#breadth-first-search">Breadth First Search</a></li>
+<li style="padding-left: 1rem;"><a href="#properties-1">Properties</a></li>
+<li ><a href="#iterative-deeping">Iterative Deeping</a></li>
+<li ><a href="#cost-sensitive-search">Cost Sensitive Search</a></li>
+<li style="padding-left: 1rem;"><a href="#properties-2">Properties</a></li>
+<li style="padding-left: 1rem;"><a href="#ucs-issues">UCS Issues</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="reflex-and-planning-agents" class="note-heading">Reflex and Planning Agents <a href="#reflex-and-planning-agents" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">Reflex Agent</span></strong> is an agent which does not plan. It takes actions based on its current perception of the world and perhaps with the help of some memory of past experiences. It does not consider what the consequences of its actions will be and how the surrounding environment will react to its actions. Reflex agents are good for quick decision-making. They are not always rational agents in that their action is not necessarily the rational one, but if their action happens to be the optimal solution for a particular situation, they can be considered rational.</p>
+<p>A <strong><span style="color:#79B8FF;">Planning Agent</span></strong> is the exact opposite. They consider the consequences of all the possible actions. This guarantees that they will come up with the optimal solution, but it also makes them infuriatingly slow. To be able to consider the consequences, planning agents need a model of how their environment works, e.g., understanding the concept of gravity to understand that pushing something will make it fall over. They must also have an end goal which, when achieved, they will stop planning. Otherwise, they will keep planning forever.</p>
+<p>Planning agents can be further divided into two categories, <strong><span style="color:#79B8FF;">masterminds</span></strong>, which consider all the possible actions before choosing the optimal one, and <strong><span style="color:#79B8FF;">replanning agents</span></strong>, which take the best actions based on the current situation and immediate consequences, ignoring whether this is the best solution in the long run. Replanning agents are basically the equivalent of the greedy approach.</p>
+<p>When creating agents, we need to keep two metrics in mind:</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Optimality</span></strong> – Whether the agent manages to minimize the cost of reaching the goal
+  </li>
+  <li><strong><span style="color:#79B8FF;">Completeness</span></strong> – Whether the agent is always able to find a solution, given that one exists
+  </li>
+</ul>
+
+<h2 id="mapping-real-world-problems" class="note-heading">Mapping Real World Problems <a href="#mapping-real-world-problems" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We will now consider how we can create a <strong><span style="color:#79B8FF;">search problem</span></strong> out of a real world one, specifically, a game of Pac-Man. When considering any problem, we first need to define a few things:</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">State Space</span></strong> – This consists of all the possible configurations of our environment. For our example, this consists of all possible positions of dots and Pac-Man.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Successor Function</span></strong> – This is a function which takes a state and an action as input and outputs what the next state will be based on that input. Thus, if the current state shows Pac-Man in one position and the player takes an action, the output will be the new position of Pac-Man. The function might also take a cost associated with taking an action as a parameter.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Start State</span></strong> – The initial state.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Goal Test</span></strong> – This is a function which checks if the goal has been achieved or not. The goal will be one or more of the states in the state space, so the function just checks if the current state is one of the goal states.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Solution</span></strong> – This is the complete sequence of actions (called a plan) which takes the player from the start state to any of the goal states.
+  </li>
+</ul>
+<p>A search problem is just a model. The better we can model the real world based on the above categories, the more optimized our solution will be.</p>
+<figure class="note-figure"><img src="../images/note-02/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="468" height="282" style="width: min(100%, 468px); aspect-ratio: 468 / 282;" /></figure>
+<p>Consider the map of Romania above. Suppose our goal is to get from one city to another. The state space would include all the cities, since those are the possible positions for us to be in. The successor function would take the route to be used as a parameter to decide what state we should be taken to. The start state would be the initial city we are in. The goal test would check if our current city is the city we were trying to reach. The solution would be the path from the initial city to the city we were trying to reach.</p>
+
+<h2 id="state-spaces" class="note-heading">State Spaces <a href="#state-spaces" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are two types of state spaces, the world state space and the search state space. The <strong><span style="color:#79B8FF;">world state space</span></strong> contains all possible configurations of the environment. For Pac-Man, this means all possible positions of Pac-Man, dots, and ghosts. The <strong><span style="color:#79B8FF;">search state space</span></strong> would only include states that are relevant to finding the solution. An example should make this clearer.</p>
+<figure class="note-figure"><img src="../images/note-02/image3.svg" alt="Picture 15" loading="lazy" class="note-img" width="278" height="283" style="width: min(100%, 278px); aspect-ratio: 278 / 283;" /></figure>
+<p>For the diagram above, the world state would include the 120 positions reachable by Pac-Man, the 2<sup>30</sup> eaten and not eaten states of the 30 dots, the 12<sup>2</sup> positions of the 2 ghosts and the 4 directions in which Pac-Man can face. Thus, the world state includes <span class="math-inline">120&#215;2<sup>30</sup>&#215;12<sup>2</sup>&#215;4</span> states.</p>
+<p>On the other hand, the search state will have a different size depending on the problem we want to solve. Suppose the problem we want to solve is to get Pac-Man from point A to point B. In this case, the states of the dots and the positions of the ghosts are not relevant to us. Thus, the search state would have <span class="math-inline">120</span> states. On the other hand, if the problem to solve is to eat all the dots, then the search state has <span class="math-inline">120&#215;2<sup>30</sup></span> states. This is because the ghosts cannot reach Pac-Man and can thus be ignored, and we are assuming that the direction Pac-Man faces is irrelevant to its movements and ability to eat the dots.</p>
+<figure class="note-figure"><img src="../images/note-02/image5.svg" alt="Picture 3" loading="lazy" class="note-img" width="479" height="538" style="width: min(100%, 479px); aspect-ratio: 479 / 538;" /></figure>
+<p>A <strong><span style="color:#79B8FF;">state space graph</span></strong> such as the one shown above can be created from the search problem. Each <strong><span style="color:#79B8FF;">node</span></strong> on the graph represents a different search state. The <strong><span style="color:#79B8FF;">arcs</span></strong> or edges represent an action which takes us from one state to another. The goal test would still check the current node against the goal nodes. We can now solve this using a graph search algorithm.</p>
+
+<h2 id="search-trees" class="note-heading">Search Trees <a href="#search-trees" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-02/image6.png" alt="Picture 12" loading="lazy" class="note-img" width="286" height="175" style="width: min(100%, 286px); aspect-ratio: 286 / 175;" /></figure>
+<p>A <strong><span style="color:#79B8FF;">search tree</span></strong> starts at a root node and shows all the possible futures based on the actions we take. For most problems, we cannot build the tree because it would become too large.</p>
+<p>Each node shows the state we are in, but it also shows the <strong><span style="color:#79B8FF;">plan</span></strong> we are making to reach the node from the start state. We just need to execute the plan, which is a series of actions, at the start node and we will end up at the current node.</p>
+<figure class="note-figure"><img src="../images/note-02/image7.png" alt="Picture 6" loading="lazy" class="note-img" width="355" height="174" style="width: min(100%, 355px); aspect-ratio: 355 / 174;" /></figure>
+<figure class="note-figure"><img src="../images/note-02/image8.png" alt="Picture 7" loading="lazy" class="note-img" width="444" height="83" style="width: min(100%, 444px); aspect-ratio: 444 / 83;" /></figure>
+<figure class="note-figure"><img src="../images/note-02/image9.png" alt="Picture 8" loading="lazy" class="note-img" width="444" height="87" style="width: min(100%, 444px); aspect-ratio: 444 / 87;" /></figure>
+<figure class="note-figure"><img src="../images/note-02/image10.png" alt="Picture 9" loading="lazy" class="note-img" width="516" height="115" style="width: min(100%, 516px); aspect-ratio: 516 / 115;" /></figure>
+<figure class="note-figure"><img src="../images/note-02/image11.png" alt="Picture 10" loading="lazy" class="note-img" width="517" height="122" style="width: min(100%, 517px); aspect-ratio: 517 / 122;" /></figure>
+<p>Search trees have more repetition than an equivalent state space graph. Also, if the graph contains any cycles, we can end up in an infinitely long search tree.</p>
+<figure class="note-figure"><img src="../images/note-02/image12.png" alt="Picture 13" loading="lazy" class="note-img" width="178" height="157" style="width: min(100%, 178px); aspect-ratio: 178 / 157;" /></figure>
+
+<h2 id="search-tree-algorithms" class="note-heading">Search Tree Algorithms <a href="#search-tree-algorithms" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The general steps for all the search tree algorithms we will be seeing follow three rules:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Expand potential plans
+  </li>
+  <li>Keep track of the potential plans using a fringe (a list)
+  </li>
+  <li>Try to expand as few nodes as possible
+  </li>
+</ol>
+<p>The algorithm will start at the root node and keep expanding potential plans from the fringe until it finds an overall solution which it returns.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">Initialize search tree
+Loop
+&#9;If no candidates for expansion
+&#9;&#9;return failure
+&#9;Choose a node based on the exploration strategy
+&#9;If goal is reached
+&#9;&#9;return plan
+&#9;else
+&#9;&#9;expand node and add to list</code></pre>
+</div>
+
+<h2 id="algorithm-properties" class="note-heading">Algorithm Properties <a href="#algorithm-properties" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>When trying to determine which algorithm to use, we take a few properties of the algorithm into account. Namely, these are completeness, optimality, time complexity and space complexity.</p>
+<p>From any given state, we have a maximum of <span class="math-inline">b</span> possible moves. This is called the <strong><span style="color:#79B8FF;">branching factor</span></strong>. For Pac-Man, the branching factor is 4. The number of nodes increases exponentially as we go down the tree due to this branching factor.</p>
+<figure class="note-figure"><img src="../images/note-02/image13.png" alt="Picture 11" loading="lazy" class="note-img" width="309" height="183" style="width: min(100%, 309px); aspect-ratio: 309 / 183;" /></figure>
+<p>At depth 0 (the root node), there is 1 node. At depth 1, there are <span class="math-inline">b</span> nodes. At depth 2, there are <span class="math-inline">b<sup>2</sup></span> nodes. Continuing in this fashion, at depth <span class="math-inline">m</span>, the maximum possible depth, there are <span class="math-inline">b<sup>m</sup></span> nodes. <span class="math-inline">b<sup>0</sup>+b<sup>1</sup>+…b<sup>m</sup>=<span class="math-frac"><span class="math-num">b<sup>m</sup>-1</span><span class="math-den">b-1</span></span></span> gives us the total number of nodes. Since we are dealing with complexity, this can be written as <span class="math-inline">b<sup>m</sup></span>. Thus, the time complexity for expanding all the nodes in the worst case is <span class="math-inline">O(b<sup>m</sup>)</span>.</p>
+
+<h2 id="depth-first-search" class="note-heading">Depth First Search <a href="#depth-first-search" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Depth First Search</span></strong> involves expanding the deepest node first. While we expand, the fringe used is a <strong><span style="color:#79B8FF;">LIFO Stack</span></strong>. When expanding the nodes, the order of expanding nodes at the same depth is not specified by the DFS algorithm, so we can expand them in any order.</p>
+
+<h3 id="properties" class="note-heading">Properties <a href="#properties" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li>The worst-case time complexity of DFS is <span class="math-inline">O(b<sup>m</sup>)</span>.
+  </li>
+  <li>At any given moment of time, there are <span class="math-inline">(b-1)</span> other nodes for each depth in the fringe. Thus, the space complexity is <span class="math-inline">m(b-1)=O(bm)</span>.
+  </li>
+  <li>If there are no cycles in the state space graph, then the algorithm is complete.
+  </li>
+  <li>The algorithm is not optimal.
+  </li>
+</ul>
+
+<h2 id="breadth-first-search" class="note-heading">Breadth First Search <a href="#breadth-first-search" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Breadth First Search</span></strong> involves expanding the shallowest node first. It uses a <strong><span style="color:#79B8FF;">FIFO Queue</span></strong> as a fringe.</p>
+
+<h3 id="properties-1" class="note-heading">Properties <a href="#properties-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li>The worst-case time complexity if <span class="math-inline">O(b<sup>m</sup>)</span>. However, since BFS travels layer by layer, it is very likely that we will find a solution by the time we reach some layer <span class="math-inline">s</span> where <span class="math-inline">s&lt;m</span>. Thus, we can say that the time complexity is <span class="math-inline">O(b<sup>s</sup>)</span>.
+  </li>
+  <li>The space complexity of BFS is worse than that of DFS, since unlike DFS we are having to store all possible paths until the current layer. Thus, the space complexity is <span class="math-inline">O(b<sup>s</sup>)</span>.
+  </li>
+  <li>The algorithm is complete given that there are no cycles in the state space graph.
+  </li>
+  <li>The algorithm is optimal assuming that the cost for each action is uniform.
+  </li>
+</ul>
+
+<h2 id="iterative-deeping" class="note-heading">Iterative Deeping <a href="#iterative-deeping" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">Iterative Deepening</span></strong> algorithm is basically DFS, but with a maximum limit set for the depth, meaning the algorithm will not explore further than the specified depth. This depth is increased iteratively. This gives us the benefit of the space complexity of DFS combined with the optimality of BFS.</p>
+<p>One issue with this algorithm is that we are repeatedly checking the nodes towards the top of the tree. However, it is better to check the few nodes towards the top repeatedly than to check the nodes near the bottom even once.</p>
+
+<h2 id="cost-sensitive-search" class="note-heading">Cost Sensitive Search <a href="#cost-sensitive-search" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>So far, the algorithms we have explored assumed the cost for each action is uniform. However, if there are costs attached to the actions, the optimization factor would shift to the cost instead of the path size.</p>
+<p>The most na&#239;ve approach to this is to just expand the cheapest paths first. In this case, the fringe is <strong><span style="color:#79B8FF;">priority queue</span></strong>.</p>
+
+<h3 id="properties-2" class="note-heading">Properties <a href="#properties-2" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li>Suppose the optimal path for this search algorithm takes <span class="math-inline">k</span> steps at a cost of <span class="math-inline">ϵ</span> on average for each step. The best-case cost is thus <span class="math-inline">k&#215;ϵ=C<sup>*</sup></span>. <span class="math-inline">k=<span class="math-frac"><span class="math-num">C<sup>*</sup></span><span class="math-den">ϵ</span></span></span> is called the <strong><span style="color:#79B8FF;">effective depth</span></strong>. Thus, the time complexity is <span class="math-inline">O(b<sup><span class="math-frac"><span class="math-num">C<sup>*</sup></span><span class="math-den">ϵ</span></span></sup>)</span>. If <span class="math-inline">C<sup>*</sup>=1</span>, this becomes the BFS algorithm.
+  </li>
+  <li>Like the above, the space complexity is also <span class="math-inline">O(b<sup><span class="math-frac"><span class="math-num">C<sup>*</sup></span><span class="math-den">ϵ</span></span></sup>)</span>.
+  </li>
+  <li>The algorithm is complete given that the cost is finite, and all arc costs are positive. Otherwise, we can end up in situations like the one below, where the algorithm gets stuck in a loop.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-02/image15.svg" alt="Graphic 14" loading="lazy" class="note-img" width="145" height="76" style="width: min(100%, 145px); aspect-ratio: 145 / 76;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-02/image17.svg" alt="Graphic 4" loading="lazy" class="note-img" width="145" height="76" style="width: min(100%, 145px); aspect-ratio: 145 / 76;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-02/image19.svg" alt="Graphic 5" loading="lazy" class="note-img" width="145" height="76" style="width: min(100%, 145px); aspect-ratio: 145 / 76;" /></figure>
+
+<ul class="note-list">
+  <li>The algorithm is optimal because it attempts to find solutions by checking costs in an ascending order, i.e., it checks paths with cost 1 first, then 2 and so on until it finds the path with the least cost. The proof for this will be covered in a later lecture.
+  </li>
+</ul>
+
+<h3 id="ucs-issues" class="note-heading">UCS Issues <a href="#ucs-issues" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>UCS explores options in every direction. It does not have any information about which direction the goal is in. Because of this, it can find the optimal solution, but it will take a long time. We will explore how to do this faster using <strong><span style="color:#79B8FF;">informed search</span></strong>.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-01-introduction.html" class="prev">&larr; 01. Introduction</a>
+  <a href="note-03-informed-search.html" class="next">03. Informed Search &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

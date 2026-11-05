@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08. Markov Decision Processes I - CSE 4711 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4711</a><span>/</span><span class="current">08. Markov Decision Processes I</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4711: Artificial Intelligence</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-uninformed-search.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Uninformed Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-informed-search.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Informed Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-constraint-satisfaction-problems-i.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Constraint Satisfaction Problems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-constraint-satisfaction-problems-ii.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Constraint Satisfaction Problems II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-adversarial-search.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Adversarial Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-uncertainty-and-utilities.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Uncertainty and Utilities</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-markov-decision-processes-i.html" class="nav-link active">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Markov Decision Processes I</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-markov-decision-processes-ii.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Markov Decision Processes II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-reinforcement-learning-i.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Reinforcement Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-reinforcement-learning-ii.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Reinforcement Learning II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-probability.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Probability</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 08</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4711</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204711%20%28Artificial%20Intelligence%29/Notes/08.%20Markov%20Decision%20Processes%20I.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Markov Decision Processes I</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (8 sections)</summary>
+  <ul>
+    <li ><a href="#non-deterministic-search">Non-Deterministic Search</a></li>
+<li ><a href="#markov-decision-process">Markov Decision Process</a></li>
+<li ><a href="#policies">Policies</a></li>
+<li ><a href="#mdp-search-trees">MDP Search Trees</a></li>
+<li ><a href="#discounting">Discounting</a></li>
+<li ><a href="#stationary-preferences">Stationary Preferences</a></li>
+<li ><a href="#infinite-utilities">Infinite Utilities</a></li>
+<li ><a href="#solving-mdps">Solving MDPs</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="non-deterministic-search" class="note-heading">Non-Deterministic Search <a href="#non-deterministic-search" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>So far, we have dealt with search problems that were <strong><span style="color:#79B8FF;">deterministic</span></strong>, i.e., we knew what the outcome of a set of actions would be for certain. The alternative to this is <strong><span style="color:#79B8FF;">non-deterministic</span></strong> search, where the outcome of an action is unknown, or there is a possibility of the action failing. We touched upon non-deterministic search problems when studying <strong><span style="color:#79B8FF;">expectimax search</span></strong>, but we will be going into more details now.</p>
+<p>Consider that we have a <strong><span style="color:#79B8FF;">grid world</span></strong> where an agent can go in one of four directions from any position, except if there is a wall in that direction. The goal is to reach a gem, which will give a large reward. There are also lava pits, which have a large negative reward. At each step, the agent receives a <strong><span style="color:#79B8FF;">living reward</span></strong>, which could be positive (to encourage the agent to prolong the game) or negative (to encourage quickly finishing the game). Obviously, the goal is to maximize the reward.</p>
+<figure class="note-figure"><img src="../images/note-08/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="266" height="201" style="width: min(100%, 266px); aspect-ratio: 266 / 201;" /></figure>
+<p>The trick is, the agent’s actions have a possibility of failing. If the agent wants to go in a certain direction, there is a 10% change that they will go left instead, and a 10% chance that they will go right instead. If there is a wall in the direction the agent is trying to move in, then the agent stays where it is. Thus, the grid world is <strong><span style="color:#79B8FF;">stochastic</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-08/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="402" height="292" style="width: min(100%, 402px); aspect-ratio: 402 / 292;" /></figure>
+
+<h2 id="markov-decision-process" class="note-heading">Markov Decision Process <a href="#markov-decision-process" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">Markov Decision Process</span></strong> (MDP) is defined by:</p>
+
+<ul class="note-list">
+  <li>A set of states, <span class="math-inline">s∈S</span>
+  </li>
+  <li>A set of actions, <span class="math-inline">a∈A</span>
+  </li>
+  <li>A transition function, <span class="math-inline">T(s,a,s<sup>&#39;</sup>)</span>, also called the model or dynamics, which simply gives the probability of transitioning to <span class="math-inline">s&#39;</span> from <span class="math-inline">s</span> by taking the action <span class="math-inline">a</span>, <span class="math-inline">P(s<sup>&#39;</sup>│s,a)</span>
+  </li>
+  <li>A reward function, <span class="math-inline">R(s,a,s<sup>&#39;</sup>)</span>,  which gives a reward when taking an action at state <span class="math-inline">s</span>. This is the living reward. Sometimes, this value could just be <span class="math-inline">R(s)</span> or <span class="math-inline">R(s<sup>&#39;</sup>)</span> if the reward is the same regardless of the action, current state or new state.
+  </li>
+  <li>A start state
+  </li>
+  <li>Maybe a terminal state
+  </li>
+</ul>
+<p>MDPs are non-deterministic search problems. One way to solve them is by using expectimax search, but we will also be exploring other mechanisms. In an MDP, the results of an action depend only on the current state.</p>
+
+<h2 id="policies" class="note-heading">Policies <a href="#policies" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In deterministic search, our goal was to create a plan, which was a sequence of actions to take in order to reach the goal optimally. However, we cannot use this for non-deterministic problems. What if one of the actions in our plan fails and we end up in a state that we should never have reached had we followed the plan? Thus, for MDPs, we need to instead tell the agent what action it should take <strong><span style="color:#79B8FF;">at every state</span></strong> in order to reach the goal optimally. This is called a <strong><span style="color:#79B8FF;">policy</span></strong> (<span class="math-inline">π</span>). An optimal policy, like an optimal plan, <strong><span style="color:#79B8FF;">maximizes the expected utility</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-08/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="276" height="160" style="width: min(100%, 276px); aspect-ratio: 276 / 160;" /></figure>
+<p>One possibility is to explicitly define the policy beforehand, i.e., we denote what action to take at each stage. An agent following such a policy would be a <strong><span style="color:#79B8FF;">reflex agent</span></strong>. However, this is not always possible, especially for large trees. Expectimax does not compute entire policies, but rather computes what action to take for a single state only.</p>
+<p>One interesting think to note that we will come back to later is that the optimal policy changes based on the living reward. This is because a longer, less risky path may be acceptable when the living reward is a small negative value, but a shorter, riskier path becomes acceptable if the living reward is a large negative value, because playing safe stops being an option.</p>
+<figure class="note-figure"><img src="../images/note-08/image4.png" alt="Picture 4" loading="lazy" class="note-img" width="427" height="314" style="width: min(100%, 427px); aspect-ratio: 427 / 314;" /></figure>
+
+<h2 id="mdp-search-trees" class="note-heading">MDP Search Trees <a href="#mdp-search-trees" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Suppose we have a car that we can choose to drive fast or slow, with driving fast being the desired situation. This car can be in one of three states, as shown below:</p>
+<figure class="note-figure"><img src="../images/note-08/image5.png" alt="Picture 5" loading="lazy" class="note-img" width="602" height="248" style="width: min(100%, 560px); aspect-ratio: 602 / 248;" /></figure>
+<p>We can create a search tree from the example graph that would look like this:</p>
+<figure class="note-figure"><img src="../images/note-08/image6.png" alt="Picture 6" loading="lazy" class="note-img" width="602" height="239" style="width: min(100%, 560px); aspect-ratio: 602 / 239;" /></figure>
+<p>This is an <strong><span style="color:#79B8FF;">MDP Search Tree</span></strong>, which is a like an expectimax search tree. From each state, the action we choose to take takes us to a <strong><span style="color:#79B8FF;">chance node</span></strong>, called a <strong><span style="color:#79B8FF;">q-state</span></strong>. This node exists because there is a possibility of the action we took failing and something other than what we intended occurring. For example, when we are in the cool state, if we choose to take the action of driving fast, we might end up in either the cool state or the warm state.</p>
+
+<h2 id="discounting" class="note-heading">Discounting <a href="#discounting" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Generally, our agents should aim towards getting a higher reward as quickly as possible. Since we are now dealing with problems that are <strong><span style="color:#79B8FF;">sequences of rewards</span></strong> instead of single rewards, this can take form of choosing [2, 3, 4] over [1, 2, 2] and [1, 0, 0] over [0, 0, 1] respectively.</p>
+<p>To factor this into our calculations, we use the concept of <strong><span style="color:#79B8FF;">discounting</span></strong>. We pick a variable, <span class="math-inline">γ</span>, which is between 0 and 1, and for each step we take, the final reward is multiplied by <span class="math-inline">γ</span>. Thus, the final reward keeps decreasing exponentially the longer we take to reach it. In addition, this mechanism also helps our algorithms converge.</p>
+<p>For example, if we have <span class="math-inline">γ=0.5</span>, the reward sequence <span class="math-inline">[1,2,3]</span> has the utility <span class="math-inline">U([1,2,3])=1&#215;1+0.5&#215;2+0.5<sup>2</sup>&#215;3</span> while the reward sequence <span class="math-inline">[3,2,1]</span> has the utility <span class="math-inline">U([3,2,1])=1&#215;3+0.5&#215;2+0.5<sup>2</sup>&#215;3</span>. Thus, <span class="math-inline">U([1,2,3])&lt;U([3,2,1])</span>.</p>
+
+<h2 id="stationary-preferences" class="note-heading">Stationary Preferences <a href="#stationary-preferences" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Stationary Preferences</span></strong> are ones which do not change when the same reward is added to each of them at the same position, i.e.,</p>
+<div class="math-block"><span class="math-inline">[a<sub>1</sub>,a<sub>2</sub>,…]≻[b<sub>1</sub>,b<sub>2</sub>,]⟺[r,a<sub>1</sub>,a<sub>2</sub>,..]≻[r,b<sub>1</sub>,b<sub>2</sub>,…]</span></div>
+<p>For stationary preferences, there are only two ways to define utilities:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Additive Utility, <span class="math-inline">U([r<sub>0</sub>,r<sub>1</sub>,r<sub>2</sub>,…])=r<sub>0</sub>+r<sub>1</sub>+r<sub>2</sub>+…</span>
+  </li>
+  <li>Discounted Utility, <span class="math-inline">U([r<sub>0</sub>,r<sub>1</sub>,r<sub>2</sub>,…])=r<sub>0</sub>+γr<sub>1</sub>+γ<sup>2</sup>r<sub>2</sub>+…</span>
+  </li>
+</ol>
+
+<h2 id="infinite-utilities" class="note-heading">Infinite Utilities <a href="#infinite-utilities" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are certain situations that have no terminating states. Notice that the example we saw earlier is one of these situations. In such case, there are a few ways we can handle the termination.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span style="color:#79B8FF;">Finite Horizon</span></strong> – This is like depth-limited search, meaning we terminate searches after <span class="math-inline">T</span> steps. The problem with this is that it gives us non-stationary policies, i.e., the policies are dependent on the amount of time left. A short depth gives us policies that are riskier without actually needing to be.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Discounting</span></strong> – Using a <span class="math-inline">γ</span> value in the range of 0 to 1 ensures that the reward values get infinitely smaller and eventually converge. There is a geometric backing to this, <span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">t=0</span><span class="math-nary-upper">∞</span></span><span class="math-nary-body">γ<sup>t</sup>r<sub>t</sub></span></span>≤R<sub>max</sub>&#247;(1-γ)</span>.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Absorbing State</span></strong> – We could also include a guarantee that for every policy, a terminal state will eventually be reached, such as the overheated state in our example. This is less something we can add and more an inherent part of the problem itself, which brings the argument that problems that have an absolute state are not infinitely long in the first place.
+  </li>
+</ol>
+
+<h2 id="solving-mdps" class="note-heading">Solving MDPs <a href="#solving-mdps" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">expected utility of a q-state</span></strong> <span class="math-inline">(s,a)</span>, i.e., the chance node encountered after having started at <span class="math-inline">s</span> and taken the action <span class="math-inline">a</span>, and then acting optimally, is denoted as <span class="math-inline">Q<sup>*</sup>(s,a)</span>. Notice how we now have four values in each state, since the values are basically the expected utility if we take a specific action at a specific state.</p>
+<figure class="note-figure"><img src="../images/note-08/image8.svg" alt="Picture 13" loading="lazy" class="note-img" width="265" height="231" style="width: min(100%, 265px); aspect-ratio: 265 / 231;" /></figure>
+<p>The maximum <span class="math-inline">Q<sup>*</sup></span> value at any state is the <strong><span style="color:#79B8FF;">expected utility</span></strong> of that state, <span class="math-inline">V<sup>*</sup>(s)</span>. This value is the value we will get if we were to move optimally. It is not the actual value we will end up with if we play. The expected utility in turn dictates which action is the optimal action, <span class="math-inline">π<sup>*</sup>(s)</span>.</p>
+<figure class="note-figure"><img src="../images/note-08/image10.svg" alt="Picture 21" loading="lazy" class="note-img" width="265" height="231" style="width: min(100%, 265px); aspect-ratio: 265 / 231;" /></figure>
+<p>To calculate values, we use the following equations:</p>
+<div class="math-block"><span class="math-inline">V<sup>*</sup>(s)=<span class="math-func"><span class="math-limit math-limLow"><span class="math-limit-body"><span class="math-run math-style-p">max</span></span><span class="math-limit-script"><span class="math-run math-style-p">a</span></span></span></span> Q<sup>*</sup>(s,a)</span></div>
+<div class="math-block"><span class="math-inline">Q<sup>*</sup>(s,a)=<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">s<sup>&#39;</sup></span></span><span class="math-nary-body">T(s,a,s<sup>&#39;</sup>)[R(s,a,s<sup>&#39;</sup>)+γV<sup>*</sup>(s<sup>&#39;</sup>)]</span></span></span></div>
+<p>Thus, <span class="math-inline">V<sup>*</sup>(s)</span> can be re-written as:</p>
+<div class="math-block"><span class="math-inline">V<sup>*</sup>(s)=<span class="math-func"><span class="math-limit math-limLow"><span class="math-limit-body"><span class="math-run math-style-p">max</span></span><span class="math-limit-script">a</span></span></span> <span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">s<sup>&#39;</sup></span></span><span class="math-nary-body">T(s,a,s<sup>&#39;</sup>)[R(s,a,s<sup>&#39;</sup>)+γV<sup>*</sup>(s<sup>&#39;</sup>)]</span></span></span></div>
+<p>This is a very famous equation in the field of artificial intelligence, called the <strong><span style="color:#79B8FF;">Bellman Equation</span></strong>.</p>
+<p>However, this equation shows clearly that we are entering an infinite loop. How do we know when to stop?</p>
+<p>Let’s go back to the MDP tree for the racing car example for a moment.</p>
+<figure class="note-figure"><img src="../images/note-08/image11.png" alt="Picture 22" loading="lazy" class="note-img" width="523" height="202" style="width: min(100%, 523px); aspect-ratio: 523 / 202;" /></figure>
+<p>There are two things we need to note about using such MDP trees. Firstly, we are repeating lots of states. At depth 2 for example, we are repeating the cool state twice. Since these two states are the same state and at the same depth, their values will also be the same. To avoid this repetition, we can use <strong><span style="color:#79B8FF;">memoization</span></strong>. From here on, <span class="math-inline">V<sub>k</sub>(s)</span> will denote the value of state <span class="math-inline">s</span> at depth <span class="math-inline">k</span>.</p>
+<p>The second issue is the infinite length. To deal with this, we use <strong><span style="color:#79B8FF;">time-limited values</span></strong>. Thus, <span class="math-inline">V<span class="math-scripts"><sub>k</sub><sup>*</sup></span>(s)</span> will denote the optimal value of <span class="math-inline">s</span> if the game were to end in <span class="math-inline">k</span> moves.</p>
+<p>At <span class="math-inline">k=0</span> for example, there are no moves we can make. Even if we are at the terminal state, we need one move to exit the game, which we cannot make. Thus, ever value is 0.</p>
+<figure class="note-figure"><img src="../images/note-08/image13.svg" alt="Picture 23" loading="lazy" class="note-img" width="265" height="241" style="width: min(100%, 265px); aspect-ratio: 265 / 241;" /></figure>
+<p>At <span class="math-inline">k=1</span>, we have the option to exit at the terminal states, which gives the terminal states values, but no other state.</p>
+<figure class="note-figure"><img src="../images/note-08/image15.svg" alt="Picture 24" loading="lazy" class="note-img" width="265" height="241" style="width: min(100%, 265px); aspect-ratio: 265 / 241;" /></figure>
+<p>As we keep increasing the value of <span class="math-inline">k</span>, the values of the other states will begin to appear and optimize themselves.</p>
+<figure class="note-figure"><img src="../images/note-08/image17.svg" alt="Picture 25" loading="lazy" class="note-img" width="265" height="240" style="width: min(100%, 265px); aspect-ratio: 265 / 240;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-08/image19.svg" alt="Picture 7" loading="lazy" class="note-img" width="265" height="231" style="width: min(100%, 265px); aspect-ratio: 265 / 231;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image21.svg" alt="Picture 8" loading="lazy" class="note-img" width="265" height="231" style="width: min(100%, 265px); aspect-ratio: 265 / 231;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-08/image23.svg" alt="Picture 9" loading="lazy" class="note-img" width="265" height="231" style="width: min(100%, 265px); aspect-ratio: 265 / 231;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image25.svg" alt="Picture 10" loading="lazy" class="note-img" width="265" height="231" style="width: min(100%, 265px); aspect-ratio: 265 / 231;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-08/image27.svg" alt="Picture 11" loading="lazy" class="note-img" width="265" height="231" style="width: min(100%, 265px); aspect-ratio: 265 / 231;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image29.svg" alt="Picture 12" loading="lazy" class="note-img" width="265" height="231" style="width: min(100%, 265px); aspect-ratio: 265 / 231;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-08/image31.svg" alt="Picture 14" loading="lazy" class="note-img" width="265" height="231" style="width: min(100%, 265px); aspect-ratio: 265 / 231;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image33.svg" alt="Picture 15" loading="lazy" class="note-img" width="265" height="231" style="width: min(100%, 265px); aspect-ratio: 265 / 231;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-08/image35.svg" alt="Picture 16" loading="lazy" class="note-img" width="265" height="231" style="width: min(100%, 265px); aspect-ratio: 265 / 231;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image37.svg" alt="Picture 17" loading="lazy" class="note-img" width="265" height="231" style="width: min(100%, 265px); aspect-ratio: 265 / 231;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-08/image10.svg" alt="Picture 18" loading="lazy" class="note-img" width="265" height="231" style="width: min(100%, 265px); aspect-ratio: 265 / 231;" /></figure>
+<p>Notice that by the 12<sup>th</sup> iteration, the values have converged.</p>
+<p>The process of increasing values of <span class="math-inline">k</span> until convergence is called <strong><span style="color:#79B8FF;">value iteration</span></strong>. This mechanism has a complexity of <span class="math-inline">O(S<sup>2</sup>A)</span> per iteration, since theoretically, it is possible to take every action at every state and reach every other state.</p>
+<p>In value iteration, the policy converges long before the values do. This information will be useful later.</p>
+<p>The actual process of calculating values is best understood using a different example.</p>
+<figure class="note-figure"><img src="../images/note-08/image38.png" alt="Picture 19" loading="lazy" class="note-img" width="402" height="168" style="width: min(100%, 402px); aspect-ratio: 402 / 168;" /></figure>
+<p>For the time being, assume that there is no discount, i.e., <span class="math-inline">γ=1</span>.</p>
+<p>For <span class="math-inline">V<sub>0</sub></span>, all three states will have the value <span class="math-inline">0</span>.</p>
+<p>For <span class="math-inline">V<sub>1</sub></span>,</p>
+
+<ul class="note-list">
+  <li>For the cool state:
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Going slow gives the value <span class="math-inline">1&#215;[1+1&#215;0]=1</span>
+    </li>
+    <li>Going fast gives the value <span class="math-inline">0.5&#215;[2+1&#215;0]+0.5&#215;[2+1&#215;0]=2</span>
+    </li>
+    <li>Thus, <span class="math-inline">V<sub>1</sub>(cool)=2</span>
+    </li>
+  </ul>
+  </li>
+  <li>For the warm state:
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Going slow gives the value <span class="math-inline">0.5&#215;[1+1&#215;0]+0.5&#215;[1+1&#215;0]=1</span>
+    </li>
+    <li>Going fast gives the value <span class="math-inline">1&#215;[-10+1&#215;0]=-10</span>
+    </li>
+    <li>Thus, <span class="math-inline">V<sub>1</sub>(warm)=1</span>
+    </li>
+  </ul>
+  </li>
+  <li>For the overheated state, we cannot make any moves, so <span class="math-inline">V<sub>1</sub>(overheated)=0</span>.
+  </li>
+</ul>
+<p>For <span class="math-inline">V<sub>2</sub></span>,</p>
+
+<ul class="note-list">
+  <li>For the cool state:
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Going slow gives the value <span class="math-inline">1&#215;[1+1&#215;2]=3</span>
+    </li>
+    <li>Going fast gives the value <span class="math-inline">0.5&#215;[2+1&#215;2]+0.5&#215;[2+1&#215;1]=3.5</span>
+    </li>
+    <li>Thus, <span class="math-inline">V<sub>2</sub>(cool)=3.5</span>
+    </li>
+  </ul>
+  </li>
+  <li>For the warm state:
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Going slow gives the value <span class="math-inline">0.5&#215;[1+1&#215;2]+0.5&#215;[1+1&#215;1]=2.5</span>
+    </li>
+    <li>Going fast gives the value <span class="math-inline">1&#215;[-10+1&#215;0]=-10</span>
+    </li>
+    <li>Thus, <span class="math-inline">V<sub>2</sub>(warm)=2.5</span>
+    </li>
+  </ul>
+  </li>
+  <li>For the overheated state, we cannot make any moves, so <span class="math-inline">V<sub>2</sub>(overheated)=0</span>.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-08/image39.png" alt="Picture 20" loading="lazy" class="note-img" width="240" height="244" style="width: min(100%, 240px); aspect-ratio: 240 / 244;" /></figure>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-07-uncertainty-and-utilities.html" class="prev">&larr; 07. Uncertainty and Utilities</a>
+  <a href="note-09-markov-decision-processes-ii.html" class="next">09. Markov Decision Processes II &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

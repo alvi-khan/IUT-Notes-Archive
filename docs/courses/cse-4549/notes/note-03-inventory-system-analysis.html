@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Inventory System Analysis - CSE 4549 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4549</a><span>/</span><span class="current">03. Inventory System Analysis</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4549: Simulation and Modelling</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-basic-simulation-modeling.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 01: Basic Simulation Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-single-server-queuing-system.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Single Server Queuing System</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-inventory-system-analysis.html" class="nav-link active">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Inventory System Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-analytical-modelling.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Analytical Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multiple-server-queueing-systems.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multiple Server Queuing Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-random-number-generation.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 07: Random Number Generation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-generating-random-variates.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 08: Generating Random Variates</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-input-data-modelling.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Input Data Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-output-data-analysis.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Output Data Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-modelling-complex-systems.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 02: Modelling Complex Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-variance-reduction-techniques.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Variance-Reduction Techniques</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-experimental-design-and-optimization.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Experimental Design and Optimization</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 03</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4549</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204549%20%28Simulation%20and%20Modelling%29/Notes/03.%20Inventory%20System%20Analysis.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Inventory System Analysis</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (21 sections)</summary>
+  <ul>
+    <li ><a href="#problem-statement">Problem Statement</a></li>
+<li ><a href="#objectives-and-goals">Objectives and Goals</a></li>
+<li ><a href="#conceptual-model">Conceptual Model</a></li>
+<li style="padding-left: 1rem;"><a href="#system-description">System Description</a></li>
+<li style="padding-left: 1rem;"><a href="#state-variables">State Variables</a></li>
+<li style="padding-left: 1rem;"><a href="#set-of-events">Set of Events</a></li>
+<li style="padding-left: 1rem;"><a href="#input-variables">Input Variables</a></li>
+<li style="padding-left: 1rem;"><a href="#output-variables">Output Variables</a></li>
+<li ><a href="#specification-model">Specification Model</a></li>
+<li style="padding-left: 1rem;"><a href="#state-equations">State Equations</a></li>
+<li style="padding-left: 1rem;"><a href="#output-equations">Output Equations</a></li>
+<li style="padding-left: 1rem;"><a href="#input-data-modelling">Input Data Modelling</a></li>
+<li ><a href="#computational-model">Computational Model</a></li>
+<li style="padding-left: 1rem;"><a href="#scheduling">Scheduling</a></li>
+<li style="padding-left: 1rem;"><a href="#events">Events</a></li>
+<li style="padding-left: 1rem;"><a href="#inventory-initialization">Inventory Initialization</a></li>
+<li style="padding-left: 1rem;"><a href="#supply-handler">Supply Handler</a></li>
+<li style="padding-left: 1rem;"><a href="#demand-handler">Demand Handler</a></li>
+<li style="padding-left: 1rem;"><a href="#evaluation-handler">Evaluation Handler</a></li>
+<li style="padding-left: 1rem;"><a href="#termination-handler">Termination Handler</a></li>
+<li style="padding-left: 1rem;"><a href="#updating-statistical-variables">Updating Statistical Variables</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>An <strong><span class="highlight-cyan">inventory</span></strong> stores items that a seller expects to sell. The exact number of items we store will depend on the <strong><span class="highlight-cyan">demand</span></strong> for the product. If we do not have enough, then we will <strong><span class="highlight-cyan">lose sales</span></strong>. If we store too many, <strong><span class="highlight-cyan">storage costs</span></strong> will rise. For lost sales, there is the additional negative impact that customers may choose a different vendor for their next purchase, so there is an effect on <strong><span class="highlight-cyan">future sales</span></strong> as well.</p>
+<p>At the beginning of each month, we examine our inventory to check how many products we have left, <span class="math-inline"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)</span>. Consider that there is an arbitrary <strong><span class="highlight-cyan">threshold</span></strong>, <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">L</span></sub></span>, and if <span class="math-inline"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">&gt;</span><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">L</span></sub></span>, we do not request more products from our supplier.</p>
+<p>If we find that we do have to request more products, then we order them in a way such that the <strong><span class="highlight-cyan">maximum capacity</span></strong> of our inventory, <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">M</span></sub></span>, is exactly matched, i.e. we order <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">M</span></sub><span class="math-run math-style-p">-I(t)</span></span> products. By doing this, we ensure that, even if there are no sales until the new supply arrives, we will not cross our storage capacity. Note that the new supply does not arrive immediately. In our simulation, we will assume that it takes a <strong><span class="highlight-cyan">random amount of time</span></strong> for the new supply to arrive.</p>
+<p>In a given day, the number of <strong><span class="highlight-cyan">customers</span></strong> that we can get depends on some distribution. For a given customer, if they arrive and demand a certain number of products and we do not have enough, the number of products in the inventory, <span class="math-inline"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)</span>, could become <strong><span class="highlight-cyan">negative</span></strong>. A negative value indicates lost profits.</p>
+<p>We are simulating this system mainly to determine two things, firstly, what value of <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">L</span></sub></span> we should maintain, and secondly, what value of <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">M</span></sub></span> we should maintain. We will vary these two values to try to reach the <strong><span class="highlight-cyan">optimum balance</span></strong> between inventory storage costs and potential lost profits.</p>
+
+<h2 id="problem-statement" class="note-heading">Problem Statement <a href="#problem-statement" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We are assuming that there is a <strong><span class="highlight-cyan">single product</span></strong> (usually there are multiple though). When demands come from customers, they are <strong><span class="highlight-cyan">satisfied immediately</span></strong> if the required number of products are available. The number of <strong><span class="highlight-cyan">products left</span></strong> in the inventory is <strong><span class="highlight-cyan">evaluated periodically</span></strong> in order to determine if we should request a refill from the supplier. The <strong><span class="highlight-cyan">arrival</span></strong> of the new supply has a <strong><span class="highlight-cyan">variable time</span></strong>. The system is being studied for a <strong><span class="highlight-cyan">predefined time</span></strong> in order to <strong><span class="highlight-cyan">minimize </span></strong>the average <strong><span class="highlight-cyan">inventory costs</span></strong>.</p>
+<p><br></p>
+
+<h2 id="objectives-and-goals" class="note-heading">Objectives and Goals <a href="#objectives-and-goals" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We will be studying different <strong><span class="highlight-cyan">inventory policies</span></strong>. Our goal is to know the <strong><span class="highlight-cyan">optimum inventory level</span></strong>. This is determined by two variables:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The maximum inventory capacity, <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">M</span></sub></span>
+  </li>
+  <li>The order placement threshold, <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">L</span></sub></span>
+  </li>
+</ol>
+<p>We also want to know the <strong><span class="highlight-cyan">optimum average inventory cost</span></strong>. This depends on three variables:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The average ordering cost, the cost of getting a new supply from the supplier. This includes any fixed costs, such as delivery vehicles, or variable costs, such as packaging, which depends on the number of products.
+  </li>
+  <li>The average holding cost, the cost associated with storing items.
+  </li>
+  <li>The average shortage cost, the cost associated with lost sales. This refers to the long-term effects of the lost sales. The actual demands will still be met as soon as new supplies arrive.
+  </li>
+</ol>
+<p><br></p>
+
+<h2 id="conceptual-model" class="note-heading">Conceptual Model <a href="#conceptual-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="system-description" class="note-heading">System Description <a href="#system-description" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>As discussed above, the system manages a <strong><span class="highlight-cyan">single item</span></strong>.
+  </li>
+  <li>Customers <strong><span class="highlight-cyan">arrive</span></strong> at <strong><span class="highlight-cyan">random intervals</span></strong> and the <strong><span class="highlight-cyan">demanded amount</span></strong> is <strong><span class="highlight-cyan">variable</span></strong>. If the demanded amount is available, the demand is <strong><span class="highlight-cyan">satisfied immediately</span></strong>. If the demanded amount is unavailable, a <strong><span class="highlight-cyan">backlog</span></strong> is kept of the number of items that could not be sold. This allows us to keep track of lost sales. When a new supply arrives, the backlogged demands will be fulfilled before any other sales.
+  </li>
+  <li>The inventory is <strong><span class="highlight-cyan">evaluated periodically</span></strong> (every month in our case) at <strong><span class="highlight-cyan">fixed intervals</span></strong>. The evaluation determines the need for an <strong><span class="highlight-cyan">order placement</span></strong>, which occurs if the available items is less than the <strong><span class="highlight-cyan">threshold</span></strong>.
+  </li>
+  <li>If an <strong><span class="highlight-cyan">order is placed</span></strong>, the number of items should not exceed the <strong><span class="highlight-cyan">inventory capacity</span></strong> and should <strong><span class="highlight-cyan">minimize unused capacity</span></strong>, i.e. <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">M</span></sub><span class="math-run math-style-p">-I</span>(<span class="math-run math-style-p">t</span>)</span> number of items will be ordered. Order placement can only be triggered by an <strong><span class="highlight-cyan">evaluation</span></strong>. If an order is placed, the <strong><span class="highlight-cyan">ordering cost</span></strong> needs to be determined.
+  </li>
+  <li>It takes a <strong><span class="highlight-cyan">random amount of time</span></strong> for an order to arrive after it has been placed. Once the order has arrived, <strong><span class="highlight-cyan">backlogged demands</span></strong> are fulfilled first and the remaining items are added to the <strong><span class="highlight-cyan">inventory</span></strong>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">period of study</span></strong> is a predetermined number of months.
+  </li>
+</ol>
+<p><br></p>
+
+<h3 id="state-variables" class="note-heading">State Variables <a href="#state-variables" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The only state variable is the <strong><span class="highlight-cyan">number of items available</span></strong> at time <span class="math-inline"><span class="math-run math-style-p">t</span></span>, the <strong><span class="highlight-cyan">inventory level</span></strong>, <span class="math-inline"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)</span>.</p>
+<p>This value may be initialized to a <strong><span class="highlight-cyan">non-zero value</span></strong>, in the best case the inventory capacity. It decreases by the demand amount when a demand arrives. It increases by the supply amount when a supply arrives. Its value may be <strong><span class="highlight-cyan">negative</span></strong>, in the case of backlogged demands.</p>
+<p>The inventory level, <span class="math-inline"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)</span>, is evaluated at the beginning of each month. If <span class="math-inline"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">&lt;</span><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">L</span></sub></span>, then an order is placed.</p>
+
+<h3 id="set-of-events" class="note-heading">Set of Events <a href="#set-of-events" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Evaluation</span></strong> (e) – The evaluation of the inventory level does not directly affect the system state. It determines whether an order needs to be placed and what the order amount will be. Thus, it triggers the <strong><span class="highlight-cyan">order placement</span></strong>. The evaluation event occurs at a fixed interval, at the beginning of each month in our case.
+  </li>
+  <li><strong><span class="highlight-cyan">Supply</span></strong> (s) – Supply events are when a new supply arrives from the suppliers. These events <strong><span class="highlight-cyan">increase the inventory level</span></strong> by the supplied amount. The supply event takes a random amount of time to occur after an order is placed.
+  </li>
+  <li><strong><span class="highlight-cyan">Demand</span></strong> (d) – Demand events are when a customer makes a demand. These events <strong><span class="highlight-cyan">decrease the inventory level</span></strong> by the demand amount, perhaps even making it <strong><span class="highlight-cyan">negative</span></strong>. The demand event interval time is random.
+  </li>
+  <li><strong><span class="highlight-cyan">Termination</span></strong> (t) – The termination event is the <strong><span class="highlight-cyan">end of the simulation</span></strong>. As such, it only occurs once. It forces the system to stop immediately, <strong><span class="highlight-cyan">cancelling any pending events</span></strong>. The termination must be done carefully, so as to ensure it occurs <strong><span class="highlight-cyan">before any evaluation event</span></strong> at the exact same time. This is because there is no point to evaluating the system and placing a new order it the system will end immediately.
+  </li>
+</ul>
+
+<h3 id="input-variables" class="note-heading">Input Variables <a href="#input-variables" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li>Evaluation Interval
+  </li>
+  <li>Demand Arrival Interval
+  </li>
+  <li>Supply Arrival Interval
+  </li>
+  <li>Simulation Termination Time
+  </li>
+  <li>Maximum Inventory Level
+  </li>
+  <li>Order Placement Threshold
+  </li>
+</ul>
+
+<h3 id="output-variables" class="note-heading">Output Variables <a href="#output-variables" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li>Average Inventory Cost
+  </li>
+  <li>Average Ordering Cost, which is a job-average output variable
+  </li>
+  <li>Average Holding Cost, which is a time-average output variable
+  </li>
+  <li>Average Shortage Cost, which is a time-average output variable
+  </li>
+</ul>
+
+<h2 id="specification-model" class="note-heading">Specification Model <a href="#specification-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The specification model mainly deals with <strong><span class="highlight-cyan">state equations</span></strong>, <strong><span class="highlight-cyan">output equations</span></strong>, <strong><span class="highlight-cyan">feasible events</span></strong> and <strong><span class="highlight-cyan">input data modelling</span></strong>. For simplicity, we will be considering that the specifications for the input data will be given, meaning input data modelling is not required.</p>
+
+<h3 id="state-equations" class="note-heading">State Equations <a href="#state-equations" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span><sup><span class="math-run math-style-p">+</span></sup>)<span class="math-run math-style-p">=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">+Z</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">if supply arrives</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">-D</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">if demand arrives</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">I(t)</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">otherwise</span></span></span></span></span></div>
+<p>Here, <span class="math-inline"><span class="math-run math-style-p">Z</span></span> is the amount of supply and <span class="math-inline"><span class="math-run math-style-p">D</span></span> is the amount of demand.</p>
+<p>The <strong><span class="highlight-cyan">state space</span></strong> is</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">I</span></sub><span class="math-run math-style-p">=</span>{<span class="math-run math-style-p">…,-2,-1, 0, 1, 2,…, </span><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">M</span></sub>}</span></div>
+<p>This means that the state variable can have any integer value up to a maximum of <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">M</span></sub></span>.</p>
+<p>The <strong><span class="highlight-cyan">feasible event set</span></strong> is</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)</sub><span class="math-run math-style-p">=</span>{<span class="math-run math-style-p">e, d, s, t</span>}<span class="math-run math-style-p"> ∀ I</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">∈</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">I</span></sub></span></div>
+<p>This means any event can occur for any value of the state variable.</p>
+
+<h3 id="output-equations" class="note-heading">Output Equations <a href="#output-equations" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">average ordering cost</span></strong> is the ordering cost per month. It is the ratio of the total ordering cost to the number of months.</p>
+<p>Let <span class="math-inline"><span class="math-run math-style-p">c</span></span> denote the <strong><span class="highlight-cyan">ordering cost</span></strong> and <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">0</span></sub></span> denote the <strong><span class="highlight-cyan">total ordering cost</span></strong>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">c=I</span>(<span class="math-run math-style-p">Z</span>)<span class="math-run math-style-p">&#215;K+PZ</span></span></div>
+<p>Here, <span class="math-inline"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">Z</span>)</span> is <span class="math-inline"><span class="math-run math-style-p">1</span></span> if <span class="math-inline"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">&lt;</span><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">L</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">0</span></span> otherwise. <span class="math-inline"><span class="math-run math-style-p">K</span></span> is the <strong><span class="highlight-cyan">fixed cost</span></strong>, <span class="math-inline"><span class="math-run math-style-p">P</span></span> is the <strong><span class="highlight-cyan">variable cost per item</span></strong> and <span class="math-inline"><span class="math-run math-style-p">Z</span></span> is the total number of <strong><span class="highlight-cyan">items ordered</span></strong>.</p>
+<p>Every time an evaluation is done, <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">0</span></sub></span> is updated.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+c</span></span></div>
+<p>At the end of the simulation, the average ordering cost is given by:</p>
+<div class="math-block"><span class="math-inline"><span class="math-bar math-bar-top"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">0</span></sub></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">0</span></sub></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span></div>
+<p>where <span class="math-inline"><span class="math-run math-style-p">n</span></span> is the number of evaluation months.</p>
+<p>The <strong><span class="highlight-cyan">average holding or shortage cost</span></strong> depends on the value of <span class="math-inline"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)</span>. A holding cost is incurred if <span class="math-inline"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">&gt;0</span></span> and a shortage cost is incurred if <span class="math-inline"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">&lt;0</span></span>. These quantities clearly depend on the <strong><span class="highlight-cyan">number of items</span></strong> in the inventory, since whenever the number of items in the inventory changes, these values can change. Since each event advances the simulated time, these values are <strong><span class="highlight-cyan">time-average</span></strong> variables.</p>
+<p><br></p>
+<p>To identify the holding cost and the shortage cost, we use the variables <span class="math-inline"><span class="math-run math-style-p">I</span><sup><span class="math-run math-style-p">+</span></sup>(<span class="math-run math-style-p">t</span>)</span> and <span class="math-inline"><span class="math-run math-style-p">I</span><sup><span class="math-run math-style-p">-</span></sup>(<span class="math-run math-style-p">t</span>)</span> respectively, since the two values depend on <span class="math-inline"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)</span> being positive and negative respectively. The actual values however, will be positive, i.e. <span class="math-inline"><span class="math-run math-style-p">I</span><sup><span class="math-run math-style-p">-</span></sup>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=-I</span>(<span class="math-run math-style-p">t</span>)</span> for <span class="math-inline"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">&lt;0</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-03/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="433" height="210" style="width: min(100%, 433px); aspect-ratio: 433 / 210;" /></figure>
+<p>The graph above shows one possible example of how <span class="math-inline"><span class="math-run math-style-p">I</span><sup><span class="math-run math-style-p">+</span></sup>(<span class="math-run math-style-p">t</span>)</span> and <span class="math-inline"><span class="math-run math-style-p">I</span><sup><span class="math-run math-style-p">-</span></sup>(<span class="math-run math-style-p">t</span>)</span> change over time.</p>
+<p>We can calculate <span class="math-inline"><span class="math-bar math-bar-top"><span class="math-run math-style-p">I</span><sup><span class="math-run math-style-p">+</span></sup></span></span> as</p>
+<div class="math-block"><span class="math-inline"><span class="math-bar math-bar-top"><span class="math-run math-style-p">I</span><sup><span class="math-run math-style-p">+</span></sup></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">I</span><sup><span class="math-run math-style-p">+</span></sup>(<span class="math-run math-style-p">t</span>)</span></span><span class="math-run math-style-p">dt</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span></div>
+<p>We can calculate <span class="math-inline"><span class="math-run math-style-p">I</span><sup><span class="math-run math-style-p">-</span></sup>(<span class="math-run math-style-p">t</span>)</span> as</p>
+<div class="math-block"><span class="math-inline"><span class="math-bar math-bar-top"><span class="math-run math-style-p">I</span><sup><span class="math-run math-style-p">-</span></sup></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">I</span><sup><span class="math-run math-style-p">-</span></sup>(<span class="math-run math-style-p">t</span>)</span></span><span class="math-run math-style-p">dt</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span></div>
+<p>In both cases, <span class="math-inline"><span class="math-run math-style-p">n</span></span> is the total number of months.</p>
+<p>From here, we can calculate the average holding and shortages costs as <span class="math-inline"><span class="math-run math-style-p">h</span><span class="math-bar math-bar-top"><span class="math-run math-style-p">I</span><sup><span class="math-run math-style-p">+</span></sup></span></span> and <span class="math-inline"><span class="math-run math-style-p">π</span><span class="math-bar math-bar-top"><span class="math-run math-style-p">I</span><sup><span class="math-run math-style-p">-</span></sup></span></span> respectively, where <span class="math-inline"><span class="math-run math-style-p">h</span></span> is the holding cost per item per month and <span class="math-inline"><span class="math-run math-style-p">π</span></span> is the backlog cost per item per month.</p>
+
+<h3 id="input-data-modelling" class="note-heading">Input Data Modelling <a href="#input-data-modelling" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>For this example, the distributions being used to model the input data is being provided. In an actual simulation, we would have to identify the distribution using empirical data, i.e. from the actual system.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The first input data we need is the <strong><span class="highlight-cyan">evaluation interval</span></strong>. We already know that this is <strong><span class="highlight-cyan">deterministic</span></strong>, and is set to once at the beginning of each month.
+  </li>
+  <li>The second input data is the <strong><span class="highlight-cyan">demand interval</span></strong>. Assume that this is a random quantity and is an <strong><span class="highlight-cyan">IID exponential random variable</span></strong>. The mean is <span class="math-inline"><span class="math-run math-style-p">0.1</span><span class="math-run math-style-p">/month</span></span>, meaning there are 10 orders per month on average.
+  </li>
+  <li>The third input data is the <strong><span class="highlight-cyan">demand amount</span></strong>. Assume that this is an IID random variable with the following PMF:
+  </li>
+</ol>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">D</span></sub>(<span class="math-run math-style-p">d</span>)<span class="math-run math-style-p">=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">6</span></span></span></span><span class="math-matrix-cell"><span class="math-run math-style-p">d=1, 4</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">3</span></span></span></span><span class="math-matrix-cell"><span class="math-run math-style-p">d=2, 3</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">otherwise</span></span></span></span></span></div>
+
+<ol class="note-list" style="list-style-type: decimal;" start="4">
+  <li>The <strong><span class="highlight-cyan">delivery lag</span></strong> is an IID uniform random variable with parameters <span class="math-inline"><span class="math-run math-style-p">a=0.5 month</span><span class="math-run math-style-p">s</span></span> and <span class="math-inline"><span class="math-run math-style-p">b=1.0 months</span></span>. This means deliveries from the supplies will take between 15 to 30 days to arrive.
+  </li>
+  <li>The <strong><span class="highlight-cyan">setup cost</span></strong>, <span class="math-inline"><span class="math-run math-style-p">K</span></span>, is fixed at <span class="math-inline"><span class="math-run math-style-p">$32</span></span>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">cost per item</span></strong>, <span class="math-inline"><span class="math-run math-style-p">P</span></span>, is fixed at <span class="math-inline"><span class="math-run math-style-p">$3</span></span>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">holding cost per item per month</span></strong>, <span class="math-inline"><span class="math-run math-style-p">h</span></span>, is fixed at <span class="math-inline"><span class="math-run math-style-p">$1</span></span>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">shortage cost per item per month</span></strong>, <span class="math-inline"><span class="math-run math-style-p">π</span></span>, is fixed at <span class="math-inline"><span class="math-run math-style-p">$5</span></span>.
+  </li>
+</ol>
+
+<h2 id="computational-model" class="note-heading">Computational Model <a href="#computational-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="scheduling" class="note-heading">Scheduling <a href="#scheduling" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-03/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="330" height="317" style="width: min(100%, 330px); aspect-ratio: 330 / 317;" /></figure>
+<p>The first thing to notice is that the overall computational model remains exactly the same. We still need a <code>Simulator</code> class that has a <code>clock</code> variable, an <code>eventList</code> variable, an <code>initialize</code> function and a <code>run</code> function. The <code>run</code> function is still removing events from <code>eventList</code>, updating <code>clock</code> and executing the events until the list is empty. It is just the work in the actual events that will change, since the events, input equations and output equations are different. This is the advantage of discrete event systems.</p>
+<p>And yes, there are libraries to handle this part.</p>
+<p><br></p>
+
+<h3 id="events" class="note-heading">Events <a href="#events" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are four events we need to deal with, the <strong><span class="highlight-cyan">supply</span></strong> event, the <strong><span class="highlight-cyan">demand</span></strong> event, the <strong><span class="highlight-cyan">evaluation</span></strong> event and the <strong><span class="highlight-cyan">termination</span></strong> event.</p>
+<p>Each of these events will have a corresponding event handler. All of these handlers will be part of the <code>InventorySystem</code> class.</p>
+
+<h3 id="inventory-initialization" class="note-heading">Inventory Initialization <a href="#inventory-initialization" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Before we can start the <code>run</code> function from the <code>Simulator</code>, we need to include at least one event in <code>eventList</code>. This is where the process of initializing the inventory comes in.</p>
+<figure class="note-figure"><img src="../images/note-03/image6.svg" alt="Picture 9" loading="lazy" class="note-img" width="307" height="473" style="width: min(100%, 307px); aspect-ratio: 307 / 473;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The first thing to do is to initialize the <strong><span class="highlight-cyan">inventory level</span></strong>. We do this by setting <span class="math-inline"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">M</span></sub></span>. We also set the <strong><span class="highlight-cyan">termination period</span></strong>, denoted as <span class="math-inline"><span class="math-run math-style-p">N</span></span> in the diagram above.
+  </li>
+  <li>Next, we initialize variables to keep track of the <strong><span class="highlight-cyan">evaluation event number</span></strong>, <strong><span class="highlight-cyan">demand event number</span></strong> and <strong><span class="highlight-cyan">supply event number</span></strong>. These are all initialized to <span class="math-inline"><span class="math-run math-style-p">0</span></span>.
+  </li>
+  <li>The third step is to initialize the statistical variables, which we will need to produce the output data. This includes the total <strong><span class="highlight-cyan">ordering cost</span></strong>, the area under the <strong><span class="highlight-cyan">holding</span></strong> graph and the area under the <strong><span class="highlight-cyan">shortage</span></strong> graph.
+  </li>
+  <li>Next, we initialize a variable to keep track of the <strong><span class="highlight-cyan">time of the last event</span></strong>. This variable, as seen before, will help us with other calculations. It is initialized to <span class="math-inline"><span class="math-run math-style-p">0</span></span>.
+  </li>
+  <li>Finally, we need to schedule a few events.
+  </li>
+</ol>
+
+<ol class="note-list" style="list-style-type: lower-roman;">
+  <li>The <strong><span class="highlight-cyan">evaluation</span></strong> event is scheduled, since it needs to run at the beginning of each month.
+  </li>
+  <li>The <strong><span class="highlight-cyan">termination</span></strong> event is scheduled, with the parameter <span class="math-inline"><span class="math-run math-style-p">N</span></span>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">demand</span></strong> event is scheduled, which requires the duration after which the event will occur as a parameter. This duration is found using a separate process to calculate a random value based on an <strong><span class="highlight-cyan">exponential distribution</span></strong> with the provided mean. This is also a library function.
+  </li>
+</ol>
+
+<h3 id="supply-handler" class="note-heading">Supply Handler <a href="#supply-handler" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-03/image8.svg" alt="Picture 10" loading="lazy" class="note-img" width="155" height="398" style="width: min(100%, 155px); aspect-ratio: 155 / 398;" /></figure>
+<p>For a <strong><span class="highlight-cyan">supply</span></strong> event, the following actions are taken:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The <strong><span class="highlight-cyan">supply event number</span></strong> is incremented.
+  </li>
+  <li>The <strong><span class="highlight-cyan">inventory level</span></strong> is increased by the supply amount.
+  </li>
+  <li>We update the <strong><span class="highlight-cyan">statistical variables</span></strong>.
+  </li>
+  <li>We update any <strong><span class="highlight-cyan">trace files</span></strong>.
+  </li>
+</ol>
+<p>Notice how we do not schedule another supply event.</p>
+
+<h3 id="demand-handler" class="note-heading">Demand Handler <a href="#demand-handler" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-03/image10.svg" alt="Picture 11" loading="lazy" class="note-img" width="586" height="413" style="width: min(100%, 560px); aspect-ratio: 586 / 413;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The <strong><span class="highlight-cyan">demand event number</span></strong> is incremented.
+  </li>
+  <li>The <strong><span class="highlight-cyan">demand amount</span></strong> is found using a separate process. This process generates a random value and reports a demand amount based on it.
+  </li>
+  <li>The <strong><span class="highlight-cyan">inventory level</span></strong> is decremented by the demand amount.
+  </li>
+  <li>The <strong><span class="highlight-cyan">statistical variables</span></strong> and the <strong><span class="highlight-cyan">trace file</span></strong> are updated.
+  </li>
+  <li>We schedule another <strong><span class="highlight-cyan">demand event</span></strong>. The time after which this event will occur is again found using a separate process that gives a random value based on an exponential distribution with the provided mean value, the exact same process used in the inventory initialization step.
+  </li>
+</ol>
+
+<h3 id="evaluation-handler" class="note-heading">Evaluation Handler <a href="#evaluation-handler" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-03/image12.svg" alt="Picture 12" loading="lazy" class="note-img" width="345" height="588" style="width: min(100%, 345px); aspect-ratio: 345 / 588;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Increment the <strong><span class="highlight-cyan">evaluation event number</span></strong>.
+  </li>
+  <li>Check whether <span class="math-inline"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">&lt;</span><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">L</span></sub></span>.
+  </li>
+</ol>
+<p>If it is:</p>
+
+<ol class="note-list" style="list-style-type: lower-alpha;">
+  <li>Find the <strong><span class="highlight-cyan">order amount</span></strong>, which is <span class="math-inline"><span class="math-run math-style-p">Z=</span><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">M</span></sub><span class="math-run math-style-p">-I</span>(<span class="math-run math-style-p">t</span>)</span>.
+  </li>
+  <li>Find the <strong><span class="highlight-cyan">order cost</span></strong>, which is <span class="math-inline"><span class="math-run math-style-p">K+PZ</span></span>.
+  </li>
+  <li>Schedule a <strong><span class="highlight-cyan">supply</span></strong> event. The time after which this event will occur is found using a separate process that generates a random value based on a <strong><span class="highlight-cyan">uniform distribution</span></strong>. This process is a library function.
+  </li>
+</ol>
+<ol class="note-list" style="list-style-type: decimal;" start="3">
+  <li>Update the <strong><span class="highlight-cyan">statistical variables</span></strong>.
+  </li>
+  <li>Update the <strong><span class="highlight-cyan">trace file</span></strong>.
+  </li>
+  <li>Schedule the next <strong><span class="highlight-cyan">evaluation event</span></strong> with the parameter <span class="math-inline"><span class="math-run math-style-p">1</span></span>, since it will occur after exactly one month.
+  </li>
+</ol>
+
+<h3 id="termination-handler" class="note-heading">Termination Handler <a href="#termination-handler" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-03/image14.svg" alt="Picture 13" loading="lazy" class="note-img" width="153" height="396" style="width: min(100%, 153px); aspect-ratio: 153 / 396;" /></figure>
+<p>The <strong><span class="highlight-cyan">termination handler</span></strong> is simple. It <strong><span class="highlight-cyan">cancels</span></strong> any <strong><span class="highlight-cyan">pending events</span></strong> and then calls a function that displays a <strong><span class="highlight-cyan">report</span></strong>.</p>
+
+<h3 id="updating-statistical-variables" class="note-heading">Updating Statistical Variables <a href="#updating-statistical-variables" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-03/image16.svg" alt="Picture 14" loading="lazy" class="note-img" width="375" height="496" style="width: min(100%, 375px); aspect-ratio: 375 / 496;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>We find the <strong><span class="highlight-cyan">current time</span></strong>, <span class="math-inline"><span class="math-run math-style-p">t</span></span>.
+  </li>
+  <li>We find the <strong><span class="highlight-cyan">duration since last event</span></strong>.
+  </li>
+  <li>We update the <strong><span class="highlight-cyan">time of last event</span></strong> to the current time.
+  </li>
+  <li>If the <strong><span class="highlight-cyan">inventory level</span></strong> is negative, the <strong><span class="highlight-cyan">shortage area</span></strong> is decreased (since the inventory level is negative) by the product of the inventory level and the duration since the last event.
+  </li>
+  <li>If the <strong><span class="highlight-cyan">inventory level</span></strong> is positive, the <strong><span class="highlight-cyan">holding area</span></strong> is increased by the product of the inventory level and the duration since the last event.
+  </li>
+  <li>The <strong><span class="highlight-cyan">ordering cost</span></strong> is updated.
+  </li>
+</ol>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-02-single-server-queuing-system.html" class="prev">&larr; 02. Single Server Queuing System</a>
+  <a href="note-04-analytical-modelling.html" class="next">04. Analytical Modelling &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12. Chapter 12: Instruction Sets – Characteristics and Functions - CSE 4305 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4305</a><span>/</span><span class="current">12. Chapter 12: Instruction Sets – Characteristics and Functions</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4305: Computer Organization and Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 01</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-performance-issues.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Performance Issues</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-top-level-view-of-computer.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Top-Level View of Computer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-cache-memory.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Cache Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-internal-memory.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Internal Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-external-memory.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6: External Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-input-output.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7: Input/Output</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-operation-system-support.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 8: Operation System Support</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-09-number-systems.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 9: Number Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-10-computer-arithmetic.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 10: Computer Arithmetic</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-11-digital-logic.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Digital Logic</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-12-characteristics-and-functions-of-instruction-sets.html" class="nav-link active">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Instruction Sets – Characteristics and Functions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-chapter-13-addressing-modes-and-formats-of-instruction-sets.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Chapter 13: Instruction Sets – Addressing Modes and Formats</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-chapter-14-processor-structure-and-function.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Chapter 14: Processor Structure and Function</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-chapter-20-control-unit-operation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Chapter 20: Control Unit Operation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-introduction-to-computer-organization-and-architecture.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Introduction to Computer Organization and Architecture</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 12</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4305</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204305%20%28Computer%20Organization%20and%20Architecture%29/Notes/Chapter%2012%20-%20Characteristics%20and%20Functions%20of%20Instruction%20Sets.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 12: Instruction Sets – Characteristics and Functions</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (24 sections)</summary>
+  <ul>
+    <li ><a href="#1-machine-instruction-characteristics">12.1 Machine Instruction Characteristics</a></li>
+<li style="padding-left: 1rem;"><a href="#elements-of-machine-instruction">Elements of Machine Instruction</a></li>
+<li style="padding-left: 1rem;"><a href="#instruction-representation">Instruction Representation</a></li>
+<li style="padding-left: 1rem;"><a href="#instruction-types">Instruction Types</a></li>
+<li style="padding-left: 1rem;"><a href="#number-of-addresses">Number of Addresses</a></li>
+<li style="padding-left: 1rem;"><a href="#instruction-set-design">Instruction Set Design</a></li>
+<li ><a href="#2-types-of-operands">12.2 Types of Operands</a></li>
+<li style="padding-left: 1rem;"><a href="#numbers">Numbers</a></li>
+<li style="padding-left: 1rem;"><a href="#characters">Characters</a></li>
+<li style="padding-left: 1rem;"><a href="#logical-data">Logical Data</a></li>
+<li ><a href="#4-types-of-operations">12.4 Types of Operations</a></li>
+<li style="padding-left: 1rem;"><a href="#data-transfer">Data Transfer</a></li>
+<li style="padding-left: 1rem;"><a href="#arithmetic">Arithmetic</a></li>
+<li style="padding-left: 1rem;"><a href="#logical">Logical</a></li>
+<li style="padding-left: 1rem;"><a href="#conversion">Conversion</a></li>
+<li style="padding-left: 1rem;"><a href="#input-output">Input / Output</a></li>
+<li style="padding-left: 1rem;"><a href="#system-control">System Control</a></li>
+<li style="padding-left: 1rem;"><a href="#transfer-of-control">Transfer of Control</a></li>
+<li style="padding-left: 1rem;"><a href="#branch-instructions">Branch Instructions</a></li>
+<li style="padding-left: 1rem;"><a href="#skip-instructions">Skip Instructions</a></li>
+<li style="padding-left: 1rem;"><a href="#procedural-call-instructions">Procedural Call Instructions</a></li>
+<li ><a href="#appendix-12a-little-big-and-bi-endian">Appendix 12A: Little-, Big- and Bi-Endian</a></li>
+<li style="padding-left: 1rem;"><a href="#byte-ordering">Byte Ordering</a></li>
+<li style="padding-left: 1rem;"><a href="#bit-ordering">Bit Ordering</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><strong><br></strong></p>
+<p>Much of what we discuss in this course is not apparent to the average programmer since they do not see it in everyday life. Machine instructions sets are where things become a little more visible. The machine instruction set provides the functional requirements for the processor. If a user were to program in machine language (assembly language), they would become aware of the register and memory structure, the types of data directly supported by the machine and the functioning of the ALU. We will be focusing on machine instructions here.</p>
+<p><br></p>
+
+<h2 id="1-machine-instruction-characteristics" class="note-heading">12.1 Machine Instruction Characteristics <a href="#1-machine-instruction-characteristics" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The operation of the processor is determined by the instructions it executes, called machine instructions or computer instructions. The collection of different instructions that the processor can execute is called the processor’s instruction set.</p>
+
+<h3 id="elements-of-machine-instruction" class="note-heading">Elements of Machine Instruction <a href="#elements-of-machine-instruction" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Each instruction must have the information needed by the processor for execution. We have seen the diagram for the instruction cycle states before. The same diagram helps us identify the different elements of a machine instruction.</p>
+<figure class="note-figure"><img src="../images/note-12/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="445" height="223" style="width: min(100%, 445px); aspect-ratio: 445 / 223;" /></figure>
+
+<ul class="note-list">
+  <li><strong>Operation Code</strong>: This specifies the operation to be performed (e.g. <code>ADD</code>, <code>I/O</code>). It is a binary code, and is also called an opcode.
+  </li>
+  <li><strong>Source Operand Reference</strong>: These are references to any inputs that may be involved in the operation.
+  </li>
+  <li><strong>Result Operand Reference</strong>: These are references to the outputs of the operation.
+  </li>
+  <li><strong>Next Instruction Reference</strong>: This tells the processor where to get the next instruction.
+  </li>
+</ul>
+<p>The address of the next instruction could be real or virtual. Generally, the difference is visible to instruction set architecture. Mostly, the next instruction immediately follows the current one so no explicit reference to the next instruction is needed. If an explicit reference is needed, the main memory or virtual memory address must be given. The form in which this is given is discussed in the next chapter.</p>
+<p>Source and result operands can be from one of four places:</p>
+
+<ul class="note-list">
+  <li><strong>Main or Virtual Memory</strong>: The address must be given.
+  </li>
+  <li><strong>Processor Register</strong>: A processor usually contains registers that can be referenced by machine instructions. If there is only one register, the reference may be implicit, but if there are more, then each register is given a unique name or number which is included in instructions.
+  </li>
+  <li><strong>Immediate</strong>: The value of the operand is contained in a field in the instruction being executed.
+  </li>
+  <li><strong>I/O Device</strong>: The instruction must provide the I/O module and device for the operation. If memory-mapped I/O is used, this is just another main or virtual memory address.
+  </li>
+</ul>
+
+<h3 id="instruction-representation" class="note-heading">Instruction Representation <a href="#instruction-representation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Each instruction is represented by a sequence of bits, divided into fields corresponding to the constituent elements of the instruction.</p>
+<figure class="note-figure"><img src="../images/note-12/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="370" height="61" style="width: min(100%, 370px); aspect-ratio: 370 / 61;" /></figure>
+<p>With most instruction sets, more than one format is used. During execution, an instruction is read into the instruction register (IR) in the processor. The processor must be able to extract the data from the different instruction fields to be able to perform the required operation.</p>
+<p>Binary representations of machine instructions are difficult to read, so it is common practice to use symbolic representation. Opcodes are represented by abbreviations, called mnemonics. Common examples are <code>ADD</code>, <code>SUB</code>, <code>MUL</code>, <code>DIV</code>, <code>LOAD</code> (to load data from memory) and <code>STOR</code> (to store data in memory). Operands are also represented symbolically, such as <code>ADD R, Y</code> meaning add the value in data location Y to the register <code>R</code>.</p>
+<p>Symbolic representation makes it possible to write machine-language programs in symbolic form. Each symbolic opcode has a fixed binary representation, and the location of each symbolic operand is specified beforehand such as <code>X = 513</code> and <code>Y = 514</code>. A simple program accepts symbolic input, converts opcodes and operand references to binary form and constructs the binary machine instructions.</p>
+<p>Machine-language programmers are almost non-existent nowadays. Most use high-level languages or assembly language at most. Symbolic machine language is still useful in describing machine instructions.</p>
+
+<h3 id="instruction-types" class="note-heading">Instruction Types <a href="#instruction-types" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Consider a high-level language instruction, such as <code>X = X + Y</code>. This tells the computer to add the value stored in <code>Y</code> to the value stored in <code>X</code> and put the result in <code>X</code>. Say the variables <code>X</code> and <code>Y</code> represent the locations <code>513</code> and <code>514</code>. With a simple set of machine instructions, the operation could be finished within three instructions.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Load a register with the contents of memory location 513.
+  </li>
+  <li>Add the contents of memory location 514 to the register.
+  </li>
+  <li>Store the contents of the register in memory location 513.
+  </li>
+</ol>
+<p>A single high-level instruction needed three machine instructions. High-level instructions express operations in short, algebraic forms, using variables. Machine language expresses operations in a basic form involving movement of data to or from registers.</p>
+<p>Consider the types of instructions that could be included in a real computer. There should be some instructions to let the user formulate any data processing task. Another way of looking at this is to look at the capabilities of a high-level programming language, since it must be translated into machine language. This means the machine instruction set needs to be sufficient to express any high-level language instructions.</p>
+<p>With these things in mind, the categories of instruction type are:</p>
+
+<ul class="note-list">
+  <li><strong>Data Processing</strong>: Arithmetic and logic instructions
+  </li>
+  <li><strong>Data Storage</strong>: Movement of data to and from registers and memory locations
+  </li>
+  <li><strong>Data Movement</strong>: I/O instructions
+  </li>
+  <li><strong>Control</strong>: Test and branch instructions
+  </li>
+</ul>
+<p>Arithmetic instructions give computational capabilities to process numeric data.</p>
+<p>Logic instructions allow processing for any type of data the user wants, since they operate on the bits of a word as bits rather than as numbers. They are used primarily with data in processor registers, and thus need the help of memory instructions.</p>
+<p>I/O instructions are needed to transfer programs and data into memory, and results back out to the user.</p>
+<p>Test instructions are used to test the value of a data word or the status of a computation. Branch instructions are then used to branch to different sets of instructions based on the decision made.</p>
+<p>All the instruction types will be examined in greater detail a little later in this chapter.</p>
+
+<h3 id="number-of-addresses" class="note-heading">Number of Addresses <a href="#number-of-addresses" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>One of the traditional ways of describing processor architecture is in terms of the number of addresses in each instruction. This has become less significant now since processor design is much more complex, but it is still useful at this point to draw and analyse the distinction.</p>
+<p>The maximum number of addresses needed in an instruction varies. Arithmetic and logic instructions need the most operands, and almost all of those are either unary or binary, meaning a maximum of two addresses are needed to reference source operands. A third address would be needed to store the results, and a fourth address is needed for the next instruction. In most architectures, this fourth address is not needed, since the address of the next instruction is implicitly obtained from the program counter. Most architectures also have a few special instructions with more operands, such as the load and store multiple instructions in the ARM architecture which can hold up to 17 operands in a single instruction.</p>
+<p>Typical one-, two- and three-address instructions used to computer <code>Y = (A – B) / [C + (D * E)]</code> is shown below.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th colspan="3"><p><strong>Three-Address Instructions</strong></p></th></tr></thead><tbody><tr><td colspan="2"><p><strong>Instruction</strong></p></td><td><p><strong>Comment</strong></p></td></tr><tr><td><p><code>SUB</code></p></td><td><p><code>Y, A, B</code></p></td><td><p><code>Y ← A – B</code></p></td></tr><tr><td><p><code>MPY</code></p></td><td><p><code>T, D, E</code></p></td><td><p><code>T ← D * E</code></p></td></tr><tr><td><p><code>ADD</code></p></td><td><p><code>T, T, C</code></p></td><td><p><code>T ← T + C</code></p></td></tr><tr><td><p><code>DIV</code></p></td><td><p><code>Y, Y, T</code></p></td><td><p><code>Y ← Y / T</code></p></td></tr></tbody></table></div><div class="table-wrapper"><table class="note-table"><thead><tr><th colspan="3"><p><strong>Two-Address Instructions</strong></p></th></tr></thead><tbody><tr><td colspan="2"><p><strong>Instruction</strong></p></td><td><p><strong>Comment</strong></p></td></tr><tr><td><p><code>MOVE</code></p></td><td><p><code>Y, A</code></p></td><td><p><code>Y ← A</code></p></td></tr><tr><td><p><code>SUB</code></p></td><td><p><code>Y, B</code></p></td><td><p><code>Y ← Y – B</code></p></td></tr><tr><td><p><code>MOVE</code></p></td><td><p><code>T, D</code></p></td><td><p><code>T ← D</code></p></td></tr><tr><td><p><code>MPY</code></p></td><td><p><code>T, E</code></p></td><td><p><code>T ← T * E</code></p></td></tr><tr><td><p><code>ADD</code></p></td><td><p><code>T, C</code></p></td><td><p><code>T ← T + C</code></p></td></tr><tr><td><p><code>DIV</code></p></td><td><p><code>Y, T</code></p></td><td><p><code>Y ← Y / T</code></p></td></tr></tbody></table></div><div class="table-wrapper"><table class="note-table"><thead><tr><th colspan="3"><p><strong>One-Address Instructions</strong></p></th></tr></thead><tbody><tr><td colspan="2"><p><strong>Instruction</strong></p></td><td><p><strong>Comment</strong></p></td></tr><tr><td><p><code>LOAD</code></p></td><td><p><code>D</code></p></td><td><p><code>AC ← D</code></p></td></tr><tr><td><p><code>MPY</code></p></td><td><p><code>E</code></p></td><td><p><code>AC ← AC * E</code></p></td></tr><tr><td><p><code>ADD</code></p></td><td><p><code>C</code></p></td><td><p><code>AC ← AC + C</code></p></td></tr><tr><td><p><code>STOR</code></p></td><td><p><code>Y</code></p></td><td><p><code>Y ← AC</code></p></td></tr><tr><td><p><code>LOAD</code></p></td><td><p><code>A</code></p></td><td><p><code>AC ← A</code></p></td></tr><tr><td><p><code>SUB</code></p></td><td><p><code>B</code></p></td><td><p><code>AC ← AC – B</code></p></td></tr><tr><td><p><code>DIV</code></p></td><td><p><code>Y</code></p></td><td><p><code>AC ← AC / Y</code></p></td></tr><tr><td><p><code>STOR</code></p></td><td><p><code>Y</code></p></td><td><p><code>Y ← AC</code></p></td></tr></tbody></table></div><p>With three addresses, each instruction refers to two source operands and one destination operand. A temporary location, <code>T</code>, is used to store some intermediate results. With five operands in the original expression, four instructions were needed. Three-address instruction formats are not common, since they need a long instruction format.</p>
+<p>With two-address instructions, for binary operations, the result is stored in one of the source operand’s address. Space is saved, but it is somewhat awkward. To avoid altering the value of an operand, the <code>MOVE</code> instruction was used to move the value of the operand that would be overwritten to a temporary location. Six instructions are needed in total.</p>
+<p>One-address instructions are the simplest, since the second address is implicit. These were common in earlier machines, where the implied address was a processor register called the accumulator (AC). The AC contains one of the operands and is used to store the result. Eight instructions are needed in total.</p>
+<p>With some instructions, it is possible to have zero address. Zero-address instructions apply to a special memory organization called a stack. A stack is a last-in-first-out set of locations, and is kept in a known location. Often, at least the top two elements are in processor registers and are referenced by zero-address instructions. The use of stacks is discussed further later on in this chapter and in the next one.</p>
+<p>Below, a table summarizing the interpretations of instructions for the different types of addresses is given. The next instruction’s address is assumed to be implicit in all cases. The test case is for an operation with two sources and one result, <code>OP</code> being the operation.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Number of Addresses</strong></p></th><th><p><strong>Symbolic Representation</strong></p></th><th><p><strong>Interpretation</strong></p></th></tr></thead><tbody><tr><td><p>3</p></td><td><p><code>OP A, B, C</code></p></td><td><p><code>A ← B OP C</code></p></td></tr><tr><td><p>2</p></td><td><p><code>OP A, B</code></p></td><td><p><code>A ← A OP C</code></p></td></tr><tr><td><p>1</p></td><td><p><code>OP A</code></p></td><td><p><code>AC ← AC OP A</code></p></td></tr><tr><td><p>0</p></td><td><p><code>OP</code></p></td><td><p><code>T ← (T – 1) OP T</code></p></td></tr></tbody></table></div><p>The number of addresses per instruction is a basic design decision. With fewer address per instruction, the instructions are more primitive and need a less complex processor. They are also shorter. However, they cause programs to have more instructions in total, which means loner execution times and longer, more complex programs.</p>
+<p>The threshold between one-address and multi-address instructions is an important one. With one-address instructions, the programmer has only one general-purpose register available, the accumulator. With multi-address instructions, multiple general-purpose registers tend to be available, allowing some operations to be performed solely on registers. Since register references are faster than memory references, this reduces execution time. For the reasons of flexibility and availability of multiple registers, most contemporary machines use two- or three-address instructions.</p>
+<p>There are also other factors complicating this design choice. The issue of whether an address references a memory location or a register comes up, since fewer registers means fewer bits are needed to reference a register. In the next chapter, we will also see that a machine may offer a variety of addressing modes and one or more bits is needed to specify the mode. All of this results in most processor designs having a variety of instruction formats.</p>
+
+<h3 id="instruction-set-design" class="note-heading">Instruction Set Design <a href="#instruction-set-design" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Instruction set design is one of the most important and most analysed aspects of computer design. Since it affects so many aspects of the computer system, the design of an instruction set is very complex. The design choice defines many of the functions performed by the processor and thus has a significant effect on the implementation of the processor. The instruction set is how the programmer controls the processor, so the programmer’s needs must also be considered when designing it.</p>
+<p>The most fundamental issues related to the design of instruction sets is still disputed. The most important of these include:</p>
+
+<ul class="note-list">
+  <li><strong>Operation Repertoire</strong>: How many and which operations to provide, and how complex they should be
+  </li>
+  <li><strong>Data Types</strong>: The types of data upon which operations are performed
+  </li>
+  <li><strong>Instruction Format</strong>: Instruction length (in bits), number of addresses, size of various fields and so on
+  </li>
+  <li><strong>Registers</strong>: How many processor registers can be referenced by instructions, and their use
+  </li>
+  <li><strong>Addressing</strong>: The mode or modes by which the address of an operand is specified
+  </li>
+</ul>
+<p>The issues are all interrelated and must all be considered together. They will be discussed in some sequence in this chapter and the ones after this, but the interrelations must be noted nonetheless.</p>
+
+<h2 id="2-types-of-operands" class="note-heading">12.2 Types of Operands <a href="#2-types-of-operands" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The most important general categories of data are:</p>
+
+<ul class="note-list">
+  <li>Addresses
+  </li>
+  <li>Numbers
+  </li>
+  <li>Characters
+  </li>
+  <li>Logical Data
+  </li>
+</ul>
+<p>When discussing addressing modes in the next chapter, we shall see that address are actually a form of data. In many cases, calculations need to be performed on the operand reference in an instruction to determine the main or virtual memory address. In this context, the address can be considered to be an unsigned integer.</p>
+<p>The other common data types are briefly examined here. Some machines have further special data types and data structures, such as machine operations that operate directly on a list or a string.</p>
+
+<h3 id="numbers" class="note-heading">Numbers <a href="#numbers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>All machine languages include numeric data types. Even in non-numeric processing, numbers are needed to use as counters, field widths, etc. An important difference between numbers in ordinary mathematics and numbers in computers, is that the latter is limited. There is a limit to the magnitude of numbers representable on a machine and, in the case of floating-point numbers, also a limit to their precision. This is why programmers are forced to deal with rounding, overflow and underflow.</p>
+<p>The three common types of numeric data are:</p>
+
+<ul class="note-list">
+  <li>Binary Integer or Binary Fixed-Point
+  </li>
+  <li>Binary Floating-Point
+  </li>
+  <li>Decimal
+  </li>
+</ul>
+<p>Binary fixed-point and floating-point numbers were discussed thoroughly in a previous chapter, but there are a few more things to say about decimal numbers. Decimals are presented to the user, but are not used by the computer. This means some conversion has to take place in both directions. For applications with a great deal of I/O but only a little bit of simple computation, it is easier to store and operate on numbers in decimal form. This is where packed decimals come in.</p>
+<p>Packed decimals are numbers where each decimal digit is represented as a 4-bit code in the obvious way, storing two digits per byte. <code>0</code> is <code>0000</code>, <code>1</code> is <code>0001</code> and so on. This is inefficient, because only 10 of the 16 possible 4-bit values are used. Numbers are formed by stringing the 4-bit codes together, usually in multiples of 8 bits. Thus, 246 is <code>0000 0010 0100 0110</code>. This is of course less compact than binary representation, but it avoids the need for conversion. Negative numbers are represented by including a 4-bit sign digit at either the left or right end of a string of packed decimal digits, <code>1100</code> for positive and <code>1101</code> for negative.</p>
+<p>Many machines have arithmetic instructions to operate directly on packed decimal numbers. The algorithms are similar to those for binary representations of numbers, but take into account the decimal carry operation.</p>
+
+<h3 id="characters" class="note-heading">Characters <a href="#characters" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Character data refers to text or character strings. While these are convenient for humans, they cannot be stored or transmitted as they are by data processing and communications systems, which are designed for binary data. This has resulted in a number of codes being made to represent characters as a sequence of bits. This began with Morse code, and has cumulated in the International Reference Alphabet (IRA) or American Standard Code for Information Interchange (ASCII) used today.</p>
+<p>In ASCII code, each character is given a unique 7-bit pattern, with 128 characters in total being represented. This is more than enough for printable characters, and includes control characters, which control how characters are printed, and other concerned with communication procedures. IRA-encoded characters are almost always stored and transmitted using 8-bits per character, with the 8<sup>th</sup> bit set to <code>0</code> or used as a parity bit for error detection. In the latter case, the bit is set such that the total number of binary <code>1</code>s in each octet is always odd (for odd parity) or even (for even parity).</p>
+<p>The IRA bit pattern for the digits 0 through 9 follow the pattern <code>011XXXX</code>, with the last 4 bits being the same as those used in packed decimal representation. This makes it easy to convert between the two.</p>
+<p>Another code used to encode characters is the Extended Binary Coded Decimal Interchange Code (EBCDIC), used on IBM mainframes. It is an 8-bit code as well, and is also compatible with packed decimal representation, following the pattern <code>1111XXXX</code>.</p>
+
+<h3 id="logical-data" class="note-heading">Logical Data <a href="#logical-data" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Normally, each word or addressable unit (byte, halfword, etc.) is treated as a single unit of data. Sometimes however, it is useful to consider an <span class="math-inline">n</span>-bit unit as <span class="math-inline">n</span> 1-bit items of data, each item having a value of <code>0</code> or <code>1</code>. Data viewed in this way is considered to be logical data.</p>
+<p>Logical data has two advantages. Firstly, we may wish to store an array of Boolean or binary data items. This allows more efficient use of memory. Secondly, we may want to manipulate the bits of a data item, such as to shift significant bits for a floating-point number. This is also useful to extract the rightmost 4-bits of an IRA code to use as packed decimal.</p>
+<p>Notice how the same data is being treated sometimes as logical data and sometimes as numerical data or text. The ‘type’ of a unit of data is determined by the operation being performed on it. This is not the case in high-level languages, but it is almost always the case in machine language.</p>
+<p><br></p>
+
+<h2 id="4-types-of-operations" class="note-heading">12.4 Types of Operations <a href="#4-types-of-operations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Though the number of different opcodes vary, the same general operations are found on all machines. These include:</p>
+
+<ul class="note-list">
+  <li>Data Transfer
+  </li>
+  <li>Arithmetic
+  </li>
+  <li>Logical
+  </li>
+  <li>Conversion
+  </li>
+  <li>I/O
+  </li>
+  <li>System Control
+  </li>
+  <li>Transfer of Control
+  </li>
+</ul>
+
+<h3 id="data-transfer" class="note-heading">Data Transfer <a href="#data-transfer" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Operation Name</strong></p></th><th><p><strong>Description</strong></p></th></tr></thead><tbody><tr><td><p>Move (Transfer)</p></td><td><p>Transfer a word or block from source to destination</p></td></tr><tr><td><p>Store</p></td><td><p>Transfer a word from processor to memory</p></td></tr><tr><td><p>Load (Fetch)</p></td><td><p>Transfer a word from memory to processor</p></td></tr><tr><td><p>Exchange</p></td><td><p>Swap contents of source and destination</p></td></tr><tr><td><p>Clear (Reset)</p></td><td><p>Transfer a word of <code>0</code>s to destination</p></td></tr><tr><td><p>Set</p></td><td><p>Transfer a word of <code>1</code>s to destination</p></td></tr><tr><td><p>Push</p></td><td><p>Transfer a word from source to top of stack</p></td></tr><tr><td><p>Pop</p></td><td><p>Transfer a word from top of stack to destination</p></td></tr></tbody></table></div><p>Data transfer is the most fundamental type of machine instruction. The data transfer instruction must specify several things. The location of the source and destination operands must be specified, and each location could be from memory, a register or the top of the stack. Secondly, the length of data to be transferred must be indicated. Thirdly, the mode of addressing for each operand must be specified. This last part is discussed in the next chapter.</p>
+<p>The choice of data transfer instructions to include in an instruction set shows the kinds of trade-offs the designer must make. For example, the general location (memory or register) of an operand can be indicated in either the specification of the opcode or the operand.</p>
+<p>The table below shows some of the most common IBM EAS/390 data transfer instructions. There are variants for different amounts of data, and different instructions for register to register, register to memory, memory to register and memory to memory transfers. In contrast, the VAX has a move instruction with variants for different amounts of data to be transferred, but which specifies whether an operand is from the register or memory as part of the operand. The second approach is easier for the programmer, since there are fewer mnemonics, but it is also less compact because the location of each operand must be specified separately in the instruction. This topic is further discussed under instruction formats in the next chapter.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Operation Mnemonic</strong></p></th><th><p><strong>Name</strong></p></th><th><p><strong>Number of Bits Transferred</strong></p></th><th><p><strong>Description</strong></p></th></tr></thead><tbody><tr><td><p><code>L</code></p></td><td><p>Load</p></td><td><p>32</p></td><td><p>Transfer from memory to register</p></td></tr><tr><td><p><code>LH</code></p></td><td><p>Load Halfword</p></td><td><p>16</p></td><td><p>Transfer from memory to register</p></td></tr><tr><td><p><code>LR</code></p></td><td><p>Load</p></td><td><p>32</p></td><td><p>Transfer from register to register</p></td></tr><tr><td><p><code>LER</code></p></td><td><p>Load (short)</p></td><td><p>32</p></td><td><p>Transfer from floating-point register to floating-point register</p></td></tr><tr><td><p><code>LE</code></p></td><td><p>Load (short)</p></td><td><p>32</p></td><td><p>Transfer from memory to floating-point register</p></td></tr><tr><td><p><code>LDR</code></p></td><td><p>Load (long)</p></td><td><p>64</p></td><td><p>Transfer from floating-point register to floating-point register</p></td></tr><tr><td><p><code>LD</code></p></td><td><p>Load (long)</p></td><td><p>64</p></td><td><p>Transfer from memory to floating-point register</p></td></tr><tr><td><p><code>ST</code></p></td><td><p>Store</p></td><td><p>32</p></td><td><p>Transfer from register to memory</p></td></tr><tr><td><p><code>STH</code></p></td><td><p>Store Halfword</p></td><td><p>16</p></td><td><p>Transfer from register to memory</p></td></tr><tr><td><p><code>STC</code></p></td><td><p>Store Character</p></td><td><p>8</p></td><td><p>Transfer from register to memory</p></td></tr><tr><td><p><code>STE</code></p></td><td><p>Store (short)</p></td><td><p>32</p></td><td><p>Transfer from floating-point register to memory</p></td></tr><tr><td><p><code>STD</code></p></td><td><p>Store (long)</p></td><td><p>64</p></td><td><p>Transfer from floating-point register to memory</p></td></tr></tbody></table></div><p>In terms of processor action, data transfer operations are the simplest. If both source and destination are registers, then the processor must simply transfer data from one register to another, which is an operation internal to the processor. If one or both operands are in memory, some or all of the following actions are needed:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Calculate the memory address, based on the address mode (discussed in the next chapter)
+  </li>
+  <li>If the address refers to virtual memory, translate from virtual to real memory address
+  </li>
+  <li>Determine whether the addressed item is in cache
+  </li>
+  <li>If not, issue a command to the memory module
+  </li>
+</ol>
+<p><br></p>
+
+<h3 id="arithmetic" class="note-heading">Arithmetic <a href="#arithmetic" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Operation Name</strong></p></th><th><p><strong>Description</strong></p></th></tr></thead><tbody><tr><td><p>Add</p></td><td><p>Compute sum of two operands</p></td></tr><tr><td><p>Subtract</p></td><td><p>Compute difference of two operands</p></td></tr><tr><td><p>Multiply</p></td><td><p>Compute product of two operands</p></td></tr><tr><td><p>Divide</p></td><td><p>Compute quotient of two operands</p></td></tr><tr><td><p>Absolute</p></td><td><p>Replace operand by its absolute value</p></td></tr><tr><td><p>Negate</p></td><td><p>Change sign of operand</p></td></tr><tr><td><p>Increment</p></td><td><p>Add <code>1</code> to operand</p></td></tr><tr><td><p>Decrement</p></td><td><p>Subtract <code>1</code> from operand</p></td></tr></tbody></table></div><p>Most machines provide basic arithmetic operations like add, subtract, multiply and divide. These are provided for signed integer (fixed-point) numbers. Often, they are also provided for floating-point and packed decimal numbers.</p>
+<p>The execution of an arithmetic instruction may involve data transfer operations to position operands for input to the ALU and to deliver the output of the ALU. In addition, of course, the ALU portion of the processor performs the desired operation. The processor may also need to set condition codes and flags.</p>
+<p><br></p>
+
+<h3 id="logical" class="note-heading">Logical <a href="#logical" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Operation Name</strong></p></th><th><p><strong>Description</strong></p></th></tr></thead><tbody><tr><td><p><code>AND</code></p></td><td><p>Perform logical <code>AND</code></p></td></tr><tr><td><p><code>OR</code></p></td><td><p>Perform logical <code>OR</code></p></td></tr><tr><td><p><code>NOT</code></p></td><td><p>Perform logical <code>NOT</code></p></td></tr><tr><td><p>Exclusive <code>OR</code></p></td><td><p>Perform logical <code>XOR</code></p></td></tr><tr><td><p>Test</p></td><td><p>Test specified condition and set flags based on outcome</p></td></tr><tr><td><p>Compare</p></td><td><p>Make logical or arithmetic comparisons of two or more operands and set flags based on outcome</p></td></tr><tr><td><p>Set Control Variables</p></td><td><p>Set controls for protection purposes, interrupt handling, timer control, etc.</p></td></tr><tr><td><p>Shift</p></td><td><p>Left or right shift operand and introduce constants at the other end</p></td></tr><tr><td><p>Rotate</p></td><td><p>Left or right shift operand and wraparound</p></td></tr></tbody></table></div><p>Like arithmetic operations, logical operations involve the ALU and may involve data transfer.</p>
+<p>Most machines provide many ways to manipulate the individual bits of a word or other addressable units, often called ‘bit twiddling’. These are based on Boolean operations. Some of the basic operations are shown below.</p>
+<p><br></p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code><strong>P</strong></code></p></th><th><p><code><strong>Q</strong></code></p></th><th><p><code><strong>NOT P</strong></code></p></th><th><p><code><strong>P AND Q</strong></code></p></th><th><p><code><strong>P OR Q</strong></code></p></th><th><p><code><strong>P XOR Q</strong></code></p></th><th><p><code><strong>P = Q</strong></code></p></th></tr></thead><tbody><tr><td><p><code>0</code></p></td><td><p><code>0</code></p></td><td><p><code>1</code></p></td><td><p><code>0</code></p></td><td><p><code>0</code></p></td><td><p><code>0</code></p></td><td><p><code>1</code></p></td></tr><tr><td><p><code>0</code></p></td><td><p><code>1</code></p></td><td><p><code>1</code></p></td><td><p><code>0</code></p></td><td><p><code>1</code></p></td><td><p><code>1</code></p></td><td><p><code>0</code></p></td></tr><tr><td><p><code>1</code></p></td><td><p><code>0</code></p></td><td><p><code>0</code></p></td><td><p><code>0</code></p></td><td><p><code>1</code></p></td><td><p><code>1</code></p></td><td><p><code>0</code></p></td></tr><tr><td><p><code>1</code></p></td><td><p><code>1</code></p></td><td><p><code>0</code></p></td><td><p><code>1</code></p></td><td><p><code>1</code></p></td><td><p><code>0</code></p></td><td><p><code>1</code></p></td></tr></tbody></table></div><p>These logical operations can be applied bitwise to <span class="math-inline">n</span>-bit logical data units.</p>
+<p><code>R1 = 10100101</code></p>
+<p><code>R2 = 00001111</code></p>
+<p><code>R1 AND R2 = 00000101</code></p>
+<p>Here, the <code>AND</code> operation is being used as a mask to select certain bits in a word and zero out the remaining bits. In a similar manner,</p>
+<p><code>R1 = 10100101</code></p>
+<p><code>R2 = 11111111</code></p>
+<p><code>R1 XOR R2 = 01011010</code></p>
+<p>The <code>XOR</code> operation has been used to invert all the bits of <code>R1</code>. This is basically the 1s complement operation.</p>
+<p>Most machines also provide a variety of shifting and rotating functions. In a logical shift, the bits of a word are shifted left or right. On one end, the bits shifted out are lost. On the other end, <code>0s</code> are shifted in.</p>
+<figure class="note-figure"><img src="../images/note-12/image6.svg" alt="Picture 6" loading="lazy" class="note-img" width="261" height="132" style="width: min(100%, 261px); aspect-ratio: 261 / 132;" /></figure>
+<p>Logical shifts help to isolate fields within a word. The <code>0</code>s shifted into a word displace unwanted information that is shifted off the other end. For example, say we want to transmit characters of data to an I/O device one character at a time. If each memory word is 16 bits in length and has two characters, we need to load the word into a register and shift to the right 8 times to leave just the word on the left. We can send this to I/O now. Then we load the word into the register again, <code>AND</code> with <code>0000000011111111</code> which ‘removes’ the left word and leaving the word on the right. We can then send this to I/O as well.</p>
+<p>In arithmetic shift, the data is treated as a signed integer and the sign bit is not shifted. On a right shift, the sign bit is replicated into the bit position on its right. On a left shift, a logical left shift is performed on all bits except the sign bit.</p>
+<figure class="note-figure"><img src="../images/note-12/image8.svg" alt="Picture 7" loading="lazy" class="note-img" width="266" height="136" style="width: min(100%, 266px); aspect-ratio: 266 / 136;" /></figure>
+<p>Arithmetic shifting can make some arithmetic operations faster. With numbers in twos complement notation, a right arithmetic shift is the same as division by <code>2</code>, with truncation for odd numbers. Both arithmetic and logical left shifts correspond to multiplication by <code>2</code> when there is no overflow. If overflow occurs, arithmetic and logical left shifts give different results, but arithmetic left shift retains the sign of the number. Due to the potential for overflow, many processors do not include the instruction at all.</p>
+<p>Rotation, or cycle shift, preserves all the bits being operated on. One use of a rotate is to bring each bit successively into the leftmost bit, where it can be identified by testing the sign of the data, treating the data as a number.</p>
+<figure class="note-figure"><img src="../images/note-12/image10.svg" alt="Picture 8" loading="lazy" class="note-img" width="235" height="151" style="width: min(100%, 235px); aspect-ratio: 235 / 151;" /></figure>
+<p>The table below gives examples of all the shift and rotate operations discussed here.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Input</strong></p></th><th><p><strong>Operation</strong></p></th><th><p><strong>Result</strong></p></th></tr></thead><tbody><tr><td><p><code>10100110</code></p></td><td><p>Logical right shift (3 bits)</p></td><td><p><code>00010100</code></p></td></tr><tr><td><p><code>10100110</code></p></td><td><p>Logical left shift (3 bits)</p></td><td><p><code>00110000</code></p></td></tr><tr><td><p><code>10100110</code></p></td><td><p>Arithmetic right shift (3 bits)</p></td><td><p><code>11110100</code></p></td></tr><tr><td><p><code>10100110</code></p></td><td><p>Arithmetic left shift (3 bits)</p></td><td><p><code>10110000</code></p></td></tr><tr><td><p><code>10100110</code></p></td><td><p>Right rotate (3 bits)</p></td><td><p><code>11010100</code></p></td></tr><tr><td><p><code>10100110</code></p></td><td><p>Left rotate (3 bits)</p></td><td><p><code>00110101</code></p></td></tr></tbody></table></div><p>The functions of the processor for logical operations is the same as for arithmetic operations.</p>
+
+<h3 id="conversion" class="note-heading">Conversion <a href="#conversion" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Operation Name</strong></p></th><th><p><strong>Description</strong></p></th></tr></thead><tbody><tr><td><p>Translate</p></td><td><p>Translate values in a section of memory based on a table of correspondence</p></td></tr><tr><td><p>Convert</p></td><td><p>Convert the contents of a word from one form to another (e.g. packed decimal to binary)</p></td></tr></tbody></table></div><p>Conversion instructions change the format or operate on the format of data. Decimal to binary conversion is an example of a conversion instruction being executed.</p>
+<p>To properly understand this, we need to look at a more complicated example. Take the Translate (<code>TR</code>) instruction. It is used to convert between 8-bit codes and takes three operands.</p>
+<p><code>TR R1 (L), R2</code></p>
+<p>The operand <code>R2</code> has the address of the start of a table of 8-bit codes. The <code>L</code> bytes starting at the address in <code>R1</code> are translated, each byte being replaced by the contents of a table entry indexed by that byte.</p>
+<p>For example, to translate from EBCDIC to IRA, we need to create a 256-byte table in storage locations, say <code>1000</code>-<code>10FF</code> (hexadecimal). The table will contain the characters of IRA code in the sequence of the binary representation of the EBCDIC code, meaning the IRA code is placed in the table at the relation equivalent location to the binary value of the EBCDIC code of the same character.</p>
+<p>Thus, locations <code>10F0</code> through <code>10F9</code> will contain the values <code>30</code> through <code>39</code>, since <code>F0</code> is the EBCDIC code for the digit <code>0</code> and <code>30</code> is the <code>IRA</code> code for the digit <code>0</code> and so on. Similarly, for the digits <code>1984</code> starting at location <code>2100</code>, the following scenario will be present:</p>
+
+<ul class="note-list">
+  <li>Locations <code>2100</code>-<code>2103</code> contain <code>F1</code>, <code>F9</code>, <code>F8</code> and <code>F4</code> in that order
+  </li>
+  <li><code>R1</code> contains <code>2100</code>
+  </li>
+  <li><code>R2</code> contains <code>1000</code>
+  </li>
+</ul>
+<p>Thus, when the instruction <code>TR R1 (4), R2</code> is executed, <code>2100</code>-<code>2103</code> will contain <code>31</code>, <code>39</code>, <code>38</code> and <code>34</code> in that order.</p>
+<p>The work of the processor for conversion operations is similar to that for arithmetic and logical operations. Additionally, there may be special logic to perform conversions.</p>
+
+<h3 id="input-output" class="note-heading">Input / Output <a href="#input-output" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Operation Name</strong></p></th><th><p><strong>Description</strong></p></th></tr></thead><tbody><tr><td><p>Input (Read)</p></td><td><p>Transfer data from specified I/O port or device to destination (e.g. main memory or processor register)</p></td></tr><tr><td><p>Output (Write)</p></td><td><p>Transfer data from specified source to I/O port or device</p></td></tr><tr><td><p>Start I/O</p></td><td><p>Transfer instructions to I/O processor to initiate I/O operation</p></td></tr><tr><td><p>Test I/O</p></td><td><p>Transfer status information from I/O system to specified destination</p></td></tr></tbody></table></div><p>Input / output instructions have already been discussed in a previous chapter. There were a variety of approaches, such as isolated programmed I/O, memory-mapped programmed I/O, DMA and the use of an I/O processor. Many implementations provide only a few I/O instructions, with the specific actions specified by parameters, codes or command words.</p>
+<p>For I/O operations, the processor may need to issue commands to I/O modules and determine memory-mapped addresses for memory-mapped I/O.</p>
+
+<h3 id="system-control" class="note-heading">System Control <a href="#system-control" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>System control instructions can only be executed while the processor is in a certain privileged state or is executing a program in a special, privileged area of memory. Typically, these instructions are reserved for the operating system.</p>
+<p>Some examples of system control operations include:</p>
+
+<ul class="note-list">
+  <li>A system control instruction that may read or alter a control register (control registers are discussed in a future chapter)
+  </li>
+  <li>An instruction to read or modify a storage protection key
+  </li>
+  <li>Access to process control blocks in a multiprogramming system
+  </li>
+</ul>
+<p><br></p>
+
+<h3 id="transfer-of-control" class="note-heading">Transfer of Control <a href="#transfer-of-control" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Operation Name</strong></p></th><th><p><strong>Description</strong></p></th></tr></thead><tbody><tr><td><p>Jump (Branch)</p></td><td><p>Unconditional transfer; load PC with specified address</p></td></tr><tr><td><p>Jump Conditional</p></td><td><p>Test specified condition; either load PC with specified address or do nothing, based on condition</p></td></tr><tr><td><p>Jump to Subroutine</p></td><td><p>Place current program control information in known location, then jump to specified address</p></td></tr><tr><td><p>Return</p></td><td><p>Replace contents of PC and other registers from known location</p></td></tr><tr><td><p>Execute</p></td><td><p>Fetch operand from specified location and execute as instruction; do not modify PC</p></td></tr><tr><td><p>Skip</p></td><td><p>Increment PC to skip next instruction</p></td></tr><tr><td><p>Skip Conditional</p></td><td><p>Test specified condition; either skip or do nothing based on condition</p></td></tr><tr><td><p>Halt</p></td><td><p>Stop program execution</p></td></tr><tr><td><p>Wait (Hold)</p></td><td><p>Stop program execution; test specified condition repeatedly; resume execution when condition is satisfied</p></td></tr><tr><td><p>No Operation</p></td><td><p>No operation is performed but program execution is continued</p></td></tr></tbody></table></div><p>For all the operation types we discussed so far, the next instruction is always the one that immediately follows the current one. However, many instructions in any program are meant to change the sequence of instruction execution. For these instructions, the operation performed by the processor is to update the program counter to contain the address of some instruction in memory.</p>
+<p>There are many reasons why transfer-of-control operations are needed. Some of the most important ones are:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>In the practical use of computers, it is essential to be able to execute each instruction many times. An application may need thousands, maybe millions of instructions and having to write each instance of an instruction separately is unthinkable. To processor a table or list, a program loop is needed where one sequence of instructions is executed repeatedly to process all the data.
+  </li>
+  <li>Almost all programs include some decision making. If one condition holds, one thing should be done and if another condition holds, something else should be done.
+  </li>
+  <li>To correctly compose a medium or large computer program is a very difficult task. It helps if there are mechanisms for breaking the task into smaller pieces that can be worked on one at a time.
+  </li>
+</ol>
+<p>For transfer-of-control operations, the processor may need to update the program counter, and manage parameter passing and linkage for subroutine calls and returns.</p>
+<p>Next, we will look at the most common transfer-of-control operations found in instruction sets: branch, skip and procedure call.</p>
+<p><br></p>
+
+<h4 id="branch-instructions" class="note-heading">Branch Instructions <a href="#branch-instructions" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>A branch or jump instruction has, as one of its operands, the address of the next instruction to be executed. Most often, the instruction is a conditional branch instruction, meaning the branch is made (i.e. the program counter is updated to the address specified in the operand) only if a certain condition is met. Otherwise, the next instruction in sequence is executed as normal. A branch instruction where the branch is always taken is an unconditional branch.</p>
+<p>There are two common ways to generate the condition to be tested in a conditional branch instruction. First, most machines provide a 1-bit or multiple-bit condition code that is set as the result of some operations. This code can be thought of as a short user-visible register. For example, an arithmetic operation could set a 2-bit condition code with one of four values: 0, positive, negative or overflow. On such a machine, there could be four different conditional branch instructions:</p>
+<p><code>BRP X</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Branch to location <code>X</code> if result is positive</p>
+<p><code>BRN X</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Branch to location <code>X</code> if result is negative</p>
+<p><code>BRZ X</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Branch to location <code>X</code> if result is zero</p>
+<p><code>BRO X</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Branch to location <code>X</code> if overflow occurs</p>
+<p>In all these cases, the result referred to is the result of the most recent operation that set the condition code.</p>
+<p>Another approach that can be used with a three-address instruction format, is to perform a comparison and specify a branch in the same instruction.</p>
+<p><code>BRE R1, R2, X</code>&nbsp;&nbsp;&nbsp;&nbsp;Branch to <code>X</code> if contents of <code>R1</code> and <code>R2</code> are the same</p>
+<figure class="note-figure"><img src="../images/note-12/image12.svg" alt="Picture 1" loading="lazy" class="note-img" width="320" height="208" style="width: min(100%, 320px); aspect-ratio: 320 / 208;" /></figure>
+<p>The figure above shows examples of these operations. Note that a branch can be either forward, if the instruction has a higher address, or backward, if the instruction has a lower address. The example specifically shows how an unconditional and a conditional branch can be used to create a loop that keeps repeating until the condition is met.</p>
+
+<h4 id="skip-instructions" class="note-heading">Skip Instructions <a href="#skip-instructions" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The skip instruction includes an implied address. It implies that one instruction be skipped, so the implied address is the next address plus one instruction length. Because the skip instruction does not need a destination address field, it is free to do other things.</p>
+<p>A typical example is the increment-and-skip-if-zero (<code>ISZ</code>) instruction. Consider the following situation. An <code>ISZ</code> instruction is given at the memory location <code>309</code>, where <code>R1</code> resides. <code>R1</code> has the negative of the count of an iterative loop from <code>301</code> to <code>310</code>. At the memory location <code>310</code>, there is a <code>BR</code> instruction that takes the program back to <code>301</code>. <code>R1</code> is incremented on every loop. Thus, the loop will continue until <code>R1</code> is <code>0</code>. Once <code>R1</code> is <code>0</code>, the <code>ISZ</code> instruction will detect it and skip the <code>BR</code> instruction at <code>310</code>, ending the loop.</p>
+
+<h4 id="procedural-call-instructions" class="note-heading">Procedural Call Instructions <a href="#procedural-call-instructions" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The procedure is perhaps the most important innovation in the development of programming languages. A procedure is a self-contained program inside a larger program. At any point of the larger program, the procedure may be invoked, or called, and the processor is instructed to go and execute the entire procedure and then return to the point from which the call took place.</p>
+<p>The two main reasons for using procedures is reusability and organization. A procedure lets the same piece of code be used as many times as needed, which makes it economical and is an efficient use of storage space in the system. Procedures also allow large programs to be divided into smaller units, which makes the task of programming easier.</p>
+<p>The procedure mechanism involves two basic instructions: a call instruction that branches from the present location to the procedure, and a return instruction that returns from the procedure to the place from where it was called. Both of these are forms of branching instructions.</p>
+<figure class="note-figure"><img src="../images/note-12/image14.svg" alt="Picture 4" loading="lazy" class="note-img" width="326" height="293" style="width: min(100%, 326px); aspect-ratio: 326 / 293;" /></figure>
+<p>Notice that a procedure can be called in more than one location, a procedure can include other procedure calls, allowing nested procedures to an arbitrary depth, and that each procedure call is matched with a return in the called program.</p>
+<p>To allow a procedure to be called from different points, the processor must save the return address. This is commonly stored in either the register, the start of the called procedure or the top of the stack.</p>
+<p>Consider a machine-language instruction <code>CALL X</code>, which stands for ‘call the procedure at location <code>X</code>’. If the register approach is used, <code>CALL X</code> causes the following actions:</p>
+<p><code>RN ← PC + </code><span class="math-inline"><span class="math-run math-style-p">Δ</span></span></p>
+<p><code>PC ← X</code></p>
+<p>where <code>RN</code> is a register that is always used for this purpose, <code>PC</code> is the program counter and <span class="math-inline"><span class="math-run math-style-p">Δ</span></span> is the instruction length. The called procedure can now save the contents of <code>RN</code> to be used for the return.</p>
+<p>If instead, the return address is stored at the start of the procedure, <code>CALL X</code> causes this:</p>
+<p><code>X ← PC + </code><span class="math-inline"><span class="math-run math-style-p">Δ</span></span></p>
+<p><code>PC ← X + 1</code></p>
+<p>Both of the approaches above work and have been used, but they complicate the use of reentrant procedures. A reentrant procedure is one in which it is possible to have several calls open to it at the same time. A recursive procedure is an example of this feature. If parameters are passed via registers or memory for a reentrant procedure, some code must be responsible for saving the parameters so that the registers or memory space is available for other procedure calls.</p>
+<p>A more general and powerful approach is to use a stack. When the processor executes a call, it places the return address on the stack. When it executes a return, it uses the address on the stack.</p>
+<figure class="note-figure"><img src="../images/note-12/image16.svg" alt="Picture 5" loading="lazy" class="note-img" width="444" height="118" style="width: min(100%, 444px); aspect-ratio: 444 / 118;" /></figure>
+<p>In addition to the return address, parameters must also often be passed to a procedure call. These can be passed in registers. Alternatively, the parameters could be stored in memory just after the <code>CALL</code> instruction. In this case, the return must be to the location following the parameters.</p>
+<p>Again, both of these methods have flaws. If registers are used, the called program and the calling program must be written to assure that the registers are used properly. The storing of parameters in memory on the other hand, makes it difficult to exchange a variable number of parameters. Both of these drawbacks make it impossible to use reentrant procedures.</p>
+<p>Again, stacks allow us an escape route. When a processor executes a call, it stacks parameters to be passed to the called procedures along with the return address. The called procedure can access the parameters from the stack. Upon return, the return parameters can also be placed on the stack. The entire set of parameters and the return addresses is called a stack frame.</p>
+<figure class="note-figure"><img src="../images/note-12/image18.svg" alt="Picture 6" loading="lazy" class="note-img" width="356" height="239" style="width: min(100%, 356px); aspect-ratio: 356 / 239;" /></figure>
+<p>In the figure above, the old frame pointer is needed if the number of parameters to be passed is variable.</p>
+<p><br></p>
+
+<h2 id="appendix-12a-little-big-and-bi-endian" class="note-heading">Appendix 12A: Little-, Big- and Bi-Endian <a href="#appendix-12a-little-big-and-bi-endian" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>An annoying problem we face is how the bytes within a word and the bits within a byte are referenced and represented.</p>
+
+<h3 id="byte-ordering" class="note-heading">Byte Ordering <a href="#byte-ordering" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We shall now look at the concept of endianness. Suppose we have a 32-bit hexadecimal value <code>12345678</code> that is stored in a 32-bit word in byte-addressable memory. The value consists of 4 bytes. The bytes can be stored in 4 consecutive memory locations, either as <code>12</code>, <code>34</code>, <code>56</code>, <code>78</code> or as <code>78</code>, <code>56</code>, <code>34</code>, <code>12</code>. The first format has the most significant byte in the lowest numerical address, and is called big endian. The second format has the least significant byte in the lowest numerical byte address and is called little endian. For a single given multibyte scalar value, big endian and little endian are byte reversed mappings of each other.</p>
+<p>The concept of endianness arises when we need to treat a multi-byte entity like the one above as a single data item with a single address, even though it has smaller addressable units. Some machines are little-endian, while others are big-endian. As a result, there are problems when data is transferred between machines of different endian types and someone wants to manipulate the individual bytes within the multi-byte entity.</p>
+<p>The problem of endianness differences does not go beyond an individual unit, even when aggregates such as files, data structures and arrays are composed of multiple data units, each with endianness. Consider the following structure.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">struct
+{
+    int     a;      // 0x1112_1314                          word
+    int     pad;    //
+    double  b;      // 0x2122_2324_2526_2728                doubleword
+    char*   c;      // 0x3132_3334                          word
+    char    d[7];   // &#39;A&#39;, &#39;B&#39;, &#39;C&#39;, &#39;D&#39;, &#39;E&#39;, &#39;F&#39;, &#39;G&#39;    byte array
+    short   e;      // 0x5152                               halfword
+    int     f;      // 0x6162_6364                          word
+} s;</code></pre>
+</div>
+<p>Here, the integer <code>a</code> has the hexadecimal values <code>11121314</code>, the integer <code>pad</code> is uninitialized (blank), and so on. Now consider how the structure is stored in the two endian forms.</p>
+<figure class="note-figure"><img src="../images/note-12/image20.svg" alt="Picture 11" loading="lazy" class="note-img" width="608" height="222" style="width: min(100%, 560px); aspect-ratio: 608 / 222;" /></figure>
+<p>Notice that for each individual integer, double or other data unit, the order flips. However, this reversal does not go beyond that. Each piece of data is taking up the same group of byte addresses in either case. Looking at this as an array should make the effect clearer.</p>
+<figure class="note-figure"><img src="../images/note-12/image22.svg" alt="Picture 12" loading="lazy" class="note-img" width="249" height="594" style="width: min(100%, 249px); aspect-ratio: 249 / 594;" /></figure>
+<p>There is no clear favourite between the two forms of endianness, and each has its advantages. For the big-endian style, advantages include:</p>
+
+<ul class="note-list">
+  <li><strong>Character-String Sorting</strong>: A big-endian processor is faster in comparing integer-aligned character strings; the integer ALU can compare multiple bytes in parallel.
+  </li>
+  <li><strong>Decimal/IRA Dumps</strong>: All values can be printed left to right without causing confusion.
+  </li>
+  <li><strong>Consistent Order</strong>: Big-endian processors store their integers and character strings in the same order (most significant byte first).
+  </li>
+</ul>
+<p>For the little-endian style, the advantages include:</p>
+
+<ul class="note-list">
+  <li>A big-endian processor has to perform addition when it converts a 32-bit integer address to a 16-bit integer address, to use the least significant bytes.
+  </li>
+  <li>It is easier to perform higher-precision arithmetic with the little-endian style; we do not have to find the least-significant byte and move backwards.
+  </li>
+</ul>
+<p>The differences are minor and the choice of which style to use is more about accommodating previous machines than anything else.</p>
+<p>A bi-endian processor supports both big-endian and little-endian modes. Software developers can choose either mode when migrating operating systems and applications from other machines. The OS establishes the endian mode in which processes execute. Once a mode is selected, all further memory loads and stores are determined by the memory-addressing model of that mode.</p>
+<p>To support his hardware feature, 2 bits are maintained in the machine state register (MSR) by the OS as part of the process state. One bit specified the endian mode in which the kernel runs, while the other specifies the processor’s current operating mode. Thus, mode can be changed on a per-process basis.</p>
+<p><br></p>
+
+<h3 id="bit-ordering" class="note-heading">Bit Ordering <a href="#bit-ordering" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In ordering the bits within a byte, we must face two questions.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Do we count the first bit as bit <code>0</code> or bit <code>1</code>?
+  </li>
+  <li>Do we use little endian or bit endian style?
+  </li>
+</ol>
+<p>These questions are answered in different ways in different machines, and even under different circumstances. Also, the endian style for bits within a byte might not be the same as for bytes within a multibyte scalar. The programmer needs to keep all of this in mind when manipulating individual bits.</p>
+<p>Another area of concern is when the data is transferred over a bit-serial line. When a byte is transmitted, does the system transmit the most significant bit first or the least significant bit first? How incoming bits are handled will depend on this.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-11-chapter-11-digital-logic.html" class="prev">&larr; 11. Chapter 11: Digital Logic</a>
+  <a href="note-13-chapter-13-addressing-modes-and-formats-of-instruction-sets.html" class="next">13. Chapter 13: Instruction Sets – Addressing Modes and Formats &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

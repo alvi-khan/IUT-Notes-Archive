@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08. Backpropagation - CSE 4835 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4835</a><span>/</span><span class="current">08. Backpropagation</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4835: Pattern Recognition</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-deep-learning-for-computer-vision.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Deep Learning for Computer Vision</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-image-classification.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Image Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-linear-classifiers.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Linear Classifiers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-optimization.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Optimization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-neural-networks.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-convolutional-networks.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Convolutional Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-backpropagation.html" class="nav-link active">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Backpropagation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-cnn-architectures.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">CNN Architectures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-training-neural-networks-part-1.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Training Neural Networks – Part 1</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-training-neural-networks-part-2.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Training Neural Networks – Part 2</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 08</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4835</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2008/CSE%204835%20%28Pattern%20Recognition%29/Notes/08.%20Backpropagation.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Backpropagation</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (5 sections)</summary>
+  <ul>
+    <li ><a href="#computation-graphs">Computation Graphs</a></li>
+<li ><a href="#patterns-in-gradient-flow">Patterns in Gradient Flow</a></li>
+<li ><a href="#backpropagation-implementation">Backpropagation Implementation</a></li>
+<li ><a href="#vector-derivatives">Vector Derivatives</a></li>
+<li ><a href="#matrix-derivatives">Matrix Derivatives</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>We know that we have to find the partial derivatives of all the weights in a network in order to update them. Doing this manually would be a nightmare, so instead, we use the concepts of Computation Graphs and Backpropagation.</p>
+
+<h2 id="computation-graphs" class="note-heading">Computation Graphs <a href="#computation-graphs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">Computation Graph</span></strong> is a visual representation of the mathematical calculations involved in a network. Consider a simple situation where we just have some input <span class="math-inline">x</span> being multiplied with a single weight <span class="math-inline">W</span> from which we calculate SVM loss along with some regularization. The computation graph for this setup could look like this:</p>
+<figure class="note-figure"><img src="../images/note-08/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="497" height="182" style="width: min(100%, 497px); aspect-ratio: 497 / 182;" /></figure>
+<p>Obviously, larger networks will have far more complicated graphs, but we will stick with simple ones for now.</p>
+<p>To understand how the process of <strong><span style="color:#79B8FF;">backpropagation</span></strong> works, consider that we have the equation <span class="math-inline">f(x,y,z)=(x+y)z</span>. Here, <span class="math-inline">f</span> is being used interchangeably with <span class="math-inline">L</span>. The computation graph for this equation looks like this:</p>
+<figure class="note-figure"><img src="../images/note-08/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="298" height="140" style="width: min(100%, 298px); aspect-ratio: 298 / 140;" /></figure>
+<p>The first thing we have to do is the <strong><span style="color:#79B8FF;">forward pass</span></strong>. This is simply calculating the output. We are using some sample values for <span class="math-inline">x</span>, <span class="math-inline">y</span> and <span class="math-inline">z</span> here. We also have to keep track of the intermediate values, marked as <span class="math-inline">q</span> here. Thus, we have two equations:</p>
+
+<ul class="note-list">
+  <li><span class="math-inline">q=x+y</span>
+  </li>
+  <li><span class="math-inline">f=qz</span>
+  </li>
+</ul>
+<p>Next, we start the <strong><span style="color:#79B8FF;">backward pass</span></strong>. Our goal is to calculate the derivatives of each of the values with reference to the output, i.e., <span class="math-inline"><span class="math-frac"><span class="math-num">δf</span><span class="math-den">δx</span></span></span>, <span class="math-inline"><span class="math-frac"><span class="math-num">δf</span><span class="math-den">δy</span></span></span> and <span class="math-inline"><span class="math-frac"><span class="math-num">δf</span><span class="math-den">δz</span></span></span>.</p>
+
+<ul class="note-list">
+  <li><span class="math-inline"><span class="math-frac"><span class="math-num">δf</span><span class="math-den">δz</span></span>=q</span>
+  </li>
+  <li><span class="math-inline"><span class="math-frac"><span class="math-num">δf</span><span class="math-den">δx</span></span>=<span class="math-frac"><span class="math-num">δf</span><span class="math-den">δq</span></span>&#215;<span class="math-frac"><span class="math-num">δq</span><span class="math-den">δx</span></span>=z&#215;1=-4</span>
+  </li>
+  <li><span class="math-inline"><span class="math-frac"><span class="math-num">δf</span><span class="math-den">δy</span></span>=<span class="math-frac"><span class="math-num">δf</span><span class="math-den">δq</span></span>&#215;<span class="math-frac"><span class="math-num">δq</span><span class="math-den">δy</span></span>=z&#215;1=-4</span>
+  </li>
+</ul>
+<p>For <span class="math-inline"><span class="math-frac"><span class="math-num">δf</span><span class="math-den">δx</span></span></span> and <span class="math-inline"><span class="math-frac"><span class="math-num">δf</span><span class="math-den">δy</span></span></span>, notice that we are having to use the <strong><span style="color:#79B8FF;">chain rule</span></strong>. This involves using three terms, the <strong><span style="color:#79B8FF;">downstream gradient</span></strong>, the <strong><span style="color:#79B8FF;">upstream </span><span style="color:#79B8FF;">gradient</span></strong> and the <strong><span style="color:#79B8FF;">local gradient</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-08/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="340" height="158" style="width: min(100%, 340px); aspect-ratio: 340 / 158;" /></figure>
+<p>This process is exactly what makes backpropagation so easy. For any given gradient, we only need to worry about the upstream gradient and the local gradient. Since we are going backwards, we already have a value for the upstream gradient, so we just need to calculate the local gradient.</p>
+<p>The initial gradient that we calculated, <span class="math-inline"><span class="math-frac"><span class="math-num">δf</span><span class="math-den">δz</span></span></span>, also follows this process. However, in this case, the upstream gradient is <span class="math-inline"><span class="math-frac"><span class="math-num">δf</span><span class="math-den">δf</span></span>=1</span> and is just being ignored.</p>
+<p>A more complicated example should make the entire process of backpropagation much clearer. Suppose <span class="math-inline">f(x,w)=<span class="math-frac"><span class="math-num">1</span><span class="math-den">1+e<sup>-(w<sub>0</sub>x<sub>0</sub>+w<sub>1</sub>x<sub>1</sub>+w<sub>2</sub>x<sub>2</sub>)</sup></span></span></span>. In this case, we have multiple inputs, each with its own weight, given some output. This is much closer to a proper network.</p>
+<p>The computation graph for <span class="math-inline">f</span> is given below, along with the forward pass values:</p>
+<figure class="note-figure"><img src="../images/note-08/image4.png" alt="Picture 5" loading="lazy" class="note-img" width="602" height="228" style="width: min(100%, 560px); aspect-ratio: 602 / 228;" /></figure>
+<p>We can now use the upstream and local gradients to calculate each of the downstream gradients starting from the last one.</p>
+<figure class="note-figure"><img src="../images/note-08/image5.png" alt="Picture 6" loading="lazy" class="note-img" width="602" height="232" style="width: min(100%, 560px); aspect-ratio: 602 / 232;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image6.png" alt="Picture 7" loading="lazy" class="note-img" width="602" height="248" style="width: min(100%, 560px); aspect-ratio: 602 / 248;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image7.png" alt="Picture 8" loading="lazy" class="note-img" width="602" height="244" style="width: min(100%, 560px); aspect-ratio: 602 / 244;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image8.png" alt="Picture 9" loading="lazy" class="note-img" width="602" height="243" style="width: min(100%, 560px); aspect-ratio: 602 / 243;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image9.png" alt="Picture 11" loading="lazy" class="note-img" width="602" height="290" style="width: min(100%, 560px); aspect-ratio: 602 / 290;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image10.png" alt="Picture 12" loading="lazy" class="note-img" width="602" height="241" style="width: min(100%, 560px); aspect-ratio: 602 / 241;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image11.png" alt="Picture 13" loading="lazy" class="note-img" width="602" height="237" style="width: min(100%, 560px); aspect-ratio: 602 / 237;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image12.png" alt="Picture 14" loading="lazy" class="note-img" width="602" height="233" style="width: min(100%, 560px); aspect-ratio: 602 / 233;" /></figure>
+<p>There are  cases where we can simplify the computation graph further by replacing parts with a primitive. For example, the equation above is actually for the <strong><span style="color:#79B8FF;">sigmoid</span></strong> function, <span class="math-inline">f(x,w)=σ(w<sub>0</sub>x<sub>0</sub>+w<sub>1</sub>x<sub>1</sub>+w<sub>2</sub>)</span>. We can use this fact to reduce several gradient calculations down to one.</p>
+<figure class="note-figure"><img src="../images/note-08/image13.png" alt="Picture 15" loading="lazy" class="note-img" width="602" height="269" style="width: min(100%, 560px); aspect-ratio: 602 / 269;" /></figure>
+
+<h2 id="patterns-in-gradient-flow" class="note-heading">Patterns in Gradient Flow <a href="#patterns-in-gradient-flow" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The calculations we see during backpropagation have a few <strong><span style="color:#79B8FF;">patterns</span></strong> which we can utilize to make the calculations even easier.</p>
+<p>For example, if the forward pass involves <strong><span style="color:#79B8FF;">adding</span></strong> the outputs of multiple neurons, the <strong><span style="color:#79B8FF;">downstream gradient</span></strong> for each neuron will be the same as the <strong><span style="color:#79B8FF;">upstream gradient</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-08/image14.png" alt="Picture 16" loading="lazy" class="note-img" width="197" height="124" style="width: min(100%, 197px); aspect-ratio: 197 / 124;" /></figure>
+<p>Similarly, we can have other patterns as well:</p>
+<figure class="note-figure"><img src="../images/note-08/image15.png" alt="Picture 17" loading="lazy" class="note-img" width="199" height="129" style="width: min(100%, 199px); aspect-ratio: 199 / 129;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image16.png" alt="Picture 18" loading="lazy" class="note-img" width="199" height="125" style="width: min(100%, 199px); aspect-ratio: 199 / 125;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image17.png" alt="Picture 19" loading="lazy" class="note-img" width="195" height="120" style="width: min(100%, 195px); aspect-ratio: 195 / 120;" /></figure>
+
+<h2 id="backpropagation-implementation" class="note-heading">Backpropagation Implementation <a href="#backpropagation-implementation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The code for the backwards pass through the network should look like a reversed version of the forward pass. The steps below show this, utilizing both the sigmoid primitive and the patterns we have previous seen.</p>
+<figure class="note-figure"><img src="../images/note-08/image18.png" alt="Picture 20" loading="lazy" class="note-img" width="602" height="321" style="width: min(100%, 560px); aspect-ratio: 602 / 321;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image19.png" alt="Picture 21" loading="lazy" class="note-img" width="602" height="309" style="width: min(100%, 560px); aspect-ratio: 602 / 309;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image20.png" alt="Picture 22" loading="lazy" class="note-img" width="602" height="310" style="width: min(100%, 560px); aspect-ratio: 602 / 310;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image21.png" alt="Picture 23" loading="lazy" class="note-img" width="602" height="307" style="width: min(100%, 560px); aspect-ratio: 602 / 307;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image22.png" alt="Picture 24" loading="lazy" class="note-img" width="602" height="307" style="width: min(100%, 560px); aspect-ratio: 602 / 307;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image23.png" alt="Picture 25" loading="lazy" class="note-img" width="602" height="309" style="width: min(100%, 560px); aspect-ratio: 602 / 309;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image24.png" alt="Picture 26" loading="lazy" class="note-img" width="602" height="310" style="width: min(100%, 560px); aspect-ratio: 602 / 310;" /></figure>
+
+<h2 id="vector-derivatives" class="note-heading">Vector Derivatives <a href="#vector-derivatives" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>So far, we have been dealing with scalar values. There is only one output, <span class="math-inline">L</span>, and one input has a derivative with reference to it, <span class="math-inline"><span class="math-frac"><span class="math-num">δL</span><span class="math-den">δx</span></span></span>. However, we are usually dealing with inputs that have multiple units, i.e., a <strong><span style="color:#79B8FF;">vector</span></strong>.</p>
+<p>To calculate the derivative for a vector input, we need to recognize that each input unit has some effect on the output value. Thus, there should also be a separate derivative for each input. This means that we will get a <strong><span style="color:#79B8FF;">vector of derivatives</span></strong>.</p>
+<p>Similar to the above, of both the input and the output were vectors, we would have a separate derivative for each input-output unit combination. This would create a <strong><span style="color:#79B8FF;">matrix of derivatives</span></strong>, commonly called a <strong><span style="color:#79B8FF;">Jacobian Matrix</span></strong>. Note that this will only happen in the intermediate layers of a network. The find output for a network, <span class="math-inline">L</span>, is always a single value.</p>
+<p>Generally speaking, we will find that Jacobian matrices occur for the <strong><span style="color:#79B8FF;">local gradient</span></strong>, while vector gradients occur for the <strong><span style="color:#79B8FF;">upstream</span></strong> and <strong><span style="color:#79B8FF;">downstream gradients</span></strong>. An example should make this clear.</p>
+<figure class="note-figure"><img src="../images/note-08/image25.png" alt="Picture 27" loading="lazy" class="note-img" width="415" height="196" style="width: min(100%, 415px); aspect-ratio: 415 / 196;" /></figure>
+<p>Although this seems like it is an extreme example since we are using a max function, the characteristics we are seeing for the Jacobian matrix happens to be true in most cases. The matrix mostly consists of <strong><span style="color:#79B8FF;">diagonal </span><span style="color:#79B8FF;">entries</span></strong>, and can get very large very fast. This makes it a poor choice from a memory perspective. Because of this, we never actually explicitly calculate the Jacobian matrix. Instead, we find an <strong><span style="color:#79B8FF;">implicit representation</span></strong> that will give us the same result. For the above case, the implicit representation is as follows:</p>
+<figure class="note-figure"><img src="../images/note-08/image26.png" alt="Picture 28" loading="lazy" class="note-img" width="414" height="195" style="width: min(100%, 414px); aspect-ratio: 414 / 195;" /></figure>
+<p>Implicit representations such as this one can be found for every case.</p>
+
+<h2 id="matrix-derivatives" class="note-heading">Matrix Derivatives <a href="#matrix-derivatives" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>To extend further upon the idea of vector derivatives, what if we have the upstream and downstream gradients as <strong><span style="color:#79B8FF;">matrices</span></strong>? In this case, the local gradient will be a <strong><span style="color:#79B8FF;">matrix of matrices</span></strong>. As before, this can also only occur in an intermediate layer. The loss, <span class="math-inline">L</span>, is still a single value.</p>
+<p>To properly visualize how a matrix of matrices is calculated, we can use an example.</p>
+<figure class="note-figure"><img src="../images/note-08/image27.png" alt="Picture 29" loading="lazy" class="note-img" width="508" height="169" style="width: min(100%, 508px); aspect-ratio: 508 / 169;" /></figure>
+<p>In this case, we need to calculate <span class="math-inline"><span class="math-frac"><span class="math-num">δL</span><span class="math-den">δx</span></span></span> element-by-element. Each element is itself a <strong><span style="color:#79B8FF;">matrix</span></strong>. For example, the value of <span class="math-inline"><span class="math-frac"><span class="math-num">δL</span><span class="math-den">δx<sub>1,1</sub></span></span></span> depends on how much influence the value <span class="math-inline">x<sub>1,1</sub></span> had on each of the output units of <span class="math-inline">y</span>.</p>
+<figure class="note-figure"><img src="../images/note-08/image28.png" alt="Picture 4" loading="lazy" class="note-img" width="513" height="262" style="width: min(100%, 513px); aspect-ratio: 513 / 262;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image29.png" alt="Picture 30" loading="lazy" class="note-img" width="516" height="259" style="width: min(100%, 516px); aspect-ratio: 516 / 259;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image30.png" alt="Picture 31" loading="lazy" class="note-img" width="484" height="246" style="width: min(100%, 484px); aspect-ratio: 484 / 246;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image31.png" alt="Picture 32" loading="lazy" class="note-img" width="491" height="218" style="width: min(100%, 491px); aspect-ratio: 491 / 218;" /></figure>
+<p>Notice how the second row of <span class="math-inline"><span class="math-frac"><span class="math-num">δy</span><span class="math-den">δx<sub>1,1</sub></span></span></span> is filled with zeroes. This is because <span class="math-inline">x<sub>1,1</sub></span> does not affect the second row of <span class="math-inline">y</span>.</p>
+<p>Also notice that there is a pattern. The only values that matter for <span class="math-inline">x<sub>1,1</sub></span> are <span class="math-inline">w<sub>1</sub></span> (the first row of <span class="math-inline">w</span>) and <span class="math-inline">y<sub>1</sub></span> (the first row of <span class="math-inline">y</span>). We can use this information to again, perform an <strong><span style="color:#79B8FF;">implicit calculation</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-08/image32.png" alt="Picture 33" loading="lazy" class="note-img" width="482" height="244" style="width: min(100%, 482px); aspect-ratio: 482 / 244;" /></figure>
+<p>The rest of the cells of <span class="math-inline"><span class="math-frac"><span class="math-num">δL</span><span class="math-den">δx</span></span></span> are filled in a similar manner.</p>
+<figure class="note-figure"><img src="../images/note-08/image33.png" alt="Picture 34" loading="lazy" class="note-img" width="493" height="247" style="width: min(100%, 493px); aspect-ratio: 493 / 247;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image34.png" alt="Picture 10" loading="lazy" class="note-img" width="493" height="233" style="width: min(100%, 493px); aspect-ratio: 493 / 233;" /></figure>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-07-convolutional-networks.html" class="prev">&larr; 07. Convolutional Networks</a>
+  <a href="note-09-cnn-architectures.html" class="next">09. CNN Architectures &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

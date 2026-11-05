@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05. Chapter 05: IPv4 Addressing - CSE 4511 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4511</a><span>/</span><span class="current">05. Chapter 05: IPv4 Addressing</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4511: Computer Networks</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-data-communications-and-networking-multiple-access-412d4797bce1.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 12: Multiple Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-wired-lans-ethernet-ab62eb68a1a9.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 13: Wired LANs – Ethernet</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-wireless-lans-c29d899abded.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 14: Wireless LANs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-connecting-lans-backbone-networks-and-virtual-lans-b8d7c0fb0f33.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 15: Connecting LANs, Backbone Networks and Virtual LANs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-network-layer-3f61895a14c2.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 04: Introduction to Network Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv4-addressing-f0a90b4a071e.html" class="nav-link active">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 05: IPv4 Addressing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-delivery-and-forwarding-of-ip-packets-ed4e7afa6f1e.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 06: Delivery and Forwarding of IP Packets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-internet-protocol-version-4-5e560e6dd3a8.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 07: Internet Protocol Version 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-address-resolution-protocol-1cf9ece8f997.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 08: Address Resolution Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-internet-control-message-protocol-version-4-aed2452c5416.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 09: Internet Control Message Protocol Version 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-unicast-routing-protocols-50b1750a9f91.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 11: Unicast Routing Protocols</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-the-transport-layer-9174f8f2422f.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 13: Introduction to the Transport Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-transmission-control-protocol-28d483a22010.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 15: Transmission Control Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-stream-control-transmission-protocol-06f443a8a8fd.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 16: Stream Control Transmission Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv6-addressing-ef5030667dc7.html" class="nav-link ">
+    <span class="nav-num">26.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 26: IPv6 Addressing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv6-protocol-19ffa06b7a1b.html" class="nav-link ">
+    <span class="nav-num">27.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 27: IPv6 Protocol</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 05</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4511</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204511%20%28Computer%20Networks%29/Notes/TCP%20IP%20Protocol%20Suite/05.%20IPv4%20Addressing.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 05: IPv4 Addressing</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (32 sections)</summary>
+  <ul>
+    <li ><a href="#1-introduction">5.1 Introduction</a></li>
+<li style="padding-left: 1rem;"><a href="#hierarchical-addressing">Hierarchical Addressing</a></li>
+<li ><a href="#2-classful-addressing">5.2 Classful Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#identifying-classes">Identifying Classes</a></li>
+<li style="padding-left: 1rem;"><a href="#subnetting">Subnetting</a></li>
+<li style="padding-left: 1rem;"><a href="#wasted-space">Wasted Space</a></li>
+<li style="padding-left: 1rem;"><a href="#reserved-addresses">Reserved Addresses</a></li>
+<li style="padding-left: 1rem;"><a href="#creating-subnets">Creating Subnets</a></li>
+<li style="padding-left: 1rem;"><a href="#unusable-subnets">Unusable Subnets</a></li>
+<li style="padding-left: 1rem;"><a href="#example">Example</a></li>
+<li style="padding-left: 1rem;"><a href="#subnet-masks">Subnet Masks</a></li>
+<li style="padding-left: 1rem;"><a href="#supernetting">Supernetting</a></li>
+<li style="padding-left: 1rem;"><a href="#supernet-masks">Supernet Masks</a></li>
+<li ><a href="#3-classless-addressing">5.3 Classless Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#two-level-addressing">Two-Level Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#slash-notation">Slash Notation</a></li>
+<li ><a href="#4-special-addresses">5.4 Special Addresses</a></li>
+<li style="padding-left: 1rem;"><a href="#class-d">Class D</a></li>
+<li style="padding-left: 1rem;"><a href="#class-e">Class E</a></li>
+<li style="padding-left: 1rem;"><a href="#all-zeroes-address">All-Zeroes Address</a></li>
+<li style="padding-left: 1rem;"><a href="#all-ones-address">All-Ones Address</a></li>
+<li style="padding-left: 1rem;"><a href="#loopback-address">Loopback Address</a></li>
+<li style="padding-left: 1rem;"><a href="#private-addresses">Private Addresses</a></li>
+<li style="padding-left: 1rem;"><a href="#multicast-addresses">Multicast Addresses</a></li>
+<li style="padding-left: 1rem;"><a href="#network-address">Network Address</a></li>
+<li style="padding-left: 1rem;"><a href="#direct-broadcast-address">Direct Broadcast Address</a></li>
+<li ><a href="#5-nat">5.5 NAT</a></li>
+<li style="padding-left: 1rem;"><a href="#address-translation">Address Translation</a></li>
+<li style="padding-left: 1rem;"><a href="#translation-tables">Translation Tables</a></li>
+<li style="padding-left: 1rem;"><a href="#using-one-ip-address">Using One IP Address</a></li>
+<li style="padding-left: 1rem;"><a href="#using-a-pool-of-ip-addresses">Using a Pool of IP Addresses</a></li>
+<li style="padding-left: 1rem;"><a href="#using-both-ip-addresses-and-port-addresses">Using both IP Addresses and Port Addresses</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="1-introduction" class="note-heading">5.1 Introduction <a href="#1-introduction" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Every device connected to the internet has a unique address, called the <strong><span class="highlight-cyan">IP Address</span></strong>. It is <strong><span class="highlight-cyan">4 bytes</span></strong> or 32 bits long in IPv4 (128 bits in IPv6) and can be private or public. A <strong><span class="highlight-cyan">Private</span></strong> IP Address can only be used within a local network, such as within an office or a building. A <strong><span class="highlight-cyan">Public</span></strong> IP Address, also called a Routable or a Global IP Address, can be used to connect to the internet and is provided by the ISP.</p>
+<p>The above is some basic information about IP addresses, but there are a few more things that are not common knowledge:</p>
+
+<ul class="note-list">
+  <li>IP Addresses are <strong><span class="highlight-cyan">hierarchical</span></strong>, as opposed to flat
+  </li>
+  <li>They can be of two types, <strong><span class="highlight-cyan">Classful Address</span><span class="highlight-cyan">es</span></strong> or <strong><span class="highlight-cyan">Classless Addres</span><span class="highlight-cyan">ses</span></strong>
+  </li>
+  <li>It has <strong><span class="highlight-cyan">Classless Inter-Domain Routing</span></strong> (CIDR)
+  </li>
+  <li>It has <strong><span class="highlight-cyan">Subnetting</span></strong> and <strong><span class="highlight-cyan">Subnet Masking</span></strong>.
+  </li>
+</ul>
+
+<h3 id="hierarchical-addressing" class="note-heading">Hierarchical Addressing <a href="#hierarchical-addressing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We already have <strong><span class="highlight-cyan">MAC Address</span><span class="highlight-cyan">es</span></strong>, which are flat addresses. The MAC Address can be used to uniquely identify every device on the planet. This brings up the question of why we then need IP Addresses as well.</p>
+<p>The problem with MAC Addresses is that it is not hierarchical. Specific parts of the address do not give us any information. This means that, although the MAC Address as a whole can be used to uniquely identify a device, if we wanted to find a device, we would literally end up searching through all the devices on the planet.</p>
+<p><br></p>
+<p>Since an IP address is hierarchical, it allows us to break the process of finding a specific device into parts.</p>
+<div class="math-block"><span class="math-inline">128⋅11⋅3⋅31</span></div>
+<p>The above is an example of an <strong><span class="highlight-cyan">IPv4 Address</span></strong>. This notation is called a <strong><span class="highlight-cyan">dotted decimal</span></strong> notation. Each of the numbers in the four sections are the decimal equivalents of 8-bit binary numbers. There are said to be four <strong><span class="highlight-cyan">octets</span></strong>.</p>
+<p>For a particular IP address, some of the octets identify the network, called the <strong><span class="highlight-cyan">network ID</span></strong>, while the rest identify the host within the network, called the <strong><span class="highlight-cyan">host ID</span></strong>. For example, the first three octets could be the network ID, while the last octet could be the host ID. This allows routers in between to just store network IDs and let the network sort out the host ID, thus dividing the work.</p>
+<p><br></p>
+
+<h2 id="2-classful-addressing" class="note-heading">5.2 Classful Addressing <a href="#2-classful-addressing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The number of octets used to identify the network allows us to divide IP addresses into <strong><span class="highlight-cyan">classes</span></strong>. If the first octet is for the network while the other three are for the host, it is a <strong><span class="highlight-cyan">Class A</span></strong> IP Address. If the first two octets are for the network while the last two are for the host, it is a <strong><span class="highlight-cyan">Class B</span></strong> IP Address. If the first three octets are for the network while just the last octet is for the host, it is a <strong><span class="highlight-cyan">Class C</span></strong> IP Address. This is what we mean by <strong><span class="highlight-cyan">Classful Addressing</span></strong>.</p>
+<p>The address <span class="math-inline">192⋅168⋅1⋅5</span> is a <strong><span class="highlight-cyan">Class C</span></strong> IP Address. We will look into identifying the classes soon, but for now, accept this. Since it is a class C address, the <strong><span class="highlight-cyan">first three octets</span></strong> are used to identify the <strong><span class="highlight-cyan">network</span></strong>. There are <span class="math-inline">24</span> bits available in the first three octets, meaning a total of <span class="math-inline"><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-bi">2</span></span><sup><span style="color:#66D9EE;"><span class="math-run math-style-bi">24</span></span></sup></span></span><strong><span class="highlight-cyan"> network</span><span class="highlight-cyan">s</span></strong> can be identified. However, only the <strong><span class="highlight-cyan">last octet</span></strong> is used to identify the <strong><span class="highlight-cyan">host</span></strong>. Thus, there are only <span class="math-inline">8</span> bits available to identify a host. This means, even though there can be <span class="math-inline">2<sup>24</sup></span> different networks, each network can only have <span class="math-inline"><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-bi">2</span></span><sup><span style="color:#66D9EE;"><span class="math-run math-style-bi">8</span></span></sup></span></span><strong><span class="highlight-cyan"> hosts</span></strong>. This results in a huge number of <strong><span class="highlight-cyan">small networks</span></strong>. Class C IP Addressing is what we commonly use (that’s why the address shown above looks familiar).</p>
+<p>In <strong><span class="highlight-cyan">Class A</span></strong>, on the other hand, there can only be <span class="math-inline"><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-bi">2</span></span><sup><span style="color:#66D9EE;"><span class="math-run math-style-bi">8</span></span></sup></span></span><strong><span class="highlight-cyan"> networks</span></strong>, but each network can have <span class="math-inline"><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-bi">2</span></span><sup><span style="color:#66D9EE;"><span class="math-run math-style-bi">24</span></span></sup></span></span><strong><span class="highlight-cyan"> hosts</span></strong>. This means there are very few networks available, but all of them can have a huge number of hosts.</p>
+<p><br></p>
+
+<h3 id="identifying-classes" class="note-heading">Identifying Classes <a href="#identifying-classes" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Class A</span></strong> addresses always <strong><span class="highlight-cyan">start with a </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-bi">0</span></span></span> (in binary) in the first octet. This means the first octet has <span class="math-inline">7</span> bits left and can have <span class="math-inline">2<sup>7</sup>=128</span> networks. Thus, if the first octet has a number between <span class="math-inline">0</span> and <span class="math-inline">127</span>, it is a Class A address. However, <span class="math-inline">2</span> of these are reserved, so in reality there can only be <span class="math-inline">126</span> networks. These addresses are private and are not available to the general public. They cannot be accessed via the Internet.</p>
+<p><strong><span class="highlight-cyan">Class B</span></strong> addresses <strong><span class="highlight-cyan">start with a </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-bi">10</span></span></span> in the first octet. This leaves <span class="math-inline">6</span> bits in the first octet, so addresses between <span class="math-inline">10000000</span> (<span class="math-inline">128</span>) and <span class="math-inline">10111111</span> (<span class="math-inline">191</span>) are Class B addresses.</p>
+<p><strong><span class="highlight-cyan">Class C</span></strong> addresses <strong><span class="highlight-cyan">start with a </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-bi">110</span></span></span> in the first octet. This leaves <span class="math-inline">5</span> bits left in the first octet, so addresses between <span class="math-inline">11000000</span> (<span class="math-inline">192</span>) and <span class="math-inline">11011111</span> (<span class="math-inline">223</span>) are Class C addresses.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Bits</p></th><th><div class="math-block"><span class="math-inline">7</span></div></th><th><div class="math-block"><span class="math-inline">6</span></div></th><th><div class="math-block"><span class="math-inline">5</span></div></th><th><div class="math-block"><span class="math-inline">4</span></div></th><th><div class="math-block"><span class="math-inline">3</span></div></th><th><div class="math-block"><span class="math-inline">2</span></div></th><th><div class="math-block"><span class="math-inline">1</span></div></th><th><div class="math-block"><span class="math-inline">0</span></div></th><th><div class="math-block"><span class="math-inline">0 – 7</span></div></th><th><div class="math-block"><span class="math-inline">0-7</span></div></th><th><div class="math-block"><span class="math-inline">0-7</span></div></th></tr></thead><tbody><tr><td rowspan="3"><p>Class A</p></td><td><div class="math-block"><span class="math-inline">0</span></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td colspan="8"><p>N</p></td><td><p>H</p></td><td><p>H</p></td><td><p>H</p></td></tr><tr><td colspan="8"><div class="math-block"><span class="math-inline">0-127</span></div></td><td></td><td></td><td></td></tr><tr><td rowspan="3"><p>Class B</p></td><td><div class="math-block"><span class="math-inline">1</span></div></td><td><div class="math-block"><span class="math-inline">0</span></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td colspan="8"><p>N</p></td><td><p>N</p></td><td><p>H</p></td><td><p>H</p></td></tr><tr><td colspan="8"><div class="math-block"><span class="math-inline">128-191</span></div></td><td></td><td></td><td></td></tr><tr><td rowspan="3"><p>Class C</p></td><td><div class="math-block"><span class="math-inline">1</span></div></td><td><div class="math-block"><span class="math-inline">1</span></div></td><td><div class="math-block"><span class="math-inline">0</span></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td colspan="8"><p>N</p></td><td><p>N</p></td><td><p>N</p></td><td><p>H</p></td></tr><tr><td colspan="8"><div class="math-block"><span class="math-inline">192-223</span></div></td><td></td><td></td><td></td></tr></tbody></table></div><p><br></p>
+
+<h3 id="subnetting" class="note-heading">Subnetting <a href="#subnetting" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<h4 id="wasted-space" class="note-heading">Wasted Space <a href="#wasted-space" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>A huge issue with the classful addressing is the <strong><span class="highlight-cyan">wastage of addresses</span></strong>. For example, if we want to buy a Class C network address, we will be forced to buy the complete network address, i.e. all the host addresses between <span class="math-inline">0</span> and <span class="math-inline">255</span>. Even if we needed just a few addresses, we would be forced to buy the complete ‘set’, also called a <strong><span class="highlight-cyan">block</span></strong>. This wastage of addresses means we would quickly run out of addresses.</p>
+
+<h4 id="reserved-addresses" class="note-heading">Reserved Addresses <a href="#reserved-addresses" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Additionally, in every block, we need to reserve 2 addresses, one as a <strong><span class="highlight-cyan">broadcast address</span></strong> and one as a <strong><span class="highlight-cyan">network address</span></strong>. We already know what a broadcast address is. A network address is the address that is stored by routers to route packets to this network. For a Class C network, the network address would be the first host address in the block, i.e. <span class="math-inline">0</span> as the host address, and the broadcast address would be the last host address in the block, i.e. <span class="math-inline">255</span> as the host address.</p>
+<p>The reservation of these two addresses means a Class A network has <span class="math-inline">2<sup>24</sup>-2=16777214</span> host addresses, a Class B network has <span class="math-inline">2<sup>16</sup>-2=65534</span> host addresses and a Class C network has <span class="math-inline">2<sup>8</sup>-2=254</span> host addresses.</p>
+<p><br></p>
+
+<h4 id="creating-subnets" class="note-heading">Creating Subnets <a href="#creating-subnets" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>In order to deal with the wastage of space, networks can be divided into smaller portions. For a class C network for example, the <span class="math-inline">2<sup>8</sup>-2=254</span> host addresses that a block gives us can be divided into parts. Each of these parts is called a <strong><span class="highlight-cyan">subnet</span></strong>.</p>
+<p>Depending on the number of subnets we want to create, we can use a few bits from the <strong><span class="highlight-cyan">host address</span></strong> to identify the subnet. For example, if we need to make 2 subnets, we can use 1 bit. If we need 4 subnets, we can use 2 bit and so on. The bits are taken from the left-hand side of the host address.</p>
+<p>If we reserve 2 bits for subnet identification, then each subnet will have <span class="math-inline">2<sup>8-2</sup>=2<sup>6</sup>=64</span> host addresses. However, just like we did previously, we need to <strong><span class="highlight-cyan">reserve two addresses</span></strong> in each subnet for the network address and the broadcast address. Thus, each subnet would have <span class="math-inline">62</span> host addresses. This means the total number of usable host addresses, the <strong><span class="highlight-cyan">block size</span></strong>, has decreased from <span class="math-inline">254</span> to <span class="math-inline">62&#215;4=248</span>, since we are having to reserve more addresses for network addresses and broadcast addresses.</p>
+
+<h4 id="unusable-subnets" class="note-heading">Unusable Subnets <a href="#unusable-subnets" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>There is however, another issue. If we use two bits to create four subnets, then the subnet addresses would be <span class="math-inline">00</span>, <span class="math-inline">01</span>, <span class="math-inline">10</span> and <span class="math-inline">11</span>. However, we cannot use the first and the last subnet addresses, since they would be part of the network and broadcast addresses of the whole network.</p>
+<p>Consider the address <span class="math-inline">218⋅5⋅2⋅0</span>. This is the network address for the entire network, as identified by the host address, <span class="math-inline">00000000</span> in binary. However, if we use <span class="math-inline">00</span> as a subnet address, we would be unable to tell if <span class="math-inline">00000000</span> identifies the network address of the entire network, or the network address of the <span class="math-inline">00</span> subnet.</p>
+<p>This single issue forces us to abandon the entire subnet, even though the other addresses in the subnet are perfectly usable. A similar scenario occurs for the subnet <span class="math-inline">11</span>. This problem essentially halves the number of host addresses we have available to us. It also means that we cannot have just 2 subnets, borrowing a single bit from the host address section. The minimum number of bits we have to borrow is <span class="math-inline">2</span>.</p>
+<p>On the other hand, the maximum number of bits we can borrow from the host address is <span class="math-inline">6</span>. If we borrow <span class="math-inline">7</span> bits, this would mean every subnet would only have <span class="math-inline">2</span> host addresses. Since we need to reserve <span class="math-inline">2</span> host addresses in each subnet, this would leave no addresses left for use. Due to these limitations, it is preferable to use Class A networks for subnetting, since that gives us a larger range of possible subnets.</p>
+
+<h4 id="example" class="note-heading">Example <a href="#example" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Say we need to create 8 subnets. If we borrow <span class="math-inline">3</span> bits from the host address, we can create <span class="math-inline">8</span> subnets. However, as discussed before, we cannot use the first and last subnets. This forces us to borrow the <span class="math-inline">4</span> bits from the host address, which would allow us to create <span class="math-inline">2<sup>4</sup>-2=14</span> subnets at most, but we will only be using the first <span class="math-inline">8</span> subnets.</p>
+<p>The first subnet will have a network address of <span class="math-inline">00010000</span>, <span class="math-inline">16</span> in decimal. The second subnet will have a network address of <span class="math-inline">00100000</span>, <span class="math-inline">32</span> in decimal. The third will have a network address of <span class="math-inline">00110000</span>, <span class="math-inline">48</span> in decimal. Notice how there is a pattern here. The block size is <span class="math-inline">16</span>, so the network addresses differ by <span class="math-inline">16</span>.</p>
+<p>This pattern makes things very easy for us. If we are given an IP address where the host address is <span class="math-inline">35</span> for example, we can easily identify that this belongs to the second subnet.</p>
+
+<h4 id="subnet-masks" class="note-heading">Subnet Masks <a href="#subnet-masks" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>It is possible to hide the part of an IP address that holds the network identifier. This allows devices on the same network to communicate with each other without bothering to check the network identification, since it is of no use to them.</p>
+<p>The first mask is the <strong><span class="highlight-cyan">default mask</span></strong>. A Class A IP Address would have a default mask of <span class="math-inline">255⋅0⋅0⋅0</span>, a Class B IP Address would have a default mask of <span class="math-inline">255⋅255⋅0⋅0</span> and a Class C IP Address would have a default mask of <span class="math-inline">255⋅255⋅255⋅0</span>. Essentially, we took the portion of the address that identifies the network and set all the bits to <span class="math-inline">1</span>.</p>
+<p>The second mask is the <strong><span class="highlight-cyan">subnet mask</span></strong>. If we have subnets, then there are extra bits after the normal network identifier that is used to identify the subnet. For example, we saw above that we borrowed the first <span class="math-inline">4</span> bits from the host address to identify the subnets. If we set these four bits to <span class="math-inline">1</span> as well, for a Class C network’s subnet, the subnet mask would be <span class="math-inline">11111111⋅11111111⋅11111111⋅11110000</span>, or <span class="math-inline">255⋅255⋅255⋅240</span>. This is common for all the subnets.</p>
+<p>However, notice that if we are given a subnet mask <span class="math-inline">255⋅255⋅255⋅240</span>, we cannot say for certain by looking at just this that the subnet is for a Class C network. It could also be the case that it belongs to Class A or B and that the bits it has borrowed from the host identifier has caused it to appear this way. Similarly, we cannot take a default mask and immediately associate it with a particular class. It could be a default mask or a subnet mask depending on which class we associate it with.</p>
+<p>The subnet mask <span class="math-inline">255⋅255⋅255⋅240</span> can also be written as <span class="math-inline">\28</span>, since the first <span class="math-inline">28</span> bits are set to <span class="math-inline">1</span>. This is called the <strong><span class="highlight-cyan">CIDR Notation</span></strong>. Similarly, <span class="math-inline">255⋅0⋅0⋅0</span> would be <span class="math-inline">\8</span> and so one.</p>
+<p>Examples</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>It is given that a network address is, <span class="math-inline">192⋅168⋅10⋅0</span> and it has the subnet mask <span class="math-inline">\28</span>.
+  </li>
+</ol>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Subnet Address</p></th><th><div class="math-block"><span class="math-inline">192⋅168⋅10⋅0</span></div></th><th><div class="math-block"><span class="math-inline">192⋅168⋅10⋅16</span></div></th><th><div class="math-block"><span class="math-inline">192⋅168⋅10⋅32</span></div></th><th><div class="math-block"><span class="math-inline">192⋅168⋅10⋅48</span></div></th><th><p>…</p></th></tr></thead><tbody><tr><td><p>First Host Address</p></td><td><div class="math-block"><span class="math-inline">192⋅168⋅10⋅1</span></div></td><td><div class="math-block"><span class="math-inline">192⋅168⋅10⋅17</span></div></td><td><div class="math-block"><span class="math-inline">192⋅168⋅10⋅33</span></div></td><td><div class="math-block"><span class="math-inline">192⋅168⋅10⋅49</span></div></td><td><p>…</p></td></tr><tr><td><p>Last Host Address</p></td><td><div class="math-block"><span class="math-inline">192⋅168⋅10⋅14</span></div></td><td><div class="math-block"><span class="math-inline">192⋅168⋅10⋅30</span></div></td><td><div class="math-block"><span class="math-inline">192⋅168⋅10⋅46</span></div></td><td><div class="math-block"><span class="math-inline">192⋅168⋅10⋅62</span></div></td><td><p>…</p></td></tr><tr><td><p>Broadcast Address</p></td><td><div class="math-block"><span class="math-inline">192⋅168⋅10⋅15</span></div></td><td><div class="math-block"><span class="math-inline">192⋅168⋅10⋅31</span></div></td><td><div class="math-block"><span class="math-inline">192⋅168⋅10⋅47</span></div></td><td><div class="math-block"><span class="math-inline">192⋅168⋅10⋅63</span></div></td><td><p>…</p></td></tr></tbody></table></div>
+<ol class="note-list" style="list-style-type: decimal;" start="2">
+  <li>Given a host IP, <span class="math-inline">192⋅168⋅10⋅174</span> and the subnet mask <span class="math-inline">\28</span>, find
+  <ol class="note-list" style="list-style-type: lower-alpha;">
+    <li>The subnet address.
+    </li>
+  </ol>
+  </li>
+</ol>
+<p>The subnet address is the same as the host IP, except the last octet has a decimal value which is the largest multiple of <span class="math-inline">16</span> smaller than <span class="math-inline">174</span>, since <span class="math-inline">4</span> bits are being used to identify subnets and <span class="math-inline">2<sup>4</sup>=16</span>. Thus, the subnet mask is <span class="math-inline">192⋅168⋅10⋅160</span>.</p>
+
+<ol class="note-list" style="list-style-type: lower-alpha;" start="2">
+  <li>The broadcast address for the subnet.
+  </li>
+</ol>
+<p>The broadcast address is <span class="math-inline">192⋅168⋅10⋅175</span>.</p>
+
+<ol class="note-list" style="list-style-type: decimal;" start="3">
+  <li>A router has received a packet with the destination IP address <span class="math-inline">192⋅168⋅10⋅159</span> and the subnet mask <span class="math-inline">\28</span>. What does the router do?
+  </li>
+</ol>
+<p>The given IP address is the broadcast address for the subnet <span class="math-inline">192⋅168⋅10⋅144</span>. A broadcast can only take place within a network. This means that packet originated within the subnet, and due to how LANs work, every node within the subnet has already received that packet. As such, the router will simply drop the packet.</p>
+
+<ol class="note-list" style="list-style-type: decimal;" start="4">
+  <li>It is given that a network address is <span class="math-inline">172⋅16⋅0⋅0</span> and it has a subnet mask <span class="math-inline">\18</span>.
+  </li>
+</ol>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Subnet Address</p></th><th><div class="math-block"><span class="math-inline">172⋅16⋅0⋅0</span></div></th><th><div class="math-block"><span class="math-inline">172⋅16⋅64⋅0</span></div></th><th><div class="math-block"><span class="math-inline">172⋅16⋅128⋅0</span></div></th><th><div class="math-block"><span class="math-inline">172⋅16⋅192⋅0</span></div></th></tr></thead><tbody><tr><td><p>First Host Address</p></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅1</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅64⋅1</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅128⋅1</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅192⋅1</span></div></td></tr><tr><td><p>Last Host Address</p></td><td><div class="math-block"><span class="math-inline">172⋅16⋅63⋅254</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅127⋅254</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅191⋅254</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅255⋅254</span></div></td></tr><tr><td><p>Broadcast Address</p></td><td><div class="math-block"><span class="math-inline">172⋅16⋅63⋅255</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅127⋅255</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅191⋅255</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅255⋅255</span></div></td></tr></tbody></table></div><p><br></p>
+
+<ol class="note-list" style="list-style-type: decimal;" start="5">
+  <li>It is given that a network address is <span class="math-inline">172⋅16⋅0⋅0</span> and it has the subnet mask <span class="math-inline">\24</span>.
+  </li>
+</ol>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Subnet Address</p></th><th><div class="math-block"><span class="math-inline">172⋅16⋅0⋅0</span></div></th><th><div class="math-block"><span class="math-inline">172⋅16⋅1⋅0</span></div></th><th><p>…</p></th><th><div class="math-block"><span class="math-inline">172⋅16⋅254⋅0</span></div></th><th><div class="math-block"><span class="math-inline">172⋅16⋅255⋅0</span></div></th></tr></thead><tbody><tr><td><p>First Host Address</p></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅1</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅1⋅1</span></div></td><td><p>…</p></td><td><div class="math-block"><span class="math-inline">172⋅16⋅254⋅1</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅255⋅1</span></div></td></tr><tr><td><p>Last Host Address</p></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅254</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅1⋅254</span></div></td><td><p>…</p></td><td><div class="math-block"><span class="math-inline">172⋅16⋅254⋅254</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅255⋅254</span></div></td></tr><tr><td><p>Broadcast Address</p></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅255</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅1⋅255</span></div></td><td><p>…</p></td><td><div class="math-block"><span class="math-inline">172⋅16⋅254⋅255</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅255⋅255</span></div></td></tr></tbody></table></div>
+<ol class="note-list" style="list-style-type: decimal;" start="6">
+  <li>It is given that a network address is <span class="math-inline">172⋅16⋅0⋅0</span> and it has a subnet mask <span class="math-inline">\25</span>.
+  </li>
+</ol>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Subnet Address</p></th><th><div class="math-block"><span class="math-inline">172⋅16⋅0⋅0</span></div></th><th><div class="math-block"><span class="math-inline">172⋅16⋅0⋅128</span></div></th><th><div class="math-block"><span class="math-inline">172⋅16⋅1⋅0</span></div></th><th><div class="math-block"><span class="math-inline">172⋅16⋅1⋅128</span></div></th><th><p>…</p></th></tr></thead><tbody><tr><td><p>First Host Address</p></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅1</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅129</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅1⋅1</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅1⋅129</span></div></td><td><p>…</p></td></tr><tr><td><p>Last Host Address</p></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅126</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅254</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅1⋅126</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅1⋅254</span></div></td><td><p>…</p></td></tr><tr><td><p>Broadcast Address</p></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅127</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅255</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅1⋅127</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅1⋅255</span></div></td><td><p>…</p></td></tr></tbody></table></div>
+<ol class="note-list" style="list-style-type: decimal;" start="7">
+  <li>It is given that a network address is <span class="math-inline">172⋅16⋅0⋅0</span> and it has a subnet mask <span class="math-inline">\28</span>.
+  </li>
+</ol>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Subnet Address</p></th><th><div class="math-block"><span class="math-inline">172⋅16⋅0⋅0</span></div></th><th><div class="math-block"><span class="math-inline">172⋅16⋅0⋅16</span></div></th><th><div class="math-block"><span class="math-inline">172⋅16⋅0⋅32</span></div></th><th><div class="math-block"><span class="math-inline">172⋅16⋅0⋅48</span></div></th><th><p>…</p></th></tr></thead><tbody><tr><td><p>First Host Address</p></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅1</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅17</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅33</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅49</span></div></td><td><p>…</p></td></tr><tr><td><p>Last Host Address</p></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅14</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅30</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅46</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅62</span></div></td><td><p>…</p></td></tr><tr><td><p>Broadcast Address</p></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅15</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅31</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅47</span></div></td><td><div class="math-block"><span class="math-inline">172⋅16⋅0⋅63</span></div></td><td><p>…</p></td></tr></tbody></table></div><p>Notice that we get way <strong><span class="highlight-cyan">more subnets</span></strong> for the same subnet mask in a <strong><span class="highlight-cyan">Class B</span></strong> address than we do in a Class C address. For example, apply the subnet mask <span class="math-inline">\28</span> in a Class C address gives us <span class="math-inline">2<sup>4</sup>=16</span> subnets, while in Class B it gives us <span class="math-inline">2<sup>12</sup>=4096</span> subnets. The number of hosts per subnet for the same subnet mask in different classes remains the same, <span class="math-inline">2<sup>4</sup>=16</span> for a subnet mask of <span class="math-inline">\28</span>.</p>
+
+<h3 id="supernetting" class="note-heading">Supernetting <a href="#supernetting" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>For some organizations, a Class C block is not large enough. However, they cannot get access to the higher classes either, since they have all been bought out. To resolve this issue, we use <strong><span class="highlight-cyan">supernetting</span></strong>, where several Class C blocks are combined to form a <strong><span class="highlight-cyan">supernetwork</span></strong>.</p>
+
+<h4 id="supernet-masks" class="note-heading">Supernet Masks <a href="#supernet-masks" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>A <strong><span class="highlight-cyan">Supernet Mask</span></strong> is the opposite of a subnet mask. Instead of taking bits from the host portion, we give bits to the host portion from the network portion.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-f0a90b4a071e/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="602" height="163" style="width: min(100%, 560px); aspect-ratio: 602 / 163;" /></figure>
+<p>However, since we can only decrease one bit at a time, the number of Class C blocks being combined needs to be a <strong><span class="highlight-cyan">power of </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">2</span></span></span>. Thus, we might be wasting some addresses. Additionally, it also complicates routing a lot.</p>
+
+<h2 id="3-classless-addressing" class="note-heading">5.3 Classless Addressing <a href="#3-classless-addressing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>As mentioned before, things are starting to get complicated. We clearly need more addresses, so a long-term solution, <strong><span class="highlight-cyan">IPv6 addressing</span></strong> has been devised, to which we are slowly switching. However, this requires switching the formats for all IP packets, which might cause problems. So, in the short term, <strong><span class="highlight-cyan">classless addressing</span></strong> has been created.</p>
+<p>In classless addressing, <strong><span class="highlight-cyan">variable-length blocks</span></strong> are used that belong to <strong><span class="highlight-cyan">no classes</span></strong>. The blocks can be of 1 address, 2 addresses, 4 addresses and so on. The only restriction is that the blocks need to have a size of a <strong><span class="highlight-cyan">power of </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">2</span></span></span>.</p>
+
+<h3 id="two-level-addressing" class="note-heading">Two-Level Addressing <a href="#two-level-addressing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In Classful addressing, we had <strong><span class="highlight-cyan">network IDs</span></strong> and <strong><span class="highlight-cyan">host IDs</span></strong>. Similarly, we have <strong><span class="highlight-cyan">prefixes</span></strong> and <strong><span class="highlight-cyan">suffixes</span></strong> in classless addressing that respectively play the same roles. The difference is, network IDs in classful addressing depended on the <strong><span class="highlight-cyan">class</span></strong>. They could either be 8 bits, or 16 bits or 24 bits. In classless addressing, the prefix length depends on the block size, so they can be anywhere from 1 to 32 bits.</p>
+
+<h3 id="slash-notation" class="note-heading">Slash Notation <a href="#slash-notation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Unlike classful addressing, we cannot find the <strong><span class="highlight-cyan">prefix length</span></strong> just by looking at the address. To do this, we use <strong><span class="highlight-cyan">slash notation</span></strong>, formally called the classless interdomain routing (CIDR) notation. For example, for the address <span class="math-inline"><span class="math-run math-style-p">12⋅23⋅24⋅78/8</span></span>, the first <span class="math-inline"><span class="math-run math-style-p">8</span></span> bits are for the prefix. Thus, the network mask is <span class="math-inline"><span class="math-run math-style-p">255⋅0⋅0⋅0</span></span>.</p>
+<p>Once we have the CIDR notation, we can find the <strong><span class="highlight-cyan">network address</span></strong>, the <strong><span class="highlight-cyan">range of host addresses</span></strong> and the <strong><span class="highlight-cyan">broadcast address</span></strong>.</p>
+
+<h2 id="4-special-addresses" class="note-heading">5.4 Special Addresses <a href="#4-special-addresses" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="class-d" class="note-heading">Class D <a href="#class-d" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Class D</span></strong> addresses have a value between <span class="math-inline"><span class="math-run math-style-p">224</span></span> and <span class="math-inline"><span class="math-run math-style-p">239</span></span> for the first octet. There is just one block of Class D addresses, with the default mask <span class="math-inline"><span class="math-run math-style-p">224⋅0⋅0⋅0</span></span>.</p>
+<p>Class D was designed for <strong><span class="highlight-cyan">multicasting</span></strong>. Each address is used to define one <strong><span class="highlight-cyan">group of hosts</span></strong> on the Internet. When a group is assigned to an address in this class, every host in that group will have a <strong><span class="highlight-cyan">multicast address</span></strong> alongside their normal, unicast address.</p>
+
+<h3 id="class-e" class="note-heading">Class E <a href="#class-e" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There is just one block of <strong><span class="highlight-cyan">Class E</span></strong> addresses. Class E addresses have a value between <span class="math-inline"><span class="math-run math-style-p">240</span></span> and <span class="math-inline"><span class="math-run math-style-p">255</span></span> for the first octet and the default mask <span class="math-inline"><span class="math-run math-style-p">240⋅0⋅0⋅0</span></span>. These addresses are <strong><span class="highlight-cyan">reserved</span></strong>.</p>
+
+<h3 id="all-zeroes-address" class="note-heading">All-Zeroes Address <a href="#all-zeroes-address" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The previous two special addresses were the only ones from the <strong><span class="highlight-cyan">classful addressing</span></strong> scheme. The rest are all for the <strong><span class="highlight-cyan">classless addressing</span></strong> scheme, starting with this one.</p>
+<p>The block <span class="math-inline"><span class="math-run math-style-p">0⋅0⋅0⋅0/32</span></span> is called an <strong><span class="highlight-cyan">All-Zeroes Address</span></strong>. This block has a single address. It is used by the host when it needs to send an IPv4 packet but does not know its own address. This could happen at boot time when the host needs to contact a bootstrap server. The host uses this address as the source and a limited broadcast address as the destination to find its own address.</p>
+
+<h3 id="all-ones-address" class="note-heading">All-Ones Address <a href="#all-ones-address" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The block <span class="math-inline"><span class="math-run math-style-p">255⋅255⋅255⋅255/32</span></span> is called an <strong><span class="highlight-cyan">All-Ones Address</span></strong> or a <strong><span class="highlight-cyan">Limited Broadcast Address</span></strong>. A host that wants to send a message to every other host in the network can use this address. However, routers block this packet, which means the broadcast is limited to the local network.</p>
+
+<h3 id="loopback-address" class="note-heading">Loopback Address <a href="#loopback-address" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The block <span class="math-inline"><span class="math-run math-style-p">127⋅0⋅0⋅0/8</span></span> is called a <strong><span class="highlight-cyan">Loopback Address</span></strong>. A packet with this destination never leaves the machine. It is used to test the protocol software or when a client and server are on the same machine.</p>
+
+<h3 id="private-addresses" class="note-heading">Private Addresses <a href="#private-addresses" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are several blocks that are assigned for <strong><span class="highlight-cyan">private</span></strong> use. They are not recognized globally. These addresses are used either in isolation or with NAT techniques.</p>
+
+<h3 id="multicast-addresses" class="note-heading">Multicast Addresses <a href="#multicast-addresses" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Just like <strong><span class="highlight-cyan">Class D</span></strong> addresses in classful addressing, <span class="math-inline"><span class="math-run math-style-p">224⋅0⋅0⋅0/4</span></span> is used for <strong><span class="highlight-cyan">multicast communication</span></strong> in classless addressing.</p>
+
+<h3 id="network-address" class="note-heading">Network Address <a href="#network-address" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">network address</span></strong> is the first address of a block, with all the bits of the <strong><span class="highlight-cyan">suffix</span></strong> set to <span class="math-inline"><span class="math-run math-style-p">0</span></span>. This address defines the network itself and not any host within the network. For a subnetwork, this would be the <strong><span class="highlight-cyan">subnetwork address</span></strong>.</p>
+
+<h3 id="direct-broadcast-address" class="note-heading">Direct Broadcast Address <a href="#direct-broadcast-address" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">direct broadcast address</span></strong> is the last address of a block, with all the bits of the <strong><span class="highlight-cyan">suffix</span></strong> set to <span class="math-inline"><span class="math-run math-style-p">1</span></span>. This address is used to send a packet to all the hosts in the network. All the hosts will accept this packet.</p>
+<p><br></p>
+
+<h2 id="5-nat" class="note-heading">5.5 NAT <a href="#5-nat" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A huge problem with IPv4 addressing is that we simply do not have enough addresses for everyone. One possible solution to this is to use <strong><span class="highlight-cyan">NAT routers</span></strong>.</p>
+<p>Essentially, we have an organization, which is given a <strong><span class="highlight-cyan">small number of IP address</span><span class="highlight-cyan">es</span></strong>. Internally, that organization could have many more addresses that work within their <strong><span class="highlight-cyan">private network</span></strong>. However, whenever a device from the internal network wants to connect to the Internet, they must go through the NAT router, which converts the private addresses to a <strong><span class="highlight-cyan">global address</span></strong>. The rest of the internet will only see the global address.</p>
+<p>NAT actually makes IPv4 perfectly usable, even today. The only reason we are switching to IPv6 is because it provides security features. Data packets can be <strong><span class="highlight-cyan">encrypted</span></strong>.</p>
+
+<h3 id="address-translation" class="note-heading">Address Translation <a href="#address-translation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-f0a90b4a071e/image4.svg" alt="Picture 3" loading="lazy" class="note-img" width="574" height="163" style="width: min(100%, 560px); aspect-ratio: 574 / 163;" /></figure>
+<p>Consider that the organization is given the IP address <span class="math-inline"><span class="math-run math-style-p">200⋅24⋅5⋅8</span></span> and a device on the private network has an address of <span class="math-inline"><span class="math-run math-style-p">172⋅18⋅3⋅1</span></span>. The NAT router <strong><span class="highlight-cyan">changes the IP address</span></strong> from <span class="math-inline"><span class="math-run math-style-p">172⋅18⋅3⋅1</span></span> to <span class="math-inline"><span class="math-run math-style-p">200⋅24⋅5⋅8</span></span> and connects to the Internet under that IP. For incoming addresses, the NAT router does the reverse, changing the destination from the global address to the required private address.</p>
+
+<h3 id="translation-tables" class="note-heading">Translation Tables <a href="#translation-tables" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Changing the source for outgoing packets is easy enough, but changing the <strong><span class="highlight-cyan">destination</span></strong> for <strong><span class="highlight-cyan">incoming packets</span></strong> presents a problem. How does the NAT router know which private IP it needs to send an incoming packet to? To solve this problem, <strong><span class="highlight-cyan">translation tables</span></strong> are used.</p>
+
+<h4 id="using-one-ip-address" class="note-heading">Using One IP Address <a href="#using-one-ip-address" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The simplest form of using a translation table is to just store the <strong><span class="highlight-cyan">private address</span></strong> of the host <strong><span class="highlight-cyan">sending</span></strong> a packet and the <strong><span class="highlight-cyan">destination</span></strong> it is sending to. Any response that comes back from that destination are then simply sent to that host.</p>
+<p>Here, we are assuming that there is a <strong><span class="highlight-cyan">single global address</span></strong> which is being used by each host at a time. This is why we do not have issues like multiple hosts connecting to the same destination.</p>
+<p>If we use this, then all communication must <strong><span class="highlight-cyan">start with the host</span></strong>.</p>
+
+<h4 id="using-a-pool-of-ip-addresses" class="note-heading">Using a Pool of IP Addresses <a href="#using-a-pool-of-ip-addresses" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Instead of using just one global address, we could have a <strong><span class="highlight-cyan">pool of global addresses</span></strong>. If we have <span class="math-inline"><span class="math-run math-style-p">n</span></span> addresses, <span class="math-inline"><span class="math-run math-style-p">n</span></span> hosts can connect to the Internet. However, no host can connect to multiple external servers simultaneously and multiple hosts cannot access the same external server simultaneously.</p>
+
+<h4 id="using-both-ip-addresses-and-port-addresses" class="note-heading">Using both IP Addresses and Port Addresses <a href="#using-both-ip-addresses-and-port-addresses" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>To allow a <strong><span class="highlight-cyan">many-to-many</span></strong> relationships between private network hosts and external servers, we need to extend the translation table.</p>
+<p>Say two hosts inside the network have the addresses <span class="math-inline"><span class="math-run math-style-p">172⋅18⋅3⋅1</span></span> and <span class="math-inline"><span class="math-run math-style-p">172⋅18⋅3⋅2</span></span> respectively and both want to connect to the external host <span class="math-inline"><span class="math-run math-style-p">25⋅8⋅3⋅2</span></span>. If we use the <strong><span class="highlight-cyan">port addresses</span></strong> of the source and destination along with the IP addresses, we can remove any ambiguity about where each packet needs to go, since each port address is <strong><span class="highlight-cyan">unique</span></strong>.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Private Address</p></th><th><p>Private Port</p></th><th><p>External Address</p></th><th><p>External Port</p></th><th><p>Transport Protocol</p></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline">172⋅18⋅3⋅1</span></div></td><td><div class="math-block"><span class="math-inline">1400</span></div></td><td><div class="math-block"><span class="math-inline">25⋅8⋅3⋅2</span></div></td><td><div class="math-block"><span class="math-inline">80</span></div></td><td><p>TCP</p></td></tr><tr><td><div class="math-block"><span class="math-inline">172⋅18⋅3⋅2</span></div></td><td><div class="math-block"><span class="math-inline">1401</span></div></td><td><div class="math-block"><span class="math-inline">25⋅8⋅3⋅2</span></div></td><td><div class="math-block"><span class="math-inline">80</span></div></td><td><p>TCP</p></td></tr><tr><td><div class="math-block"><span class="math-inline">…</span></div></td><td><div class="math-block"><span class="math-inline">…</span></div></td><td><div class="math-block"><span class="math-inline">…</span></div></td><td><div class="math-block"><span class="math-inline">…</span></div></td><td><div class="math-block"><span class="math-inline">…</span></div></td></tr></tbody></table></div><p>When a response comes back from the host, we look at both the <strong><span class="highlight-cyan">external address</span></strong> and the <strong><span class="highlight-cyan">private port</span></strong> to determine what the private address of the host is.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-network-layer-3f61895a14c2.html" class="prev">&larr; 04. Chapter 04: Introduction to Network Layer</a>
+  <a href="note-tcp-ip-protocol-suite-delivery-and-forwarding-of-ip-packets-ed4e7afa6f1e.html" class="next">06. Chapter 06: Delivery and Forwarding of IP Packets &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

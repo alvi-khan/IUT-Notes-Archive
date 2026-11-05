@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14. JavaScript - CSE 4635 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4635</a><span>/</span><span class="current">14. JavaScript</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4635: Web Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-web-architecture.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Web Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-http.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">HTTP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-xml.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">XML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-document-type-definition.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Document Type Definition</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-servlets.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Servlets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-request-dispatchers.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Request Dispatchers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-session-management.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Session Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-servlet-filters.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Servlet Filters</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-jsp.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">JSP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-javabeans.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">JavaBeans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-architectural-patterns.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Architectural Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-jsp-expression-language.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">JSP Expression Language</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-jsp-standard-tag-libraries.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">JSP Standard Tag Libraries</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-javascript.html" class="nav-link active">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">JavaScript</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-dom-manipulation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">DOM Manipulation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-json.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">JSON</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-distributed-objects.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Distributed Objects</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-web-services.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Web Services</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-component-architecture.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Component Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-20-jakarta-ee.html" class="nav-link ">
+    <span class="nav-num">20.</span>
+    <span class="nav-text">Jakarta EE</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-21-design-patterns.html" class="nav-link ">
+    <span class="nav-num">21.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-22-enterprise-java-beans.html" class="nav-link ">
+    <span class="nav-num">22.</span>
+    <span class="nav-text">Enterprise Java Beans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-23-java-persistence-api.html" class="nav-link ">
+    <span class="nav-num">23.</span>
+    <span class="nav-text">Java Persistence API</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 14</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4635</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204635%20%28Web%20Architecture%29/Notes/14.%20JavaScript.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">JavaScript</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (12 sections)</summary>
+  <ul>
+    <li ><a href="#basics">Basics</a></li>
+<li ><a href="#front-end">Front-End</a></li>
+<li ><a href="#history">History</a></li>
+<li ><a href="#datatypes">Datatypes</a></li>
+<li ><a href="#including-javascript">Including JavaScript</a></li>
+<li ><a href="#basic-scripting">Basic Scripting</a></li>
+<li ><a href="#conditional-statements">Conditional Statements</a></li>
+<li ><a href="#loose-and-strict-equality-and-inequality-operators">Loose and Strict Equality and Inequality Operators</a></li>
+<li ><a href="#user-input">User Input</a></li>
+<li ><a href="#functions">Functions</a></li>
+<li ><a href="#arrays">Arrays</a></li>
+<li ><a href="#objects">Objects</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="basics" class="note-heading">Basics <a href="#basics" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ul class="note-list">
+  <li>High-Level language, meaning we do not need to worry about things like memory management
+  </li>
+  <li>Object-Oriented language
+  </li>
+  <li>Used in both the front-end (in frameworks like Angular, React, etc.) and the back-end (in frameworks like Node)
+  </li>
+  <li>Can be used to create both dynamic and interactive content for web pages
+  </li>
+  <li>Supports both C++ and Java syntax
+  </li>
+  <li>Supports dynamic typing, meaning variable data types do not need to be explicitly specified
+  </li>
+  <li>Code is interpreted, not compiled, meaning instead of using a compiler, an interpreter embedded in all modern browsers is used
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="front-end" class="note-heading">Front-End <a href="#front-end" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The front-end is basically made up of three parts, HTML, CSS and JavaScript. HTML provides the content of the page, CSS provides the styling for that content, and JavaScript provides <strong><span class="highlight-cyan">behaviour</span></strong> for that content. An example should make this clear.</p>
+<figure class="note-figure"><img src="../images/note-14/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="478" height="201" style="width: min(100%, 478px); aspect-ratio: 478 / 201;" /></figure>
+<p>Here, we are using HTML to add a paragraph of text using the <code><span style="color:#E1E4E8;">&lt;</span><span style="color:#85E89D;">p</span><span style="color:#E1E4E8;">&gt;</span></code> tag. CSS is being used to specify a colour for all <code><span style="color:#E1E4E8;">&lt;</span><span style="color:#85E89D;">p</span><span style="color:#E1E4E8;">&gt;</span></code> tags. JavaScript is being used to hide the <code><span style="color:#E1E4E8;">&lt;</span><span style="color:#85E89D;">p</span><span style="color:#E1E4E8;">&gt;</span></code> tags.</p>
+<p><br></p>
+
+<h2 id="history" class="note-heading">History <a href="#history" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>1995&nbsp;&nbsp;&nbsp;&nbsp;Brendan Eich creates JavaScript (called Mocha) while working for Netscape</p>
+<p>1996&nbsp;&nbsp;&nbsp;&nbsp;Name changes from Mocha to LiveScript to JavaScript</p>
+<p>Microsoft launches Internet Explorer, copying JavaScript (named JScript)</p>
+<p>1997&nbsp;&nbsp;&nbsp;&nbsp;First official standard for JavaScript, ECMAScript1 (ES1) is released by ECMA</p>
+<p>2009&nbsp;&nbsp;&nbsp;&nbsp;ECMAScript 5 released with new features</p>
+<p>2016&nbsp;&nbsp;&nbsp;&nbsp;ES6 (ES2015) released</p>
+<p>biggest update ever for JavaScript</p>
+<p>contains most of the core features used today</p>
+<p>ECMA starts releasing an update annually</p>
+<p>All versions of JavaScript are <strong><span class="highlight-cyan">backwards compatible</span></strong>. This was done to ensure that modern browsers being used to navigate to very old websites do not cause the websites to break.</p>
+<p>On the flip side, to ensure that older browsers do not break when they navigate to websites that use newer features they do not support, certain techniques called <strong><span class="highlight-cyan">transpiling</span></strong> and <strong><span class="highlight-cyan">polyfilling</span></strong> are used. A tool called <strong><span class="highlight-cyan">Babel</span></strong> is used to transpile modern JS code back to ES5. ES5 is being considered the baseline since it is the most used JavaScript version that is supported by all browsers (up to Internet Explorer v9, released in 2011).</p>
+<p>Modern JS is called ES6+. Browser compatibility for ES6 features can be found <a href="http://kangax.github.io/compat-table/es6/" target="_blank" rel="noopener" class="doc-link">here</a>.</p>
+
+<h2 id="datatypes" class="note-heading">Datatypes <a href="#datatypes" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>As mentioned before, JavaScript supports <strong><span class="highlight-cyan">dynamic typing</span></strong>, meaning we do not have to specify a datatype when we create a variable. However, the values we assign to those variables do have datatypes.</p>
+<p>JavaScript supports the following <strong><span class="highlight-cyan">primitive datatypes</span></strong>:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JS</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-javascript">let someNumber = 5;         // all numbers are floating-point
+let someString = &quot;Hello&quot;;   // sequence of characters
+let someBoolean = true;     // Booleans
+let someVariable;           // undefined
+let someValue = null;       // No value</code></pre>
+</div>
+<p>In addition to these, JavaScript also supports <strong><span class="highlight-cyan">objects</span></strong>, since it is an object-oriented language, the <strong><span class="highlight-cyan">Symbol</span></strong> datatype and the <strong><span class="highlight-cyan">BigInt</span></strong> datatype, which is used for numbers larger than <span class="math-inline">2<sup>53</sup>-1</span>.</p>
+
+<h2 id="including-javascript" class="note-heading">Including JavaScript <a href="#including-javascript" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We can include JavaScript code into an HTML page in two ways, using inline code and using an external JavaScript file.</p>
+<p>To include <strong><span class="highlight-cyan">Inline JavaScript</span></strong>, we can place the JavaScript code inside <code><span style="color:#E1E4E8;">&lt;</span><span style="color:#85E89D;">script</span><span style="color:#E1E4E8;">&gt;</span></code> tags in the header section of the HTML page.</p>
+<p><br></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">HTML</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-markup">&lt;head&gt;
+  &lt;script&gt;
+    alert(&quot;This is an alert message.&quot;)
+  &lt;/script&gt;
+&lt;/head&gt;</code></pre>
+</div>
+<p>The above code will cause a popup message to appear in the browser when the page first loads.</p>
+<p>To use an <strong><span class="highlight-cyan">external JavaScript file</span></strong>, we can include the file anywhere in the HTML page like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">HTML</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-markup">&lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;</code></pre>
+</div>
+
+<h2 id="basic-scripting" class="note-heading">Basic Scripting <a href="#basic-scripting" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JS</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-javascript">// single line comment
+
+/*
+    Multi-line comment
+ */
+
+alert(&quot;This is an alert.&quot;)  // alert messages
+
+var a = 20;     // variables before ES6; function-scoped (global)
+let b = 20;     // variables from ES6 onwards; block-scoped (local)
+const c = 20;   // constants; cannot be undefined
+
+console.log(&quot;Hello World&quot;); // printing to browser console
+
+console.log(typeof a);  // printing a&#39;s datatype
+
+
+
+
+// template literals
+let d = `The total is ${a + b}`;    // computations
+let e = `This is a two-line
+message`;
+
+let f = Number(&quot;20&quot;);   // typecasting
+f = 20 - &quot;10&quot;;  // implicit typecasting (type coercion); result = 10
+f = 20 + &quot;5&quot;;   // type coercion risky; result = 205; concat has precedence
+
+for (let i=0; i&lt;10; i++) {
+    console.log(i);
+    break;
+}</code></pre>
+</div>
+
+<h2 id="conditional-statements" class="note-heading">Conditional Statements <a href="#conditional-statements" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JS</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-javascript">let someBoolean = true;
+
+// if-else statement
+if (someBoolean) {}
+else {}
+
+// switch statement
+switch (someBoolean) {
+    case true:
+        break;
+    default:
+        break;
+}</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="loose-and-strict-equality-and-inequality-operators" class="note-heading">Loose and Strict Equality and Inequality Operators <a href="#loose-and-strict-equality-and-inequality-operators" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JS</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-javascript">10 == &quot;10&quot;;     // loose equality; returns true due to type coercion
+10 === &quot;10&quot;;    // strict equality; returns false; best to use in most cases
+// also applies to != and !==, the loose and strict inequality operators</code></pre>
+</div>
+
+<h2 id="user-input" class="note-heading">User Input <a href="#user-input" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JS</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-javascript">let userInput = prompt(&quot;Enter a number: &quot;)  // causes input pop-up
+// input is always a string</code></pre>
+</div>
+
+<h2 id="functions" class="note-heading">Functions <a href="#functions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JS</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-javascript">// function declaration
+function totalFruits(apples, oranges) {
+    return Number(apples) + Number(oranges);
+}
+
+// function call
+let total = totalFruits(10, 20);
+
+// function expression
+let age = function (birthYear) {
+    return 2020 - birthYear;
+}
+
+// function call
+let currentAge = age(2000);
+
+
+
+
+// arrow function
+let age = (birthYear) =&gt; 2020 - birthYear;
+
+// function call
+let currentAge = age(2000);</code></pre>
+</div>
+<p>Function declarations can be called before they are declared but function expressions cannot.</p>
+
+<h2 id="arrays" class="note-heading">Arrays <a href="#arrays" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JS</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-javascript">const boys = [&quot;John&quot;, &quot;Alex&quot;, &quot;Adrian&quot;];    // array initialization
+const girls = new Array(&quot;Cassandra&quot;, &quot;Lara&quot;, &quot;Yuna&quot;);
+
+girls[2] = &quot;Amina&quot;; // can change single elements; but not entire array
+
+let person1 = boys[0];          // access element
+
+let totalBoys = boys.length;    // array length
+
+const boyAndGirlAge = [&quot;John&quot;, 25, &quot;Yuna&quot;, 24]; // different data types
+
+const people = [boys, girls];   // array of arrays
+
+boys.push(&quot;Alan&quot;);  // adds element to array; returns new length of array
+boys.pop();         // removes element at end; returns popped element
+
+boys.unshift(&quot;Johnathan&quot;);  // adds element to beginning
+boys.shift();               // removes first element
+
+let index = boys.indexOf(&quot;Johnathan&quot;);  // returns -1 if not present
+
+let present = boys.includes(&quot;Alex&quot;);    // returns true/false</code></pre>
+</div>
+
+<h2 id="objects" class="note-heading">Objects <a href="#objects" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JS</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-javascript">// objects use key-value pairs
+const employeeDetails = {
+    Name: &quot;John&quot;,
+    Position: &quot;Engineer&quot;,
+    Age: 25,
+    Salary: 1200,
+    Gadgets: [&quot;Smartphone&quot;, &quot;iPad&quot;, &quot;Smartwatch&quot;],
+};
+
+// property access
+let name1 = employeeDetails.Name;
+let name2 = employeeDetails[&quot;Name&quot;];
+
+// adding properties
+employeeDetails.LastName = &quot;Doe&quot;;
+employeeDetails[&quot;LastName&quot;] = &quot;Doe&quot;;
+
+// method declarations must use function expressions or arrow functions
+const employeeDetails2 = {
+    Name: &quot;John&quot;,
+    birthYear: 2000,
+    calculateAge1: function(birthYear) {
+        return 2020 - birthYear;
+    },
+    calculateAge2: () =&gt; {
+        return 2020 - this.birthYear;
+    },
+    calculateAge3: () =&gt; {
+        this.age = 2020 - this.birthYear;   // creates new property
+        return this.age;
+    }
+};
+
+// method call
+employeeDetails2.calculateAge2();
+employeeDetails2[&quot;calculateAge1&quot;](2000);
+employeeDetails2.calculateAge3();
+let age = employeeDetails2.age;</code></pre>
+</div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-13-jsp-standard-tag-libraries.html" class="prev">&larr; 13. JSP Standard Tag Libraries</a>
+  <a href="note-15-dom-manipulation.html" class="next">15. DOM Manipulation &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

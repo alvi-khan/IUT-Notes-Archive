@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11. Chapter 11: Unicast Routing Protocols - CSE 4511 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4511</a><span>/</span><span class="current">11. Chapter 11: Unicast Routing Protocols</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4511: Computer Networks</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-data-communications-and-networking-multiple-access-412d4797bce1.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 12: Multiple Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-wired-lans-ethernet-ab62eb68a1a9.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 13: Wired LANs – Ethernet</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-wireless-lans-c29d899abded.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 14: Wireless LANs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-connecting-lans-backbone-networks-and-virtual-lans-b8d7c0fb0f33.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 15: Connecting LANs, Backbone Networks and Virtual LANs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-network-layer-3f61895a14c2.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 04: Introduction to Network Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv4-addressing-f0a90b4a071e.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 05: IPv4 Addressing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-delivery-and-forwarding-of-ip-packets-ed4e7afa6f1e.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 06: Delivery and Forwarding of IP Packets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-internet-protocol-version-4-5e560e6dd3a8.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 07: Internet Protocol Version 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-address-resolution-protocol-1cf9ece8f997.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 08: Address Resolution Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-internet-control-message-protocol-version-4-aed2452c5416.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 09: Internet Control Message Protocol Version 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-unicast-routing-protocols-50b1750a9f91.html" class="nav-link active">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 11: Unicast Routing Protocols</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-the-transport-layer-9174f8f2422f.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 13: Introduction to the Transport Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-transmission-control-protocol-28d483a22010.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 15: Transmission Control Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-stream-control-transmission-protocol-06f443a8a8fd.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 16: Stream Control Transmission Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv6-addressing-ef5030667dc7.html" class="nav-link ">
+    <span class="nav-num">26.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 26: IPv6 Addressing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv6-protocol-19ffa06b7a1b.html" class="nav-link ">
+    <span class="nav-num">27.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 27: IPv6 Protocol</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 11</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4511</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204511%20%28Computer%20Networks%29/Notes/TCP%20IP%20Protocol%20Suite/11.%20Unicast%20Routing%20Protocols.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 11: Unicast Routing Protocols</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (22 sections)</summary>
+  <ul>
+    <li ><a href="#2-intra-and-inter-domain-routing">11.2 Intra and Inter-Domain Routing</a></li>
+<li style="padding-left: 1rem;"><a href="#intradomain-routing-protocols">Intradomain Routing Protocols</a></li>
+<li ><a href="#3-distance-vector-routing">11.3 Distance Vector Routing</a></li>
+<li style="padding-left: 1rem;"><a href="#two-node-instability">Two-Node Instability</a></li>
+<li style="padding-left: 1rem;"><a href="#three-node-instability">Three Node Instability</a></li>
+<li ><a href="#4-routing-information-protocol">11.4 Routing Information Protocol</a></li>
+<li style="padding-left: 1rem;"><a href="#rip-message-format">RIP Message Format</a></li>
+<li style="padding-left: 1rem;"><a href="#requests-and-responses">Requests and Responses</a></li>
+<li style="padding-left: 1rem;"><a href="#timers">Timers</a></li>
+<li style="padding-left: 1rem;"><a href="#rip-version-2">RIP Version 2</a></li>
+<li style="padding-left: 1rem;"><a href="#encapsulation">Encapsulation</a></li>
+<li ><a href="#5-link-state-routing">11.5 Link State Routing</a></li>
+<li style="padding-left: 1rem;"><a href="#link-state-packets">Link State Packets</a></li>
+<li style="padding-left: 1rem;"><a href="#flooding">Flooding</a></li>
+<li style="padding-left: 1rem;"><a href="#dijkstra-s-algorithm">Dijkstra’s Algorithm</a></li>
+<li ><a href="#6-open-shortest-path-first">11.6 Open Shortest Path First</a></li>
+<li style="padding-left: 1rem;"><a href="#types-of-links">Types of Links</a></li>
+<li ><a href="#7-path-vector-routing">11.7 Path Vector Routing</a></li>
+<li style="padding-left: 1rem;"><a href="#loop-prevention">Loop Prevention</a></li>
+<li style="padding-left: 1rem;"><a href="#policy-routing">Policy Routing</a></li>
+<li ><a href="#8-border-gateway-protocol">11.8 Border Gateway Protocol</a></li>
+<li style="padding-left: 1rem;"><a href="#bgp-sessions">BGP Sessions</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>Suppose we have multiple nodes connected to each other. Each of the nodes must keep a <strong><span class="highlight-cyan">routing table</span></strong>, which has three columns at the minimum, Network, Cost and Next Hop. <strong><span class="highlight-cyan">Network</span></strong> is the network we wish to reach and <strong><span class="highlight-cyan">Next Hop</span></strong> is the node to which we must forward the packet in order to eventually reach the desired network. The <strong><span class="highlight-cyan">Cost</span></strong>, also called the <strong><span class="highlight-cyan">Metric</span></strong>, defines the cost of going to a particular hop. This helps us decide which path would be optimum, since it would be the one with the least cost.</p>
+<p>A graph should make this image a little clearer:</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="245" height="210" style="width: min(100%, 245px); aspect-ratio: 245 / 210;" /></figure>
+<p>For this graph, the routing table at the node <span class="math-inline"><span class="math-run math-style-p">E</span></span> might look like this:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Network</p></th><th><p>Cost</p></th><th><p>Next Hop</p></th></tr></thead><tbody><tr><td><p>A</p></td><td><p>6</p></td><td><p>F</p></td></tr><tr><td><p>B</p></td><td><p>10</p></td><td><p>C</p></td></tr><tr><td><p>C</p></td><td><p>5</p></td><td><p>-</p></td></tr><tr><td><p>D</p></td><td><p>4</p></td><td><p>F</p></td></tr><tr><td><p>F</p></td><td><p>1</p></td><td><p>-</p></td></tr><tr><td><p>G</p></td><td><p>6</p></td><td><p>F</p></td></tr></tbody></table></div><p>The purpose of <strong><span class="highlight-cyan">Routing Protocols</span></strong> is to create routing tables for routers by figuring out which path is the optimum one. What exactly we mean by optimum varies. It could be the path that is fastest, or cheapest, or a range of other things.</p>
+<p>The routing protocols we will be looking into are all <strong><span class="highlight-cyan">unicast</span></strong> routing protocols. We will not be dealing with multicast routing protocols at the moment.</p>
+<p>It is possible to create routing tables <strong><span class="highlight-cyan">statically</span></strong>, i.e. manually without the help of routing protocols, but that is not practical outside of a very limited scope. When considering the global Internet, which has millions of nodes with changing addresses, we need to take a <strong><span class="highlight-cyan">dynamic</span></strong> approach. This is where routing protocols come in.</p>
+<p><br></p>
+
+<h2 id="2-intra-and-inter-domain-routing" class="note-heading">11.2 Intra and Inter-Domain Routing <a href="#2-intra-and-inter-domain-routing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The internet is too large for an individual router to find the optimum path between different nodes. To deal with this, the internet has been divided into <strong><span class="highlight-cyan">Autonomous Systems</span></strong>, more commonly called <strong><span class="highlight-cyan">Domains</span></strong>.</p>
+<p>Based on this, routing protocols can be divided into two groups:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Intradomain Routing Protocols</span></strong> - Some routing protocols work inside a particular domain. These are called Intradomain Routing Protocols. These can follow one of two methods, Distance Vector Routing, with RIP being the most famous protocol to follow this method, or Link State Routing, with OSPF being the most famous protocol to follow this method.
+  </li>
+  <li><strong><span class="highlight-cyan">Interdomain Routing Protocols</span></strong> – Some routing protocols work in between different domains, essentially routing from one domain to another. These are called Interdomain Routing Protocols. This only has one method, which is like Distance Vector Routing but improves upon it, called Path Vector Routing. The most famous protocol to use this method is BGP.
+  </li>
+</ul>
+<p>The router communicating between one domain and another is called the <strong><span class="highlight-cyan">boundary router</span></strong>. This router has both Intradomain routing protocols and Interdomain routing protocols.</p>
+<p><br></p>
+
+<h3 id="intradomain-routing-protocols" class="note-heading">Intradomain Routing Protocols <a href="#intradomain-routing-protocols" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">Distance Vector Routing</span></strong> method uses the <strong><span class="highlight-cyan">Bellman-Ford</span></strong> algorithm to calculate the shortest path between two nodes. This is opposed to the <strong><span class="highlight-cyan">Link State Routing</span></strong> method, which uses the <strong><span class="highlight-cyan">Dijkstra</span></strong> algorithm.</p>
+<p>To fill up their routing tables, each router <strong><span class="highlight-cyan">shares</span></strong> the information it has with other routers. This applies for all the routing protocols. What varies from one method to another is <strong><span class="highlight-cyan">what</span></strong> information is shared, with <strong><span class="highlight-cyan">whom</span></strong> it is shared and <strong><span class="highlight-cyan">when</span></strong> it is shared.</p>
+<p>For Distance Vector Routing, <strong><span class="highlight-cyan">all information</span></strong> is shared. This means literally all the data in its own routing table will be shared. The information is shared with just the <strong><span class="highlight-cyan">immediate </span><span class="highlight-cyan">neighbours</span></strong> of the router. This means that information is shared from one router to the next and from that router to the next, causing a <strong><span class="highlight-cyan">ripple effect</span></strong>. Because of this, any changes to the routing table will take a long time to reach all the nodes in the network. This time is called the <strong><span class="highlight-cyan">convergence time</span></strong>. The high convergence time was one of the biggest issues with the RIP method. However, there is <strong><span class="highlight-cyan">less network traffic</span></strong>.</p>
+<p>For Link State Routing, only the <strong><span class="highlight-cyan">neighbours’ information</span></strong> is shared. This means just the entries that are for direct neighbours of the router will be shared. However, this information is shared with <strong><span class="highlight-cyan">every node</span></strong> in the network. Because of this, any changes are conveyed almost immediately everywhere in the network. There is <strong><span class="highlight-cyan">more network traffic</span></strong> because of this, but given that bandwidth has generally increased in the modern internet, OSPF has become more widely used.</p>
+<p>For both cases, the information is <strong><span class="highlight-cyan">shared repeatedly</span></strong> after a <strong><span class="highlight-cyan">fixed </span><span class="highlight-cyan">period</span></strong>. For Distance Vector Routing, this period is roughly <strong><span class="highlight-cyan">30 seconds</span></strong>, while for Link State Routing, it is much higher, <strong><span class="highlight-cyan">over an hour</span></strong>. However, any changes cause an <strong><span class="highlight-cyan">immediate update</span></strong>.</p>
+<p>In summary:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th><p>Distance Vector Routing</p></th><th><p>Link State Routing</p></th></tr></thead><tbody><tr><td><p>Shares</p></td><td><p>All Information</p></td><td><p>Neighbours’ Information</p></td></tr><tr><td><p>Shares With</p></td><td><p>Neighbours</p></td><td><p>All Nodes</p></td></tr><tr><td><p>Change Speed</p></td><td><p>Slow</p></td><td><p>Fast</p></td></tr><tr><td><p>Network Traffic</p></td><td><p>Low</p></td><td><p>High</p></td></tr><tr><td><p>Share Time</p></td><td><p>30 Seconds</p></td><td><p>Over 1 Hour</p></td></tr><tr><td><p>Famous Method</p></td><td><p>RIP</p></td><td><p>OSPF</p></td></tr><tr><td><p>Algorithm</p></td><td><p>Bellman-Ford</p></td><td><p>Dijkstra</p></td></tr></tbody></table></div><p><br></p>
+
+<h2 id="3-distance-vector-routing" class="note-heading">11.3 Distance Vector Routing <a href="#3-distance-vector-routing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For <strong><span class="highlight-cyan">Distance Vector Routing</span></strong>, the minimum cost is the <strong><span class="highlight-cyan">minimum distance</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image4.svg" alt="Picture 7" loading="lazy" class="note-img" width="486" height="321" style="width: min(100%, 486px); aspect-ratio: 486 / 321;" /></figure>
+<p>Initially, each node only knows about the distance between itself and its <strong><span class="highlight-cyan">immediate neighbours</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image6.svg" alt="Picture 6" loading="lazy" class="note-img" width="485" height="321" style="width: min(100%, 485px); aspect-ratio: 485 / 321;" /></figure>
+<p>Next, the nodes <strong><span class="highlight-cyan">share</span></strong> their complete tables with their neighbours. More specifically, the <strong><span class="highlight-cyan">first and second columns</span></strong> are shared, since the third column is redundant. For example, if node C is sending the table to node A, all the information it gives applies if node C is the next hop. When node A gets the table, it <strong><span class="highlight-cyan">adds</span></strong> the third column and sets the next hop as C for all the rows. Additionally, the <strong><span class="highlight-cyan">cost</span></strong> of going from node A to node C is also added to the <strong><span class="highlight-cyan">existing costs</span></strong> for each row.</p>
+<p>Each node <strong><span class="highlight-cyan">compares</span></strong> the modified table with the old one and updates any rows that can be improved upon. This comparison stage is where the <strong><span class="highlight-cyan">Bellman-Ford algorithm</span></strong> is used.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image8.svg" alt="Picture 6" loading="lazy" class="note-img" width="550" height="296" style="width: min(100%, 550px); aspect-ratio: 550 / 296;" /></figure>
+<p>One tricky thing is that if the <strong><span class="highlight-cyan">next-node</span></strong> entry is the <strong><span class="highlight-cyan">same</span></strong> for a record, the <strong><span class="highlight-cyan">new row</span></strong> is taken blindly, <strong><span class="highlight-cyan">without comparison</span></strong>. Consider that the connection between node C and node E is <strong><span class="highlight-cyan">broken</span></strong>, so the cost becomes <strong><span class="highlight-cyan">infinite</span></strong>. When node C gives an update to node A about this, node A will not compare the exiting value (6) with the new one. If it did, it would not change the cost and the cost would be <strong><span class="highlight-cyan">incorrect</span></strong>.</p>
+<p>Instead, since the next-node, node C, is still the same, the row is <strong><span class="highlight-cyan">blindly updated</span></strong>. Because it does this, the entry in node A’s table will also become <strong><span class="highlight-cyan">infinite</span></strong>. This will allow the table to be updated correctly later on when a <strong><span class="highlight-cyan">different node</span></strong> (say node B, with a cost of 8) advertises a path that is larger than node C’s previously working path (with a cost of 6) but is smaller than its current one (with an infinite cost).</p>
+
+<h3 id="two-node-instability" class="note-heading">Two-Node Instability <a href="#two-node-instability" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We mentioned that nodes will update their neighbours as soon as there is a change in their own routing table. This is done to deal with the <strong><span class="highlight-cyan">two-node instability</span></strong> problem, also called the <strong><span class="highlight-cyan">counting to infinity</span></strong> (C2I) problem.</p>
+<p>Consider that we have two nodes, node A and node B, connected as shown below:</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image10.svg" alt="Graphic 13" loading="lazy" class="note-img" width="397" height="79" style="width: min(100%, 397px); aspect-ratio: 397 / 79;" /></figure>
+<p>For some reason, if the connection between node A and node X is <strong><span class="highlight-cyan">broken</span></strong>, the cost to node X in <strong><span class="highlight-cyan">node A’s routing table</span></strong> will become <strong><span class="highlight-cyan">infinite</span></strong>. But say node A <strong><span class="highlight-cyan">does not inform</span></strong> node B about this change. Soon after, node A will see that node B is able to reach node X with a cost of 2. This entry is obviously <strong><span class="highlight-cyan">incorrect</span></strong>, but node A <strong><span class="highlight-cyan">does not know</span></strong> that. Because of this, node A will also <strong><span class="highlight-cyan">erroneously update</span></strong> its own table.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image12.svg" alt="Graphic 14" loading="lazy" class="note-img" width="397" height="77" style="width: min(100%, 397px); aspect-ratio: 397 / 77;" /></figure>
+<p>Node B will go on to make the same erroneous update.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image14.svg" alt="Graphic 15" loading="lazy" class="note-img" width="397" height="82" style="width: min(100%, 397px); aspect-ratio: 397 / 82;" /></figure>
+<p>And this will <strong><span class="highlight-cyan">continue indefinitely</span></strong>.</p>
+<p>If node A had simply informed node B immediately after the initial change, this problem could have been avoided.</p>
+<p>There are several solutions to the Counting to Infinity problem:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>In the RIP protocol, infinite is set to <strong><span class="highlight-cyan">16</span></strong>. Once this value is reached, the path is deemed unreachable. This is to prevent repeated forwarding of packets between nodes.
+  </li>
+  <li>The <strong><span class="highlight-cyan">triggered update</span></strong> solution we already know.
+  </li>
+  <li><strong><span class="highlight-cyan">H</span><span class="highlight-cyan">old-</span><span class="highlight-cyan">D</span><span class="highlight-cyan">own</span></strong>, which is when a router detects a problem with one of its connections and stops updating its routing table for that connection. In the above example, node A’s routing table would not update the row for node X.
+  </li>
+  <li><strong><span class="highlight-cyan">Split Horizon</span></strong>, where a router does not share information about another router with that router. For the above example, the row in node B’s table where node A is the next hop is not shared with node A.
+  </li>
+  <li><strong><span class="highlight-cyan">Split Horizon with Poison Reverse</span></strong>, where a router which is the next hop is actively told that cost is infinite. In the example above, node B would tell node A that the cost of going to node X through node B is infinite, even though this is a lie.
+  </li>
+</ol>
+<p><br></p>
+
+<h3 id="three-node-instability" class="note-heading">Three Node Instability <a href="#three-node-instability" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Consider that we have three nodes connected to each other, with node A connected to a fourth node, node X.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image16.svg" alt="Graphic 16" loading="lazy" class="note-img" width="397" height="139" style="width: min(100%, 397px); aspect-ratio: 397 / 139;" /></figure>
+<p>Say node A <strong><span class="highlight-cyan">loses its connection</span></strong> to node X, and immediately <strong><span class="highlight-cyan">updates</span></strong> both node B and node C. Unfortunately, the update to node C does not reach due to a <strong><span class="highlight-cyan">packet drop</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image18.svg" alt="Graphic 17" loading="lazy" class="note-img" width="397" height="139" style="width: min(100%, 397px); aspect-ratio: 397 / 139;" /></figure>
+<p>This results in node B thinking that node X can be <strong><span class="highlight-cyan">reached via node C</span></strong>, so node B updates its table.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image20.svg" alt="Graphic 18" loading="lazy" class="note-img" width="397" height="139" style="width: min(100%, 397px); aspect-ratio: 397 / 139;" /></figure>
+<p>Node A will now think that node X can be <strong><span class="highlight-cyan">reached via node B</span></strong> and will update its table.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image22.svg" alt="Graphic 19" loading="lazy" class="note-img" width="397" height="139" style="width: min(100%, 397px); aspect-ratio: 397 / 139;" /></figure>
+<p>Once we have reached this point, node C will <strong><span class="highlight-cyan">blindly update</span></strong>, which will cause node B to blindly update which will cause node A to blindly update. We have entered a loop.</p>
+
+<h2 id="4-routing-information-protocol" class="note-heading">11.4 Routing Information Protocol <a href="#4-routing-information-protocol" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">Routing Information Protocol</span></strong> is simply Distance Vector Routing, except that the cost is defined as the <strong><span class="highlight-cyan">hop count</span></strong>. The maximum hop count is <strong><span class="highlight-cyan">15</span></strong>, since infinity is defined as 16 hops.</p>
+
+<h3 id="rip-message-format" class="note-heading">RIP Message Format <a href="#rip-message-format" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image24.svg" alt="Picture 7" loading="lazy" class="note-img" width="491" height="136" style="width: min(100%, 491px); aspect-ratio: 491 / 136;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Command</span></strong> – This is the message type, <span class="math-inline">1</span> for request and <span class="math-inline">2</span> for response.
+  </li>
+  <li><strong><span class="highlight-cyan">Version</span></strong> – This is the RIP version, which can be <span class="math-inline">1</span> or <span class="math-inline">2</span>. We are currently discussing version <span class="math-inline">1</span>.
+  </li>
+  <li><strong><span class="highlight-cyan">Family</span></strong> – This refers to the protocol family. TCP/IP has the value <span class="math-inline">2</span>.
+  </li>
+  <li><strong><span class="highlight-cyan">Network Address</span></strong> – This is a 14-byte field for the destination network. IP only uses 4 bytes. The rest are <span class="math-inline">0</span>s.
+  </li>
+  <li><strong><span class="highlight-cyan">Distance</span></strong> – This 32-bit field defines the hop count from the router to the destination network.
+  </li>
+</ul>
+<p>The bottom 5 rows are repeated for each destination network. These rows form an <strong><span class="highlight-cyan">entry</span></strong>.</p>
+
+<h3 id="requests-and-responses" class="note-heading">Requests and Responses <a href="#requests-and-responses" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>RIP has two types of messages, requests and responses.</p>
+<p>A <strong><span class="highlight-cyan">request</span></strong> is sent by a router that has just come up or that has some time-out entries. A request can ask for specific entries or for all entries.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image26.svg" alt="Picture 8" loading="lazy" class="note-img" width="574" height="111" style="width: min(100%, 560px); aspect-ratio: 574 / 111;" /></figure>
+<p>A <strong><span class="highlight-cyan">response</span></strong> can be either solicited or unsolicited. A <strong><span class="highlight-cyan">solicited</span></strong> response is one that is sent in response to a request, with the destination information specified in the request. An <strong><span class="highlight-cyan">unsolicited</span></strong> response is sent periodically or when there is a change in the routing table. The response is also called an <strong><span class="highlight-cyan">update packet</span></strong>. The RIP message format shown earlier when discussing the different fields was actually a response message.</p>
+
+<h3 id="timers" class="note-heading">Timers <a href="#timers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The RIP protocol has three types of timers, periodic timers, expiration timers and garbage collection timers.</p>
+<p>A <strong><span class="highlight-cyan">periodic timer</span></strong> keeps track of how long has passed since the last update. By default, this is <strong><span class="highlight-cyan">30 seconds</span></strong>. After this time has passed, a router sends its routing table to all its neighbours.</p>
+<p>An <strong><span class="highlight-cyan">expiration timer</span></strong> exists for <strong><span class="highlight-cyan">each entry</span></strong> of the routing table. If the expiration timer reaches 0 and there have been no updates for this entry within this time, it is assumed that the entry is <strong><span class="highlight-cyan">invalid</span></strong>. By default, the expiration time is <strong><span class="highlight-cyan">180 seconds</span></strong>.</p>
+<p>Once the expiration timer has expired, a third timer starts called the <strong><span class="highlight-cyan">garbage collection timer</span></strong>, which is set to <strong><span class="highlight-cyan">120 seconds</span></strong> by default. Once this time expires, the path is <strong><span class="highlight-cyan">removed</span></strong> from the routing table.</p>
+
+<h3 id="rip-version-2" class="note-heading">RIP Version 2 <a href="#rip-version-2" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Version 2 was created to overcome the <strong><span class="highlight-cyan">shortcomings</span></strong> of version 1. The fields filled with <span class="math-inline">0</span>s have been replaced.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image28.svg" alt="Picture 9" loading="lazy" class="note-img" width="493" height="137" style="width: min(100%, 493px); aspect-ratio: 493 / 137;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Router Tag</span></strong> – This contains the autonomous system number, which allows RIP to receive information from an interdomain routing protocol.
+  </li>
+  <li><strong><span class="highlight-cyan">Subnet Mask</span></strong> – This 4-byte field allows support for classless addressing and CIDR.
+  </li>
+  <li><strong><span class="highlight-cyan">Next-Hop Address</span></strong> – This is especially useful if two autonomous systems share a backbone network. The router can then be in either the same autonomous system or a different one.
+  </li>
+</ul>
+<p>The first entry of the message is also set aside for <strong><span class="highlight-cyan">authentication</span></strong>. Note that this is just an entry in the message, not a separate message itself. The family field for this entry has the value <span class="math-inline"><span class="math-run math-style-p">FFF</span><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">16</span></sub></span>. The second field is <strong><span class="highlight-cyan">authentication type</span></strong>, which defines the authentication protocol used. The third field has the actual <strong><span class="highlight-cyan">authentication data</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image30.svg" alt="Picture 10" loading="lazy" class="note-img" width="418" height="183" style="width: min(100%, 418px); aspect-ratio: 418 / 183;" /></figure>
+<p>A further difference is that RIP version 2 uses <strong><span class="highlight-cyan">all-router multicast</span></strong>, which sends RIP messages to all RIP routers in a network, as opposed to the normal broadcasting used in version 1 to send messages to every neighbour.</p>
+
+<h3 id="encapsulation" class="note-heading">Encapsulation <a href="#encapsulation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>RIP messages are encapsulated in <strong><span class="highlight-cyan">UDP</span></strong> user datagrams. RIP messages do not have a <strong><span class="highlight-cyan">length</span></strong> field and rely on the length field of the UDP packet. The well-known port assigned to RIP in UDP is <strong><span class="highlight-cyan">port 520</span></strong>.</p>
+<p><br></p>
+
+<h2 id="5-link-state-routing" class="note-heading">11.5 Link State Routing <a href="#5-link-state-routing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In <strong><span class="highlight-cyan">Link State Routing</span></strong>, each node has the <strong><span class="highlight-cyan">entire topology</span></strong> of the domain, the list of nodes and links, how they are connected and even the type, cost and condition of the links. The nodes can then use <strong><span class="highlight-cyan">Dijkstra’s Algorithm</span></strong> to generate a routing table.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image32.svg" alt="Graphic 20" loading="lazy" class="note-img" width="518" height="479" style="width: min(100%, 518px); aspect-ratio: 518 / 479;" /></figure>
+<p>Each node only ever shares the details of its <strong><span class="highlight-cyan">immediate neighbours</span></strong>, but it shares this knowledge with the <strong><span class="highlight-cyan">entire domain</span></strong>. For the above diagram, the node A will send each of its neighbours information about the other neighbours, i.e. node B will get information about the links between node A and node C and node A and node D. Each of the neighbours in turn will <strong><span class="highlight-cyan">blindly forward</span></strong> the information to their other neighbours. This causes a significant amount of duplicate information. Because of the nature of the sharing, this process is called <strong><span class="highlight-cyan">flooding</span></strong>.</p>
+
+<h3 id="link-state-packets" class="note-heading">Link State Packets <a href="#link-state-packets" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>To send the information about the links with their neighbours, each node makes a <strong><span class="highlight-cyan">Link State Packet</span></strong>. This packet contains each neighbour of the node and the <strong><span class="highlight-cyan">cost</span></strong> of reaching the neighbour. Unlike RIP, this cost is not the <strong><span class="highlight-cyan">hop count</span></strong>, but instead relies on some pre-assigned metric, such as throughput.</p>
+<p>There is some more information as well, such as a <strong><span class="highlight-cyan">sequence number</span></strong>. This helps with the flooding process, to avoid duplication. Since the entire network redistributes packets, a single node might get the same packet from multiple sources. It can look at the sequence number to determine that the packets are duplicates and drop all but one of them. Another piece of information is <strong><span class="highlight-cyan">age</span></strong>, which allows routers to remove older packets.</p>
+
+<h3 id="flooding" class="note-heading">Flooding <a href="#flooding" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In the process of <strong><span class="highlight-cyan">flooding</span></strong>, the creating node sends a copy of the LSP out of <strong><span class="highlight-cyan">each interface</span></strong>. Each receiving node compares the LSP with the copy that it already has.</p>
+<p>If the newly arrived LSP is <strong><span class="highlight-cyan">older</span></strong> than the copy it has, it <strong><span class="highlight-cyan">discards</span></strong> it.</p>
+<p>If it is newer, it discards the <strong><span class="highlight-cyan">old copy</span></strong> and keeps the new one. Additionally, it also <strong><span class="highlight-cyan">sends out</span></strong> a copy of the LSP through each interface except the one through which it received the LSP.</p>
+
+<h3 id="dijkstra-s-algorithm" class="note-heading">Dijkstra’s Algorithm <a href="#dijkstra-s-algorithm" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Once <strong><span class="highlight-cyan">all the LSPs</span></strong> have been received by a node, it essentially has a copy of the <strong><span class="highlight-cyan">whole topology</span></strong>. From here, the node needs to find the <strong><span class="highlight-cyan">shortest path</span></strong> to every other node. For this, the <strong><span class="highlight-cyan">Dijkstra Algorithm</span></strong> is used.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image34.svg" alt="Picture 8" loading="lazy" class="note-img" width="400" height="456" style="width: min(100%, 400px); aspect-ratio: 400 / 456;" /></figure>
+<p>This process creates a <strong><span class="highlight-cyan">tree</span></strong>, which has <strong><span class="highlight-cyan">no cycles</span></strong> in it.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image36.svg" alt="Picture 6" loading="lazy" class="note-img" width="533" height="748" style="width: min(100%, 533px); aspect-ratio: 533 / 748;" /></figure>
+
+<h2 id="6-open-shortest-path-first" class="note-heading">11.6 Open Shortest Path First <a href="#6-open-shortest-path-first" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">Open Shortest Path First</span></strong> (OSPF) protocol is an interdomain routing protocol based on <strong><span class="highlight-cyan">Link State Routing</span></strong>.</p>
+<p>In OSPF, a single <strong><span class="highlight-cyan">autonomous system</span></strong> is divided into smaller <strong><span class="highlight-cyan">areas</span></strong>, just to make the process of routing easier.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image38.svg" alt="Picture 6" loading="lazy" class="note-img" width="539" height="214" style="width: min(100%, 539px); aspect-ratio: 539 / 214;" /></figure>
+<p>There is always an <strong><span class="highlight-cyan">Area 0</span></strong>, which acts as the backbone. All the other areas connect to Area 0, which in turn connects to a different Autonomous System through an <strong><span class="highlight-cyan">Autonomous System (AS) Boundary Router</span></strong>, also called the <strong><span class="highlight-cyan">Speaker Node</span></strong>.</p>
+<p>At the border of an area, we have an <strong><span class="highlight-cyan">Area Border Router</span></strong>, which connects the area to Area 0. This makes the Flooding process easier. Nodes are usually flooding only inside their own areas, while the backbone is only being flooded from the Area Border Routers. Thus, the number of <strong><span class="highlight-cyan">broadcast packets</span></strong> is reduced.</p>
+<p><br></p>
+
+<h3 id="types-of-links" class="note-heading">Types of Links <a href="#types-of-links" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>OSPF allows several <strong><span class="highlight-cyan">types of links</span></strong>:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Point-to-Point</span></strong> – This is a direct link between two routers with no hosts or other routers in between.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image40.svg" alt="Picture 6" loading="lazy" class="note-img" width="252" height="42" style="width: min(100%, 252px); aspect-ratio: 252 / 42;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;" start="2">
+  <li><strong><span class="highlight-cyan">Transient Link</span></strong> – This is a network with multiple routers attached.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image42.svg" alt="Graphic 21" loading="lazy" class="note-img" width="170" height="145" style="width: min(100%, 170px); aspect-ratio: 170 / 145;" /></figure>
+<p>This kind of looks like a <strong><span class="highlight-cyan">bus topology</span></strong>, which seems to imply that every router is connected to all the others. This would end up looking something like this in real life:</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image44.svg" alt="Graphic 22" loading="lazy" class="note-img" width="139" height="115" style="width: min(100%, 139px); aspect-ratio: 139 / 115;" /></figure>
+<p>Clearly this is inconvenient, since there are <span class="math-inline">5&#215;4=20</span> packets for each flooding session, so what we end up doing is using one of the routers as a <strong><span class="highlight-cyan">designated router</span></strong>, which acts as the ‘bus’.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image46.svg" alt="Graphic 23" loading="lazy" class="note-img" width="187" height="116" style="width: min(100%, 187px); aspect-ratio: 187 / 116;" /></figure>
+<p>This diagram reduces the number of packets in the flooding session to <span class="math-inline">4&#215;2=8</span>.</p>
+
+<ol class="note-list" style="list-style-type: decimal;" start="3">
+  <li><strong><span class="highlight-cyan">Stub Link</span></strong> – This is a network that is connected to just one router.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image48.svg" alt="Graphic 24" loading="lazy" class="note-img" width="366" height="100" style="width: min(100%, 366px); aspect-ratio: 366 / 100;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;" start="4">
+  <li><strong><span class="highlight-cyan">Virtual Link</span></strong> – This is a link created by the administrator in case the link between two networks is broken.
+  </li>
+</ol>
+<p><br></p>
+<p>Example</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image50.svg" alt="Graphic 25" loading="lazy" class="note-img" width="545" height="162" style="width: min(100%, 545px); aspect-ratio: 545 / 162;" /></figure>
+<p>In the diagram above:</p>
+
+<ul class="note-list">
+  <li>N2, N4 N5 are Stub Links.
+  </li>
+  <li>N1 and N3 are Transient Links.
+  </li>
+  <li>The links between A and D and B and E are Point-to-Point Links. These are not given an identity, which is why they are dotted.<span class="highlight-cyan"><br></span>
+  </li>
+</ul>
+
+<h2 id="7-path-vector-routing" class="note-heading">11.7 Path Vector Routing <a href="#7-path-vector-routing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We will now be moving on to <strong><span class="highlight-cyan">interdomain routing</span></strong>, from which we will be studying the <strong><span class="highlight-cyan">Path Vector Routing</span></strong> protocol. This is a huge topic and requires dedicated lectures, so for now, we will just be touching on the main parts of it.</p>
+<p>We cannot directly use Distance Vector Routing, since it will be instable, mainly due to the Count-to-Infinity problem. We also cannot use Link State Routing directly, since it is costly to calculate and to flood.</p>
+<p>Path Vector Routing is like <strong><span class="highlight-cyan">Distance Vector Routing</span></strong>, except that it is only the <strong><span class="highlight-cyan">speaker node</span></strong> which creates a routing table and advertises it to other speaker nodes in neighbouring autonomous systems. This sharing takes place over a <strong><span class="highlight-cyan">TCP connection</span></strong>, which is very stable.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image52.svg" alt="Picture 6" loading="lazy" class="note-img" width="493" height="439" style="width: min(100%, 493px); aspect-ratio: 493 / 439;" /></figure>
+<p>The above diagram shows the <strong><span class="highlight-cyan">initialization</span></strong> state. Each speaker node has created a table which has the different possible destination routers within its autonomous system and provided the ‘path’ to that destination in the form of the autonomous system it must go through.</p>
+<p>After the tables are <strong><span class="highlight-cyan">shared</span></strong>, they become like this:</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-50b1750a9f91/image54.svg" alt="Picture 6" loading="lazy" class="note-img" width="588" height="229" style="width: min(100%, 560px); aspect-ratio: 588 / 229;" /></figure>
+<p>Thus, for a router in AS1 to reach a destination in AS4, it must go through AS1-AS3-AS4. This is the <strong><span class="highlight-cyan">path</span></strong> that must be followed, which is why this process is called Path Vector Routing.</p>
+
+<h3 id="loop-prevention" class="note-heading">Loop Prevention <a href="#loop-prevention" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When sharing routing tables, since the entire path is visible, an autonomous system will immediately know if its own name is already in the path. If it is, then this packet is a repetitive packet, meaning the autonomous system has already passed it. This packet can be <strong><span class="highlight-cyan">dropped</span></strong>. In this way, <strong><span class="highlight-cyan">loops</span></strong> can be <strong><span class="highlight-cyan">prevented</span></strong>.</p>
+
+<h3 id="policy-routing" class="note-heading">Policy Routing <a href="#policy-routing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>It is possible that, e.g, AS1 is not accepting any packets from AS3 as a policy. In these cases, any packets that advertise paths containing AS3 will be ignored by AS1. This ability to maintain a <strong><span class="highlight-cyan">policy</span></strong> is why the most widely used Path Vector Routing protocol, <strong><span class="highlight-cyan">BGP</span></strong>, is also said to be <strong><span class="highlight-cyan">Policy Based Routing</span></strong>.</p>
+<p><br></p>
+
+<h2 id="8-border-gateway-protocol" class="note-heading">11.8 Border Gateway Protocol <a href="#8-border-gateway-protocol" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">Border Gateway Protocol</span></strong> (BGP) is basically the only Path Vector Routing protocol.</p>
+<p>BGP can maintain certain <strong><span class="highlight-cyan">attributes</span></strong> related to the path. These attributes are divided into two categories:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Well-Known Attributes </span></strong>- These are attributes that must be supported by every router. These can be of two types:
+  <ol class="note-list" style="list-style-type: lower-alpha;">
+    <li><strong><span class="highlight-cyan">Well-Known Mandatory Attributes</span></strong> – When advertising any path, these attributes must be present. If they are not, then it will be considered an error. Well-Known Mandatory Attributes include <code>ORIGIN</code> (which tells us what the original source of the information is), <code>AS_PATH</code> (which is the list of ASs) and <code>NEXT_HOP</code>.
+    </li>
+    <li><strong><span class="highlight-cyan">Well-Known Discretionary Attributes</span></strong> – These do not necessarily need to be included in every packet, but if they are, every router needs to be able to handle it.
+    </li>
+  </ol>
+  </li>
+  <li><strong><span class="highlight-cyan">Optional Attributes</span></strong> – These are attributes that are not necessarily supported by all routers. Depending on what a router does when it does not support an attribute, the optional attributes can be further divided into two sub-categories:
+  <ol class="note-list" style="list-style-type: lower-alpha;">
+    <li><strong><span class="highlight-cyan">Optional Transitive Attribute</span><span class="highlight-cyan">s</span></strong> – These attributes are forwarded by the router that does not support the attribute.
+    </li>
+    <li><strong><span class="highlight-cyan">Optional Non-Transitive Attribute</span><span class="highlight-cyan">s</span></strong> – These attributes are dropped by the router that does not support the attribute.
+    </li>
+  </ol>
+  </li>
+</ol>
+
+<h3 id="bgp-sessions" class="note-heading">BGP Sessions <a href="#bgp-sessions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">session</span></strong> is a connection between BGP routers for the exchange of routing information. These sessions can be of two types:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">External BGP</span></strong> (E-BGP) – This is used to exchange information between two speaker nodes in two different ASs.
+  </li>
+  <li><strong><span class="highlight-cyan">Internal BGP</span></strong> (I-BGP) – This is used to exchange information between two routers in the same AS. This can be used instead of relying on RIP or OSPF.
+  </li>
+</ol>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-tcp-ip-protocol-suite-internet-control-message-protocol-version-4-aed2452c5416.html" class="prev">&larr; 09. Chapter 09: Internet Control Message Protocol Version 4</a>
+  <a href="note-tcp-ip-protocol-suite-introduction-to-the-transport-layer-9174f8f2422f.html" class="next">13. Chapter 13: Introduction to the Transport Layer &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

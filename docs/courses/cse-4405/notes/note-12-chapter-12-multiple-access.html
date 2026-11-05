@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12. Chapter 12: Multiple Access - CSE 4405 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4405</a><span>/</span><span class="current">12. Chapter 12: Multiple Access</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4405: Data and Telecommunications</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction-to-data-and-telecommunications.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1 - Introduction to Data and Telecommunications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-network-models.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Network Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-data-and-signals.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Data and Signals</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-digital-transmission.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Digital Transmission</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-analogue-transmission.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Analogue Transmission</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-bandwidth-utilization.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6: Bandwidth Utilization – Multiplexing and Spreading</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-transmission-media.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7: Transmission Media</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-switching.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 8: Switching</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-09-introduction-to-data-link-layer.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 9: Introduction to Data-Link Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-10-error-detection-and-correction.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 10: Error Detection and Correction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-11-data-link-control.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Data Link Control</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-12-multiple-access.html" class="nav-link active">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Multiple Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-gsm.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">GSM</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-the-cellular-concept.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">The Cellular Concept</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 12</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4405</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2004/CSE%204405%20%28Data%20and%20Telecommunications%29/Notes/Chapter%2012%20-%20Multiple%20Access.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 12: Multiple Access</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (22 sections)</summary>
+  <ul>
+    <li ><a href="#1-random-access-protocols">12.1 Random Access Protocols</a></li>
+<li style="padding-left: 1rem;"><a href="#aloha-protocol">ALOHA Protocol</a></li>
+<li style="padding-left: 1rem;"><a href="#back-off-strategy">Back-Off Strategy</a></li>
+<li style="padding-left: 1rem;"><a href="#procedure-for-aloha">Procedure for ALOHA</a></li>
+<li style="padding-left: 1rem;"><a href="#vulnerable-time">Vulnerable Time</a></li>
+<li style="padding-left: 1rem;"><a href="#slotted-aloha">Slotted ALOHA</a></li>
+<li style="padding-left: 1rem;"><a href="#carrier-sense-multiple-access">Carrier-Sense Multiple Access</a></li>
+<li style="padding-left: 1rem;"><a href="#persistence-methods">Persistence Methods</a></li>
+<li style="padding-left: 1rem;"><a href="#carrier-sense-multiple-access-with-collision-detection">Carrier-Sense Multiple Access with Collision Detection</a></li>
+<li style="padding-left: 1rem;"><a href="#detecting-collisions">Detecting Collisions</a></li>
+<li style="padding-left: 1rem;"><a href="#frame-sizes">Frame Sizes</a></li>
+<li style="padding-left: 1rem;"><a href="#carrier-sense-multiple-access-with-collision-avoidance">Carrier-Sense Multiple Access with Collision Avoidance</a></li>
+<li ><a href="#2-controlled-access">12.2 Controlled Access</a></li>
+<li style="padding-left: 1rem;"><a href="#reservation">Reservation</a></li>
+<li style="padding-left: 1rem;"><a href="#polling">Polling</a></li>
+<li style="padding-left: 1rem;"><a href="#token-passing">Token Passing</a></li>
+<li ><a href="#3-channelization">12.3 Channelization</a></li>
+<li style="padding-left: 1rem;"><a href="#frequency-division-multiple-access">Frequency Division Multiple Access</a></li>
+<li style="padding-left: 1rem;"><a href="#time-division-multiple-access">Time Division Multiple Access</a></li>
+<li style="padding-left: 1rem;"><a href="#code-division-multiple-access">Code Division Multiple Access</a></li>
+<li style="padding-left: 1rem;"><a href="#coding-theory">Coding Theory</a></li>
+<li style="padding-left: 1rem;"><a href="#sequence-generation">Sequence Generation</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>As we discussed earlier, the data-link layer can be subdivided into two parts. The upper layer is called the data link control or logical link control (LLC), which we discussed in the previous chapter. The lower layer is called medium access control (MAC).</p>
+<p>When there are multiple users trying to access the same shared resource, there needs to be some technique to organize who will access which resources when. Otherwise, frames from different users will collide. MAC protocols are needed to perform this regulation.</p>
+<p>The taxonomy of the different MAC protocols is given below. We will be studying a brief overview of these protocols for now. The details are left for a future course.</p>
+<figure class="note-figure"><img src="../images/note-12/image2.svg" alt="Picture 6" loading="lazy" class="note-img" width="463" height="156" style="width: min(100%, 463px); aspect-ratio: 463 / 156;" /></figure>
+<p>The most important of these are the random-access protocols. The other two are not used for medium access control in layer 2, but for other purposes.</p>
+
+<ul class="note-list">
+  <li>Channelization Protocols – These deal with how users are given different channels to communicate.
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Frequency Division Multiple Access (FDMA) – Similar to what we saw with multiplexing, the users are given a portion of the total bandwidth available to use the resource. The division is handled centrally. This procedure is used for mobile carriers. Users are able to use the portion allocated to them for the entire duration of their communication. Once the allocated portion of frequency is not being used anymore, it is returned to the central control so it can be reallocated to another user.
+    </li>
+    <li>Time Division Multiple Access (TDMA) – Users get the entire bandwidth of the resource, but only for a portion of the time. Thus, every user is able to use the resource in a round robin fashion. The loop goes so fast that the end user is unable to tell the difference. Mobile carriers actually use a hybrid of TDMA and FDMA, where groups of users are divided using TDMA and between those groups, individual users are divided using FDMA.
+    </li>
+    <li>Code Division Multiple Access (CDMA) – This is a technique used by the CDMA standard, which is completely different from the more common Global System for Mobile Communication (GSM) standard. Every user is given a specific chip that comes pre-installed with the hardware that they are using. This chip is used to encode any data that needs to be communicated. The data itself is thrown into a common medium available to all users. Only the intended user is able to decode the data that is meant for them using their own chip. The shortcoming of the CDMA technique is that as the number of users increases, it is difficult to upscale since the technique relies on hardware.
+    </li>
+  </ul>
+  </li>
+  <li>Controlled-Access Protocols – These protocols work with ‘master-slave’ (really need a better name for this man) relationships, where there is a controlling authority that controls the entire communication. There are two problems with these techniques. Firstly, if the controlling authority fails, the entire network goes down. Secondly, as the number of users increases, the authority will become way too busy and will be unable to serve everyone.
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Reservation – Users can make reservations to use the resources.
+    </li>
+    <li>Polling – Users are polled on whether or not they have data to send or whether or not they will be able to receive data that is waiting for them.
+    </li>
+    <li>Token Passing – A token passes through all the users. Whichever user has the token at a given moment is allowed to transmit data.
+    </li>
+  </ul>
+  </li>
+  <li>Random Access Protocols – In both the above categories, there was a central controller who dictated when we could communicate and when we could not. At a personal level, this is not how things work. If we are making a call, we do not think about whether or not we are scheduled to call at this particular moment or whether it is our turn to use the network. Data comes when data comes. Random access protocols allow this. There is still some scheduling going on, but things move so fast that end users do not feel the difference.
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>ALOHA – Every end user device is thought to be deaf and dumb, meaning we cannot say anything to them and they cannot say anything to us in order to facilitate an arrangement for data transmission. Instead, they just send the data whenever they have the data. If they get lucky, there are empty slots and the data is successfully received by the intended receiver. If they are not lucky, there are collisions and the packet is not sent successfully. It has been determined that the success rate for pure ALOHA is 18%, meaning out of every 100 packets, only 18 are successfully received by the receiver.
+    </li>
+  </ul>
+  </li>
+</ul>
+<p>To improve upon this, slotted ALOHA was introduced. The total time was divided into slots and end user devices were allowed to send data at the beginning of each slot. So, for example, if the time slots are of 5 minutes and someone wants to send data at 09:03, they have to wait till 09:05 to send it. In reality, the time slots are of microseconds, so users do not notice the difference. Slotted ALOHA has a success rate of 36%.</p>
+
+<ul class="note-list" style="list-style-type: circle;">
+  <li>Carrier Sense Multiple Access (CSMA) – The fundamental concept here is that users will check to see if the medium is free before transmitting data. This solved lots of problems. However, it was still not possible to detect collisions. It is possible that two different users transmitted data at the same time, both thinking the medium is free, which leads to collisions.
+  </li>
+  <li>Carrier Sense Multiple Access with Collision Detection (CSMA/CD) – This is used in wired LAN.
+  </li>
+  <li>Carrier Sense Multiple Access with Collision Avoidance (CSMA/CA) – This is used in wireless LAN.
+  </li>
+</ul>
+
+<h2 id="1-random-access-protocols" class="note-heading">12.1 Random Access Protocols <a href="#1-random-access-protocols" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The main point of random-access protocols is that at any time any station can transmit data. There is no controlling authority. This reflects real life accurately, since in real life, anyone can have data to transmit at any time and will expect that they will be able to transmit then and there. Random-access protocols are also called contention-based methods, since stations essentially fight for control of the transmission medium.</p>
+<p>If we have dedicated channels between every single pair of stations, then there would be no access conflicts, or collisions, at all and we would not have any need for protocols. However, this is not practical. In reality, we have to share channels of transmission. This means there is always the possibility that there will be collisions when two or more stations try to transmit data simultaneously. Specifically, if even a single bit from the data being transmitted by one station overlaps with a single bit from the data being transmitted by another station, it is considered to be a collision and neither transmission is successful. This is where protocols come in.</p>
+
+<h3 id="aloha-protocol" class="note-heading">ALOHA Protocol <a href="#aloha-protocol" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-12/image4.svg" alt="Picture 6" loading="lazy" class="note-img" width="392" height="149" style="width: min(100%, 392px); aspect-ratio: 392 / 149;" /></figure>
+<p>The ALOHA protocol is the simplest random-access protocol. Under this protocol, the stations rely purely on luck. Stations transmit data whenever they want and if the receiver receives the data properly, an acknowledgement is sent in return. Otherwise, if an acknowledgement is not received within a predefined amount of time, the data is retransmitted. However, this method is extremely unreliable, with only an <span class="math-inline"><span class="math-run math-style-p">18%</span></span> success rate.</p>
+<p>There are four fundamental questions that each station needs to answer if they want to avoid access conflicts:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>When can the station access the medium?
+  </li>
+  <li>What can the station do if the medium is busy?
+  </li>
+  <li>How can the station determine the success or failure of the transmission?
+  </li>
+  <li>What can the station do if there is an access conflict?
+  </li>
+</ol>
+<p>ALOHAs answers to these questions are less than pleasant, since it simply does whatever it wants and retransmits data if there is a collision.</p>
+
+<h4 id="back-off-strategy" class="note-heading">Back-Off Strategy <a href="#back-off-strategy" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Imagine that multiple stations try to transmit data at the same time, which will obviously result in a collision. Each station has their own timer. If every station waits the same amount of time before retransmitting, it will just result in another collision and the cycle will continue.</p>
+<p>To resolve this, the stations are made to wait a random amount of time before attempting retransmission. In this way, repeated collisions are avoided. This strategy is called ‘back-off’. The strategy is not exclusive to ALOHA, but is used in other random-access protocols as well.</p>
+<p>The most common back-off strategy is called Binary Exponential Back-Off. In this strategy, the range of possible wait times doubles every time there is a collision.</p>
+
+<h4 id="procedure-for-aloha" class="note-heading">Procedure for ALOHA <a href="#procedure-for-aloha" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<figure class="note-figure"><img src="../images/note-12/image6.svg" alt="Picture 6" loading="lazy" class="note-img" width="522" height="268" style="width: min(100%, 522px); aspect-ratio: 522 / 268;" /></figure>
+<p>The flowchart above describes the basic procedure for the ALOHA protocol. Specifically, this is for pure ALOHA, which was the original protocol. Later on, a modified version, slotted ALOHA, was invented, which we will be looking into later.</p>
+<p>We are using a variable, <span class="math-inline"><span class="math-run math-style-p">K</span></span>, to keep track of the number of attempts made to send some data. There is a maximum limit to the number of attempts that will be made, <span class="math-inline"><span class="math-run math-style-p">K</span><sub><span class="math-run math-style-p">max</span></sub></span>. Normally, <span class="math-inline"><span class="math-run math-style-p">K</span><sub><span class="math-run math-style-p">max</span></sub><span class="math-run math-style-p">=15</span></span>.</p>
+<p>Once a frame is sent, there is a time-out period for which the sender waits to receive an ACK. This time is given as <span class="math-inline"><span class="math-run math-style-p">2&#215;</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">p</span></sub></span>, where <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">p</span></sub></span> is the propagation time, the time needed to travel from the sender to the receiver. In reality, the time-out period will be a little longer since it will take processing times into account, but for simplicity, we are ignoring this for now.</p>
+<p>If an ACK is not received within the time-out period, we will retransmit the frame. Before doing this, we will wait some random amount of time, <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">B</span></sub></span>, due to the previously discussed back-off strategy. This time is determined by the value of <span class="math-inline"><span class="math-run math-style-p">K</span></span>. We increment <span class="math-inline"><span class="math-run math-style-p">K</span></span> and choose a random number, <span class="math-inline"><span class="math-run math-style-p">R</span></span>, between <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">K</span></sup><span class="math-run math-style-p">-1</span></span>. This is Binary Exponential Back-Off. The value of <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">B</span></sub></span> is determined by the formula <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">B</span></sub><span class="math-run math-style-p">=R&#215;</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">P</span></sub></span>,  or <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">B</span></sub><span class="math-run math-style-p">=R&#215;</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">fr</span></sub></span> (<span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">fr</span></sub></span> is the frame transmission time, which is essentially the same thing). Thus, the back-off time will be some multiple of the propagation time.</p>
+<p>For the first collision, the value of <span class="math-inline"><span class="math-run math-style-p">R</span></span> can be <span class="math-inline"><span class="math-run math-style-p">0</span></span> or <span class="math-inline"><span class="math-run math-style-p">1</span></span>, since <span class="math-inline"><span class="math-run math-style-p">K=1</span></span>. This gives us a rather poor randomness, since the station will either retransmit immediately or will wait for a time period <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">p</span></sub></span>. If there is a second collision, <span class="math-inline"><span class="math-run math-style-p">K=2</span></span> and <span class="math-inline"><span class="math-run math-style-p">R</span></span> can be <span class="math-inline"><span class="math-run math-style-p">0</span></span>, <span class="math-inline"><span class="math-run math-style-p">1</span></span>, <span class="math-inline"><span class="math-run math-style-p">2</span></span> or <span class="math-inline"><span class="math-run math-style-p">3</span></span> (notice how the range doubled). This leads to better randomness. As <span class="math-inline"><span class="math-run math-style-p">K</span></span> keeps increasing, we will get better and better randomness, which will increase the chances that further collisions will be avoided.</p>
+
+<h4 id="vulnerable-time" class="note-heading">Vulnerable Time <a href="#vulnerable-time" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>In the above scenarios, we have simply assumed that two frames from two sources will be transmitted at the same time, will collide, and both will wait a random amount of time before transmitting again. Since it takes a time of <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">fr</span></sub></span> for the time-out period to end, this will result in the loss of a total of time <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">fr</span></sub></span>. Sadly, this is the best-case scenario.</p>
+<p>Consider that one source is sending a frame and is nearly done sending. There is literally one bit left. At that moment another source begins sending a frame and that one-bit collides. This is the worst-case scenario. This will result in us losing the time taken for the first transmission and for the second transmission, since only after a time period of <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">fr</span></sub></span> will the second source realize a collision occurred, and the first source cannot retransmit during this time. Thus, we lose a total of time <span class="math-inline"><span class="math-run math-style-p">2&#215;</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">fr</span></sub></span>.</p>
+<p>This worst-case time period is the time in which a collision might occur. It is called the vulnerable time. For this entire time, nothing else can be sent and the data that was sent must be retransmitted, meaning the time is wasted. The ALOHA protocol has the highest vulnerable time.</p>
+
+<h4 id="slotted-aloha" class="note-heading">Slotted ALOHA <a href="#slotted-aloha" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The concept of slotted ALOHA initially came up when people tried to reduce the vulnerable time. It was decided that stations should be given slots to transmit data. This does not refer to individual stations being allowed to transmit at specific times, like in time-division multiplexing. Instead, there are specific start times for each slot. Say every <span class="math-inline"><span class="math-run math-style-p">5ms</span></span> is a slot. Every station is allowed to transmit data at the beginning of a slot. Thus, even if a station has data at say, <span class="math-inline"><span class="math-run math-style-p">3ms</span></span>, it will have to wait till <span class="math-inline"><span class="math-run math-style-p">5ms</span></span> to transmit. If there is data at <span class="math-inline"><span class="math-run math-style-p">8ms</span></span>, the station has to wait till <span class="math-inline"><span class="math-run math-style-p">10ms</span></span>. This time period is actually far lower, to an extent that end-users will not notice it.</p>
+<p>The concept of slotted ALOHA helps a lot with vulnerable time. Since each station is given a start time, it is not possible that another station will start transmitting just as one station is about to finish transmitting. Thus, the worst-case collisions will not occur. It is only possible that two stations will start transmitting at the same time. This means, at most, we will lose a time of <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">fr</span></sub></span>. This is the vulnerable time for slotted ALOHA.</p>
+
+<h3 id="carrier-sense-multiple-access" class="note-heading">Carrier-Sense Multiple Access <a href="#carrier-sense-multiple-access" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In carrier-sense multiple access (CSMA), the basic concept is that the sender should check to see whether the medium is free before sending data. However, collisions can still occur. Perhaps the part of the medium which was sensed was free, but once transmission begins, frames collide in some other part of the medium.</p>
+<p>Just the fact that the medium is being sensed made this protocol a huge advancement over the previous techniques. It also has a vulnerable time equal to the propagation time.</p>
+<p>CSMA in itself was not implemented well. Instead, two derivations of it, CSMA-CA and CSMA-CD, were more widely adopted.</p>
+
+<h4 id="persistence-methods" class="note-heading">Persistence Methods <a href="#persistence-methods" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The procedures used by stations to sense the medium are called Persistence Methods. There are three methods:</p>
+
+<ul class="note-list">
+  <li><strong>1-Persistent Method</strong> – The station continuously senses the medium and sends data as soon as it finds the medium free.
+  </li>
+  <li><strong>Non-Persistent Method</strong> – The station senses the medium, and if it detects that the medium is busy, it waits a random amount of time before sensing the medium again. Consecutive senses wait for longer and longer periods of time. Using this method causes some extra delay since the exact moment when the medium becomes free might not be detected.
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-b">p</span></span><strong>-Persistent Method</strong> – This method is a combination of the previous two. It continuously senses whether the medium is free, but it does not necessarily transmit as soon as the medium becomes free. Instead, whether or not a transmission will take place depends on probability.
+  </li>
+</ul>
+<p>We will transmit immediately with a predetermined probability <span class="math-inline"><span class="math-run math-style-p">p</span></span>, and with a probability <span class="math-inline"><span class="math-run math-style-p">1-p</span></span>, we will wait a certain random amount of time. After that amount of time, if the medium is still free, then we will again transmit with a probability <span class="math-inline"><span class="math-run math-style-p">p</span></span> and with a probability <span class="math-inline"><span class="math-run math-style-p">1-p</span></span>, we will wait for a random amount of time. Consecutive wait times follow the binary exponential back-off strategy. If the medium is not free when it is sensed, we abandon probability theory and just use the back-off strategy as though a collision occurred.</p>
+<p>The part about probability is like picking a random number between <span class="math-inline"><span class="math-run math-style-p">1</span></span> and <span class="math-inline"><span class="math-run math-style-p">100</span></span>. Say <span class="math-inline"><span class="math-run math-style-p">p=80%</span></span>. Thus, if the random number picked is between <span class="math-inline"><span class="math-run math-style-p">1</span></span> and <span class="math-inline"><span class="math-run math-style-p">80</span></span>, we will transmit and if it is not then we will wait.</p>
+
+<h3 id="carrier-sense-multiple-access-with-collision-detection" class="note-heading">Carrier-Sense Multiple Access with Collision Detection <a href="#carrier-sense-multiple-access-with-collision-detection" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In CSMA, we had no clue exactly when a collision occurred. CSMA with Collision Detection (CSMA-CD) solves this. The advantage is that, since the station immediately gets to know that a collision has occurred, it can immediately stop the transmission, thus decreasing the time lost. Additionally, the station also sends a small jamming signal telling any receivers to ignore the previous, partially sent frame.</p>
+<figure class="note-figure"><img src="../images/note-12/image8.svg" alt="Picture 6" loading="lazy" class="note-img" width="505" height="279" style="width: min(100%, 505px); aspect-ratio: 505 / 279;" /></figure>
+<p>The diagram above shows how the process takes place. It should be simple enough to understand since it is mostly the same as previous methods. The only different part is the collision detection section.</p>
+<p><br></p>
+
+<h4 id="detecting-collisions" class="note-heading">Detecting Collisions <a href="#detecting-collisions" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Every device has both a transmission and a detection port, both of which work together. The device transmitting data also detects the same data from the transmission medium. If it detects something that it did not transmit, the device realizes that there was a collision.</p>
+<p>The actual detection takes place with the help of voltage signals. If the data being transmitted has a total voltage of say <span class="math-inline"><span class="math-run math-style-p">5V</span></span>, and some collision occurs, the energy in the medium will increase. The increased voltage is what indicates a collision.</p>
+<p>CSMA/CD works well with wired LAN because of this. In wired LAN, the voltage in the wires is more or less constant all the time. Any changes are thus immediately detected. In wireless mediums, the voltage changes due to attenuation, so changes due to collisions are harder to detect.</p>
+
+<h4 id="frame-sizes" class="note-heading">Frame Sizes <a href="#frame-sizes" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<figure class="note-figure"><img src="../images/note-12/image10.svg" alt="Picture 4" loading="lazy" class="note-img" width="481" height="171" style="width: min(100%, 481px); aspect-ratio: 481 / 171;" /></figure>
+<p>Consider the diagram above. <span class="math-inline"><span class="math-run math-style-p">A</span></span> started transmitting at <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">C</span></span> started transmitting at <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">2</span></sub></span>. There was a collision somewhere in between. This collision was detected by <span class="math-inline"><span class="math-run math-style-p">C</span></span> at <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">3</span></sub></span>. Since the collision took place closer to <span class="math-inline"><span class="math-run math-style-p">C</span></span>, <span class="math-inline"><span class="math-run math-style-p">C</span></span> was able to detect it first. Thus, <span class="math-inline"><span class="math-run math-style-p">C</span></span> transmitted from <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">2</span></sub></span> to <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">3</span></sub></span>. However, since <span class="math-inline"><span class="math-run math-style-p">A</span></span> is further away, <span class="math-inline"><span class="math-run math-style-p">A</span></span> will only get to know about the collision at <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">4</span></sub></span>.</p>
+<p>The problem now is that <span class="math-inline"><span class="math-run math-style-p">A</span></span> might not be transmitting data anymore at <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">4</span></sub></span>. Perhaps the frame it was sending out was small and it finished sending it out and thus stopped detecting by <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">4</span></sub></span>. Due to this problem, we need to put a restriction on the frame size.</p>
+<p>Essentially, the frame size of the data being transmitted needs to be large enough that the transmission occurs for at least twice the propagation time, so it has enough time to send a signal to the other end and also detect any collision. If the actual data is not large enough, padding is added.</p>
+
+<h3 id="carrier-sense-multiple-access-with-collision-avoidance" class="note-heading">Carrier-Sense Multiple Access with Collision Avoidance <a href="#carrier-sense-multiple-access-with-collision-avoidance" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>As mentioned before, the techniques used by CSMA/CD are less successful with wireless transmission mediums. We only looked at the problem with detecting energy levels, but there are more reasons as well. Due to such problems, Carrier-Sense Multiple Access with Collision Avoidance (CSMA/CA) was developed.</p>
+<p>The main goal in CSMA/CA is to avoid collisions in the first place. A device will continuously sense the transmission medium to see if it is idle. Once it detects that the transmission medium is idle, it will wait for some period of time, called the interframe space, in case some frame that is far away is actually using the transmission medium. After this, as a precaution, it will wait for an additional small amount of time, called the contention window. Finally, it will send the frame and then wait to receive an acknowledgement.</p>
+<figure class="note-figure"><img src="../images/note-12/image12.svg" alt="Picture 5" loading="lazy" class="note-img" width="345" height="103" style="width: min(100%, 345px); aspect-ratio: 345 / 103;" /></figure>
+<p><br></p>
+
+<h2 id="2-controlled-access" class="note-heading">12.2 Controlled Access <a href="#2-controlled-access" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In controlled access, stations consult one another to check which station has the right to send data. No one can send data without authorization.</p>
+
+<h3 id="reservation" class="note-heading">Reservation <a href="#reservation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In this method, a station needs to make a reservation before sending data. In each interval, a reservation frame precedes the data frames sent in that interval. The reservation frame has <span class="math-inline"><span class="math-run math-style-p">N</span></span> mini-slots for <span class="math-inline"><span class="math-run math-style-p">N</span></span> stations in the system. If a station wants to send data, it must make a reservation in its mini-slot. The stations that have made reservations can send their data frames after the reservation frame.</p>
+<figure class="note-figure"><img src="../images/note-12/image14.svg" alt="Picture 14" loading="lazy" class="note-img" width="472" height="125" style="width: min(100%, 472px); aspect-ratio: 472 / 125;" /></figure>
+
+<h3 id="polling" class="note-heading">Polling <a href="#polling" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Polling works with topologies where one station is designated the primary station and the rest are designated the secondary stations. The primary station controls the link and gives instructions to the secondary stations.</p>
+<p>If the primary station wants to receive data, it asks the secondary stations if they have any data to send. This is called the Poll function. If the primary station wants to send data, it tells the relevant secondary station to get ready to receive data. This is called the Select function.</p>
+<figure class="note-figure"><img src="../images/note-12/image16.svg" alt="Picture 6" loading="lazy" class="note-img" width="506" height="207" style="width: min(100%, 506px); aspect-ratio: 506 / 207;" /></figure>
+<p>As can be seen in the diagram, the Select function requires an ACK in return, after which the data is sent, which in turn also needs an ACK. The Poll function needs a NAK if no data is available. If there is data, the data should be sent, and the primary station will send an ACK when the data is received.</p>
+<p>Note that two secondary devices can still communicate, but they must do so through the primary device.</p>
+<p>A major drawback to this method is if the primary device is down, the system is disabled.</p>
+
+<h3 id="token-passing" class="note-heading">Token Passing <a href="#token-passing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In Token Passing, the devices are set up in a ring topology and a token, which is a special packet, is passed between them. Whoever has the token is allowed to use the transmission medium. The token is passed on when one device is done sending data.</p>
+<figure class="note-figure"><img src="../images/note-12/image18.svg" alt="Picture 10" loading="lazy" class="note-img" width="394" height="124" style="width: min(100%, 394px); aspect-ratio: 394 / 124;" /></figure>
+<p>Token management is also required so as to ensure one station does not take too long with the token and that the token is not lost or destroyed, perhaps because the device holding it failed. Another function of token management is to maintain priority with regards to stations and types of data.</p>
+<p>The ring itself can take several forms. It need not be a physically connected ring. A logical ring is acceptable.</p>
+<figure class="note-figure"><img src="../images/note-12/image20.svg" alt="Picture 6" loading="lazy" class="note-img" width="377" height="267" style="width: min(100%, 377px); aspect-ratio: 377 / 267;" /></figure>
+<p>In a physical ring, the token is sent to the next station in line. Since the devices are physically connected, other devices on the network cannot see the token. The token does not need an address either, since there is only one place it can go. The problem however, is that if even one of the links fail, the entire system fails.</p>
+<p>In a dual ring system, the second ring, called the auxiliary ring, is used in case of emergencies. If one of the links in the main ring fails, the secondary ring is used to create a temporary ring. For this setup to work, each device must have two transmitter and two receiver ports.</p>
+<p>In a bus ring topology, which is also called a token bus, the devices are connected to a single bus. Each station knows the address of its successor and the devices create a logical (not real) ring. When the token is being passed, it is sent along with the address of the successor. Only the station that has that address is able to receive the token and gain access to the medium.</p>
+<p>In a star ring topology, there is a hub that acts as a connection between the devices. This setup is advantageous in that if one of the devices fails, the hub can just bypass it. Additionally, adding and removing stations is much easier.</p>
+<p><br></p>
+
+<h2 id="3-channelization" class="note-heading">12.3 Channelization <a href="#3-channelization" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Channelization, or channel partition, is a multiple-access method in which the available bandwidth of a link is shared by different stations.</p>
+
+<h3 id="frequency-division-multiple-access" class="note-heading">Frequency Division Multiple Access <a href="#frequency-division-multiple-access" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In Frequency Division Multiple Access (FDMA), the available bandwidth is divided amongst stations as smaller bands. These are in turn separated by guard bands so as to avoid interference. The advantage of this method is that the band allocated to a station is available for the entire time needed.</p>
+<figure class="note-figure"><img src="../images/note-12/image22.svg" alt="Picture 6" loading="lazy" class="note-img" width="478" height="275" style="width: min(100%, 478px); aspect-ratio: 478 / 275;" /></figure>
+<p><br></p>
+
+<h3 id="time-division-multiple-access" class="note-heading">Time Division Multiple Access <a href="#time-division-multiple-access" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In Time Division Multiple Access, the entire bandwidth is given to one station, but for a very short period of time. In a round-robin fashion, each station gets to use the transmission medium. The advantage to this is the higher bandwidth available.</p>
+<figure class="note-figure"><img src="../images/note-12/image24.svg" alt="Picture 6" loading="lazy" class="note-img" width="477" height="274" style="width: min(100%, 477px); aspect-ratio: 477 / 274;" /></figure>
+<p>The problem with TDMA is that the sender and receiver need to be synchronized, which can be difficult due to propagation delays. To compensate for this, we could insert guard times or by using synchronization bits at the beginning of each slot.</p>
+<p>Keep in mind that, even though FDMA and TDMA may seem similar to FDM and TDM, they are different things. FDMA and TDMA work in the data-link layer. There is no separate work for them in the actual physical layer. In the physical layer, everything just gets mixed together and sent. For FDM and TDM, we saw that the actual physical layer took part in the partitioning.</p>
+<p><br></p>
+
+<h3 id="code-division-multiple-access" class="note-heading">Code Division Multiple Access <a href="#code-division-multiple-access" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Over time, the development of chips became very easy. At that time, Code Division Multiple Access (CDMA) became popular. The basic principle of CDMA is that every device is given a unique code, preinstalled with the device. Whenever a device wants to send data, it multiplies the data with its own code and then puts it onto the transmission medium. In the actual transmission medium, all the data from all devices are simultaneously present.</p>
+<p>If a receiving device wants to see what data was sent by the sending device, it needs to multiply the data in the transmission medium with the code for the sending device to separate out that data.</p>
+
+<h4 id="coding-theory" class="note-heading">Coding Theory <a href="#coding-theory" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The codes being used are also sometimes called chip sequences. The code for each device has two properties:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>If we multiply the code for one device with the code for another device, the result is <span class="math-inline"><span class="math-run math-style-p">0</span></span>.
+  </li>
+  <li>If we multiply the code for one device with itself, the result is <span class="math-inline"><span class="math-run math-style-p">n</span></span>, the number of devices in the system.
+  </li>
+</ol>
+<p>This multiplication is not just normal multiplication, but a special type of multiplication called an inner product. The sequence of the codes is also a special type of sequence called an orthogonal sequence. When we perform inner product multiplication on orthogonal sequences, the two properties above hold.</p>
+<p>Say we have two devices with the following code sequences:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=</span>[<span class="math-run math-style-p">+1, +1, +1, +1</span>]</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=</span>[<span class="math-run math-style-p">+1, -1, +1, -1</span>]</span></div>
+<p>For these codes, the multiplications look like this:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">⋅</span><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=1&#215;1+1&#215;-1+1&#215;1+1&#215;-1=0</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">⋅</span><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=1&#215;1+1&#215;1+1&#215;1+1&#215;1=4</span></span></div>
+<p>For the second multiplication, the result is <span class="math-inline"><span class="math-run math-style-p">4</span></span> since we have <span class="math-inline"><span class="math-run math-style-p">4</span></span> elements in the code sequence. There are actually two more stations in this system, which is why the code sequence had <span class="math-inline"><span class="math-run math-style-p">4</span></span> elements in the first place.</p>
+<p>Example</p>
+<p>When sending data, a <span class="math-inline"><span class="math-run math-style-p">-1</span></span> is interpreted as a <span class="math-inline"><span class="math-run math-style-p">0</span></span> bit, a <span class="math-inline"><span class="math-run math-style-p">+1</span></span> is interpreted as a <span class="math-inline"><span class="math-run math-style-p">1</span></span> bit and a <span class="math-inline"><span class="math-run math-style-p">0</span></span> is interpreted as silence.</p>
+<p>Say we have this situation:</p>
+<figure class="note-figure"><img src="../images/note-12/image26.svg" alt="Picture 6" loading="lazy" class="note-img" width="499" height="263" style="width: min(100%, 499px); aspect-ratio: 499 / 263;" /></figure>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">⋅</span><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=</span>[<span class="math-run math-style-p">-1, -1, -1, -1</span>]</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">⋅</span><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=</span>[<span class="math-run math-style-p">-1, +1, -1, +1</span>]</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">⋅</span><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">=</span>[<span class="math-run math-style-p">0, 0, 0, 0</span>]</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">⋅</span><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">=</span>[<span class="math-run math-style-p">+1, -1, -1, +1</span>]</span></div>
+<p>Adding all of these, the result is</p>
+<div class="math-block"><span class="math-inline">[<span class="math-run math-style-p">-1-1+0+1, -1+1+0-1, -1-1+0-1, -1+1+0+1</span>]</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span>[<span class="math-run math-style-p">-1, -1, -3, +1</span>]</span></div>
+<p>This is what is present in the transmission medium.</p>
+<p>Now say we want to read what <span class="math-inline"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">1</span></sub></span> is. To do this, we multiply the code in the transmission medium with <span class="math-inline"><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">1</span></sub></span>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">-1&#215;1+-1&#215;1+-3&#215;1+1&#215;1=-4</span></span></div>
+<p>And then we divide it by <span class="math-inline"><span class="math-run math-style-p">n</span></span>, the number of elements in the sequence, which is <span class="math-inline"><span class="math-run math-style-p">4</span></span> here.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">4</span></span><span class="math-den"><span class="math-run math-style-p">4</span></span></span><span class="math-run math-style-p">=-1</span></span></div>
+<p><br></p>
+
+<h4 id="sequence-generation" class="note-heading">Sequence Generation <a href="#sequence-generation" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>We generate sequences for codes using a Walsh table.</p>
+<p>We first have to pick a code, <span class="math-inline"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">1</span></sub></span>. This can be either <span class="math-inline"><span class="math-run math-style-p">+1</span></span> or <span class="math-inline"><span class="math-run math-style-p">-1</span></span>, either is fine. Say we pick <span class="math-inline"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=</span>[<span class="math-run math-style-p">+1</span>]</span>.</p>
+<p>The next step is to apply the following formula:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">2N</span></sub><span class="math-run math-style-p">=</span>[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">N</span></sub></span><span class="math-matrix-cell"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">N</span></sub></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">N</span></sub></span><span class="math-matrix-cell"><span class="math-bar math-bar-top"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">N</span></sub></span></span></span></span>]</span></div>
+<p>Thus, if we want to find <span class="math-inline"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">2</span></sub></span>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=</span>[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">+1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">+1</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">+1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">-1</span></span></span></span>]</span></div>
+<p>Here, each row is one code. Thus, <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=</span>[<span class="math-run math-style-p">+1, +1</span>]</span> and <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=</span>[<span class="math-run math-style-p">+1, -1</span>]</span>.</p>
+<p>Similarly,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">=</span>[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">2</span></sub></span><span class="math-matrix-cell"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">2</span></sub></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">2</span></sub></span><span class="math-matrix-cell"><span class="math-bar math-bar-top"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">2</span></sub></span></span></span></span>]<span class="math-run math-style-p">=</span>[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">+1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">+1</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">+1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">-1</span></span></span></span></span><span class="math-matrix-cell"><span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">+1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">+1</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">+1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">-1</span></span></span></span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">+1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">+1</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">+1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">-1</span></span></span></span></span><span class="math-matrix-cell"><span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">-1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">-1</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">-1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">+1</span></span></span></span></span></span></span>]</span></div>
+<p><span class="math-inline"><span class="math-run math-style-p"> </span></span>Thus, the number of codes is always a power of <span class="math-inline"><span class="math-run math-style-p">2</span></span>. Even if we have, say, <span class="math-inline"><span class="math-run math-style-p">79</span></span> stations, we will still need to generate <span class="math-inline"><span class="math-run math-style-p">128</span></span> codes.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-11-chapter-11-data-link-control.html" class="prev">&larr; 11. Chapter 11: Data Link Control</a>
+  <a href="note-13-gsm.html" class="next">13. GSM &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

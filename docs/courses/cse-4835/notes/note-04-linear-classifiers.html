@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Linear Classifiers - CSE 4835 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4835</a><span>/</span><span class="current">04. Linear Classifiers</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4835: Pattern Recognition</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-deep-learning-for-computer-vision.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Deep Learning for Computer Vision</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-image-classification.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Image Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-linear-classifiers.html" class="nav-link active">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Linear Classifiers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-optimization.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Optimization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-neural-networks.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-convolutional-networks.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Convolutional Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-backpropagation.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Backpropagation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-cnn-architectures.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">CNN Architectures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-training-neural-networks-part-1.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Training Neural Networks – Part 1</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-training-neural-networks-part-2.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Training Neural Networks – Part 2</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 04</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4835</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2008/CSE%204835%20%28Pattern%20Recognition%29/Notes/04.%20Linear%20Classifiers.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Linear Classifiers</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (7 sections)</summary>
+  <ul>
+    <li ><a href="#parametric-approach">Parametric Approach</a></li>
+<li style="padding-left: 1rem;"><a href="#visual-viewpoint">Visual Viewpoint</a></li>
+<li style="padding-left: 1rem;"><a href="#geometric-viewpoint">Geometric Viewpoint</a></li>
+<li ><a href="#loss-function">Loss Function</a></li>
+<li style="padding-left: 1rem;"><a href="#multiclass-svm-loss">Multiclass SVM Loss</a></li>
+<li style="padding-left: 1rem;"><a href="#regularization">Regularization</a></li>
+<li style="padding-left: 1rem;"><a href="#cross-entropy-loss">Cross-Entropy Loss</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>As an introduction to our study of neural networks, we will now be looking at <strong><span style="color:#79B8FF;">linear classifiers</span></strong>. These are the building blocks of neural networks. For this topic, we will be referencing the CIFAR10 dataset.</p>
+
+<h2 id="parametric-approach" class="note-heading">Parametric Approach <a href="#parametric-approach" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The input for the linear classifiers is an image of dimensions <strong><span style="color:#79B8FF;">32x32x3</span></strong>. However, linear classifiers are incapable of taking <strong><span style="color:#79B8FF;">3D inputs</span></strong>, so we need to first <strong><span style="color:#79B8FF;">reshape</span></strong> this into a single vector of size <strong><span style="color:#79B8FF;">3072</span></strong>. For simplicity, we are instead considering that the input is an 2x2x1 input image.</p>
+<figure class="note-figure"><img src="../images/note-04/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="357" height="229" style="width: min(100%, 357px); aspect-ratio: 357 / 229;" /></figure>
+<p>On the other end, we have 10 possible outputs for the CIFAR10 dataset, so the output vector of size <strong><span style="color:#79B8FF;">10</span></strong>. Each unit of this vector represents the confidence of our classifier that the input belongs to one of the 10 classes. For our simplified version, we are considering just three classes, cat, dog and ship.</p>
+<figure class="note-figure"><img src="../images/note-04/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="74" height="171" style="width: min(100%, 74px); aspect-ratio: 74 / 171;" /></figure>
+<p>From matrix multiplication, we know that we can convert a 3072 unit vector to a 10 unit vector by multiplying the input with a matrix of size 10x3072. The values of this matrix are called <strong><span style="color:#79B8FF;">weights</span></strong> or <strong><span style="color:#79B8FF;">parameters</span></strong>. Again, for the simplified version, we have a 3x4 matrix.</p>
+<figure class="note-figure"><img src="../images/note-04/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="209" height="188" style="width: min(100%, 209px); aspect-ratio: 209 / 188;" /></figure>
+<p>Each of the four pixels in the input image are a separate <strong><span style="color:#79B8FF;">feature</span></strong>. All of the features are being used to determine the probability that one of the classes is correct. Not all of the features are equally important for some classification, so the weights exist to vary their <strong><span style="color:#79B8FF;">priority</span></strong>.</p>
+<p>A simple linear classifier like this will result in a <strong><span style="color:#79B8FF;">decision boundary</span></strong> that goes through the origin. To shift the line up and down, we add a <strong><span style="color:#79B8FF;">bias</span></strong> (similar to <span class="math-inline">y=mx+c</span>).</p>
+<figure class="note-figure"><img src="../images/note-04/image4.png" alt="Picture 4" loading="lazy" class="note-img" width="461" height="217" style="width: min(100%, 461px); aspect-ratio: 461 / 217;" /></figure>
+<p>An alternative way of adding the bias that combines the matrix multiplication and addition is shown below.</p>
+<figure class="note-figure"><img src="../images/note-04/image5.png" alt="Picture 5" loading="lazy" class="note-img" width="488" height="229" style="width: min(100%, 488px); aspect-ratio: 488 / 229;" /></figure>
+<p>The predictions of a linear classifier are, well, linear. This means that introducing a multiplier to the equation above will not result in a change in the final outcome, even though the values will be different.</p>
+<figure class="note-figure"><img src="../images/note-04/image6.png" alt="Picture 6" loading="lazy" class="note-img" width="406" height="156" style="width: min(100%, 406px); aspect-ratio: 406 / 156;" /></figure>
+
+<h3 id="visual-viewpoint" class="note-heading">Visual Viewpoint <a href="#visual-viewpoint" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The method of understanding linear classifiers we saw above is the <strong><span style="color:#79B8FF;">algebraic approach</span></strong>. Another way of looking at the matrix multiplication is as though each row of the weight matrix is a <strong><span style="color:#79B8FF;">template</span></strong> we are applying on top of the input image.</p>
+<figure class="note-figure"><img src="../images/note-04/image7.png" alt="Picture 7" loading="lazy" class="note-img" width="328" height="258" style="width: min(100%, 328px); aspect-ratio: 328 / 258;" /></figure>
+<p>The neat part of visualizing things in this way is that we can technically convert the templates we find into images. For a trained classifier, the templates converted to RGB images would look like this:</p>
+<figure class="note-figure"><img src="../images/note-04/image8.png" alt="Picture 8" loading="lazy" class="note-img" width="602" height="66" style="width: min(100%, 560px); aspect-ratio: 602 / 66;" /></figure>
+<p>Notice how the templates are vague representations of what the actual images for each class are expected to look like.</p>
+<p>This visualization also brings out a major issue of simple linear classifiers. A single template like this cannot capture all possible variations of data. For example, notice that the horse template has two heads! Most likely, 50% of the input data had the horse facing one way and 50% had it facing the other way. To be able to appropriately capture this information, we need more layers, which we will be looking into later.</p>
+
+<h3 id="geometric-viewpoint" class="note-heading">Geometric Viewpoint <a href="#geometric-viewpoint" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Yet another way of visualizing the same information is the <strong><span style="color:#79B8FF;">geometric viewpoint</span></strong>. This is just a decision boundary draw in a high-dimensional space. This viewpoint makes it easy to notice issues with drawing the decision boundaries. For example, we are unable to draw decision boundaries for non-linear divisions.</p>
+<figure class="note-figure"><img src="../images/note-04/image9.png" alt="Picture 9" loading="lazy" class="note-img" width="463" height="201" style="width: min(100%, 463px); aspect-ratio: 463 / 201;" /></figure>
+
+<h2 id="loss-function" class="note-heading">Loss Function <a href="#loss-function" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>So far, we have only looked at the calculation process for a given set of weights. However, how do we actually <strong><span style="color:#79B8FF;">learn</span></strong> the weights? This consists of two parts. First, we use a <strong><span style="color:#79B8FF;">loss function</span></strong> to find a numerical representation of how good the current weights are. A low value indicates that the weights are good while a high value indicates the opposite. Second, we <strong><span style="color:#79B8FF;">optimize</span></strong> the weight values to minimize the loss.</p>
+<p>For a dataset of images <span class="math-inline">{(x<sub>i</sub>,y<sub>i</sub>)}<span class="math-scripts"><sub>i=1</sub><sup>N</sup></span></span> where <span class="math-inline">x<sub>i</sub></span> is the input image and <span class="math-inline">y<sub>i</sub></span> is the ground truth label for the image, the loss is found as</p>
+<div class="math-block"><span class="math-inline">L=<span class="math-frac"><span class="math-num">1</span><span class="math-den">N</span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">i</span></span><span class="math-nary-body">L<sub>i</sub>(f(x<sub>i</sub>,W),y<sub>i</sub>)</span></span></span></div>
+<p>Essentially, we are calculating the loss for each of the input images by comparing the predictions of our classifier with the true label and taking the average across the entire dataset.</p>
+
+<h3 id="multiclass-svm-loss" class="note-heading">Multiclass SVM Loss <a href="#multiclass-svm-loss" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span style="color:#79B8FF;">Multiclass SVM Loss</span></strong> is a loss function that not only demands that the score for the correct class be higher than that of the other classes, but also that the score be higher by at least a certain amount, called the <strong><span style="color:#79B8FF;">margin</span></strong>. If the margin is maintained, there is no loss, but if it is not, the loss increases linearly, with the highest values being for cases where the correct class has a lower score than other classes.</p>
+<figure class="note-figure"><img src="../images/note-04/image10.png" alt="Picture 10" loading="lazy" class="note-img" width="373" height="240" style="width: min(100%, 373px); aspect-ratio: 373 / 240;" /></figure>
+<p>Mathematically, this is calculated as:</p>
+<div class="math-block"><span class="math-inline">L<sub>i</sub>=<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">j≠y<sub>i</sub></span></span><span class="math-nary-body"><span class="math-func"><span class="math-run math-style-p">max</span></span> (0,s<sub>j</sub>-s<sub>y<sub>i</sub></sub>+m)</span></span></span></div>
+<p>Here, <span class="math-inline">m</span> is the margin.</p>
+<p>Notice that we are skipping over the class that is being judged since that class will always give us a value of <span class="math-inline">1</span>, which is redundant information.</p>
+<figure class="note-figure"><img src="../images/note-04/image11.png" alt="Picture 11" loading="lazy" class="note-img" width="356" height="228" style="width: min(100%, 356px); aspect-ratio: 356 / 228;" /></figure>
+<p>For the example above, consider that <span class="math-inline">m=1</span>. Thus, the scores are:</p>
+<div class="math-block"><span class="math-inline">L<sub>0</sub>=<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">j≠y<sub>0</sub></span></span><span class="math-nary-body"><span class="math-func"><span class="math-run math-style-p">max</span></span> (0,s<sub>j</sub>-3.2+1)</span></span>=2.9</span></div>
+<div class="math-block"><span class="math-inline">L<sub>1</sub>=<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">j≠y<sub>1</sub></span></span><span class="math-nary-body"><span class="math-func"><span class="math-run math-style-p">max</span></span> (0,s<sub>j</sub>-4.9+1)</span></span>=0</span></div>
+<div class="math-block"><span class="math-inline">L<sub>2</sub>=<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">j≠y<sub>2</sub></span></span><span class="math-nary-body"><span class="math-func"><span class="math-run math-style-p">max</span></span> (0,s<sub>j</sub>-(-3.1)+1)=12.9</span></span></span></div>
+<p>Thus, we got a positive value for the first and third classes, both because the correct class did not have the highest score. The value for the third class was much higher, since the correct class being actively predicted against. The second class was the only one that got a 0 value since the correct class was predicted and the margin was maintained.</p>
+<p>One major issue with the multiclass SVM loss is that we cannot keep pushing the scores for the correct class and the other classes apart. There is a limit to how far apart they will be, as dictated by the margin. This does not necessarily cause issues, but it is not the theoretical ideal.</p>
+
+<h3 id="regularization" class="note-heading">Regularization <a href="#regularization" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Suppose we found some value of <span class="math-inline">W</span> for which we get 0 loss using SVM loss. However, multiples of <span class="math-inline">W</span> will also give us 0 loss. This brings up the question of how to decide between these values. Most likely, we want simpler values of <span class="math-inline">W</span> since those have a higher chance of generalizing well.</p>
+<p><strong><span style="color:#79B8FF;">Regularization</span></strong> helps us do exactly this. The regularization term has nothing to do with the input. It only works with the weights. Here, <span class="math-inline">λ</span> is the <strong><span style="color:#79B8FF;">regularization strength</span></strong>, which is a hyperparameter.</p>
+<figure class="note-figure"><img src="../images/note-04/image12.png" alt="Picture 12" loading="lazy" class="note-img" width="462" height="132" style="width: min(100%, 462px); aspect-ratio: 462 / 132;" /></figure>
+<p>There are various regularization terms such as L2 regularization, L1 regularization, dropout, batch normalization, etc.</p>
+<figure class="note-figure"><img src="../images/note-04/image13.png" alt="Picture 13" loading="lazy" class="note-img" width="381" height="67" style="width: min(100%, 381px); aspect-ratio: 381 / 67;" /></figure>
+<p>For the two weights below, <span class="math-inline">L<sub>1</sub></span> regularization gives the same priority but <span class="math-inline">L<sub>2</sub></span> regularization prefers <span class="math-inline">w<sub>2</sub></span>. <span class="math-inline">R(W)</span> will give a lower value for <span class="math-inline">w<sub>2</sub></span> which will result in a lower loss.</p>
+<figure class="note-figure"><img src="../images/note-04/image14.png" alt="Picture 14" loading="lazy" class="note-img" width="288" height="81" style="width: min(100%, 288px); aspect-ratio: 288 / 81;" /></figure>
+<p>Another way of looking at this is that L2 regularization ‘spreads out’ the weights. By doing so, it does a better job than L1 regularization at choosing simpler weights. However, both have the same purpose, to choose simpler weights.</p>
+
+<h3 id="cross-entropy-loss" class="note-heading">Cross-Entropy Loss <a href="#cross-entropy-loss" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span style="color:#79B8FF;">Cross-Entropy Loss</span></strong> interprets the raw classifier scores as <strong><span style="color:#79B8FF;">probabilities</span></strong>. It does this by converting the scores to probabilities using the <strong><span style="color:#79B8FF;">softmax function</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-04/image15.png" alt="Picture 15" loading="lazy" class="note-img" width="251" height="53" style="width: min(100%, 251px); aspect-ratio: 251 / 53;" /></figure>
+<p>The actual loss values are the <strong><span style="color:#79B8FF;">negative log</span></strong> of the probability values.</p>
+<figure class="note-figure"><img src="../images/note-04/image16.png" alt="Picture 16" loading="lazy" class="note-img" width="454" height="142" style="width: min(100%, 454px); aspect-ratio: 454 / 142;" /></figure>
+<p>The minimum possible loss is <span class="math-inline">0</span> while the maximum possible loss is infinite.</p>
+<p>Cross entropy loss solves the issue of SVM loss failing to push values beyond a certain threshold. The loss value will never be 0 unless the model manages to make perfect predictions.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-03-image-classification.html" class="prev">&larr; 03. Image Classification</a>
+  <a href="note-05-optimization.html" class="next">05. Optimization &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

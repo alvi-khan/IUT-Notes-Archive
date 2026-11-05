@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. Basics of 8086 Emulation - CSE 4504 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4504</a><span>/</span><span class="current">01. Basics of 8086 Emulation</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4504: Microprocessor and Assembly Language Lab</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-basics-of-8086-emulation.html" class="nav-link active">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Basics of 8086 Emulation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-input-output-instructions.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Input-Output Instructions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-conditional-control-instructions.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Conditional Control Instructions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-strings.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Strings</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-loops.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Loops</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-arrays.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Arrays</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-procedures.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Procedures</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 01</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4504</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204504%20%28Microprocessor%20and%20Assembly%20Language%20Lab%29/Notes/01.%20Basics%20of%208086%20Emulation.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Basics of 8086 Emulation</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (6 sections)</summary>
+  <ul>
+    <li ><a href="#software-installation">Software Installation</a></li>
+<li ><a href="#assembly-language-code">Assembly Language Code</a></li>
+<li ><a href="#emulation">Emulation</a></li>
+<li ><a href="#data-transfer-instructions">Data Transfer Instructions</a></li>
+<li ><a href="#arithmetic-operations">Arithmetic Operations</a></li>
+<li ><a href="#other-features">Other Features</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="software-installation" class="note-heading">Software Installation <a href="#software-installation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We will be using emu8086 as an emulator. It can be downloaded from <a href="https://archive.org/details/tucows_325007_Emu8086_-_Microprocessor_Emulator" target="_blank" rel="noopener" class="doc-link">here</a>. The installation process is straightforward.</p>
+<p><br></p>
+
+<h2 id="assembly-language-code" class="note-heading">Assembly Language Code <a href="#assembly-language-code" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Open up the emulator and click on the <code><span style="color:#2ACA7C;">New</span></code> button and then <code><span style="color:#2ACA7C;">Empty Workspace</span></code>. This will bring up a blank editor screen. Paste in the sample code:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">ORG 0100H   ; Program start memory location
+
+.DATA       ; Data Segment Starts
+
+A DB 11             ; BYTE value 11
+B DW 500            ; WORD value 500
+SUM DW ?            ; WORD variable without any value
+DIFFERENCE DB ?     ; BYTE variable without any value
+
+.CODE       ; Code Segment Starts
+
+MAIN PROC       ; Main procedure starts
+    MOV AL, 30  ; Move decimal 30 to AL register
+    ADD AL, 15  ; Add decimal 15 to the content of AL; store the result in AL
+MAIN ENDP       ; End Procedure
+END MAIN        ; End MAIN
+RET         ; Return to DOS
+ASSEMBLY</code></pre>
+</div>
+<p>Most of the code should be understandable from the comments. The <strong><span class="highlight-cyan">segments</span></strong> defined will be discussed in detail later, but for now, they can be thought of as <strong><span class="highlight-cyan">sections</span></strong>.</p>
+<p>In the data segment, the variables declared are of two types, either <code><span style="color:#EEFFFF;">DB</span></code> or <code><span style="color:#EEFFFF;">D</span><span style="color:#EEFFFF;">W</span></code>. <code><span style="color:#EEFFFF;">DB</span></code> variables occupy 1 byte of memory while <code><span style="color:#EEFFFF;">D</span><span style="color:#EEFFFF;">W</span></code> variables occupy two bytes. The variable <code><span class="highlight-magenta">B</span></code> required two bytes since it has a value of <code><span style="color:#AE8AFF;">500</span></code>, while 1 byte can store a maximum value of <code><span style="color:#AE8AFF;">255</span></code>.</p>
+<p>In the code segment, the <code><span class="highlight-magenta">MAIN</span></code> procedure is started. Again, this is something we will discuss in depth later, but it can be compared to the <code><span class="highlight-magenta">main</span></code> function from C++ for now. Here, we write our actual source code. Once this is done, we end the <code><span class="highlight-magenta">MAIN</span></code> procedure, end the program and then finally return to the terminal.</p>
+
+<h2 id="emulation" class="note-heading">Emulation <a href="#emulation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>If you click on the <code><span style="color:#2ACA7C;">emulate</span></code> button at the top, two new windows will pop up. One will have a copy of the source code we wrote, while the other will show all the registers in the system.</p>
+<p>There are several registers visible in the emulator. <code>AX</code>, <code>BX</code>, <code>CX</code> and <code>DX</code> are <strong><span class="highlight-cyan">general purpose</span></strong> registers, while the rest have special uses. The general-purpose registers are all <strong><span class="highlight-cyan">16-bit registers</span></strong>, divided into two parts, <strong><span class="highlight-cyan">high</span></strong> and <strong><span class="highlight-cyan">low</span></strong>. Thus, each part is called <code>AH</code>, <code>AL</code>, <code>BH</code>, <code>BL</code> and so on. The reason for this division is to conserve memory. Intel 8086 allows both 16-bit and 8-bit operations, so operations that do not require the full 16-bits of the register will be allocated one half of it. Note that both of these halves are registers on their own.</p>
+<p>There should be a yellow highlight at the beginning of the data segment. This is where the program will begin. If you check the <code><strong><span class="highlight-cyan">IP</span></strong></code> register, the value should be <code>0100</code>. This is the hex value we set on the very first line, the memory location where our program begins.</p>
+<p>Click on the <code><span style="color:#2ACA7C;">single step</span></code> button to execute one more instruction. This should bring the yellow highlighting to the line where we move <code><span style="color:#AE8AFF;">30</span></code> to <code>AL</code>.<strong><span class="highlight-cyan"> </span></strong>This line has not yet been executed. The <code><strong><span class="highlight-cyan">IP</span></strong></code> register should now have a value of <code>0108</code>. The four variables we declared have a total memory of 6 bytes, and the 2 extra bytes are for a special purpose that shall be discussed later.</p>
+<p>Click on <code><span style="color:#2ACA7C;">single step</span></code> once more. This will move <code><span style="color:#AE8AFF;">30</span></code> to <code>AL</code>. The value of the <code>AL</code> register should be <code>1E</code>, the hex form of <span class="math-inline">30</span>. The reason we moved <code><span style="color:#AE8AFF;">30</span></code> to <code>AL</code> specifically is because <code><span style="color:#AE8AFF;">30</span></code> does not need 16 bytes of memory, so we should not use it.</p>
+<p>Click <code><span style="color:#2ACA7C;">single step</span></code> again to add <code><span style="color:#AE8AFF;">15</span></code> to <code>AL</code>. The value of the <code>AL</code> register should be <code>2D</code>, the hex format of <span class="math-inline">45</span>.</p>
+<p>Notice that for each step, the value of the <code><strong><span class="highlight-cyan">IP</span></strong></code> register changed accordingly.</p>
+<p><br></p>
+
+<h2 id="data-transfer-instructions" class="note-heading">Data Transfer Instructions <a href="#data-transfer-instructions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We can move contents between registers, but we need to make sure the registers have the <strong><span class="highlight-cyan">same size</span></strong>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">MOV AL, BL
+MOV AX, BX
+ASSEMBLY</code></pre>
+</div>
+<p>We can move a value directly to a register. Decimal values can be moved directly, but binary and hex values need to be indicated with a <code><span style="color:#AE81FF;">B</span></code> and an <code><span style="color:#AE81FF;">H</span></code> respectively.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">MOV CL, 240
+MOV CL, 11110000B
+MOV CL, 00F0H
+MOV CX, 256
+MOV CX, 0000000100000000B
+MOV CX, 0100H
+ASSEMBLY</code></pre>
+</div>
+<p>We can also move variables into registers, but we need to make sure the register we are moving it into is the appropriate size. <code><span style="color:#EEFFFF;">DB</span></code> variables need to go to <code><span style="color:#EEFFFF;">AL</span></code>, <code><span style="color:#EEFFFF;">BL</span></code>, <code><span style="color:#EEFFFF;">CL</span></code> or <code><span style="color:#EEFFFF;">DL</span></code> registers while <code><span style="color:#EEFFFF;">D</span><span style="color:#EEFFFF;">W</span></code> variables need to go to <code><span style="color:#EEFFFF;">AX</span></code>, <code><span style="color:#EEFFFF;">BX</span></code>, <code><span style="color:#EEFFFF;">CX</span></code> or <code><span style="color:#EEFFFF;">DX</span></code> registers.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">MOV DL, COUNT ; here COUNT is a 8-bit variable
+MOV DX, COUNT ; here COUNT is a 16-bit variable
+ASSEMBLY</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="arithmetic-operations" class="note-heading">Arithmetic Operations <a href="#arithmetic-operations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">; Addition operations. Results stored in AX.
+ADD AX, 4
+ADD AX, BX
+
+; Subtraction operations. Results sored in DL/DX.
+SUB DL, 4
+SUB DX, CX
+
+MUL BL  ; Multiply AX by BL. Results stored in AX.
+DIV CL  ; Divide AX by CL. Results stored in AX.
+
+INC BX ; Increment BX
+DEC BX ; Decrement BX
+
+XOR AX, AX  ; Clear AX
+
+NEG AL; 2’s Complement
+NOT AL; 1’s Complement
+ASSEMBLY</code></pre>
+</div>
+<p>For the division operation, if the <strong><span class="highlight-cyan">quotient</span></strong> is <strong><span class="highlight-cyan">8-bits</span></strong> or less, it is stored in the <code><span style="color:#EEFFFF;">AL</span></code> register and the <strong><span class="highlight-cyan">remainder</span></strong> is stored in the <code><span style="color:#EEFFFF;">AH</span></code> register. If the <strong><span class="highlight-cyan">quotient</span></strong> is more than <strong><span class="highlight-cyan">8-bits</span></strong>, it is stored in the <code><span style="color:#EEFFFF;">AX</span></code> register and the <strong><span class="highlight-cyan">remainder</span></strong> is stored in the <code><span style="color:#EEFFFF;">D</span><span style="color:#EEFFFF;">X</span></code> register.</p>
+<p>For both the multiplication and division operations, if the <strong><span class="highlight-cyan">existing value</span></strong> of the <code><span style="color:#EEFFFF;">AX</span></code> register is more than <strong><span class="highlight-cyan">8-bits</span></strong>, then we need to use the <code><span style="color:#EEFFFF;">BX</span></code> register to store the value being operated with. Essentially, the value needs to be stored as a 16-bit value, even if it does not need it. Otherwise, we will get incorrect results.</p>
+<p>Regarding the <code><span class="highlight-magenta">XOR</span></code> operation, this is actually a part of a set of <strong><span class="highlight-cyan">logical operations</span></strong>. We can also use the <code><span class="highlight-magenta">AND</span></code>, <code><span class="highlight-magenta">OR</span></code> and other logical operations. In this particular case, since we are XORing the value of a register with itself, the result is <span class="math-inline">0</span>, thus ‘clearing’ the register.</p>
+<p><br></p>
+
+<h2 id="other-features" class="note-heading">Other Features <a href="#other-features" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are a few more features that are important in emu8086.</p>
+<p>Towards the top of the <strong><span class="highlight-cyan">editor</span></strong>, there is a <strong><span class="highlight-cyan">calculator</span></strong> and a <strong><span class="highlight-cyan">convertor</span></strong>. The calculator is a little weird and may get a while to get used to, but the convertor is extremely useful for converting between numbers in different bases to do things like check register values.</p>
+<p>In the <strong><span class="highlight-cyan">emulator</span></strong> screen, towards the bottom, there are several buttons. One of these is <code><span style="color:#2ACA7C;">flags</span></code>. Clicking this reveals a small window that shows all the different <strong><span class="highlight-cyan">flag values</span></strong>. We need to check here in case of things like an <strong><span class="highlight-cyan">overflow</span></strong>. Another button there is <code><span style="color:#2ACA7C;">vars</span></code>, which brings up a window that shows the values of the different variables we declared in our code.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <span></span>
+  <a href="note-02-input-output-instructions.html" class="next">02. Input-Output Instructions &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

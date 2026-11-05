@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. 8086/8088 Microprocessor Internal Architecture - CSE 4503 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4503</a><span>/</span><span class="current">04. 8086/8088 Microprocessor Internal Architecture</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4503: Microprocessor and Assembly Language</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-microprocessors-and-assembly-language.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Microprocessors and Assembly Language</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-overview-of-microcomputer-structure-and-operation.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Overview of Microcomputer Structure and Operation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-8085-microprocessor-internal-architectures.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">8085 Microprocessor Internal Architectures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-8086-microprocessor-internal-architecture.html" class="nav-link active">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">8086/8088 Microprocessor Internal Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-8086-memory-addressing-modes.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">8086 Memory Addressing Modes</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-construction-of-8086-machine-code.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Construction of 8086 Machine Code</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-8086-hardware-specifications.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">8086 Hardware Specifications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-8086-interrupts.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">8086 Interrupts</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-8086-system-connections-and-bus-timing.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">8086 System Connections and Bus Timing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-80286-microprocessor.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">80286 Microprocessor</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-80386-microprocessor.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">80386 Microprocessor</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-pentium-microprocessor.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Pentium Microprocessor</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-x86-processor-memory-management.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">x86 Processor Memory Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-math-co-processors-and-multi-core-processors.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Math Co-Processor and Multi-Core Processor</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 04</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4503</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204503%20%28Microprocessor%20and%20Assembly%20Language%29/Notes/04.%208086%20Microprocessor%20Internal%20Architecture.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">8086/8088 Microprocessor Internal Architecture</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (12 sections)</summary>
+  <ul>
+    <li ><a href="#internal-architecture">Internal Architecture</a></li>
+<li ><a href="#pin-diagram">Pin Diagram</a></li>
+<li ><a href="#registers">Registers</a></li>
+<li style="padding-left: 1rem;"><a href="#general-purpose-registers">General Purpose Registers</a></li>
+<li style="padding-left: 1rem;"><a href="#memory-segments-and-offsets">Memory Segments and Offsets</a></li>
+<li ><a href="#dynamic-ram">Dynamic RAM</a></li>
+<li style="padding-left: 1rem;"><a href="#overlapping-segments">Overlapping Segments</a></li>
+<li style="padding-left: 1rem;"><a href="#segment-registers">Segment Registers</a></li>
+<li style="padding-left: 1rem;"><a href="#instruction-pointer-and-code-segment-register">Instruction Pointer and Code Segment Register</a></li>
+<li style="padding-left: 1rem;"><a href="#data-segments-and-index-registers">Data Segments and Index Registers</a></li>
+<li style="padding-left: 1rem;"><a href="#stack-pointer-and-index-registers">Stack Pointer and Index Registers</a></li>
+<li ><a href="#flag-registers">Flag Registers</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>The Intel 8086 and 8088 microprocessors have the same <strong><span class="highlight-cyan">internal architecture</span></strong> and <strong><span class="highlight-cyan">instruction set</span></strong>, which is why we are studying them together. They both have a <strong><span class="highlight-cyan">20-bit address bus</span></strong>, but the difference is that the Intel 8086 has a <strong><span class="highlight-cyan">16-bit data bus</span></strong>, while the Intel 8088 has an <strong><span class="highlight-cyan">8-bit data bus</span></strong>. This difference causes the Intel 8088 to be <strong><span class="highlight-cyan">cheaper</span></strong>. This is comparable to the how modern microprocessors can have a 32-bit data bus or a 64-bit data bus. Further versions of the Intel 8086 microprocessors include the Intel 80286, Intel 80486 and Intel Pentium.</p>
+<p><br></p>
+
+<h2 id="internal-architecture" class="note-heading">Internal Architecture <a href="#internal-architecture" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">internal architecture</span></strong> for the two microprocessors is shown below:</p>
+<figure class="note-figure"><img src="../images/note-04/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="388" height="549" style="width: min(100%, 388px); aspect-ratio: 388 / 549;" /></figure>
+<p>While examining any microprocessor, the first things we need to pay attention to are the <strong><span class="highlight-cyan">ALU</span></strong>, the <strong><span class="highlight-cyan">CU</span></strong> and the <strong><span class="highlight-cyan">registers</span></strong>. The ALU and the CU are clearly marked in this diagram, and everything else (other than the buses of course) are registers.</p>
+<p><br></p>
+<p>This diagram is divided into two sections, the <strong><span class="highlight-cyan">execution unit</span></strong> (EU), which deals with actual actions the microprocessor takes, and the <strong><span class="highlight-cyan">bus interface unit</span></strong> (BIU), which facilities communication between the microprocessor and external interfaces like memory and I/O devices. The BIU is responsible for transmitting address, data and control signals on the buses.</p>
+<p>In the <strong><span class="highlight-cyan">execution unit</span></strong>, we have the <strong><span class="highlight-cyan">CU</span></strong>, the <strong><span class="highlight-cyan">ALU</span></strong> and the most important <strong><span class="highlight-cyan">registers</span></strong>. The registers include:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Four general purpose registers, <code>AX</code>, <code>BX</code>, <code>CX</code> and <code>DX</code>, which are all logically divided into two parts, high and low.
+  </li>
+  <li>Stack Pointer, <code>SP</code>
+  </li>
+  <li>Base Pointer, <code>BP</code>
+  </li>
+  <li>Source Index Register, <code>SI</code>
+  </li>
+  <li>Destination Index Register, <code>DI</code>
+  </li>
+  <li>Flags Register
+  </li>
+</ol>
+<p>The <code>SP</code>, <code>BP</code>, <code>SI</code> and <code>DI</code> registers hold addresses to specific memory locations.</p>
+<p>In the <strong><span class="highlight-cyan">bus interface unit</span></strong>, we have the <strong><span class="highlight-cyan">instruction pointer</span></strong> register and four <strong><span class="highlight-cyan">segment registers</span></strong>:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Extra Segment Register, <code>ES</code>
+  </li>
+  <li>Code Segment Register, <code>CS</code>
+  </li>
+  <li>Stack Segment Register, <code>SS</code>
+  </li>
+  <li>Data Segment Register, <code>DS</code>
+  </li>
+</ol>
+<p>The segment registers hold addresses of memory locations.</p>
+<p>Therefore, there are a total of <strong><span class="highlight-cyan">14 registers</span></strong>, each of 16-bits, even the flag register, which uses 9 bits.</p>
+<p>There are also three <strong><span class="highlight-cyan">buses</span></strong>, the A-Bus, the B-Bus and the C-Bus. The reason they are named in this way and not identified as the Data Bus, the Control Bus or the Address Bus is because all three buses can carry data, address or control signals.</p>
+<p>Another difference between this microprocessor and the Intel 8085 microprocessor is the lack of the <strong><span class="highlight-cyan">instruction register</span></strong>. Instead, we have an <strong><span class="highlight-cyan">instruction stream byte queue</span></strong>, which is a buffer with <strong><span class="highlight-cyan">six slots</span></strong>, each of which can store 2 bytes, or a <strong><span class="highlight-cyan">word</span></strong>.</p>
+<p><strong><span class="highlight-cyan"><br></span></strong></p>
+
+<h2 id="pin-diagram" class="note-heading">Pin Diagram <a href="#pin-diagram" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-04/image4.svg" alt="Picture 5" loading="lazy" class="note-img" width="243" height="428" style="width: min(100%, 243px); aspect-ratio: 243 / 428;" /></figure>
+<p>The Intel 8086 has <strong><span class="highlight-cyan">40 pins</span></strong> in DIP. Details of the different pins will be discussed later.</p>
+<p><strong><span class="highlight-cyan"><br></span></strong></p>
+
+<h2 id="registers" class="note-heading">Registers <a href="#registers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The 14 registers in the Intel 8086 can be divided into 6 categories:</p>
+
+<ul class="note-list">
+  <li>4 <strong><span class="highlight-cyan">general purpose</span></strong> registers, <code>AX</code>, <code>BX</code>, <code>CX</code> and <code>DX</code>
+  </li>
+  <li>2 <strong><span class="highlight-cyan">pointer</span></strong> registers, <code>SP</code> and <code>BP</code>
+  </li>
+  <li>2 <strong><span class="highlight-cyan">index</span></strong> registers, <code>SI</code> and <code>DI</code>
+  </li>
+  <li>4 <strong><span class="highlight-cyan">segment</span></strong> registers, <code>CS</code>, <code>DS</code>, <code>SS</code>, and <code>ES</code>
+  </li>
+  <li>1 <strong><span class="highlight-cyan">instruction</span></strong> register, <code>IP</code>
+  </li>
+  <li>1 <strong><span class="highlight-cyan">flag</span></strong> register, <code>FR</code>
+  </li>
+</ul>
+
+<h3 id="general-purpose-registers" class="note-heading">General Purpose Registers <a href="#general-purpose-registers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The general-purpose registers are meant to hold <strong><span class="highlight-cyan">data</span></strong> as opposed to addresses.</p>
+<p><code>AX</code> is the <strong><span class="highlight-cyan">accumulator</span></strong>. It is the most efficient register for <strong><span class="highlight-cyan">arithmetic</span></strong> and <strong><span class="highlight-cyan">logic</span></strong> operations as well as <strong><span class="highlight-cyan">data transfer</span></strong>. Using the <code>AX</code> register for these purposes results in the shortest code. This is because, for multiplication and division operations specifically, it is not possible to perform the operations without using the <code>AL</code> or the <code>AX</code> register.</p>
+<p><code>BX</code> is the <strong><span class="highlight-cyan">base address</span></strong> register. It is meant to hold addresses to be used for <strong><span class="highlight-cyan">indirect addressing</span></strong>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">MOV AX, [1234h] ; direct addressing
+MOV BX, 1234h
+MOV AX, [BX]    ; indirect addressing
+ASSEMBLY</code></pre>
+</div>
+<p><code>CX</code> is meant to be used as a <strong><span class="highlight-cyan">counter</span></strong> for looping operations as well as shift or rotate operations.</p>
+<p><code>DX</code> is meant to hold <strong><span class="highlight-cyan">data</span></strong> to be used in multiplication or division operations. It is also used for I/O operations.</p>
+
+<h3 id="memory-segments-and-offsets" class="note-heading">Memory Segments and Offsets <a href="#memory-segments-and-offsets" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The rest of the registers all deal with <strong><span class="highlight-cyan">memory</span></strong>. Before moving on to them, we need to understand how memory is handled in the Intel 8086 microprocessor.</p>
+<p>Since the microprocessor has a <strong><span class="highlight-cyan">20-bit address bus</span></strong>, there are <span class="math-inline">2<sup>20</sup>=1,048,576</span> locations. Since each location holds 1 byte, this results in <strong><span class="highlight-cyan">1 megabyte</span></strong> of memory. Representing 20 bits requires <strong><span class="highlight-cyan">5 hex digits</span></strong>, from <code>00000</code> to <code>FFFFF</code>.</p>
+<p>However, the registers are all of <strong><span class="highlight-cyan">16 bits</span></strong>, which suggests that the registers will be unable to store the memory addresses. To get around this issue, the memory is partitioned into <strong><span class="highlight-cyan">segments</span></strong>. The entire memory is divided into 16 segments, meaning all the memory locations in each segment can be identified using 16 bits, or <strong><span class="highlight-cyan">4 hex digits</span></strong>, which holds 64 kilobytes.</p>
+<figure class="note-figure"><img src="../images/note-04/image6-view-6960734b8ac9.svg" alt="Picture 6" loading="lazy" class="note-img" width="365" height="179" style="width: min(100%, 365px); aspect-ratio: 365 / 179;" /></figure>
+<p>Each segment is identified by a <strong><span class="highlight-cyan">segment number</span></strong>, which is the first digit of the original address, followed by 3 zeroes. Within a segment, a specific memory location is identified by an <strong><span class="highlight-cyan">offset number</span></strong>. Generally, the segment number is held in the <strong><span class="highlight-cyan">segment registers</span></strong>, <code>CS</code>, <code>DS</code>, <code>SS</code> and <code>ES</code>, and the offset number is stored in the <strong><span class="highlight-cyan">offset registers</span></strong>, <code>SP</code>, <code>BP</code>, <code>SI</code> and <code>DI</code>. Thus, we require <strong><span class="highlight-cyan">two registers</span></strong> to hold a single address.</p>
+<p>The segment number defines the starting point of the segment within the memory space, while the offset number is the distance from the beginning to a particular location within the segment.</p>
+<p>For example, for the memory location <code>80F10</code>, the segment number is <code>8000</code> and the offset number is <code>0F10</code>. This is represented as <code>8000:0F10</code>. We add a 0 to the end of the segment number and add it with the offset. Once the actual address is calculated, it is not stored anywhere (it would not be possible to store it anyways), but instead, passes immediately to the address bus.</p>
+<p><br></p>
+
+<h2 id="dynamic-ram" class="note-heading">Dynamic RAM <a href="#dynamic-ram" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We have seen how the total RAM is divided into 16 segments, each of 64 KB. A single program may need more than 64KB or less. Since we do not know this before we actually load the program, we can face one of two problems. We could either run out of memory while loading the program, or we could end up wasting memory by allocating too much. The second problem essentially occurs if we allocate one segment to each program, which is what happens with <strong><span class="highlight-cyan">static RAM</span></strong>. This also means that we would only be able to load 16 programs onto our RAM at once, since we only have 16 segments.</p>
+<p>To get around these issues, we use <strong><span class="highlight-cyan">dynamic memory</span></strong>.</p>
+
+<h3 id="overlapping-segments" class="note-heading">Overlapping Segments <a href="#overlapping-segments" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A single segment is supposed to be of 64KB. The first segment is from <code>00000</code> to <code>0FFFF</code>. If we load a small program that only takes up 10 memory locations, the program’s memory usage is from <code>00000</code> to <code>0000F</code>. However, we have allocated it the entire segment, so the rest of the segment is wasted.</p>
+<p>In dynamic memory, the next program would be loaded into the <strong><span class="highlight-cyan">immediate next memory location</span></strong> available, <code>00010</code>. That program is still given its own segment though. In reality, the next segment itself begins at that location. Thus, several locations seem to belong to both the first and second segments. The segments <strong><span class="highlight-cyan">overlap</span></strong>.</p>
+<p><br></p>
+<p>Visually, it looks like this:</p>
+<figure class="note-figure"><img src="../images/note-04/image8.svg" alt="Picture 1" loading="lazy" class="note-img" width="337" height="552" style="width: min(100%, 337px); aspect-ratio: 337 / 552;" /></figure>
+<p>Overlapping segments in this way ensures that <strong><span class="highlight-cyan">memory utilization</span></strong> is higher.</p>
+<p><br></p>
+
+<h3 id="segment-registers" class="note-heading">Segment Registers <a href="#segment-registers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Code Segment</span></strong> (<code>CS</code>) – This holds the segment number of the segment at which the program code begins.
+  </li>
+  <li><strong><span class="highlight-cyan">Data Segment</span></strong> (<code>DS</code>) – This holds the segment number of the segment at which the program data begins.
+  </li>
+  <li><strong><span class="highlight-cyan">Extra Segment</span></strong> (<code>ES</code>) – This holds an alternative segment number for the program data or code, in case the original one is insufficient.
+  </li>
+  <li><strong><span class="highlight-cyan">Stack Segment</span></strong> (<code>SS</code>) – This holds the segment number at which the stack begins, which is used for sub-program executions.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-04/image10.svg" alt="Picture 2" loading="lazy" class="note-img" width="424" height="388" style="width: min(100%, 424px); aspect-ratio: 424 / 388;" /></figure>
+<p>The image above shows how the different segments are distributed in a sample program. These four segments are allocated for every program.</p>
+<p><br></p>
+<p>There is a <strong><span class="highlight-cyan">code segment</span></strong>, which holds the different instructions of the current program along with any parameters. There is a <strong><span class="highlight-cyan">data segment</span></strong>, which holds the values of different variables to be used by the program. Each of these segments are 64KB each.</p>
+<p>The <strong><span class="highlight-cyan">extra segment</span></strong> holds some extra data or code that did not fit into the 64KB allocated to the data or code segment. The <strong><span class="highlight-cyan">stack segment</span></strong> holds data for anything that is pushed onto the stack.</p>
+<p>Notice that the stack segment and the extra segment <strong><span class="highlight-cyan">overlap</span></strong>, since the stack segment does not need the entire 64KB allocated to it.</p>
+
+<h3 id="instruction-pointer-and-code-segment-register" class="note-heading">Instruction Pointer and Code Segment Register <a href="#instruction-pointer-and-code-segment-register" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We know that the <strong><span class="highlight-cyan">instruction pointer</span></strong> holds the address of the next instruction to be executed. In reality, this address is the <strong><span class="highlight-cyan">offset</span></strong> relative to the <strong><span class="highlight-cyan">code segment</span></strong> as indicated by the code segment register.</p>
+<p>For example, if the code segment register has a value of <code>B3FFh</code> and the instruction pointer has a value of <code>12ABh</code>, the actual instruction is located at the memory location <code>B3FF0h </code><span class="math-inline"><span class="math-run math-style-p">+</span></span> <code>12ABh </code><span class="math-inline"><span class="math-run math-style-p">=</span></span> <code>B529Bh</code>.</p>
+<p><br></p>
+
+<h3 id="data-segments-and-index-registers" class="note-heading">Data Segments and Index Registers <a href="#data-segments-and-index-registers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Consider that we want to store some string ‘ABCDEF’. This will be stored in a <strong><span class="highlight-cyan">data segment</span></strong>. Say the data segment has the segment number <code>E000h</code>. The <strong><span class="highlight-cyan">source index</span></strong> (<code>SI</code>) register will hold the offset number relative to the DS which can be used to figure out where the string starts. The <strong><span class="highlight-cyan">destination index</span></strong> (<code>DI</code>) will hold the offset number relative to the DS which can be used to figure out where the string ends.</p>
+<p>This also allows us to perform string operations. For example, if we want to know the location of the fifth alphabet in the string, we can add 4 to the <code>SI</code> (since the <code>SI</code> indicates the first alphabet).</p>
+
+<h3 id="stack-pointer-and-index-registers" class="note-heading">Stack Pointer and Index Registers <a href="#stack-pointer-and-index-registers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In the 8085 microprocessors, we saw that the stack pointer started at the <strong><span class="highlight-cyan">top</span></strong> of the stack instead of the bottom. Each push operation caused the pointer to go down by one memory location, since the memory locations could each hold 8 bits and the 8085 microprocessors were 8-bit microprocessors.</p>
+<p>The 8086 microprocessors on the other hand, are 16-bit microprocessors. The stack pointer needs to indicate two memory locations because of this.</p>
+<p>Say the <strong><span class="highlight-cyan">stack segment</span></strong> (<code>SS</code>) register has the stack number <code>5D27h</code>. Within the segment, the topmost offset number is <code>FFFFh</code>. However, the <strong><span class="highlight-cyan">stack pointer</span></strong> (<code>SP</code>) will initially hold the offset number <code>FFFEh</code>, to indicate that both offset locations <code>FFFEh</code> and <code>FFFFh</code> are occupied by the stack pointer. If we perform a push operation, the stack pointer will move down two locations and the offset number will become <code>FFFCh</code>.</p>
+<p>We also have the <strong><span class="highlight-cyan">base pointer</span></strong> (<code>BP</code>), which behaves similarly to the <code>SP</code>. The <code>BP</code> can be used to point to any element in the stack.</p>
+
+<h2 id="flag-registers" class="note-heading">Flag Registers <a href="#flag-registers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">flag register</span></strong> is a 16-bit register that specifies the status of the CPU and information about the results of arithmetic operations. The flag register is <strong><span class="highlight-cyan">modified automatically</span></strong> by the CPU after mathematical operations. This allows us to determine the type of the result.</p>
+<figure class="note-figure"><img src="../images/note-04/image12.svg" alt="Picture 1" loading="lazy" class="note-img" width="551" height="188" style="width: min(100%, 551px); aspect-ratio: 551 / 188;" /></figure>
+<p>In the diagram above, we can see that the 8086 microprocessor has 5 flags in common with the 8085 microprocessor - the <strong><span class="highlight-cyan">Sign</span></strong> flag, the <strong><span class="highlight-cyan">Zero</span></strong> flag, the <strong><span class="highlight-cyan">Auxiliary Carry</span></strong> flag, the <strong><span class="highlight-cyan">Parity</span></strong> flag and the <strong><span class="highlight-cyan">Carry</span></strong> flag. These 5 flags behave in the exact same way as they did in the 8085 microprocessors.</p>
+<p>However, we have 4 extra flags in the 8086 microprocessors.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The <strong><span class="highlight-cyan">Trap</span></strong> flag (<code>TF</code>) is used for <strong><span class="highlight-cyan">on-chip single-step debugging</span></strong>. When we want to debug a program in single-step mode, this flag is set to <span class="math-inline"><span class="math-run math-style-p">1</span></span>. This causes the program to stop after every line of code and wait for the user.
+  </li>
+  <li>The <strong><span class="highlight-cyan">Interrupt Enable</span></strong> flag (<code>IF</code>) informs other ICs about the status of interrupts. Other ICs can send <strong><span class="highlight-cyan">interrupt requests</span></strong> through the Interrupt Request (<code>INTR</code>) pin or the Non-Maskable Interrupt (<code>NMI</code>) pin. However, they will only send the request if the <code>IF</code> is set to <span class="math-inline"><span class="math-run math-style-p">1</span></span>. If it is set to <span class="math-inline"><span class="math-run math-style-p">0</span></span>, it means the microprocessor is not accepting interrupts right now and they do not send any requests.
+  </li>
+  <li>The <strong><span class="highlight-cyan">Direction</span></strong> flag (<code>DF</code>) is used when processing data chains. Normally, instructions are executed in the ‘forward’ direction. However, it is possible to set a <strong><span class="highlight-cyan">label</span></strong> somewhere in the code and use a <strong><span class="highlight-cyan">jump statement</span></strong> to get to that point of the code from anywhere else in the program. This is similar to the <code>goto</code> statement from C. This makes it possible to go ‘backwards’ in the code. <code>DF</code> is set to <span class="math-inline"><span class="math-run math-style-p">0</span></span> if we are going forwards and set to <span class="math-inline"><span class="math-run math-style-p">1</span></span> if we are going backwards.
+  </li>
+  <li>The <strong><span class="highlight-cyan">Overflow</span></strong> flag (<code>OF</code>) indicates an overflow in a <strong><span class="highlight-cyan">signed operation</span></strong>. For example, if we have a signed number, <code>01111111</code>, the first <span class="math-inline"><span class="math-run math-style-p">0</span></span> indicates the sign, meaning this is a positive number. If we add <code>1</code> to this, we will get <code>10000000</code>. However, the <code>1</code> here indicates that this is <span class="math-inline"><span class="math-run math-style-p">-0</span></span>, which cannot be true, since we performed an addition. This causes the microprocessor to figure out that an overflow has occurred and it sets <code>OF</code> to <span class="math-inline"><span class="math-run math-style-p">1</span></span>.
+  </li>
+</ol>
+<p><code>OF</code> may seem similar to <code>CF</code>, but there is an important difference. <code>CF</code> is set to <span class="math-inline"><span class="math-run math-style-p">1</span></span> if the overflow is carried outside of the register’s bounds. For <code>OF</code>, we can still see the carry, since we are using signed numbers.</p>
+<p>Notice that we are only using 9 of the 16 bits in the flag register, and these bit positions aren’t consecutive. The remaining 7 bit positions are unused or <strong><span class="highlight-cyan">undefined</span></strong>.</p>
+<p><br></p>
+<p>Example</p>
+<p>Consider the same example as before, that we store <code>7Fh</code> (<code>01111111b</code>) in <code>AL</code> and then add <code>1</code>. This causes the value of <code>AL</code> to become <code>80h</code> (<code>10000000b</code>).</p>
+<p>In this case, the flag register will look like this:</p>
+
+<ul class="note-list">
+  <li><code>CF</code> is <span class="math-inline"><span class="math-run math-style-p">0</span></span>, since there is no carry outside of <code>AL</code>’s capacity
+  </li>
+  <li><code>PF</code> is <span class="math-inline"><span class="math-run math-style-p">0</span></span>, since <code>80h</code> has an odd number of <span class="math-inline"><span class="math-run math-style-p">1</span></span>s
+  </li>
+  <li><code>AF</code> is <span class="math-inline"><span class="math-run math-style-p">1</span></span>, since there is carry out of the 4<sup>th</sup> bit (out of bit 3 into bit 4)
+  </li>
+  <li><code>ZF</code> is <span class="math-inline"><span class="math-run math-style-p">0</span></span>, since the result is not <span class="math-inline"><span class="math-run math-style-p">0</span></span>
+  </li>
+  <li><code>SF</code> is <span class="math-inline"><span class="math-run math-style-p">1</span></span>, since the sign bit is <span class="math-inline"><span class="math-run math-style-p">1</span></span>
+  </li>
+  <li><code>OF</code> is <span class="math-inline"><span class="math-run math-style-p">1</span></span>, due the reasons specified above
+  </li>
+</ul>
+<p>Since we do not know anything about how the system itself is currently operating, we cannot define <code>TF</code>, <code>IF</code> and <code>DF</code>. We could have defined them if we had the required information.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-03-8085-microprocessor-internal-architectures.html" class="prev">&larr; 03. 8085 Microprocessor Internal Architectures</a>
+  <a href="note-05-8086-memory-addressing-modes.html" class="next">05. 8086 Memory Addressing Modes &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

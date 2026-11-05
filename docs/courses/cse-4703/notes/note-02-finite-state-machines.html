@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Finite State Machines - CSE 4703 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4703</a><span>/</span><span class="current">02. Finite State Machines</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4703: Theory of Computing</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-finite-state-machines.html" class="nav-link active">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Finite State Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-non-deterministic-finite-state-machines.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Non-Deterministic Finite State Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-regular-expressions.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Regular Expressions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-pumping-lemma.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Pumping Lemma</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-context-free-grammar.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Context Free Grammar</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-pushdown-automata.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Pushdown Automata</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-turing-machines.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Turing Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-decidability.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Decidability</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 02</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4703</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204703%20%28Theory%20of%20Computing%29/Notes/02.%20Finite%20State%20Machines.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Finite State Machines</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (4 sections)</summary>
+  <ul>
+    <li ><a href="#symbols">Symbols</a></li>
+<li ><a href="#examples">Examples</a></li>
+<li ><a href="#regular-languages">Regular Languages</a></li>
+<li ><a href="#unions-of-languages">Unions of Languages</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>A <strong><span style="color:#79B8FF;">Finite State Machine</span></strong> is any machine which has a set of <strong><span style="color:#79B8FF;">states</span></strong>, <span class="math-inline"><span class="math-run math-style-p">Q</span></span>, with the <strong><span style="color:#79B8FF;">starting state</span></strong> of <span class="math-inline"><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">0</span></sub></span> and the <strong><span style="color:#79B8FF;">final state</span></strong> of <span class="math-inline"><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">f</span></sub></span>. The machine takes a set of <strong><span style="color:#79B8FF;">alphabets</span></strong>, <span class="math-inline"><span class="math-run math-style-p">Σ</span></span>, and uses the <strong><span style="color:#79B8FF;">current state</span></strong>, <span class="math-inline"><span class="math-run math-style-p">q</span></span>, along with the provided input symbol in a <strong><span style="color:#79B8FF;">transition function</span></strong>, <span class="math-inline"><span class="math-run math-style-p">δ</span></span>, to decide how to change states. It is acceptable for a finite state machine to have <strong><span style="color:#79B8FF;">multiple possible final states</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-02/image2.svg" alt="Graphic 1" loading="lazy" class="note-img" width="242" height="91" style="width: min(100%, 242px); aspect-ratio: 242 / 91;" /></figure>
+<p>In the state diagram above, a given input is said to be <strong><span style="color:#79B8FF;">processed</span></strong> if it manages to cause the machine to change states from the initial state to the final state. For example, the input values 0011 and 001011 will both work for the given state machine, but the input value 001010 will not. Basically, any input which contains the substring ‘11’ will work as intended.</p>
+<p>The <strong><span style="color:#79B8FF;">alphabets</span></strong> mentioned in the formal definition refer to the symbols we are providing as the input. For the above example, <span class="math-inline"><span class="math-run math-style-p">Σ=</span>{<span class="math-run math-style-p">0,1</span>}</span>. A series of alphabets creates a <strong><span style="color:#79B8FF;">string</span></strong>, <span class="math-inline"><span class="math-run math-style-p">W</span></span>, and the set of strings that are acceptable for the machine is called the machine’s <strong><span style="color:#79B8FF;">language</span></strong>, <span class="math-inline"><span class="math-run math-style-p">L</span></span>. For example, the language for the state machine shown above consists of all strings which contain the sequence of input symbols ‘11’, i.e., <span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">W </span>|<span class="math-run math-style-p"> W contains &#39;11&#39; as a substring}</span></span>.</p>
+<p>Suppose we need to build a machine which has a language consisting of strings that start and end with 1. That machine would look like this:</p>
+<figure class="note-figure"><img src="../images/note-02/image4.svg" alt="Graphic 2" loading="lazy" class="note-img" width="162" height="101" style="width: min(100%, 162px); aspect-ratio: 162 / 101;" /></figure>
+<p>The diagram explicitly shows a <strong><span style="color:#79B8FF;">dead state</span></strong>, which is the state reached when the input has become such that it is impossible for the machine to continue. For our example, if the initial input symbol is 0, it is impossible for whatever string we are providing to be acceptable by this machine. Typically, the dead state is not shown in state diagrams. The arrow is just not there, so the dead state is implied.</p>
+
+<h2 id="symbols" class="note-heading">Symbols <a href="#symbols" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><span class="math-inline"><span class="math-run math-style-p">Σ=</span>{<span class="math-run math-style-p">0,1</span>}<span class="math-run math-style-p">∪ϵ</span></span> – The language contains the symbols <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">1</span></span>. Additionally, providing no symbols is also valid.</p>
+<p><span class="math-inline"><span class="math-run math-style-p">Σ</span><sup><span class="math-run math-style-p">0</span></sup><span class="math-run math-style-p">={}</span></span> – The machine takes no input. The language does not have any symbols.</p>
+<p><span class="math-inline"><span class="math-run math-style-p">Σ</span><sup><span class="math-run math-style-p">1</span></sup><span class="math-run math-style-p">=</span>{<span class="math-run math-style-p">0,1</span>}</span> – Symbols are interpreted as single digits.</p>
+<p><span class="math-inline"><span class="math-run math-style-p">Σ</span><sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">=</span>{<span class="math-run math-style-p">00,01,10,11</span>}</span> – Symbols are interpreted as double digits.</p>
+<p><span class="math-inline"><span class="math-run math-style-p">Σ</span><sup><span class="math-run math-style-p">*</span></sup><span class="math-run math-style-p">=</span><span class="math-run math-style-p">Σ</span><sup><span class="math-run math-style-p">0</span></sup><span class="math-run math-style-p">∪</span><span class="math-run math-style-p">Σ</span><sup><span class="math-run math-style-p">1</span></sup><span class="math-run math-style-p">∪</span><span class="math-run math-style-p">Σ</span><sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">…</span></span> - Symbols can be repeated zero or more times.</p>
+<p><span class="math-inline"><span class="math-run math-style-p">Σ</span><sup><span class="math-run math-style-p">+</span></sup><span class="math-run math-style-p">=</span><span class="math-run math-style-p">Σ</span><sup><span class="math-run math-style-p">1</span></sup><span class="math-run math-style-p">∪</span><span class="math-run math-style-p">Σ</span><sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">…</span></span> - Symbols can be repeated one or more times.</p>
+
+<h2 id="examples" class="note-heading">Examples <a href="#examples" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">W </span>│<span class="math-run math-style-p"> W contains </span><span class="math-run math-style-p">01</span><sup><span class="math-run math-style-p">*</span></sup><span class="math-run math-style-p">0</span>}</span> defines a language that contains a substring that starts and ends with <span class="math-inline"><span class="math-run math-style-p">0</span></span> and can contain any number of <span class="math-inline"><span class="math-run math-style-p">1</span></span>s in between. The diagram for such a machine is shown below.</p>
+<figure class="note-figure"><img src="../images/note-02/image6.svg" alt="Graphic 3" loading="lazy" class="note-img" width="242" height="83" style="width: min(100%, 242px); aspect-ratio: 242 / 83;" /></figure>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">W </span>│<span class="math-run math-style-p"> W does not contain 0011</span>}</span></div>
+<figure class="note-figure"><img src="../images/note-02/image8.svg" alt="Graphic 5" loading="lazy" class="note-img" width="400" height="111" style="width: min(100%, 400px); aspect-ratio: 400 / 111;" /></figure>
+<p>The double circle in the diagram implies a valid final state.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">W </span>│<span class="math-run math-style-p"> W is 10∨</span><span class="math-run math-style-p">0</span><sup><span class="math-run math-style-p">+</span></sup><span class="math-run math-style-p">1</span>}</span></div>
+<figure class="note-figure"><img src="../images/note-02/image10.svg" alt="Graphic 4" loading="lazy" class="note-img" width="233" height="201" style="width: min(100%, 233px); aspect-ratio: 233 / 201;" /></figure>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">W </span>│<span class="math-run math-style-p"> W is divisible by 3</span>}</span></div>
+<p>Suppose the current input is <span class="math-inline">q</span>. There are 3 possible states for our machine to be in:</p>
+
+<ul class="note-list">
+  <li>State A, where <span class="math-inline">q=3x</span>, where <span class="math-inline">x</span> is some unknown
+  </li>
+  <li>State B, where <span class="math-inline">q=3x+1</span>
+  </li>
+  <li>State C, where <span class="math-inline">q=3x+2</span>
+  </li>
+</ul>
+<p>If the next symbol is <span class="math-inline">0</span>, this is the same as saying we are multiplying <span class="math-inline">q</span> by <span class="math-inline">2</span>.</p>
+<p>If we are currently at state A,</p>
+<div class="math-block"><span class="math-inline">2q=2(3x)=6x=3(2x)=3y</span></div>
+<p>This means we stay at state A.</p>
+<p>If we are currently at state B</p>
+<div class="math-block"><span class="math-inline">2q=2(3x+1)=6x+2=3(2x)+2=3y+2</span></div>
+<p>which means we go to state C.</p>
+<p>If we are currently at state C</p>
+<div class="math-block"><span class="math-inline">2q=2(3x+2)=6x+4=6x+3+1=3(2x+1)+1=3y+1</span></div>
+<p>which means we go to state B.</p>
+<p>If the next symbol is <span class="math-inline">1</span>, this is the same as saying we are multiplying <span class="math-inline">q</span> by <span class="math-inline">2</span> and adding <span class="math-inline">1</span>.</p>
+<p>If we are currently at state A</p>
+<div class="math-block"><span class="math-inline">2q+1=2(3x)+1=6x+1=3(2x)+1=3y+1</span></div>
+<p>which means we go to state B.</p>
+<p>If we are currently at state B</p>
+<div class="math-block"><span class="math-inline">2q+1=2(3x+1)+1=6x+2+1=6x+3=3(2x+1)=3y</span></div>
+<p>which means we go to state A.</p>
+<p>If we are currently at state C</p>
+<div class="math-block"><span class="math-inline">2q+1=2(3x+2)+1=6x+4+1=6x+3+2=3(2x+1)+2=3y+2</span></div>
+<p>which means we stay at state C.</p>
+<figure class="note-figure"><img src="../images/note-02/image12.svg" alt="Graphic 6" loading="lazy" class="note-img" width="274" height="104" style="width: min(100%, 274px); aspect-ratio: 274 / 104;" /></figure>
+<p><br></p>
+
+<h2 id="regular-languages" class="note-heading">Regular Languages <a href="#regular-languages" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A language is said to be a <strong><span style="color:#79B8FF;">regular language</span></strong> if some finite state machine recognizes it. This is easier to understand if we look at examples of languages that are not regular.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">WW </span>│<span class="math-run math-style-p"> W∈</span><span class="math-run math-style-p">Σ</span><sup><span class="math-run math-style-p">*</span></sup>}</span></div>
+<p>An example of this language could be <span class="math-inline"><span class="math-run math-style-p">0110101101</span></span>. This is a repetition of the sequence <span class="math-inline"><span class="math-run math-style-p">01101</span></span> two times. No finite state machine will be able to accept this because there is no way to know that the second <span class="math-inline"><span class="math-run math-style-p">01101</span></span> sequence is the second one and not the first. A finite state machine has <strong><span style="color:#79B8FF;">no memory</span></strong>. It only remembers its current state and changes states based on the next symbol given to it.</p>
+<p>A better example of the same issue could be <span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">0</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">1</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">|n≥0</span>}</span>, where the finite state machine would be unable to remember whether the same number of <span class="math-inline"><span class="math-run math-style-p">0</span></span>s has been given as the number of <span class="math-inline"><span class="math-run math-style-p">1</span></span>s.</p>
+<p>A machine that has a bit more memory and can process languages that are not regular is a <strong><span style="color:#79B8FF;">Pushdown Automate</span></strong> (PDA) machine, which we will study later.</p>
+<p>There are a few rules governing regular languages:</p>
+
+<ul class="note-list">
+  <li>The union of two regular languages is a regular language. <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">∪</span><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">∈R</span></span>
+  </li>
+  <li>The intersection of two regular languages is a regular language. <span class="math-inline">L<sub>1</sub>∩L<sub>2</sub>∈R</span>
+  </li>
+  <li>The concatenation (cartesian product of strings) of two regular languages is a regular language. <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">∘</span><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">2</span></sub>∈R</span>
+  </li>
+  <li>The Kleene closure (all possible finite sequences that can be made from the strings) of a regular language is a regular language. <span class="math-inline"><span class="math-run math-style-p">L</span><sup><span class="math-run math-style-p">*</span></sup>∈R</span>
+  </li>
+  <li>The complement of a regular language is a regular language. <span class="math-inline">L<sup>&#39;</sup>∈R</span>
+  </li>
+</ul>
+
+<h2 id="unions-of-languages" class="note-heading">Unions of Languages <a href="#unions-of-languages" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=accept all strings Σ=</span>{<span class="math-run math-style-p">0,1</span>}<span class="math-run math-style-p"> where the number of 0s=0%2</span></span></div>
+<figure class="note-figure"><img src="../images/note-02/image14.svg" alt="Graphic 7" loading="lazy" class="note-img" width="173" height="91" style="width: min(100%, 173px); aspect-ratio: 173 / 91;" /></figure>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=accept all strings Σ=</span>{<span class="math-run math-style-p">0,1</span>}<span class="math-run math-style-p"> where the number of 1s=1%2</span></span></div>
+<figure class="note-figure"><img src="../images/note-02/image16.svg" alt="Graphic 8" loading="lazy" class="note-img" width="163" height="84" style="width: min(100%, 163px); aspect-ratio: 163 / 84;" /></figure>
+<p>The two machines above, <span class="math-inline"><span class="math-run math-style-p">M</span><sub><span class="math-run math-style-p">1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">M</span><sub><span class="math-run math-style-p">2</span></sub></span>, work with a language <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">1</span></sub></span> that accepts strings with an even number of 0s in them and a language <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">2</span></sub></span> that accepts strings with an odd number of 1s in them.</p>
+<p>We know that <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">∪</span><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=R</span></span> should give us a regular language that accepts either of those two cases. Thus, it should be possible to build a machine for this.</p>
+<p>One way to solve this might be to run the input on <span class="math-inline"><span class="math-run math-style-p">M</span><sub><span class="math-run math-style-p">1</span></sub></span> first and then <span class="math-inline"><span class="math-run math-style-p">M</span><sub><span class="math-run math-style-p">2</span></sub></span> and check if either machine accepts the input. Unfortunately, we do not have memory and will be unable to remember whether we ran successfully or failed.</p>
+<p>Instead, we run the input <strong><span style="color:#79B8FF;">simultaneously</span></strong> on both models.</p>
+<figure class="note-figure"><img src="../images/note-02/image18.svg" alt="Graphic 9" loading="lazy" class="note-img" width="222" height="179" style="width: min(100%, 222px); aspect-ratio: 222 / 179;" /></figure>
+<p>Formally, for the new machine <span class="math-inline"><span class="math-run math-style-p">M</span></span>,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q=</span><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">2</span></sub>{(<span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">,</span><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">2</span></sub>)│<span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">∈</span><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p"> and </span><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">∈</span><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">2</span></sub>}</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">δ</span>((<span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">,</span><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">2</span></sub>)<span class="math-run math-style-p">,a</span>)<span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">δ</span><sub><span class="math-run math-style-p">1</span></sub>(<span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">,a</span>)<span class="math-run math-style-p">,</span><span class="math-run math-style-p">δ</span><sub><span class="math-run math-style-p">2</span></sub>(<span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">,a</span>))</span></div>
+<p>Initial State <span class="math-inline"><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">,</span><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">2</span></sub>)</span></p>
+<p><span class="math-inline"><span class="math-run math-style-p">Σ</span><sup><span class="math-run math-style-p">M</span></sup><span class="math-run math-style-p">=</span><span class="math-run math-style-p">Σ</span><sup><span class="math-run math-style-p">M</span><sub><span class="math-run math-style-p">1</span></sub></sup><span class="math-run math-style-p">∪</span><span class="math-run math-style-p">Σ</span><sup><span class="math-run math-style-p">M</span><sub><span class="math-run math-style-p">2</span></sub></sup></span>, but we assume <span class="math-inline"><span class="math-run math-style-p">Σ</span><sup><span class="math-run math-style-p">M</span><sub><span class="math-run math-style-p">1</span></sub></sup><span class="math-run math-style-p">=</span><span class="math-run math-style-p">Σ</span><sup><span class="math-run math-style-p">M</span><sub><span class="math-run math-style-p">2</span></sub></sup></span></p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F=</span>{(<span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">,</span><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">2</span></sub>)│<span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">∈</span><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p"> or </span><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">∈</span><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">2</span></sub>}</span></div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-01-introduction.html" class="prev">&larr; 01. Introduction</a>
+  <a href="note-03-non-deterministic-finite-state-machines.html" class="next">03. Non-Deterministic Finite State Machines &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

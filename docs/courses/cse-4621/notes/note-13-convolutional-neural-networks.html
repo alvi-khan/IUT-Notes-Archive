@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13. Convolutional Neural Networks - CSE 4621 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4621</a><span>/</span><span class="current">13. Convolutional Neural Networks</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4621: Machine Learning</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-simple-linear-regression.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Simple Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-gradient-descent.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Gradient Descent</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-convexity.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Convexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multivariate-linear-regression.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multivariate Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-polynomial-regression.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Polynomial Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-normal-equation.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Normal Equation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-logistic-regression.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Logistic Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-multiclass-classification.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Multiclass Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-regularization.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Regularization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-neural-networks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-evaluating-a-learning-algorithm.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Evaluating a Learning Algorithm</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-convolutional-neural-networks.html" class="nav-link active">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Convolutional Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-na-ve-bayes-classifier.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Na&#239;ve Bayes Classifier</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-decision-trees.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Decision Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-unsupervised-learning.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Unsupervised Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-cluster-analysis.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Cluster Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-support-vector-machines.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Support Vector Machines</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 13</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4621</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204621%20%28Machine%20Learning%29/Notes/13.%20Convolutional%20Neural%20Networks.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Convolutional Neural Networks</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (30 sections)</summary>
+  <ul>
+    <li ><a href="#edge-detection">Edge Detection</a></li>
+<li ><a href="#convolution">Convolution</a></li>
+<li style="padding-left: 1rem;"><a href="#advantages">Advantages</a></li>
+<li ><a href="#filters">Filters</a></li>
+<li ><a href="#padding">Padding</a></li>
+<li ><a href="#strided-convolutions">Strided Convolutions</a></li>
+<li ><a href="#convolution-over-volumes">Convolution Over Volumes</a></li>
+<li ><a href="#convolutions-on-rgb-images">Convolutions on RGB Images</a></li>
+<li ><a href="#multiple-filters">Multiple Filters</a></li>
+<li ><a href="#adding-bias">Adding Bias</a></li>
+<li ><a href="#activation-function">Activation Function</a></li>
+<li ><a href="#notation">Notation</a></li>
+<li ><a href="#example">Example</a></li>
+<li ><a href="#pooling-layers">Pooling Layers</a></li>
+<li style="padding-left: 1rem;"><a href="#max-pooling">Max Pooling</a></li>
+<li style="padding-left: 1rem;"><a href="#filter-sizes-and-stride-values">Filter Sizes and Stride Values</a></li>
+<li style="padding-left: 1rem;"><a href="#channels">Channels</a></li>
+<li style="padding-left: 1rem;"><a href="#other-pooling-methods">Other Pooling Methods</a></li>
+<li ><a href="#forward-propagation">Forward Propagation</a></li>
+<li ><a href="#softmax-layer">Softmax Layer</a></li>
+<li ><a href="#well-known-architectures">Well-Known Architectures</a></li>
+<li style="padding-left: 1rem;"><a href="#lenet-5">LeNet-5</a></li>
+<li style="padding-left: 1rem;"><a href="#alexnet">AlexNet</a></li>
+<li style="padding-left: 1rem;"><a href="#vgg-16">VGG-16</a></li>
+<li ><a href="#vanishing-and-exploding-gradients">Vanishing and Exploding Gradients</a></li>
+<li ><a href="#residual-networks">Residual Networks</a></li>
+<li ><a href="#1-x-1-convolutions">1 x 1 Convolutions</a></li>
+<li ><a href="#inception-networks">Inception Networks</a></li>
+<li style="padding-left: 1rem;"><a href="#inception-modules">Inception Modules</a></li>
+<li style="padding-left: 1rem;"><a href="#computation-costs">Computation Costs</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>One of the fundamental issues we mentioned when we first started studying neural networks is the huge number of input features. However, we have not actually solved this issue yet. If we have a 1000 x 1000 pixel image in RGB, we will still end up with 3 million input features to feed to our neural network. If the first hidden layer has 1000 neural units, the weight matrix will be of size 1000 x 3 million. If we go to the second layer and propose that it also have 1000 neural units, then the weight matrix will be of size 1000 x 1000. This in itself is a huge problem, regardless of how well a neural network performs compared to normal logistic regression, since the model will be extremely computationally expensive to train.</p>
+<p>To help deal with this, we will use a new layer called a <strong><span class="highlight-cyan">convolution layer</span></strong>.</p>
+
+<h2 id="edge-detection" class="note-heading">Edge Detection <a href="#edge-detection" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Given a particular image, it is possible to detect the edges of the different elements in the image. For example, we can consider all the horizontal and the vertical edges.</p>
+<figure class="note-figure"><img src="../images/note-13/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="421" height="238" style="width: min(100%, 421px); aspect-ratio: 421 / 238;" /></figure>
+<p><br></p>
+<p>One of the basic tasks in image processing is to detect edges like this, a process called <strong><span class="highlight-cyan">edge detection</span></strong>. Edges in every possible direction are detected, not just horizontal and vertical ones. An edge would be detected at a point in the image where the colour changes or the intensity of the colour changes.</p>
+<figure class="note-figure"><img src="../images/note-13/image2.png" alt="Picture 10" loading="lazy" class="note-img" width="195" height="130" style="width: min(100%, 195px); aspect-ratio: 195 / 130;" /></figure>
+<p>These edges can be combined to create structures, which can then be combined to create entire images.</p>
+<figure class="note-figure"><img src="../images/note-13/image3.png" alt="Picture 11" loading="lazy" class="note-img" width="602" height="94" style="width: min(100%, 560px); aspect-ratio: 602 / 94;" /></figure>
+<p>All of this starts with the process of edge detection. This process is handled by an operation called the <strong><span class="highlight-cyan">convolution operation</span></strong>, which happens in the convolution layers.</p>
+
+<h2 id="convolution" class="note-heading">Convolution <a href="#convolution" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-13/image5.svg" alt="Picture 5" loading="lazy" class="note-img" width="510" height="236" style="width: min(100%, 510px); aspect-ratio: 510 / 236;" /></figure>
+<p>The above operation is a single step of <strong><span class="highlight-cyan">convolution</span></strong>. We have a matrix called the <strong><span class="highlight-cyan">filter</span></strong> (also called a kernel or a window) and another matrix which provides the <strong><span class="highlight-cyan">input</span></strong>. We are taking the top-left most section of the input matrix, which has the same shape as the filter, and summing the product of the elements in each cell to get the first element of the result. This single element is called a <strong><span class="highlight-cyan">convolution response</span></strong>.</p>
+<p>In the next step, we shift the part of the input matrix we have selected one column to the right.</p>
+<figure class="note-figure"><img src="../images/note-13/image7.svg" alt="Picture 6" loading="lazy" class="note-img" width="510" height="237" style="width: min(100%, 510px); aspect-ratio: 510 / 237;" /></figure>
+<p>This process continues with the section of the input going from left to right and from top to bottom.</p>
+<figure class="note-figure"><img src="../images/note-13/image9.svg" alt="Graphic 13" loading="lazy" class="note-img" width="143" height="227" style="width: min(100%, 143px); aspect-ratio: 143 / 227;" /></figure><figure class="note-figure"><img src="../images/note-13/image11.svg" alt="Graphic 14" loading="lazy" class="note-img" width="143" height="227" style="width: min(100%, 143px); aspect-ratio: 143 / 227;" /></figure><figure class="note-figure"><img src="../images/note-13/image13.svg" alt="Graphic 15" loading="lazy" class="note-img" width="142" height="227" style="width: min(100%, 142px); aspect-ratio: 142 / 227;" /></figure><figure class="note-figure"><img src="../images/note-13/image15.svg" alt="Graphic 16" loading="lazy" class="note-img" width="142" height="227" style="width: min(100%, 142px); aspect-ratio: 142 / 227;" /></figure>
+<p>Thus, since the filter is 3 x 3 and the input matrix is 6 x 6, the result matrix is 4 x 4. For an <span class="math-inline"><span class="math-run math-style-p">n&#215;n</span></span> input matrix and an <span class="math-inline"><span class="math-run math-style-p">f&#215;f</span></span> filter, we will get an <span class="math-inline">(<span class="math-run math-style-p">n-f+1&#215;n-f+1</span>)</span> resultant matrix. Since the input matrix is fixed, the <strong><span class="highlight-cyan">size of the filter</span></strong> will determine the size of the output.</p>
+<p>If it wasn’t already clear, the input matrix is just the input image. We are considering a black and white image for simplicity. The convolution operation then depends on the <strong><span class="highlight-cyan">filter</span></strong>.</p>
+<p>Technically speaking, the operation above is actually <strong><span class="highlight-cyan">cross-correlation</span></strong>. In true convolution, the filter must be flipped both horizontally and vertically before being applied. We will not be doing this though.</p>
+<p><br></p>
+
+<h3 id="advantages" class="note-heading">Advantages <a href="#advantages" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Using convolution operations provides us with mainly two benefits:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Parameter Sharing</span></strong> – Every section of the input matrix uses the same filter, so the weights of the filter (the parameters) are being shared. Thus, using just a few numbers, we are able to detect edges.
+  </li>
+  <li><strong><span class="highlight-cyan">Sparsity of Connections</span></strong> – Each convolution response depends on a small sub-section of the input. The different responses are not connected to each other.
+  </li>
+</ul>
+
+<h2 id="filters" class="note-heading">Filters <a href="#filters" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We will now examine exactly how the convolution operation allows us to detect edges. To start with, we will consider vertical edges specifically. The operation below is similar to the previous example, except that the input matrix has been changed.</p>
+<figure class="note-figure"><img src="../images/note-13/image17.svg" alt="Picture 9" loading="lazy" class="note-img" width="601" height="317" style="width: min(100%, 560px); aspect-ratio: 601 / 317;" /></figure>
+<p>The input matrix is a very simple one with an obvious vertical edge. In the output matrix, we have significantly high values on both sides of where the vertical edge should be (the centre) and 0 responses elsewhere. These high values are how we will go on to determine that this is where the vertical edge is.</p>
+<p>The problem is that the output depends on the filter matrix. Here, we have specified some weight values. The <span class="math-inline"><span class="math-run math-style-p">1</span></span>s on the left are looking for a white section, the <span class="math-inline"><span class="math-run math-style-p">1</span></span>s on the right are looking for a dark section while the <span class="math-inline"><span class="math-run math-style-p">0</span></span>s in the middle are ignoring the central section. Thus, a light to dark transition is detected. But how would we even find the weight values in the first place? Thus, it is the goal of the convolutional neural network to determine the weights.</p>
+<p>For example, consider we use a different filter.</p>
+<figure class="note-figure"><img src="../images/note-13/image19.svg" alt="Graphic 2" loading="lazy" class="note-img" width="601" height="190" style="width: min(100%, 560px); aspect-ratio: 601 / 190;" /></figure>
+<p>This filter is supposed to be used for <strong><span class="highlight-cyan">horizontal edges</span></strong>, but since the provided input matrix does not have any horizontal edges, the output matrix is <span class="math-inline"><span class="math-run math-style-p">0</span></span> everywhere. When training the model, if the model tried this filter, it would realize from the output that the results are not correct and would try a different filter.</p>
+<p>Note that it is not necessary that the exact filter shown above be used to detect vertical edges. The model can come up with any one of <strong><span class="highlight-cyan">several filters</span></strong> to detect the same edges.</p>
+<p>But we are not just trying to detect vertical or horizontal edges. Edges can be in <strong><span class="highlight-cyan">any direction</span></strong>. For each type of edge, such as edges at <span class="math-inline"><span class="math-run math-style-p">30&#176;</span></span>, at <span class="math-inline"><span class="math-run math-style-p">45&#176;</span></span>, etc., the filter will be different.</p>
+
+<h2 id="padding" class="note-heading">Padding <a href="#padding" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>So far, we have seen that we place a filter on top of an input matrix to get an output matrix. However, due to the size of the filter, we were forced to take an output that was of a different size than the input. This was a problem because the values on the edges of the input matrix had a smaller effect on the overall output.</p>
+<p>If we wish to not shrink the height and width when using convolution, we can use <strong><span class="highlight-cyan">padding</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-13/image21.svg" alt="Picture 4" loading="lazy" class="note-img" width="423" height="273" style="width: min(100%, 423px); aspect-ratio: 423 / 273;" /></figure>
+<p>For a filter of size 3 and an input matrix of size 6, we can add a single layer of padding, as shown above, to achieve an output matrix of size 6. The padding is always a layer of 0s wrapped around the input matrix. This allows us to place the centre of the filter on the top-left edge of the actual matrix, thus ensuring that every element of the input matrix contributes equally to the output.</p>
+<p>For filters that are larger, the amount of padding will need to be increased. If we had an input matrix of size 6 and a filter of size 5, then we would need two layers of padding around the input matrix to ensure that the output matrix stayed the same size.</p>
+<p>Using padding becomes important when we are dealing with <strong><span class="highlight-cyan">deep networks</span></strong>, since otherwise, the matrix would shrink more and more as we go further into the network.</p>
+<p>The case where we do not have any padding is called <strong><span class="highlight-cyan">valid padding</span></strong> (no clue why). In this case, for an input of size <span class="math-inline"><span class="math-run math-style-p">n</span></span> and a filter of size <span class="math-inline"><span class="math-run math-style-p">f</span></span>, the output would be of size <span class="math-inline">(<span class="math-run math-style-p">n-f+1</span>)</span>. The case where padding is used is called <strong><span class="highlight-cyan">same padding</span></strong>. In this case, the padding size is <span class="math-inline"><span class="math-run math-style-p">p=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">f-1</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></span> and the output is of size <span class="math-inline">(<span class="math-run math-style-p">n+2p-f+1</span>)</span>.</p>
+<p><br></p>
+
+<h2 id="strided-convolutions" class="note-heading">Strided Convolutions <a href="#strided-convolutions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For each step of convolution, we shift one pixel to the right. The number of pixels we are shifting is called the <strong><span class="highlight-cyan">stride</span></strong>. Thus, we had a stride of <span class="math-inline"><span class="math-run math-style-p">s=1</span></span>. We can however, change this. For example, suppose we have a stride value of <span class="math-inline"><span class="math-run math-style-p">s=2</span></span>. The centre locations of the possible filter positions then become like this:</p>
+<figure class="note-figure"><img src="../images/note-13/image23.svg" alt="Picture 8" loading="lazy" class="note-img" width="219" height="219" style="width: min(100%, 219px); aspect-ratio: 219 / 219;" /></figure>
+<p>Note that the <strong><span class="highlight-cyan">vertical stride</span></strong> also changes and, as always, the entire filter must fit inside the input matrix wherever we place it.</p>
+<p>For the above input matrix, which is of size <span class="math-inline"><span class="math-run math-style-p">7</span></span>, if we are using a filter of size <span class="math-inline"><span class="math-run math-style-p">3</span></span>., we will get an output of size <span class="math-inline"><span class="math-run math-style-p">3</span></span>. The formula to calculate this is <span class="math-inline">⌊<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n+2p-f</span></span><span class="math-den"><span class="math-run math-style-p">s</span></span></span><span class="math-run math-style-p">+1</span>⌋</span>.</p>
+<p>Using a higher stride value allows us to reduce the size of the image. If we have a stride value of two, we are essentially skipping every other row and column. Thus, instead of working with an <span class="math-inline"><span class="math-run math-style-p">n&#215;n</span></span> input matrix, we are technically working with a <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></span> matrix. This is similar to a technique called <strong><span class="highlight-cyan">down sampling</span></strong>, where the rows and columns are removed entirely. It is not exactly down sampling, since the rows and columns we are skipping over still contribute to the convolutions for the rows and columns we keep.</p>
+<p>In summary, we have <strong><span class="highlight-cyan">three </span><span class="highlight-cyan">hyper</span><span class="highlight-cyan">parameters</span></strong> when dealing with convolution operations, the size of the filter, <span class="math-inline"><span class="math-run math-style-p">f</span></span>, the number of layers of padding, <span class="math-inline"><span class="math-run math-style-p">p</span></span>, and the amount of stride, <span class="math-inline"><span class="math-run math-style-p">s</span></span>. For an input matrix of size <span class="math-inline"><span class="math-run math-style-p">n</span></span>, we will get an output matrix of size <span class="math-inline">⌊<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n+2p-f</span></span><span class="math-den"><span class="math-run math-style-p">s</span></span></span><span class="math-run math-style-p">+1</span>⌋</span>.</p>
+
+<h2 id="convolution-over-volumes" class="note-heading">Convolution Over Volumes <a href="#convolution-over-volumes" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>When the input has <strong><span class="highlight-cyan">multiple channels</span></strong>, e.g. an RGB image, the filter needs to have a <strong><span class="highlight-cyan">matching number of channels</span></strong>, <span class="math-inline"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">c</span></sub></span>. Each of the channels will just be a repetition of the <strong><span class="highlight-cyan">same </span><span class="highlight-cyan">filter</span></strong>, and will be multiplied by one of the input channels. Once this is done, we will take the <strong><span class="highlight-cyan">element-wise sum</span></strong> of all <span class="math-inline"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">c</span></sub></span> results to get a <strong><span class="highlight-cyan">single channel output</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-13/image24.png" alt="Picture 17" loading="lazy" class="note-img" width="602" height="285" style="width: min(100%, 560px); aspect-ratio: 602 / 285;" /></figure>
+<p>A simple representation of a block with multiple channels is to use a <strong><span class="highlight-cyan">3D Cube</span></strong>, as shown below. This representation is frequently used.</p>
+<figure class="note-figure"><img src="../images/note-13/image25.png" alt="Picture 18" loading="lazy" class="note-img" width="72" height="71" style="width: min(100%, 72px); aspect-ratio: 72 / 71;" /></figure>
+
+<h2 id="convolutions-on-rgb-images" class="note-heading">Convolutions on RGB Images <a href="#convolutions-on-rgb-images" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Consider the case above again, with an RGB image as an input and a 3-channel filter in between being used to detect vertical edges. Instead of applying the same filter thrice, suppose we apply the following three filters to the R, G and B channels respectively.</p>
+<figure class="note-figure"><img src="../images/note-13/image26.png" alt="Picture 19" loading="lazy" class="note-img" width="341" height="94" style="width: min(100%, 341px); aspect-ratio: 341 / 94;" /></figure>
+<p>Using these filters will result in us detecting vertical edges in the red channel specifically. This indicates that all three filter channels don’t actually have to be the same. However, if we are trying to detect edges in general, we need to detect them in all three of the R, G and B channels, which is why we kept them the same.</p>
+<p><br></p>
+
+<h2 id="multiple-filters" class="note-heading">Multiple Filters <a href="#multiple-filters" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We can also apply <strong><span class="highlight-cyan">multiple filters</span></strong> to the same input, with each filter detecting <strong><span class="highlight-cyan">edges in different directions</span></strong>. Each of the filters will give us a <strong><span class="highlight-cyan">separate output</span></strong>.</p>
+<p>Suppose we have one filter detecting vertical edges and another one detecting horizontal edges. Thus, we will have two outputs.</p>
+<figure class="note-figure"><img src="../images/note-13/image27.png" alt="Picture 20" loading="lazy" class="note-img" width="602" height="338" style="width: min(100%, 560px); aspect-ratio: 602 / 338;" /></figure>
+<p>We can then <strong><span class="highlight-cyan">stack the outputs</span></strong> to form a <span class="math-inline"><span class="math-run math-style-p">4&#215;4&#215;2</span></span> output.</p>
+<p>Each filter is like a neuron of a neural network, so having multiple filters is like creating a <strong><span class="highlight-cyan">layer</span></strong>.</p>
+<p>Note that in this case, all the filters have to be of the <strong><span class="highlight-cyan">same size</span></strong>, so that the individual outputs are of the same size. Otherwise, we will be unable to stack them.</p>
+
+<h2 id="adding-bias" class="note-heading">Adding Bias <a href="#adding-bias" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In a neural network, we can have something called a <strong><span class="highlight-cyan">convolution layer</span></strong>. In a normal neural network layer the equations that we compute are <span class="math-inline"><span class="math-run math-style-p">Z</span><sup>[<span class="math-run math-style-p">l</span>]</sup><span class="math-run math-style-p">=</span><span class="math-run math-style-p">W</span><sup>[<span class="math-run math-style-p">l</span>]</sup><span class="math-run math-style-p">A</span><sup>[<span class="math-run math-style-p">l-1</span>]</sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">b</span><sup>[<span class="math-run math-style-p">l</span>]</sup></span> and <span class="math-inline"><span class="math-run math-style-p">A</span><sup>[<span class="math-run math-style-p">l</span>]</sup><span class="math-run math-style-p">=</span><span class="math-run math-style-p">g</span><sup>[<span class="math-run math-style-p">l</span>]</sup>(<span class="math-run math-style-p">Z</span><sup>[<span class="math-run math-style-p">l</span>]</sup>)</span>. The convolution operations we have seen so far consist of apply some weights to an input to get an output. This corresponds to the <span class="math-inline"><span class="math-run math-style-p">W</span><sup>[<span class="math-run math-style-p">l</span>]</sup><span class="math-run math-style-p">A</span><sup>[<span class="math-run math-style-p">l-1</span>]</sup></span> section. To complete the convolution layer, we still need to apply the <strong><span class="highlight-cyan">bias</span></strong> and the <strong><span class="highlight-cyan">activation</span></strong> sections.</p>
+<p>The <strong><span class="highlight-cyan">bias</span></strong> term is a scalar value, so if we want to add it to the output, we will need to again take the help of <strong><span class="highlight-cyan">broadcasting</span></strong>. Thus, if we have an output of size <span class="math-inline"><span class="math-run math-style-p">4&#215;4</span></span>, then <span class="math-inline"><span class="math-run math-style-p">b</span><sup>[<span class="math-run math-style-p">l</span>]</sup></span> will also be broadcasted to the same shape and then added to the output.</p>
+<p>For <strong><span class="highlight-cyan">multiple filters</span></strong>, remember that each filter corresponds to a separate neuron. For each neuron we have a separate weight matrix and a separate bias term. We already have separate weight matrices when using multiple filters, so we also need <strong><span class="highlight-cyan">separate bias terms</span></strong> corresponding to each filter.</p>
+<p><br></p>
+
+<h2 id="activation-function" class="note-heading">Activation Function <a href="#activation-function" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The application of the <strong><span class="highlight-cyan">activation function</span></strong> is much easier to understand. For a <span class="math-inline"><span class="math-run math-style-p">4&#215;4</span></span> output, once we have added the bias, we will still have a <span class="math-inline"><span class="math-run math-style-p">4&#215;4</span></span> output. The activation function changes the value of each of the cells in this output, exactly how it worked for normal neural networks.</p>
+
+<h2 id="notation" class="note-heading">Notation <a href="#notation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Thus, for a convolution layer <span class="math-inline"><span class="math-run math-style-p">l</span></span>, we have three hyperparameters, <span class="math-inline"><span class="math-run math-style-p">f</span><sup>[<span class="math-run math-style-p">l</span>]</sup></span>, <span class="math-inline"><span class="math-run math-style-p">p</span><sup>[<span class="math-run math-style-p">l</span>]</sup></span> and <span class="math-inline"><span class="math-run math-style-p">s</span><sup>[<span class="math-run math-style-p">l</span>]</sup></span>. From the previous layer, we are getting an input of size <span class="math-inline"><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">H</span></sub><sup>[<span class="math-run math-style-p">l-1</span>]</sup></span><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">W</span></sub><sup>[<span class="math-run math-style-p">l-1</span>]</sup></span><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">c</span></sub><sup>[<span class="math-run math-style-p">l-1</span>]</sup></span></span>. The output for the layer will be:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">H</span></sub><sup>[<span class="math-run math-style-p">l</span>]</sup></span><span class="math-run math-style-p">=</span>⌊<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">H</span></sub><sup>[<span class="math-run math-style-p">l-1</span>]</sup></span><span class="math-run math-style-p">+2</span><span class="math-run math-style-p">p</span><sup>[<span class="math-run math-style-p">l</span>]</sup><span class="math-run math-style-p">-</span><span class="math-run math-style-p">f</span><sup>[<span class="math-run math-style-p">l</span>]</sup></span><span class="math-den"><span class="math-run math-style-p">s</span><sup>[<span class="math-run math-style-p">l</span>]</sup></span></span><span class="math-run math-style-p">+1</span>⌋</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">W</span></sub><sup>[<span class="math-run math-style-p">l</span>]</sup></span><span class="math-run math-style-p">=</span>⌊<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">W</span></sub><sup>[<span class="math-run math-style-p">l-1</span>]</sup></span><span class="math-run math-style-p">+2</span><span class="math-run math-style-p">p</span><sup>[<span class="math-run math-style-p">l</span>]</sup><span class="math-run math-style-p">-</span><span class="math-run math-style-p">f</span><sup>[<span class="math-run math-style-p">l</span>]</sup></span><span class="math-den"><span class="math-run math-style-p">s</span><sup>[<span class="math-run math-style-p">l</span>]</sup></span></span><span class="math-run math-style-p">+1</span>⌋</span></div>
+<p>Besides this, we also have <span class="math-inline"><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">c</span></sub><sup>[<span class="math-run math-style-p">l</span>]</sup></span></span> filters in the output, which is another hyperparameter since we decide how many filters to place in a layer. Each of these filters will have the size <span class="math-inline"><span class="math-run math-style-p">f</span><sup>[<span class="math-run math-style-p">l</span>]</sup><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">f</span><sup>[<span class="math-run math-style-p">l</span>]</sup><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">c</span></sub><sup>[<span class="math-run math-style-p">l-1</span>]</sup></span></span>.</p>
+<p>The dimension of the activation output will be <span class="math-inline"><span class="math-run math-style-p">a</span><sup>[<span class="math-run math-style-p">l</span>]</sup><span class="math-run math-style-p">=</span><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">H</span></sub><sup>[<span class="math-run math-style-p">l</span>]</sup></span><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">W</span></sub><sup>[<span class="math-run math-style-p">l</span>]</sup></span><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">c</span></sub><sup>[<span class="math-run math-style-p">l</span>]</sup></span></span> for a single sample and <span class="math-inline"><span class="math-run math-style-p">A</span><sup>[<span class="math-run math-style-p">l</span>]</sup><span class="math-run math-style-p">=m&#215;</span><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">H</span></sub><sup>[<span class="math-run math-style-p">l</span>]</sup></span><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">W</span></sub><sup>[<span class="math-run math-style-p">l</span>]</sup></span><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">c</span></sub><sup>[<span class="math-run math-style-p">l</span>]</sup></span></span> for <span class="math-inline"><span class="math-run math-style-p">m</span></span> samples in vectorized form.</p>
+<p>The dimension of the weight matrices will be <span class="math-inline"><span class="math-run math-style-p">W</span><sup>[<span class="math-run math-style-p">l</span>]</sup><span class="math-run math-style-p">=m&#215;</span><span class="math-run math-style-p">f</span><sup>[<span class="math-run math-style-p">l</span>]</sup><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">f</span><sup>[<span class="math-run math-style-p">l</span>]</sup><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">c</span></sub><sup>[<span class="math-run math-style-p">l-1</span>]</sup></span><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">c</span></sub><sup>[<span class="math-run math-style-p">l</span>]</sup></span></span>, which combines the number of samples, the sizes of each filter and the total number of filters in the layer.</p>
+<p>The bias terms are all single values, so it will remain a vector of size <span class="math-inline"><span class="math-run math-style-p">n</span><span class="math-scripts"><sub><span class="math-run math-style-p">c</span></sub><sup>[<span class="math-run math-style-p">l</span>]</sup></span></span>.</p>
+
+<h2 id="example" class="note-heading">Example <a href="#example" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Several examples of convolution neural networks can be found <a href="https://poloclub.github.io/cnn-explainer/" target="_blank" rel="noopener" class="doc-link">here</a>. We will only be considering one of these examples.</p>
+<p>Firstly, consider an <strong><span class="highlight-cyan">individual convolution operation</span></strong>. For an RGB image, we will have three filters being applied. The outputs will be combined and a bias added to them. Below, we have three <span class="math-inline"><span class="math-run math-style-p">64&#215;64</span></span> input channels and three <span class="math-inline"><span class="math-run math-style-p">3&#215;3</span></span> filters, so we get a single <span class="math-inline"><span class="math-run math-style-p">62&#215;62</span></span> output channel.</p>
+<figure class="note-figure"><img src="../images/note-13/image28.gif" alt="Picture 3" loading="lazy" class="note-img" width="412" height="558" style="width: min(100%, 412px); aspect-ratio: 412 / 558;" /></figure>
+<p>In this manner, we have <strong><span class="highlight-cyan">10 separate convolutions</span></strong> being applied, which gives us an output of size <span class="math-inline"><span class="math-run math-style-p">62&#215;62&#215;10</span></span>. For each of the <span class="math-inline"><span class="math-run math-style-p">10</span></span> channels, we apply a <strong><span class="highlight-cyan">ReLU</span><span class="highlight-cyan"> activation function</span></strong>. This concludes the <strong><span class="highlight-cyan">first convolutional layer</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-13/image29.png" alt="Picture 21" loading="lazy" class="note-img" width="264" height="522" style="width: min(100%, 264px); aspect-ratio: 264 / 522;" /></figure>
+<p>Each of the 10 outputs from the first layer then act as inputs to each of the convolutional units in the second layer. Since we have <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">10</span></span></span><strong><span class="highlight-cyan"> input channels</span></strong> now, we need <span class="math-inline"><span class="math-run math-style-p">10</span></span> filters for a single unit, all of which will be combined to give a <span class="math-inline"><span class="math-run math-style-p">60&#215;60</span></span> output.</p>
+<figure class="note-figure"><img src="../images/note-13/image30.png" alt="Picture 22" loading="lazy" class="note-img" width="421" height="407" style="width: min(100%, 421px); aspect-ratio: 421 / 407;" /></figure>
+<p>Again, we use <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">10</span></span></span><strong><span class="highlight-cyan"> separate convolutional units</span></strong>, so the final output is of size <span class="math-inline"><span class="math-run math-style-p">60&#215;60&#215;10</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-13/image31.png" alt="Picture 7" loading="lazy" class="note-img" width="280" height="449" style="width: min(100%, 280px); aspect-ratio: 280 / 449;" /></figure>
+<p>In this manner, we repeatedly apply convolutional layers. In the example here, a total of <span class="math-inline"><span class="math-run math-style-p">4</span></span> layers are being applied. For the time being, ignore the max_pool layers. They are simply a way of reducing the feature size. We will discuss them soon.</p>
+<figure class="note-figure"><img src="../images/note-13/image32.png" alt="Picture 23" loading="lazy" class="note-img" width="602" height="312" style="width: min(100%, 560px); aspect-ratio: 602 / 312;" /></figure>
+<p>In the final layer, we have 10 different output channels. Each channel corresponds to one of the possible classes. Based on those output channels, we will be able to find the class which has the highest possibility of being correct. We will examine how this works later on.</p>
+<figure class="note-figure"><img src="../images/note-13/image33.png" alt="Picture 24" loading="lazy" class="note-img" width="281" height="434" style="width: min(100%, 281px); aspect-ratio: 281 / 434;" /></figure>
+<p><br></p>
+
+<h2 id="pooling-layers" class="note-heading">Pooling Layers <a href="#pooling-layers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="max-pooling" class="note-heading">Max Pooling <a href="#max-pooling" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We just saw a something called a <strong><span class="highlight-cyan">max </span><span class="highlight-cyan">pool</span></strong>, the objective is to reduce the size of the input. Doing this speeds up computation. We will now examine how this works.</p>
+<p>Suppose we have a <span class="math-inline"><span class="math-run math-style-p">4&#215;4</span></span> input and a <span class="math-inline"><span class="math-run math-style-p">2&#215;2</span></span> filter. When performing max pooling, we will apply this filter with a <strong><span class="highlight-cyan">stride</span></strong> value of <span class="math-inline"><span class="math-run math-style-p">2</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-13/image34.png" alt="Picture 25" loading="lazy" class="note-img" width="193" height="193" style="width: min(100%, 193px); aspect-ratio: 193 / 193;" /></figure>
+<p>This gives us <strong><span class="highlight-cyan">four possible positions</span></strong> with <strong><span class="highlight-cyan">no overlaps</span></strong>. At each position, we will take the <strong><span class="highlight-cyan">maximum value</span></strong>. Thus, the output will be like this:</p>
+<figure class="note-figure"><img src="../images/note-13/image35.png" alt="Picture 26" loading="lazy" class="note-img" width="430" height="162" style="width: min(100%, 430px); aspect-ratio: 430 / 162;" /></figure>
+<p>For an <span class="math-inline"><span class="math-run math-style-p">n&#215;n</span></span> input, we use an <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></span> filter with a stride value of <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></span>.</p>
+<p>Since we are reducing the feature size, this will result in some <strong><span class="highlight-cyan">loss in accuracy</span></strong>. To keep this loss to a minimum, we chose the <strong><span class="highlight-cyan">dominant value</span></strong> at each position.</p>
+<p>The loss in accuracy is theoretically similar to what would happen if we had a stride of <span class="math-inline"><span class="math-run math-style-p">2</span></span> for a normal convolution filter. We would basically be halving the number of features there as well.</p>
+<p>Consider that have a <span class="math-inline"><span class="math-run math-style-p">5&#215;5</span></span> convolution filter and a <span class="math-inline"><span class="math-run math-style-p">3&#215;3</span></span> convolution filter. The difference between these two filters will be that the convolution operations for the <strong><span class="highlight-cyan">larger filter</span></strong> will be more <strong><span class="highlight-cyan">computationally </span><span class="highlight-cyan">expensive</span></strong>, but will give us a <strong><span class="highlight-cyan">smaller output</span></strong>. Thus, we are using more power but also losing more features. Instead, we could use the <strong><span class="highlight-cyan">smaller filter</span></strong>, which will use <strong><span class="highlight-cyan">less power</span></strong> and also get us a <strong><span class="highlight-cyan">bigger output</span></strong>. If we need the output to be smaller as well, we can apply <strong><span class="highlight-cyan">max pooling</span></strong>. Thus, a smaller convolutional filter and max pooling combined will get us the same output as the larger convolution filter alone while also using up less power.</p>
+
+<h3 id="filter-sizes-and-stride-values" class="note-heading">Filter Sizes and Stride Values <a href="#filter-sizes-and-stride-values" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We do not necessarily need to have filters and stride values that are half the size of the input. Suppose we have a <span class="math-inline"><span class="math-run math-style-p">5&#215;5</span></span> input and a <span class="math-inline"><span class="math-run math-style-p">3&#215;3</span></span> filter with which we choose to use a stride of <span class="math-inline"><span class="math-run math-style-p">1</span></span>. The output would look like this:</p>
+<figure class="note-figure"><img src="../images/note-13/image36.png" alt="Picture 12" loading="lazy" class="note-img" width="602" height="297" style="width: min(100%, 560px); aspect-ratio: 602 / 297;" /></figure>
+<p>The most common approach however, is to have a filter size of <span class="math-inline"><span class="math-run math-style-p">2&#215;2</span></span> with a stride of <span class="math-inline"><span class="math-run math-style-p">2</span></span>.</p>
+
+<h3 id="channels" class="note-heading">Channels <a href="#channels" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The max pooling operation is applied to channels <strong><span class="highlight-cyan">individually</span></strong>. Thus, for an input with <span class="math-inline"><span class="math-run math-style-p">10</span></span> channels, we apply the max pool operation <span class="math-inline"><span class="math-run math-style-p">10</span></span> times to each of the channels and still have <span class="math-inline"><span class="math-run math-style-p">10</span></span> channels in the output. The size of the channels will just be reduced. Unlike convolutional filters, pooling filters only have a <strong><span class="highlight-cyan">single channel</span></strong>. They also have <strong><span class="highlight-cyan">no weights to learn</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-13/image37.png" alt="Picture 27" loading="lazy" class="note-img" width="184" height="505" style="width: min(100%, 184px); aspect-ratio: 184 / 505;" /></figure>
+
+<h3 id="other-pooling-methods" class="note-heading">Other Pooling Methods <a href="#other-pooling-methods" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Instead of taking the maximum value in each window, we could also take the <strong><span class="highlight-cyan">average value</span></strong> or the <strong><span class="highlight-cyan">minimum value</span></strong>. The most common approach is to use <strong><span class="highlight-cyan">maximum pooling</span></strong>, but which pooling mechanism we should use actually depends on the data.</p>
+<p>For images that have a black background with white content, max pooling will give us a better output, since it will be able to most effectively pick out the white content.</p>
+<figure class="note-figure"><img src="../images/note-13/image38.png" alt="Picture 28" loading="lazy" class="note-img" width="602" height="407" style="width: min(100%, 560px); aspect-ratio: 602 / 407;" /></figure>
+<p>For images that have black content on a white background, max pooling might even discard the content entirely and thus be completely useless, whereas min pooling works wonders.</p>
+<figure class="note-figure"><img src="../images/note-13/image39.png" alt="Picture 29" loading="lazy" class="note-img" width="602" height="406" style="width: min(100%, 560px); aspect-ratio: 602 / 406;" /></figure>
+<p>Thus, the type of pooling to use is one of the <strong><span class="highlight-cyan">hyperparameters</span></strong>.</p>
+<p><strong><span class="highlight-cyan">Average pooling</span></strong> would be a good choice if we want to represent an entire channel with a <strong><span class="highlight-cyan">single value</span></strong>. This could be useful if we have reduced the feature size to extremely small sizes, such as <span class="math-inline"><span class="math-run math-style-p">7&#215;7</span></span>.</p>
+<p><br></p>
+
+<h2 id="forward-propagation" class="note-heading">Forward Propagation <a href="#forward-propagation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In most convolutional neural networks, as we propagate forwards, the <strong><span class="highlight-cyan">filter sizes</span></strong> tend to get bigger and the <strong><span class="highlight-cyan">outputs</span></strong> get smaller.</p>
+<figure class="note-figure"><img src="../images/note-13/image40.png" alt="Picture 30" loading="lazy" class="note-img" width="602" height="150" style="width: min(100%, 560px); aspect-ratio: 602 / 150;" /></figure>
+<p><code><span style="color:#F03A47;">Note: The flattened layer should have 250 units, not 400.</span></code></p>
+<p>Towards the end, for <strong><span class="highlight-cyan">classification</span></strong> purposes, the features are <strong><span class="highlight-cyan">flattened</span></strong>. This means the weights of the last block are taken and placed in a vector. Since the last block had <span class="math-inline"><span class="math-run math-style-p">10</span></span> channels, each of size <span class="math-inline"><span class="math-run math-style-p">5&#215;5</span></span>, the flattened version has <span class="math-inline"><span class="math-run math-style-p">250</span></span> features.</p>
+<p>The flattened features can be passed through more layers called <strong><span class="highlight-cyan">Fully Connected</span></strong> (FC) layers. These work like normal neural network layers.</p>
+<p>The final output is processed by a <strong><span class="highlight-cyan">Softmax</span><span class="highlight-cyan"> Layer</span></strong>.</p>
+<p>For the above CNN, we have 6 layers, the input layer, 2 convolutional layers, 2 fully connected layers and a softmax layer. Notice that we do not count the pooling layers and the flattened version of the last block.</p>
+<p>Generally, the layers that deal with convolutions are thought of as <strong><span class="highlight-cyan">feature extraction</span></strong> layers. The more layers we add to this section, the better the accuracy of our network. As we go forward, generally, the filter size decreases while the number of channels increases. This works because the later layers deal with high-level features, such as the location of a nose, which requires fewer pixels to identify. Thus, we can reduce the size in order to reduce the number of weights we need to learn.</p>
+<p>After this, we have the fully connected layers and the softmax layer, which are thought of as the <strong><span class="highlight-cyan">classification layers</span></strong>.</p>
+
+<h2 id="softmax-layer" class="note-heading">Softmax Layer <a href="#softmax-layer" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Suppose we have a classification problem where the output has three classes. We will use <strong><span class="highlight-cyan">Fully Connected Layers</span></strong> to get the number of nodes down to three. However, the values of these nodes can be literally anything, which is not what we want. We want the values to be probabilities, meaning each value needs to be <strong><span class="highlight-cyan">between </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">-1</span></span></span><strong><span class="highlight-cyan"> to </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">+1</span></span></span> and all the values must <strong><span class="highlight-cyan">sum to </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">1</span></span></span>. This is where the softmax layer comes in.</p>
+<p>The <strong><span class="highlight-cyan">softmax</span><span class="highlight-cyan"> function</span></strong>, also called the <strong><span class="highlight-cyan">softargmax</span></strong> or <strong><span class="highlight-cyan">normalized exponential</span></strong> function, is a generalization of the logistic function to multiple dimensions. It takes an input vector <span class="math-inline"><span class="math-run math-style-p">z</span></span> which has <span class="math-inline"><span class="math-run math-style-p">K</span></span> real numbers and normalizes it into a probability distribution consisting of <span class="math-inline"><span class="math-run math-style-p">K</span></span> probabilities proportional to the exponentials of the input numbers.</p>
+<p>The formula used by the softmax function is:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">σ</span>(<span class="math-run math-style-p">z</span>)<sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">z</span><sub><span class="math-run math-style-p">i</span></sub></sup></span><span class="math-den"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">j=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">K</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">z</span><sub><span class="math-run math-style-p">j</span></sub></sup></span></span></span></span></span></div>
+<p>Suppose we have a vector <span class="math-inline">[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">1.2</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0.9</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0.4</span></span></span></span>]</span>. Thus, <span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">j=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">K</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">z</span><sub><span class="math-run math-style-p">j</span></sub></sup></span></span><span class="math-run math-style-p">=</span><span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">1.2</span></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">0.9</span></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">0.4</span></sup></span>.This gives us an output vector of <span class="math-inline">[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0.46</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0.34</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0.20</span></span></span></span>]</span>.</p>
+<p>Softmax however, assumes that each example belongs to just <strong><span class="highlight-cyan">one class</span></strong>. There may be cases where some examples belong to multiple classes. In those cases, we cannot use softmax and must rely on multiple logistic regression.</p>
+
+<h2 id="well-known-architectures" class="note-heading">Well-Known Architectures <a href="#well-known-architectures" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="lenet-5" class="note-heading">LeNet-5 <a href="#lenet-5" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-13/image41.png" alt="Picture 31" loading="lazy" class="note-img" width="602" height="158" style="width: min(100%, 560px); aspect-ratio: 602 / 158;" /></figure>
+<p>This architecture has approximately <span class="math-inline"><span class="math-run math-style-p">60</span></span> thousand parameters. Notice that the height and width decreases while the number of channels increases as we go forward. This is a pattern that will be seen commonly in other architectures as well.</p>
+<p>The layers have a pattern as well. Typically, we will see one (or more) convolution layer(s), followed by a pooling layer. This will be repeated multiple times in the feature extraction portion. Once we get to the classification portion, we will see a few fully connected layers and finally an output layer.</p>
+
+<h3 id="alexnet" class="note-heading">AlexNet <a href="#alexnet" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-13/image42.png" alt="Picture 32" loading="lazy" class="note-img" width="602" height="324" style="width: min(100%, 560px); aspect-ratio: 602 / 324;" /></figure>
+<p>This architecture is similar to the LeNet-5 architecture, except with more convolution and pooling layers. It has approximately <span class="math-inline"><span class="math-run math-style-p">60</span></span> million parameters. Another improvement is that it uses the ReLU activation function, whereas the LeNet-5 architecture used sigmoid and hyperbolic tangent activation functions.</p>
+
+<h3 id="vgg-16" class="note-heading">VGG-16 <a href="#vgg-16" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-13/image43.png" alt="Picture 33" loading="lazy" class="note-img" width="602" height="290" style="width: min(100%, 560px); aspect-ratio: 602 / 290;" /></figure>
+<p>This architecture has approximately 138 million parameters. At every stack of layers, the dimensions are halved and the number of filters is doubled. This makes the choice of hyperparameters much simpler, since all the convolution layers use <span class="math-inline"><span class="math-run math-style-p">3&#215;3</span></span> filters with a stride of <span class="math-inline"><span class="math-run math-style-p">1</span></span> and same padding and all the pooling layers use max pooling with <span class="math-inline"><span class="math-run math-style-p">2&#215;2</span></span> filters and a  stride of <span class="math-inline"><span class="math-run math-style-p">2</span></span>.</p>
+<p>Given several designs such as the ones above, the question arises about how we are to design a network architecture in the first place. This actually takes a lot of experience, so to start with, it might be best to work off of existing architectures that work well.</p>
+
+<h2 id="vanishing-and-exploding-gradients" class="note-heading">Vanishing and Exploding Gradients <a href="#vanishing-and-exploding-gradients" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>One obvious fact about the architectures we just saw is that they are increasingly <strong><span class="highlight-cyan">deeper</span></strong>. However, as we keep creating deeper networks, we begin to run into the problems of <strong><span class="highlight-cyan">vanishing</span></strong> and <strong><span class="highlight-cyan">exploding gradients</span></strong>.</p>
+<p>In the backwards propagation step, we must calculate the derivative of the parameter <span class="math-inline"><span class="math-run math-style-p">W</span></span>, <span class="math-inline"><span class="math-run math-style-p">dW</span></span>. For each layer, the value of <span class="math-inline"><span class="math-run math-style-p">dW</span></span> depends on the values of <span class="math-inline"><span class="math-run math-style-p">dW</span></span> for the layers after it. This is because of the <strong><span class="highlight-cyan">chain rule</span></strong>. For very deep networks however, if we have an initial <span class="math-inline"><span class="math-run math-style-p">dW</span></span> value for the last layer that is smaller than <span class="math-inline"><span class="math-run math-style-p">1</span></span>, the the <span class="math-inline"><span class="math-run math-style-p">dW</span></span> values for the first few layers will become incredibly small. In fact, they will become so small, that the change in <span class="math-inline"><span class="math-run math-style-p">W</span></span> will be insignificant. This will slow down learning and make it seem like for the same number of epochs, we are getting a higher error with more layers. This is the <strong><span class="highlight-cyan">vanishing gradient problem</span></strong>.</p>
+<p>On the flip side, we have the <strong><span class="highlight-cyan">exploding gradient problem</span></strong>. For the same scenario, if we have a <span class="math-inline"><span class="math-run math-style-p">dW</span></span> value larger than <span class="math-inline"><span class="math-run math-style-p">1</span></span> for the last layer, the <span class="math-inline"><span class="math-run math-style-p">dW</span></span> values for the first few layers will explode. This will cause the value of <span class="math-inline"><span class="math-run math-style-p">W</span></span> to fluctuate wildly, causing divergence.</p>
+
+<h2 id="residual-networks" class="note-heading">Residual Networks <a href="#residual-networks" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The solution to vanishing and exploding gradient problems was introduced by <strong><span class="highlight-cyan">residual networks</span></strong>, commonly called <strong><span class="highlight-cyan">ResNets</span></strong>. ResNets skip over some layers, feeding the output from one layer to another layer that is deeper inside the network. When doing this, we just need to ensure that the layers have the same dimensions. If they do not, we need to use padding.</p>
+<figure class="note-figure"><img src="../images/note-13/image44.png" alt="Picture 34" loading="lazy" class="note-img" width="602" height="107" style="width: min(100%, 560px); aspect-ratio: 602 / 107;" /></figure>
+<p>As can be seen in the diagram above, we take the output from one layer, skip one layer, and feed it to the layer after it. The new connection is commonly referred to as a <strong><span class="highlight-cyan">skip connection</span></strong>. The point from the start of the skip connection to its end forms a <strong><span class="highlight-cyan">residual block</span></strong>.</p>
+
+<h2 id="1-x-1-convolutions" class="note-heading">1 x 1 Convolutions <a href="#1-x-1-convolutions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Although it might seem absurd, it is possible to use a <span class="math-inline"><span class="math-run math-style-p">1&#215;1</span></span> convolution. This is done explicitly to reduce the <strong><span class="highlight-cyan">number of channels</span></strong>. This in turn reduces the computation cost. Thus, we use pooling layers to reduce the height and width of the image and we use <span class="math-inline"><span class="math-run math-style-p">1&#215;1</span></span> convolutions to reduce the number of channels.</p>
+
+<h2 id="inception-networks" class="note-heading">Inception Networks <a href="#inception-networks" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>When we use a filter, we must make choices for several hyperparameters, such as the size of the filters, the number of channels, etc. If we consider that each filter in our network might be different, this leads to a huge number of hyperparameters, each combination of which will give us a different result in terms of accuracy and performance.</p>
+
+<h3 id="inception-modules" class="note-heading">Inception Modules <a href="#inception-modules" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The concept behind <strong><span class="highlight-cyan">inception networks</span></strong> is to allow the network to figure out which filters to use automatically. Suppose we have an input of <span class="math-inline"><span class="math-run math-style-p">28&#215;28&#215;192</span></span>, and we want to choose between a <span class="math-inline"><span class="math-run math-style-p">1&#215;1</span></span> convolution with <span class="math-inline"><span class="math-run math-style-p">64</span></span> filters, a <span class="math-inline"><span class="math-run math-style-p">3&#215;3</span></span> same convolution with <span class="math-inline"><span class="math-run math-style-p">128</span></span> filters, a <span class="math-inline"><span class="math-run math-style-p">5&#215;5</span></span> same convolution with <span class="math-inline"><span class="math-run math-style-p">32</span></span> filters and a max-pool.</p>
+<p>Notice that we are using same padding for the convolutions in order to make the output dimensions match the input dimensions. Oddly, we also need to use same padding for the <strong><span class="highlight-cyan">pooling layer</span></strong> to make sure the output dimensions match the input dimensions. This is one of the rare cases where this must be done.</p>
+<p>However, even with same padding, the <strong><span class="highlight-cyan">number of channels</span></strong> for the max pool remains the same. That can be reduced by using a <span class="math-inline"><span class="math-run math-style-p">1&#215;1</span></span> convolution after the pooling. Suppose we use 32 filters for the <span class="math-inline"><span class="math-run math-style-p">1&#215;1</span></span> convolution at this stage.</p>
+<figure class="note-figure"><img src="../images/note-13/image45.png" alt="Picture 7" loading="lazy" class="note-img" width="474" height="191" style="width: min(100%, 474px); aspect-ratio: 474 / 191;" /></figure>
+<p>All the outputs from the different filters are then <strong><span class="highlight-cyan">stacked</span></strong> on top of each other. For the example we are considering, this gives us a <span class="math-inline"><span class="math-run math-style-p">28&#215;28&#215;256</span></span> output. This is a single <strong><span class="highlight-cyan">inception module</span></strong>.</p>
+
+<h3 id="computation-costs" class="note-heading">Computation Costs <a href="#computation-costs" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>One problem with using inception modules however, is the <strong><span class="highlight-cyan">computation cost</span></strong>. Consider the <span class="math-inline"><span class="math-run math-style-p">5&#215;5</span></span> filter we used. The total number of multiplications that must be performed for just that filter is <span class="math-inline"><span class="math-run math-style-p">28&#215;28&#215;192&#215;5&#215;5&#215;32≈120 million</span></span>.</p>
+<p>There is an alternative architecture for this, which applies a <span class="math-inline"><span class="math-run math-style-p">1&#215;1</span></span> convolution first, followed by the <span class="math-inline"><span class="math-run math-style-p">5&#215;5</span></span> filter.</p>
+<figure class="note-figure"><img src="../images/note-13/image46.png" alt="Picture 3" loading="lazy" class="note-img" width="517" height="160" style="width: min(100%, 517px); aspect-ratio: 517 / 160;" /></figure>
+<p>The total computation cost here is <span class="math-inline">(<span class="math-run math-style-p">28&#215;28&#215;192&#215;1&#215;1&#215;16</span>)<span class="math-run math-style-p">+</span>(<span class="math-run math-style-p">28&#215;28&#215;16&#215;5&#215;5&#215;32</span>)<span class="math-run math-style-p">≈12 million</span></span>. Thus, we can achieve a <strong><span class="highlight-cyan">10-fold performance increase</span></strong>. The layer in between is sometimes called the <strong><span class="highlight-cyan">bottleneck layer</span></strong>.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-12-evaluating-a-learning-algorithm.html" class="prev">&larr; 12. Evaluating a Learning Algorithm</a>
+  <a href="note-14-na-ve-bayes-classifier.html" class="next">14. Na&#239;ve Bayes Classifier &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

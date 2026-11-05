@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Conditional Control Instructions - CSE 4504 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4504</a><span>/</span><span class="current">03. Conditional Control Instructions</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4504: Microprocessor and Assembly Language Lab</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-basics-of-8086-emulation.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Basics of 8086 Emulation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-input-output-instructions.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Input-Output Instructions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-conditional-control-instructions.html" class="nav-link active">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Conditional Control Instructions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-strings.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Strings</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-loops.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Loops</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-arrays.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Arrays</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-procedures.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Procedures</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 03</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4504</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204504%20%28Microprocessor%20and%20Assembly%20Language%20Lab%29/Notes/03.%20Conditional%20Control%20Instructions.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Conditional Control Instructions</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (6 sections)</summary>
+  <ul>
+    <li ><a href="#compare">Compare</a></li>
+<li ><a href="#labels-and-jumps">Labels and Jumps</a></li>
+<li style="padding-left: 1rem;"><a href="#labels">Labels</a></li>
+<li style="padding-left: 1rem;"><a href="#jumps">Jumps</a></li>
+<li style="padding-left: 1rem;"><a href="#unconditional-jumps">Unconditional Jumps</a></li>
+<li style="padding-left: 1rem;"><a href="#control-flow">Control Flow</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="compare" class="note-heading">Compare <a href="#compare" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <code><span class="highlight-magenta">CMP</span></code> instruction is very useful when used alongside conditional control instructions. The <code><span class="highlight-magenta">CMP</span></code> instruction is very similar to the <code><span class="highlight-magenta">SUB</span></code> instruction, so let’s take a look at that again.</p>
+<p>The <code><span class="highlight-magenta">SUB</span></code> instruction takes two parameters, the <strong><span class="highlight-cyan">destination</span></strong> and the <strong><span class="highlight-cyan">source</span></strong>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">SUB AL, 2
+ASSEMBLY</code></pre>
+</div>
+<p>This instruction <strong><span class="highlight-cyan">subtracts</span></strong> <span class="math-inline">2</span> from <code><span style="color:#EEFFFF;">AL</span></code> and stores the result <strong><span class="highlight-cyan">back into </span></strong><code><strong><span class="highlight-cyan">AL</span></strong></code>, the destination.</p>
+<p>The <code><span class="highlight-magenta">CMP</span></code> instruction does exactly the same thing, except it <strong><span class="highlight-cyan">does not store</span></strong> the results back into the destination.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">CMP AL, BL
+ASSEMBLY</code></pre>
+</div>
+<p>If we run the code above, there are three possible results. Either the result is <strong><span class="highlight-cyan">positive</span></strong>, meaning <code><span style="color:#EEFFFF;">AL</span></code> <strong><span class="highlight-cyan">is greater than</span></strong> <code><span style="color:#EEFFFF;">BL</span></code>, or the result is <strong><span class="highlight-cyan">negative</span></strong>, meaning <code><span style="color:#EEFFFF;">AL</span></code> <strong><span class="highlight-cyan">is less than</span></strong> <code><span style="color:#EEFFFF;">BL</span></code> or the result is <strong><span class="highlight-cyan">zero</span></strong>, meaning <code><span style="color:#EEFFFF;">AL</span></code> <strong><span class="highlight-cyan">is equal to</span></strong> <code><span style="color:#EEFFFF;">BL</span></code>.</p>
+<p><br></p>
+
+<h2 id="labels-and-jumps" class="note-heading">Labels and Jumps <a href="#labels-and-jumps" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>If we are not storing the results of a comparison using the <code><span class="highlight-magenta">CMP</span></code> instruction, then what are we doing with it? This is where the <strong><span class="highlight-cyan">jump instructions</span></strong> come in. However, before we can talk about that, we need to talk about <strong><span class="highlight-cyan">labels</span></strong>.</p>
+
+<h3 id="labels" class="note-heading">Labels <a href="#labels" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">label</span></strong> is just an identifier for a ‘section’ of code. It does not do anything else. It is simply a bookmark. We can use labels alongside jump instructions to specify which point of a code to jump to.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">ORG 0100H
+MAIN PROC
+    ; some code
+some_label:
+    ; some more code
+
+    MAIN ENDP
+END MAIN
+RET
+ASSEMBLY</code></pre>
+</div>
+
+<h3 id="jumps" class="note-heading">Jumps <a href="#jumps" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Back to <strong><span class="highlight-cyan">jumps</span></strong>. We can place a <strong><span class="highlight-cyan">jump instruction</span></strong> directly after a <code><span class="highlight-magenta">CMP</span></code> instruction. Depending on the results of the <code><span class="highlight-magenta">CMP</span></code> instruction, the jump instruction may or may not be executed. The jump instruction itself will take us to a <strong><span class="highlight-cyan">location</span></strong> in our program specified by a <strong><span class="highlight-cyan">label</span></strong>.</p>
+<p>For example, we can have a jump instruction that will execute if the <code><span class="highlight-magenta">CMP</span></code> instruction gives a <strong><span class="highlight-cyan">positive</span></strong> result, i.e. the first number is <strong><span class="highlight-cyan">greater than</span></strong> the second number.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">CMP AL, BL
+JG some_label   ; if AL &gt; Bl, jump to some_label
+ASSEMBLY</code></pre>
+</div>
+<p>Thus, if <code><span style="color:#EEFFFF;">AL</span></code> is greater than <code><span style="color:#EEFFFF;">BL</span></code>, only then will the jump instruction, <code><span class="highlight-magenta">JG</span></code>, execute.</p>
+<p>Similarly, there are several other jump instructions.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">CMP AL, BL
+JL some_label   ; executes if AL &lt; BL
+
+CMP AL, BL
+JB some_label   ; executes if AL &lt; BL, same as JL
+
+SUB AL, BL
+JZ some_label   ; executes if the Zero flag is set
+
+CMP AL, BL
+JNZ some_label  ; executes if AL != BL
+
+CMP AL, BL
+JGE some_label  ; executes if AL &gt;= BL
+
+CMP AL, BL
+JLE some_label  ; executes if AL &lt;= BL
+
+ADD AL, BL
+JC some_label   ; jump if the Carry flag is set
+ASSEMBLY</code></pre>
+</div>
+<p>Notice that we had to use a <code><span class="highlight-magenta">CMP</span></code> instruction before most of the jump instructions. The ones where we did not depended on specific flag values, as mentioned in the comments.</p>
+<p><br></p>
+
+<h3 id="unconditional-jumps" class="note-heading">Unconditional Jumps <a href="#unconditional-jumps" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>It is also possible to have a jump instruction that executes on its own, without depending on a <code><span class="highlight-magenta">CMP</span></code> instruction.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">JMP some_label
+ASSEMBLY</code></pre>
+</div>
+
+<h3 id="control-flow" class="note-heading">Control Flow <a href="#control-flow" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Jump instructions are not anything like functions from high-level languages. We are not calling anything. We are <strong><span class="highlight-cyan">physically jumping</span></strong> to the location of the specified label.</p>
+<p>This means that the program execution continues <strong><span class="highlight-cyan">downwards</span></strong> from the point where we jumped to.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">some_label:
+    ; some code
+some_other_label:
+    ; some more code
+    JMP some_label
+
+; code that ends the program
+ASSEMBLY</code></pre>
+</div>
+<p>The above code will cause the program to enter an infinite loop. We execute the code under <code>some_label</code> first, then the code under <code>some_other_label</code>. However, the jump instruction takes us back to <code>some_label</code>, and we start executing that section yet again. We never get to the code that is at the end of the program.</p>
+<p>The fact that Assembly language code does not behave like high-level languages and only executes downwards also means that the <strong><span class="highlight-cyan">first</span></strong> section of code in our program has to be the ‘main’ section (even though Assembly language does not technically have a specified main section). Basically, we cannot put a bunch of sections of code at the top of our program under different labels as though they were functions, because obviously, they aren’t. The first lines of code have to be direct code. It can’t even be a single jump instruction that takes us to a labelled section.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">ORG 0100H
+MAIN PROC
+; this code won&#39;t work
+main:
+    ; the &#39;main&#39; code
+
+    MAIN ENDP
+END MAIN
+RET
+ASSEMBLY
+
+
+ORG 0100H
+MAIN PROC
+; this won&#39;t work either
+    JMP main
+main:
+    ; the &#39;main&#39; code
+
+    MAIN ENDP
+END MAIN
+RET
+ASSEMBLY</code></pre>
+</div>
+<p><code><span class="highlight-magenta"><br></span></code></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">ORG 0100H
+MAIN PROC
+; this code will work
+    ; the main code
+some_label:
+    ; some code
+
+    MAIN ENDP
+END MAIN
+RET
+ASSEMBLY</code></pre>
+</div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-02-input-output-instructions.html" class="prev">&larr; 02. Input-Output Instructions</a>
+  <a href="note-04-strings.html" class="next">04. Strings &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

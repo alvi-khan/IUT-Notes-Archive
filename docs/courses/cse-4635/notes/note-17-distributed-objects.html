@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>17. Distributed Objects - CSE 4635 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4635</a><span>/</span><span class="current">17. Distributed Objects</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4635: Web Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-web-architecture.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Web Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-http.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">HTTP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-xml.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">XML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-document-type-definition.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Document Type Definition</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-servlets.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Servlets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-request-dispatchers.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Request Dispatchers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-session-management.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Session Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-servlet-filters.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Servlet Filters</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-jsp.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">JSP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-javabeans.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">JavaBeans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-architectural-patterns.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Architectural Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-jsp-expression-language.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">JSP Expression Language</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-jsp-standard-tag-libraries.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">JSP Standard Tag Libraries</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-javascript.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">JavaScript</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-dom-manipulation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">DOM Manipulation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-json.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">JSON</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-distributed-objects.html" class="nav-link active">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Distributed Objects</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-web-services.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Web Services</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-component-architecture.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Component Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-20-jakarta-ee.html" class="nav-link ">
+    <span class="nav-num">20.</span>
+    <span class="nav-text">Jakarta EE</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-21-design-patterns.html" class="nav-link ">
+    <span class="nav-num">21.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-22-enterprise-java-beans.html" class="nav-link ">
+    <span class="nav-num">22.</span>
+    <span class="nav-text">Enterprise Java Beans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-23-java-persistence-api.html" class="nav-link ">
+    <span class="nav-num">23.</span>
+    <span class="nav-text">Java Persistence API</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 17</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4635</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204635%20%28Web%20Architecture%29/Notes/17.%20Distributed%20Objects.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Distributed Objects</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (12 sections)</summary>
+  <ul>
+    <li ><a href="#distributed-object-systems">Distributed Object Systems</a></li>
+<li ><a href="#implementations">Implementations</a></li>
+<li style="padding-left: 1rem;"><a href="#java-rmi">Java RMI</a></li>
+<li style="padding-left: 1rem;"><a href="#corba">CORBA</a></li>
+<li style="padding-left: 1rem;"><a href="#dcom">DCOM</a></li>
+<li style="padding-left: 1rem;"><a href="#soap">SOAP</a></li>
+<li style="padding-left: 1rem;"><a href="#rest">REST</a></li>
+<li ><a href="#terminologies">Terminologies</a></li>
+<li style="padding-left: 1rem;"><a href="#stubs-and-skeletons">Stubs and Skeletons</a></li>
+<li style="padding-left: 1rem;"><a href="#marshalling-and-unmarshalling">Marshalling and Unmarshalling</a></li>
+<li ><a href="#java-rmi-1">Java RMI</a></li>
+<li ><a href="#corba-1">CORBA</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>In object-oriented programming, we saw how we can create multiple objects from different classes and allow objects from one class to invoke methods belonging to objects of another class. However, in those cases, all the code was in the same machine. What if we have a situation where a <strong><span class="highlight-cyan">client-side machine</span></strong> has a class which wishes to invoke a method belonging to a class that is on a <strong><span class="highlight-cyan">server-side machine</span></strong>? This is where <strong><span class="highlight-cyan">distributed objects</span></strong> come in.</p>
+<p>The basic structure follows the <strong><span class="highlight-cyan">client-server</span></strong> architecture. The client-side machine has a <strong><span class="highlight-cyan">stub</span></strong>, which is a representation of the server-side code. This stub is used to send requests to a <strong><span class="highlight-cyan">skeleton</span></strong> on the server-side, which processes the request and invokes the required methods. On the flip side, the response is sent from the skeleton back to the stub. This process is called <strong><span class="highlight-cyan">Remote Method Invocation</span></strong> (RMI).</p>
+<figure class="note-figure"><img src="../images/note-17/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="246" height="93" style="width: min(100%, 246px); aspect-ratio: 246 / 93;" /></figure>
+<p>This entire process is transparent to the client. To them, it is as though they are calling a local method.</p>
+<p><br></p>
+
+<h2 id="distributed-object-systems" class="note-heading">Distributed Object Systems <a href="#distributed-object-systems" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Distributed Object Systems</span></strong> like this one extend the concept of object-oriented programming to distributed systems, allowing objects to be distributed across multiple <strong><span class="highlight-cyan">nodes</span></strong>. Local processes can operate on objects stored in other nodes as though they were stored locally. This allows interoperability between <strong><span class="highlight-cyan">heterogenous systems</span></strong>, i.e. different programming languages or different operating systems can be used on the client and server side machines.</p>
+<p>The benefits of distributed object systems are:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Modularity</span></strong> – The client and server-side code are completely separated and modularized, which means we can easily replace a module on one end without affecting the operation of the other end.
+  </li>
+  <li><strong><span class="highlight-cyan">Reusability</span></strong> – Due to the modularity present, a specific module can easily be reused in another project depending on its needs.
+  </li>
+  <li><strong><span class="highlight-cyan">Extensibility</span></strong> – Adding new features is as easy as adding a new module to the existing code. If we add something to the server side, the client can begin using it without us having to modify things on the client-side as well.
+  </li>
+  <li><strong><span class="highlight-cyan">Interoperability</span></strong> – As mentioned before, we can work with heterogenous environments.
+  </li>
+</ul>
+
+<h2 id="implementations" class="note-heading">Implementations <a href="#implementations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="java-rmi" class="note-heading">Java RMI <a href="#java-rmi" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Java RMI</span></strong> is the Java variant of the remote method invocation (RMI) process. It relies on a protocol called the <strong><span class="highlight-cyan">Java Remote Method Protocol</span></strong>. The protocol requires a Java Virtual Machine (JVM) to implement, which means that both the client and server-side code must be written in Java. However, due to using a JVM, it is portable across different operating systems.</p>
+
+<h3 id="corba" class="note-heading">CORBA <a href="#corba" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">Common Object Request Broker Architecture</span></strong> (CORBA) is not really a protocol, but rather a <strong><span class="highlight-cyan">specification</span></strong>. It uses the <strong><span class="highlight-cyan">Internet Inter-ORB Protocol</span></strong> (IIOP), which is both platform and language independent. This makes CORBA well suited for complex, heterogenous systems.</p>
+
+<h3 id="dcom" class="note-heading">DCOM <a href="#dcom" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">Distributed Component Object Model</span></strong> (DCOM) uses a protocol called the <strong><span class="highlight-cyan">Object Remote Procedure Call</span></strong>. This protocol is language independent, but depends on the Component Object Model (COM) platform, which only works on Windows machines.</p>
+
+<h3 id="soap" class="note-heading">SOAP <a href="#soap" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">Simple Object Access Protocol</span></strong> (SOAP) is an XML-based message protocol that is both platform and language independent. It allows distributed object systems to be implemented via Web Services, with the details of the object type and methods encoded in an XML file.</p>
+
+<h3 id="rest" class="note-heading">REST <a href="#rest" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Representational State Transfer</span></strong> (REST) is an architectural style. Web services that conform to this style are said to be <strong><span class="highlight-cyan">RESTful Web Services</span></strong>. They provide interoperability between computer systems on the internet. In RESTful implementations, all kinds of information (e.g. data records, objects, etc.) are considered to be resources. Requesting systems can manipulate textual representations of these resources via uniform and predefined stateless operations.</p>
+<p><br></p>
+
+<h2 id="terminologies" class="note-heading">Terminologies <a href="#terminologies" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="stubs-and-skeletons" class="note-heading">Stubs and Skeletons <a href="#stubs-and-skeletons" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">stub</span></strong> is a class that implements a remote interface on the client-side. A <strong><span class="highlight-cyan">skeleton</span></strong> is the stub’s counterpart on the server-side. The stub and the skeleton communicate via a network. The stub does not actually know how the methods of the server-side work, it just knows which ones there are. When the client makes a request, the request is made via the stub, which forwards it to the skeleton. The skeleton actually has access to the different classes and methods, since it works on the server-side. Thus, it is able to process the request as required and send back a response.</p>
+
+<h3 id="marshalling-and-unmarshalling" class="note-heading">Marshalling and Unmarshalling <a href="#marshalling-and-unmarshalling" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Before the stub can forward the request to the skeleton, it has to process the arguments and convert them to a stream of bytes. This process is called <strong><span class="highlight-cyan">marshalling</span></strong>. The skeleton in turn must convert the stream of bytes back into the arguments, a process called <strong><span class="highlight-cyan">unmarshalling</span></strong>. When sending the response, the roles are reversed, with the skeleton marshalling the response and its values and the stub unmarshalling them.</p>
+<p><br></p>
+
+<h2 id="java-rmi-1" class="note-heading">Java RMI <a href="#java-rmi-1" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We will be studying the Java implementation of RMI thoroughly. RMI is a core Java API and class library which can be used to call methods in objects running on one virtual machine from objects running on another virtual machine, even if the two are on physically separate devices.</p>
+<p>The remote objects live on the server. Each of these implements one or more <strong><span class="highlight-cyan">interfaces</span></strong> that specify which of its methods can be invoked by clients. This involves several steps:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Develop an <strong><span class="highlight-cyan">interface</span></strong> that extends <code><span style="color:#B392F0;">java.rmi.</span><em><span style="color:#B392F0;">Remote</span></em></code>. This is where we declare the <strong><span class="highlight-cyan">methods</span></strong> that will be made available to clients. This interface is the <strong><span class="highlight-cyan">stub</span></strong>.
+  </li>
+</ol>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">// CalculatorInterface.java
+import java.rmi.Remote;
+import java.rmi.RemoteException;
+
+public interface CalculatorInterface extends Remote {
+    public int add(int a, int b) throws RemoteException;
+    public int sub(int a, int b) throws RemoteException;
+    public int mul(int a, int b) throws RemoteException;
+    public int div(int a, int b) throws RemoteException;
+}</code></pre>
+</div>
+
+<ol class="note-list" style="list-style-type: decimal;" start="2">
+  <li>Develop a <strong><span class="highlight-cyan">class</span></strong> that implements the interface. This class is known as the <strong><span class="highlight-cyan">servant class</span></strong> and it extends <code><span style="color:#B392F0;">java.rmi.server.UnicastRemoteObject</span></code>. Since this is an implementation of the interface, this is where we declare the <strong><span class="highlight-cyan">method bodies</span></strong>. This class is also responsible for <strong><span class="highlight-cyan">marshalling</span></strong> and <strong><span class="highlight-cyan">unmarshalling</span></strong>. It is the <strong><span class="highlight-cyan">skeleton</span></strong>.
+  </li>
+</ol>
+<p><br></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">// CalculatorInterfaceImpl.java
+import java.rmi.RemoteException;
+import java.rmi.server.UnicastRemoteObject;
+
+public class CalculatorInterfaceImpl extends UnicastRemoteObject implements CalculatorInterface {
+    public CalculatorInterfaceImpl() throws RemoteException {
+        super();    // handles marshalling and unmarshalling
+    }
+    @Override
+    public int add(int a, int b) throws RemoteException {
+        return a + b;
+    }
+    @Override
+    public int sub(int a, int b) throws RemoteException {
+        return a – b;
+    }
+    @Override
+    public int mul(int a, int b) throws RemoteException {
+        return a * b;
+    }
+
+
+    @Override
+    public int div(int a, int b) throws RemoteException {
+        return a / b;
+    }
+}</code></pre>
+</div>
+
+<ol class="note-list" style="list-style-type: decimal;" start="3">
+  <li>We need to provide a mechanism to allow the stub to communicate with the skeleton. To do this, we create a new class in which we bind each of the skeletons we have created to a <strong><span class="highlight-cyan">unique name</span></strong> using a naming service.
+  </li>
+</ol>
+<p><br></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">// Server.java
+import java.rmi.Naming;
+
+public class Server {
+    public static void main(String[] args) {
+        try {
+            CalculatorInterfaceImpl server = new CalculatorInterfaceImpl();
+            Naming.rebind(&quot;rmi://Calculator&quot;, server);
+            System.out.println(&quot;Server is waiting…&quot;);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+</div>
+
+<ol class="note-list" style="list-style-type: decimal;" start="4">
+  <li>On the client side, we need to get a reference to the <strong><span class="highlight-cyan">remote objects</span></strong> and invoke their <strong><span class="highlight-cyan">methods</span></strong>.
+  </li>
+</ol>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">// Client.java
+import java.rmi.Naming;
+import java.util.Scanner;
+
+public class Client {
+    public static void main(String[] arg) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println(&quot;Enter the first number: &quot;);
+        int a = sc.nextInt();
+        System.out.println(&quot;Enter the second number: &quot;);
+        int b = sc.nextInt();
+
+
+
+
+        String host = &quot;localhost&quot;;
+        try {
+            CalculatorInterface stub =(CalculatorInterface) Naming.lookup(&quot;rmi://&quot; + host + &quot;/Calculator&quot;);
+            System.out.println(&quot;Addition: &quot; + stub.add(a, b));
+            System.out.println(&quot;Subtraction: &quot; + stub.sub(a, b));
+            System.out.println(&quot;Multiplication: &quot; + stub.mul(a, b));
+            System.out.println(&quot;Division: &quot; + stub.div(a, b));
+        } catch (Exception e) {
+            System.err.println(&quot;Client Exception: &quot; + e.toString());
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+</div>
+<p>Note that the <strong><span class="highlight-cyan">hostname</span></strong> here refers to the domain on which we are hosting the server. By default, rmiregistry uses port 1099. If we want to use a different port, we can specify it as <code><span style="color:#B392F0;">Naming</span><span style="color:#D1D5DA;">.</span><em><span style="color:#B392F0;">rebind</span></em><span style="color:#D1D5DA;">(</span><span style="color:#9ECBFF;">&quot;rmi://localhost:4000/Calculator&quot;</span><span style="color:#D1D5DA;">, </span><span style="color:#79B8FF;">server</span><span style="color:#D1D5DA;">)</span></code>. We also have to do the same during the lookup stage, i.e. <code><span style="color:#B392F0;">String </span><span style="color:#79B8FF;">host </span><span style="color:#F97583;">= </span><span style="color:#9ECBFF;">&quot;localhost:4000&quot;</span></code>.</p>
+<p>Once all of this is done, we can see our code in action. This also involves several steps:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>On the server side, we compile the <strong><span class="highlight-cyan">skeleton</span></strong> and the class in which we use the <strong><span class="highlight-cyan">naming service</span></strong>.
+  </li>
+</ol>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">C:\&gt; javac CalculatorInterfaceImpl.java
+C:\&gt; javac Server.java
+CMD</code></pre>
+</div>
+
+<ol class="note-list" style="list-style-type: decimal;" start="2">
+  <li>On the client-side, we do the same for the <strong><span class="highlight-cyan">stub</span></strong> and the class where we called the <strong><span class="highlight-cyan">remote object’s methods</span></strong>.
+  </li>
+</ol>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">C:\&gt; javac CalculatorInterface.java
+C:\&gt; javac Client.java
+CMD</code></pre>
+</div>
+
+<ol class="note-list" style="list-style-type: decimal;" start="3">
+  <li>Back on the server-side, we start the <strong><span class="highlight-cyan">naming service</span></strong> which makes the names that we bound to the skeleton available to the clients.
+  </li>
+</ol>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">C:\&gt; start rmiregistry
+CMD</code></pre>
+</div>
+<p>This opens up a <strong><span class="highlight-cyan">new command-line window</span></strong> which should remain open for the entire time we want our skeleton to be accessible. Closing the window will prevent any new connections.</p>
+<p>If we are not using the default port, we have to use the following command:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">C:\&gt; start rmiregistry 4000
+CMD</code></pre>
+</div>
+
+<ol class="note-list" style="list-style-type: decimal;" start="4">
+  <li>Finally, we can actually start the <strong><span class="highlight-cyan">server</span></strong>.
+  </li>
+</ol>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">C:\&gt; java Server
+Server is waiting...
+CMD</code></pre>
+</div>
+<p><br></p>
+
+<ol class="note-list" style="list-style-type: decimal;" start="5">
+  <li>Running the <strong><span class="highlight-cyan">client-side code</span></strong> now allows us to use the methods.
+  </li>
+</ol>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">C:\&gt; java Client
+Enter the first number:
+2
+Enter the second number:
+6
+Addition: 8
+Subtraction: -4
+Multiplication: 12
+Division: 0
+CMD</code></pre>
+</div>
+<p>The Java implementation of RMI we just saw is very <strong><span class="highlight-cyan">low-level</span></strong>, which is why it is this complicated. We will most likely not end up using this, but rather a higher-level implementation such as <strong><span class="highlight-cyan">Enterprise JavaBeans</span></strong>, which uses Java RMI underneath the hood.<br></p>
+
+<h2 id="corba-1" class="note-heading">CORBA <a href="#corba-1" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We will only be looking into a brief overview of CORBA.</p>
+<p>CORBA is a product of the <strong><span class="highlight-cyan">Object Management Group</span></strong> (OMG), which is a large association of several companies devoted to improving remote object method invocation. As mentioned before, it is not an implementation, but rather a <strong><span class="highlight-cyan">specification</span></strong>. An individual implementation of this specification is called an <strong><span class="highlight-cyan">Object Requests Broker</span></strong> (ORB), such as RMI ORB, CORBA ORB, etc. Since it is just a specification, CORBA is not limited to a single language.</p>
+<p>Unlike <strong><span class="highlight-cyan">RMI ORBs</span></strong>, which use a protocol called <strong><span class="highlight-cyan">Java Remote Method Protocol</span></strong> (JRMP), <strong><span class="highlight-cyan">CORBA ORBs</span></strong> use the <strong><span class="highlight-cyan">Internet Inter-ORB Protocol</span></strong> (IIOP), which is based on <strong><span class="highlight-cyan">TCP/IP</span></strong>. This protocol is what allows inter-operability between ORBs from different vendors.</p>
+<p>Another huge difference with RMI is that CORBA uses a special language called the <strong><span class="highlight-cyan">Interface Definition Language</span></strong> (IDL) to define interfaces. A schema specification, also written in IDL, describes the objects that are to be exported for remote usage. An ORB implements those interfaces, handling requests and responses.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-16-json.html" class="prev">&larr; 16. JSON</a>
+  <a href="note-18-web-services.html" class="next">18. Web Services &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

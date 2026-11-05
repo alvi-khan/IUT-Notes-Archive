@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09. CNN Architectures - CSE 4835 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4835</a><span>/</span><span class="current">09. CNN Architectures</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4835: Pattern Recognition</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-deep-learning-for-computer-vision.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Deep Learning for Computer Vision</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-image-classification.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Image Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-linear-classifiers.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Linear Classifiers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-optimization.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Optimization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-neural-networks.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-convolutional-networks.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Convolutional Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-backpropagation.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Backpropagation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-cnn-architectures.html" class="nav-link active">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">CNN Architectures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-training-neural-networks-part-1.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Training Neural Networks – Part 1</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-training-neural-networks-part-2.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Training Neural Networks – Part 2</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 09</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4835</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2008/CSE%204835%20%28Pattern%20Recognition%29/Notes/09.%20CNN%20Architectures.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">CNN Architectures</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (19 sections)</summary>
+  <ul>
+    <li ><a href="#alexnet">AlexNet</a></li>
+<li ><a href="#zfnet">ZFNet</a></li>
+<li ><a href="#vgg">VGG</a></li>
+<li ><a href="#googlenet">GoogLeNet</a></li>
+<li style="padding-left: 1rem;"><a href="#stem-network">Stem Network</a></li>
+<li style="padding-left: 1rem;"><a href="#inception-module">Inception Module</a></li>
+<li style="padding-left: 1rem;"><a href="#global-average-pooling">Global Average Pooling</a></li>
+<li style="padding-left: 1rem;"><a href="#auxiliary-classifiers">Auxiliary Classifiers</a></li>
+<li ><a href="#residual-networks">Residual Networks</a></li>
+<li style="padding-left: 1rem;"><a href="#residual-blocks">Residual Blocks</a></li>
+<li style="padding-left: 1rem;"><a href="#network-architecture">Network Architecture</a></li>
+<li style="padding-left: 1rem;"><a href="#bottleneck-blocks">Bottleneck Blocks</a></li>
+<li style="padding-left: 1rem;"><a href="#pre-activation-blocks">Pre-Activation Blocks</a></li>
+<li ><a href="#comparing-complexity">Comparing Complexity</a></li>
+<li ><a href="#resnext">ResNeXt</a></li>
+<li ><a href="#squeeze-and-excitation">Squeeze and Excitation</a></li>
+<li ><a href="#densely-connected-neural-networks">Densely Connected Neural Networks</a></li>
+<li ><a href="#mobilenets">MobileNets</a></li>
+<li ><a href="#neural-architecture-search">Neural Architecture Search</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>The components of CNN that we have previously studied have been used in several different ways to create successful architectures. We will be looking into a few of these architectures now.</p>
+
+<h2 id="alexnet" class="note-heading">AlexNet <a href="#alexnet" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-09/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="602" height="191" style="width: min(100%, 560px); aspect-ratio: 602 / 191;" /></figure>
+<p>The <strong><span style="color:#79B8FF;">AlexNet</span></strong> architecture consisted of 5 convolution layers, max-pooling layers, 3 fully-connected layers and ReLU activation functions. We only count the convolution and fully-connected layers, so the AlexNet architecture has a total of 8 layers.</p>
+<p>The architecture used something called <strong><span style="color:#79B8FF;">local normalization response</span></strong>, which is comparable to batch normalization. However, batch normalization was not invented at the time.</p>
+<p>Additionally, it was trained on two GTX580 GPUs, which only had 3GB of memory each. The model had to be split over the two GPUs to train it.</p>
+<figure class="note-figure"><img src="../images/note-09/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="602" height="235" style="width: min(100%, 560px); aspect-ratio: 602 / 235;" /></figure>
+<p>The table above shows some information about each of the layers in AlexNet. The calculations for the output sizes have been discussed previously, but the memory, parameter and flop calculations are being discussed again.</p>
+<p>Memory depends on the number of output elements. For the first layer, which is a convolution layer, there are <span class="math-inline">64&#215;56&#215;56=200,704</span> elements. Each element takes <span class="math-inline">4</span> bytes of memory giving us <span class="math-inline">200704&#215;<span class="math-frac"><span class="math-num">4</span><span class="math-den">1024</span></span>=784</span> kilobytes.</p>
+<p>The number of parameters depends on the filter size as well as the number of input and output channels. For the first convolution layer, this is given by <span class="math-inline">(64&#215;3&#215;11&#215;11)+64=23296</span>. For the first fully connected layer, this is given by <span class="math-inline">(9216&#215;4096)+4096=37725832</span>.</p>
+<p>The number of floating point operations depends on how many operations each output element requires and how many output elements there are. For the first convolution layer, there are <span class="math-inline">64&#215;56&#215;56=200704</span> outputs, and each output requires <span class="math-inline">3&#215;11&#215;11=363</span> operations. This gives <span class="math-inline">200704&#215;363=72855552</span> flops. For the first pooling layer, there are <span class="math-inline">64&#215;27&#215;27</span> outputs with each output requiring <span class="math-inline">3&#215;3</span> operations, giving us <span class="math-inline">64&#215;27&#215;27&#215;3&#215;3=419904</span> flops. For the first fully connected layer, there are <span class="math-inline">4096</span> outputs, each undergoing an operation with one of the <span class="math-inline">9216</span> inputs. This gives <span class="math-inline">9216&#215;4096=37748736</span> flops.</p>
+<p>Unfortunately, all of this information does not teach us anything about the structure of the layers in AlexNet. The structure was found by trial and error. There is however, a trend regarding the memory usage, the number of parameters and the flops. Most of the memory usage is in the early convolution layers. Most of the parameters are in the fully connected layers and most of the floating point operations occur in the convolution layers.</p>
+<figure class="note-figure"><img src="../images/note-09/image3.png" alt="Picture 5" loading="lazy" class="note-img" width="602" height="172" style="width: min(100%, 560px); aspect-ratio: 602 / 172;" /></figure>
+
+<h2 id="zfnet" class="note-heading">ZFNet <a href="#zfnet" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-09/image4.png" alt="Picture 3" loading="lazy" class="note-img" width="602" height="140" style="width: min(100%, 560px); aspect-ratio: 602 / 140;" /></figure>
+<p>The <strong><span style="color:#79B8FF;">ZFNet</span></strong> is an extended version of the AlexNet, so it also has 8 layers. The first convolution was changed from 11x11 with a stride of 4 to 7x7 with a stride of 2 and the third, fourth and fifth convolutions used 512, 1024 and 512 filters instead of 384, 384 and 256 filters respectively. Again, this architecture was found by trial and error.</p>
+<p>Increasing the convolution size results in a larger receptive field at the cost of a higher computational cost. The entire architecture is also, simply put, bigger. The fact that it achieved a better accuracy suggests that bigger networks work better.</p>
+
+<h2 id="vgg" class="note-heading">VGG <a href="#vgg" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-09/image5.png" alt="Picture 4" loading="lazy" class="note-img" width="205" height="424" style="width: min(100%, 205px); aspect-ratio: 205 / 424;" /></figure>
+<p>The <strong><span style="color:#79B8FF;">VGG Networks</span></strong> were created with the intention of making a deeper network with a regular design. As such, all of the convolutions are 3x3 with a stride of 1 and a padding of 1, all the max pools are 2x2 with a stride of 2 and after each pooling operation, the number of channels is doubled.</p>
+<p>There are five stages to the VGG networks. The first three stages have two convolution layers followed by a pooling layer. The fourth and fifth stages have three convolution layers followed by a pooling layer for VGG-16 and four convolution layers followed by a pooling layer for VGG-19.</p>
+<p>Unlike AlexNet, there are design decisions we can learn from the VGG network. Instead of using 5x5 convolutions, 3x3 convolutions have been used. Using 2 3x3 convolutions gives us the <strong><span style="color:#79B8FF;">same receptive field</span></strong> as a single 5x5 convolution, but has fewer parameters (<span class="math-inline">25C<sup>2</sup></span> compared to <span class="math-inline">18C<sup>2</sup></span>, where <span class="math-inline">C</span> is the number of channels in the input as well as the output) and fewer flops (<span class="math-inline">25C<sup>2</sup>HW</span> compared to <span class="math-inline">18C<sup>2</sup>HW</span> where <span class="math-inline">H</span> and <span class="math-inline">W</span> are the height and width of the filters respectively).</p>
+<p>Next, consider the decisions to use only 2x2 pooling layers with a stride of 2 and doubling the number of channels after each pooling layer. This means that if the stage before the pooling layer has <span class="math-inline">C</span> channels and a spatial resolution of <span class="math-inline">2H&#215;2W</span>, the stage after the pooling layer will have <span class="math-inline">2C</span> channels and a spatial resolution of <span class="math-inline">H&#215;W</span>. Due to this change, the number of floating point operations remains intact (<span class="math-inline">36HWC<sup>2</sup></span>), the number of parameters increases four times (<span class="math-inline">9C<sup>2</sup>→36C<sup>2</sup></span>) and the memory consumption halves (<span class="math-inline">4HWC→2HWC</span>). This ensures that each convolutional layer has the same computational cost (due to the same number of flops).</p>
+<figure class="note-figure"><img src="../images/note-09/image6.png" alt="Picture 6" loading="lazy" class="note-img" width="602" height="258" style="width: min(100%, 560px); aspect-ratio: 602 / 258;" /></figure>
+<p>The graphs above make one thing obvious. The VGG networks are absurdly large compared to AlexNet. Again, we find that <strong><span style="color:#79B8FF;">deeper networks</span></strong> give us better results.</p>
+
+<h2 id="googlenet" class="note-heading">GoogLeNet <a href="#googlenet" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-09/image7.png" alt="Picture 7" loading="lazy" class="note-img" width="602" height="146" style="width: min(100%, 560px); aspect-ratio: 602 / 146;" /></figure>
+<p>The <strong><span style="color:#79B8FF;">GoogLeNet</span></strong> architecture had a focus on <strong><span style="color:#79B8FF;">efficiency</span></strong> without losing the ability to perform well. As can be seen, the network is huge and has several parts, each of which we will discuss in turn.</p>
+
+<h3 id="stem-network" class="note-heading">Stem Network <a href="#stem-network" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-09/image8.png" alt="Picture 8" loading="lazy" class="note-img" width="383" height="117" style="width: min(100%, 383px); aspect-ratio: 383 / 117;" /></figure>
+<p>The architecture starts with a <strong><span style="color:#79B8FF;">stem network</span></strong>. Most of the computation in VGG-16 was towards the start of the network, so the job of the stem network is to very aggressively <strong><span style="color:#79B8FF;">downsample</span></strong> the input so as the reduce the computation at this stage.</p>
+<figure class="note-figure"><img src="../images/note-09/image9.png" alt="Picture 20" loading="lazy" class="note-img" width="540" height="119" style="width: min(100%, 540px); aspect-ratio: 540 / 119;" /></figure>
+<p>The reduction form 224x224 images to 28x28 images requires 7.5 MB of memory, has 124K parameters and has 418 MFLOPs. This is almost nothing compared to VGG-16.</p>
+<figure class="note-figure"><img src="../images/note-09/image10.png" alt="Picture 21" loading="lazy" class="note-img" width="436" height="75" style="width: min(100%, 436px); aspect-ratio: 436 / 75;" /></figure>
+
+<h3 id="inception-module" class="note-heading">Inception Module <a href="#inception-module" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-09/image11.png" alt="Picture 9" loading="lazy" class="note-img" width="360" height="178" style="width: min(100%, 360px); aspect-ratio: 360 / 178;" /></figure>
+<p>The next innovation of the architecture is the <strong><span style="color:#79B8FF;">inception module</span></strong>. This is a local structure that is repeated throughout the network. This module was also the first to use <strong><span style="color:#79B8FF;">parallel branches</span></strong> of computation. Instead of picking a kernel size, they basically used all of the kernel sizes that are commonly used in parallel.</p>
+<p>They also used 1x1 convolutions frequently. These convolutions act as <strong><span style="color:#79B8FF;">bottlenecks</span></strong> to reduce the channel dimension before expensive convolutions. The same idea is also used later in residual networks.</p>
+
+<h3 id="global-average-pooling" class="note-heading">Global Average Pooling <a href="#global-average-pooling" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-09/image12.png" alt="Picture 22" loading="lazy" class="note-img" width="238" height="110" style="width: min(100%, 238px); aspect-ratio: 238 / 110;" /></figure>
+<p>At the end of the network, the architecture uses something called <strong><span style="color:#79B8FF;">global average pooling</span></strong>. Instead of flattening the multi-dimensional data like previous networks, the use an average pooling operation to do this. In VGG-16, we saw that the majority of the parameters of the model came from the fully-connected layers towards the end. By using global average pooling, these parameters are avoided.</p>
+<figure class="note-figure"><img src="../images/note-09/image13.png" alt="Picture 10" loading="lazy" class="note-img" width="602" height="224" style="width: min(100%, 560px); aspect-ratio: 602 / 224;" /></figure>
+
+<h3 id="auxiliary-classifiers" class="note-heading">Auxiliary Classifiers <a href="#auxiliary-classifiers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-09/image14-view-6960734b8ac9.svg" alt="Picture 11" loading="lazy" class="note-img" width="563" height="196" style="width: min(100%, 560px); aspect-ratio: 563 / 196;" /></figure>
+<p>Due to the depth of the network, using the <strong><span style="color:#79B8FF;">loss</span></strong> from the end of the network to update gradients did not work very well. Instead, there are <strong><span style="color:#79B8FF;">auxiliary classifiers</span></strong> at intermediate points which also try to classify the image. The loss calculated from these are also used to update the gradients. The invention of <strong><span style="color:#79B8FF;">batch normalization</span></strong> would later remove the need for these.</p>
+
+<h2 id="residual-networks" class="note-heading">Residual Networks <a href="#residual-networks" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The invention of <strong><span style="color:#79B8FF;">batch normalization</span></strong> led to very deep networks becoming easy to train. However, this led to an interesting discover. It was seen that very deep models, which we have so far expected to perform better than shallower ones, were actually performing worse.</p>
+<p>The initial guess as to why this was happening was that the models were simply too large for the amount of data at hand and were thus overfitting. This would explain the high test error rate. However, it was seen that the training error was also high, which indicated that the model was actually <strong><span style="color:#79B8FF;">underfitting</span></strong>. This was absurd.</p>
+<figure class="note-figure"><img src="../images/note-09/image15.png" alt="Picture 12" loading="lazy" class="note-img" width="478" height="157" style="width: min(100%, 478px); aspect-ratio: 478 / 157;" /></figure>
+<p>Ideally, a larger network should be able to <strong><span style="color:#79B8FF;">emulate</span></strong> a shallower one. If it is actually best for the model to stop at the 20<sup>th</sup> layer for example, the rest of the layers can just be set to <strong><span style="color:#79B8FF;">identity</span></strong> so as to ensure they have no effect. Unfortunately, it seemed that the deeper networks were unable to properly optimize themselves and do this.</p>
+
+<h3 id="residual-blocks" class="note-heading">Residual Blocks <a href="#residual-blocks" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>To make it easier to learn identity functions on unused layers, the concept of <strong><span style="color:#79B8FF;">residual blocks</span></strong> was introduced. This essentially added a <strong><span style="color:#79B8FF;">shortcut</span></strong> from one layer to another so that the model could learn to <strong><span style="color:#79B8FF;">skip</span></strong> the layers in between if it needed to.</p>
+<figure class="note-figure"><img src="../images/note-09/image16.png" alt="Picture 13" loading="lazy" class="note-img" width="429" height="199" style="width: min(100%, 429px); aspect-ratio: 429 / 199;" /></figure>
+<p>This works well due to how backpropagation behaves for <strong><span style="color:#79B8FF;">add gates</span></strong>. At an add gate which combines the output from two inputs, the gradient is <strong><span style="color:#79B8FF;">copied</span></strong> to both inputs. This means that the earlier layer is able to <strong><span style="color:#79B8FF;">directly receive</span></strong> the gradient from the layer layers without having to go through the layers in between.</p>
+
+<h3 id="network-architecture" class="note-heading">Network Architecture <a href="#network-architecture" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The entire residual network is just a stack of residual blocks. The original architecture uses ideas from both VGG and GoogLetNet, dividing the network into stages which each halve the spatial resolution and double the number of channels, using 3x3 convolutions exclusively, aggressively downsampling in the stem and using global average pooling at the end.</p>
+<figure class="note-figure"><img src="../images/note-09/image17-view-6960734b8ac9.svg" alt="Picture 14" loading="lazy" class="note-img" width="557" height="167" style="width: min(100%, 557px); aspect-ratio: 557 / 167;" /></figure>
+<p>There are several variants of the residual network, each of which used a different number of residual blocks and convolutions per stage. Overall, these architectures achieved similar accuracy to VGG with only a fraction of the computation cost.</p>
+<figure class="note-figure"><img src="../images/note-09/image18.png" alt="Picture 15" loading="lazy" class="note-img" width="498" height="279" style="width: min(100%, 498px); aspect-ratio: 498 / 279;" /></figure>
+
+<h3 id="bottleneck-blocks" class="note-heading">Bottleneck Blocks <a href="#bottleneck-blocks" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Deeper residual networks used a modified version of the block design called a <strong><span style="color:#79B8FF;">bottleneck block</span></strong> which has a lower computational cost.</p>
+<figure class="note-figure"><img src="../images/note-09/image19.png" alt="Picture 16" loading="lazy" class="note-img" width="485" height="200" style="width: min(100%, 485px); aspect-ratio: 485 / 200;" /></figure>
+<p>The bottleneck blocks also introduce <strong><span style="color:#79B8FF;">non-linearity</span></strong>, with the intuition being that this will help the model learn more complex decisions boundaries.</p>
+<p>These blocks have been used in deeper versions of Res-Net to achieve better error rates without a huge increase in computation cost.</p>
+<figure class="note-figure"><img src="../images/note-09/image20.png" alt="Picture 17" loading="lazy" class="note-img" width="602" height="138" style="width: min(100%, 560px); aspect-ratio: 602 / 138;" /></figure>
+
+<h3 id="pre-activation-blocks" class="note-heading">Pre-Activation Blocks <a href="#pre-activation-blocks" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-09/image21.png" alt="Picture 18" loading="lazy" class="note-img" width="541" height="239" style="width: min(100%, 541px); aspect-ratio: 541 / 239;" /></figure>
+<p>The original block design was modified further by changing the point at which the addition operation takes place. This led to a slight improvement in the error rates but is not actually used.</p>
+
+<h2 id="comparing-complexity" class="note-heading">Comparing Complexity <a href="#comparing-complexity" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-09/image22.png" alt="Picture 19" loading="lazy" class="note-img" width="602" height="213" style="width: min(100%, 560px); aspect-ratio: 602 / 213;" /></figure>
+
+<h2 id="resnext" class="note-heading">ResNeXt <a href="#resnext" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-09/image23.png" alt="Picture 23" loading="lazy" class="note-img" width="472" height="228" style="width: min(100%, 472px); aspect-ratio: 472 / 228;" /></figure>
+<p>The idea behind <strong><span style="color:#79B8FF;">ResNeXt</span></strong> networks is to have multiple bottleneck residual blocks in <strong><span style="color:#79B8FF;">parallel</span></strong>. Each of the blocks where changed to use <span class="math-inline">c</span> instead of <span class="math-inline">C</span> channels, where <span class="math-inline">c=<span class="math-frac"><span class="math-num">C</span><span class="math-den">G</span></span></span>, giving a total of <span class="math-inline">(8Cc+9c<sup>2</sup>)HWG</span>. Interestingly enough, if <span class="math-inline">9Gc<sup>2</sup>+8GCc-17C<sup>2</sup>=0</span>, the computational cost does not change. The idea of parallel pathways can be implemented using a concept called <strong><span style="color:#79B8FF;">grouped convolution</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-09/image24.png" alt="Picture 24" loading="lazy" class="note-img" width="309" height="298" style="width: min(100%, 309px); aspect-ratio: 309 / 298;" /></figure>
+<p>Increasing the number of parallel pathways without increasing the computational cost results in increased performance.</p>
+
+<h2 id="squeeze-and-excitation" class="note-heading">Squeeze and Excitation <a href="#squeeze-and-excitation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The final modification that won the ImageNet classification challenge before it was closed is called the <strong><span style="color:#79B8FF;">Squeeze and Excitation Network</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-09/image25.png" alt="Picture 25" loading="lazy" class="note-img" width="287" height="279" style="width: min(100%, 287px); aspect-ratio: 287 / 279;" /></figure>
+<p>After this, the ImageNet challenge was officially closed.</p>
+<figure class="note-figure"><img src="../images/note-09/image26.png" alt="Picture 26" loading="lazy" class="note-img" width="456" height="253" style="width: min(100%, 456px); aspect-ratio: 456 / 253;" /></figure>
+
+<h2 id="densely-connected-neural-networks" class="note-heading">Densely Connected Neural Networks <a href="#densely-connected-neural-networks" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Despite the end of the ImageNet Challenge, several architecture continued to try to improve the performance on the dataset. One such architecture is <strong><span style="color:#79B8FF;">Densely Connected Neural Networks</span></strong>. This takes the idea of the residual connections in ResNets and instead of adding features together, <strong><span style="color:#79B8FF;">concatenates</span></strong> them.</p>
+<figure class="note-figure"><img src="../images/note-09/image27.png" alt="Picture 27" loading="lazy" class="note-img" width="282" height="229" style="width: min(100%, 282px); aspect-ratio: 282 / 229;" /></figure>
+
+<h2 id="mobilenets" class="note-heading">MobileNets <a href="#mobilenets" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Another trend was concentrating on extremely efficient models while maintaining the performance. One of the most famous models from this category is the <strong><span style="color:#79B8FF;">MobileNet</span></strong> architecture.</p>
+<figure class="note-figure"><img src="../images/note-09/image28.png" alt="Picture 28" loading="lazy" class="note-img" width="450" height="182" style="width: min(100%, 450px); aspect-ratio: 450 / 182;" /></figure>
+
+<h2 id="neural-architecture-search" class="note-heading">Neural Architecture Search <a href="#neural-architecture-search" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>An extreme idea is to automate the entire process of designing neural networks. Some architectures have taken this approach. They create a <strong><span style="color:#79B8FF;">controller network</span></strong> which can generate network architectures. Once a batch of child networks have been trained, the controller network is makes a gradient step using a <strong><span style="color:#79B8FF;">policy gradient</span></strong>. Over time, the controller learns to generate children that have good performance.</p>
+<figure class="note-figure"><img src="../images/note-09/image29.png" alt="Picture 29" loading="lazy" class="note-img" width="381" height="334" style="width: min(100%, 381px); aspect-ratio: 381 / 334;" /></figure>
+<p>This is an extremely expensive process. The original paper implemented this using 800 GPUs over 28 days, although later works concentrated on decreasing this expense. However, the process does work and can be used to find efficient CNN architectures.</p>
+<figure class="note-figure"><img src="../images/note-09/image30.png" alt="Picture 30" loading="lazy" class="note-img" width="602" height="220" style="width: min(100%, 560px); aspect-ratio: 602 / 220;" /></figure>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-08-backpropagation.html" class="prev">&larr; 08. Backpropagation</a>
+  <a href="note-10-training-neural-networks-part-1.html" class="next">10. Training Neural Networks – Part 1 &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

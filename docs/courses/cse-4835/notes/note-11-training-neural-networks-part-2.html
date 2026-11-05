@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11. Training Neural Networks – Part 2 - CSE 4835 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4835</a><span>/</span><span class="current">11. Training Neural Networks – Part 2</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4835: Pattern Recognition</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-deep-learning-for-computer-vision.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Deep Learning for Computer Vision</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-image-classification.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Image Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-linear-classifiers.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Linear Classifiers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-optimization.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Optimization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-neural-networks.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-convolutional-networks.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Convolutional Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-backpropagation.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Backpropagation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-cnn-architectures.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">CNN Architectures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-training-neural-networks-part-1.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Training Neural Networks – Part 1</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-training-neural-networks-part-2.html" class="nav-link active">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Training Neural Networks – Part 2</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 11</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4835</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2008/CSE%204835%20%28Pattern%20Recognition%29/Notes/11.%20Training%20Neural%20Networks%20-%20Part%202.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Training Neural Networks – Part 2</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (6 sections)</summary>
+  <ul>
+    <li ><a href="#learning-rate-schedulers">Learning Rate Schedulers</a></li>
+<li ><a href="#early-stopping">Early Stopping</a></li>
+<li ><a href="#choosing-hyperparameters">Choosing Hyperparameters</a></li>
+<li style="padding-left: 1rem;"><a href="#track-ratio-of-weight-update-weight-magnitude">Track Ratio of Weight Update / Weight Magnitude</a></li>
+<li ><a href="#model-ensembles">Model Ensembles</a></li>
+<li ><a href="#transfer-learning">Transfer Learning</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="learning-rate-schedulers" class="note-heading">Learning Rate Schedulers <a href="#learning-rate-schedulers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-11/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="306" height="278" style="width: min(100%, 306px); aspect-ratio: 306 / 278;" /></figure>
+<p>The graph above shows that we can end up with wildly different loss values depending on what our learning rate is. The idea scenario is to use a <strong><span style="color:#79B8FF;">high learning rate</span></strong> towards the start of the training process and use a <strong><span style="color:#79B8FF;">low learning rate</span></strong> towards the end. This will allow us to train quickly but also not overshoot the minima as we get close to it. This is where <strong><span style="color:#79B8FF;">learning rate schedulers</span></strong> come in. They allow us to decay the learning rate using one of multiple schemes.</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Step Decay</span></strong> - Reduce by a fixed amount at specific intervals. The amount by which we want to decay and the intervals at which the decays should take place are hyperparameters, which adds to the complexity of choosing hyperparameters.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-11/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="326" height="247" style="width: min(100%, 326px); aspect-ratio: 326 / 247;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Cosine Decay</span></strong> - <span class="math-inline">α<sub>t</sub>=<span class="math-frac"><span class="math-num">1</span><span class="math-den">2</span></span>α<sub>0</sub>(1+<span class="math-func"><span class="math-run math-style-p">cos</span></span> (<span class="math-frac"><span class="math-num">tπ</span><span class="math-den">T</span></span>))</span>. The benefit to this method is that there are no new hyperparameters.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-11/image3.png" alt="Picture 4" loading="lazy" class="note-img" width="271" height="207" style="width: min(100%, 271px); aspect-ratio: 271 / 207;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Linear Decay</span></strong> - <span class="math-inline">α<sub>t</sub>=α<sub>0</sub>(1-<span class="math-frac"><span class="math-num">t</span><span class="math-den">T</span></span>)</span>
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-11/image4.png" alt="Picture 6" loading="lazy" class="note-img" width="312" height="242" style="width: min(100%, 312px); aspect-ratio: 312 / 242;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Inverse Square Root</span></strong> - <span class="math-inline">α<sub>t</sub>=α<sub>0</sub>/&radic;(t)</span>. This method has the learning rate drop very quickly though, which makes it less popular.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-11/image5.png" alt="Picture 7" loading="lazy" class="note-img" width="285" height="221" style="width: min(100%, 285px); aspect-ratio: 285 / 221;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Constant</span></strong> - <span class="math-inline">α<sub>t</sub>=α<sub>0</sub></span>
+  </li>
+</ul>
+
+<h2 id="early-stopping" class="note-heading">Early Stopping <a href="#early-stopping" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We should also stop training the model when we find that the error on the validation set has increased. This is called <strong><span style="color:#79B8FF;">early stopping</span></strong>. Alternatively, we could store the checkpoints for our model at every iteration and go back and use the model that had that least error on the validation set.</p>
+<figure class="note-figure"><img src="../images/note-11/image6.png" alt="Picture 8" loading="lazy" class="note-img" width="298" height="193" style="width: min(100%, 298px); aspect-ratio: 298 / 193;" /></figure>
+
+<h2 id="choosing-hyperparameters" class="note-heading">Choosing Hyperparameters <a href="#choosing-hyperparameters" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Searching for the correct values for hyperparameters is a complicated process and there are two systematic ways to go about it: grid search and random search.</p>
+<p>In <strong><span style="color:#79B8FF;">grid search</span></strong>, we create a grid of possible combinations for hyperparameters and go over them one by one. For 2 hyperparameters, this would be a 2D matrix. The choices for values are often spaced log-linearly, e.g., <span class="math-inline">1&#215;10<sup>-4</sup></span>, <span class="math-inline">1&#215;10<sup>-3</sup></span>, <span class="math-inline">…</span>.</p>
+<p>By contrast, in <strong><span style="color:#79B8FF;">random search</span></strong>, we choose combinations randomly within specified ranges. This gives us the benefit of allowing us to go through more values for important parameters and using values anywhere in the range instead of at specific points.</p>
+<figure class="note-figure"><img src="../images/note-11/image7.png" alt="Picture 9" loading="lazy" class="note-img" width="448" height="261" style="width: min(100%, 448px); aspect-ratio: 448 / 261;" /></figure>
+<p>Using grid search or random search requires training the models again and again and typically requires lots of GPUs. For the average person, there are several steps we should be going over with regards to finding the correct hyperparameters.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span style="color:#79B8FF;">Check Initial Loss</span></strong> – This is done as a sanity check to find the baseline loss of the model on the data itself. We do not have any weight decay at this stage and the model has not been trained.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Overfit a Small Sample</span></strong> – Try to train to 100% accuracy. You can fiddle with the architecture, learning rate and weight initialization. Do not use regularization. If the loss is not going down, it means the learning rate is too low or the weight initialization is poor. If the loss explodes, it means the learning rate is too high or the weight initialization is poor.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Find a Learning Rate that Decreases Loss</span></strong> – Using all the training data, find a learning rate that causes the loss to decrease significantly within 100 epochs. Use a small weight decay.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Coarse Grid</span></strong> – Next, we need to find a combination of other hyperparameters that work well. Choose a few values for learning rate and weight decay around the ones that worked in the previous stage and train for 1-5 epochs.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Refine Grid</span></strong> – Pick the best setup from the previous step and train for longer (10 – 20 epochs) without any learning rate decay.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Look at the Learning Curves</span></strong> – 
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-11/image8.png" alt="Picture 10" loading="lazy" class="note-img" width="491" height="273" style="width: min(100%, 491px); aspect-ratio: 491 / 273;" /></figure>
+<figure class="note-figure"><img src="../images/note-11/image9.png" alt="Picture 11" loading="lazy" class="note-img" width="490" height="298" style="width: min(100%, 490px); aspect-ratio: 490 / 298;" /></figure>
+<figure class="note-figure"><img src="../images/note-11/image10.png" alt="Picture 3" loading="lazy" class="note-img" width="491" height="257" style="width: min(100%, 491px); aspect-ratio: 491 / 257;" /></figure>
+<figure class="note-figure"><img src="../images/note-11/image11.png" alt="Picture 12" loading="lazy" class="note-img" width="467" height="298" style="width: min(100%, 467px); aspect-ratio: 467 / 298;" /></figure>
+<figure class="note-figure"><img src="../images/note-11/image12.png" alt="Picture 5" loading="lazy" class="note-img" width="469" height="266" style="width: min(100%, 469px); aspect-ratio: 469 / 266;" /></figure>
+<figure class="note-figure"><img src="../images/note-11/image13.png" alt="Picture 13" loading="lazy" class="note-img" width="473" height="258" style="width: min(100%, 473px); aspect-ratio: 473 / 258;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;" start="7">
+  <li>Go back to Step 5 and repeat until satisfied.
+  </li>
+</ol>
+<p>Typically, the hyperparameters you will end up working with most are the network architecture, learning rate, learning rate decay scheduling and regularization.</p>
+
+<h3 id="track-ratio-of-weight-update-weight-magnitude" class="note-heading">Track Ratio of Weight Update / Weight Magnitude <a href="#track-ratio-of-weight-update-weight-magnitude" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Generally, we do not want our weights to be updated by an amount that is significantly larger than their magnitude. To avoid this, we should track these values and make sure that the ratio is somewhere in the range of 0.01 to 0.001.</p>
+
+<h2 id="model-ensembles" class="note-heading">Model Ensembles <a href="#model-ensembles" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Model ensembles</span></strong> take multiple trained models and take their average results during test time. This results in slightly improved performance. There are a few additional tricks that can be used related to this method.</p>
+<p>One way to get around using multiple models is to use <strong><span style="color:#79B8FF;">multiple checkpoints</span></strong> of the same model. This tends to work well if we use a <strong><span style="color:#79B8FF;">cyclic learning rate scheduler</span></strong>, where the learning rate is periodic (as shown below).</p>
+<figure class="note-figure"><img src="../images/note-11/image14.png" alt="Picture 14" loading="lazy" class="note-img" width="323" height="285" style="width: min(100%, 323px); aspect-ratio: 323 / 285;" /></figure>
+<p>Another idea is to keep a <strong><span style="color:#79B8FF;">running average</span></strong> of the model weights as we train, called <strong><span style="color:#79B8FF;">Polyak Averaging</span></strong>. This average value is then used during test time.</p>
+
+<h2 id="transfer-learning" class="note-heading">Transfer Learning <a href="#transfer-learning" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The concept of <strong><span style="color:#79B8FF;">transfer learning</span></strong> allows us to take a model that has been trained on one task and use it for a different task. By doing this, we can bypass the need to train our model from scratch on a huge amount of data.</p>
+<p>For example, we could take a model trained on ImageNet, freeze all the layers and remove the fully connected layers (because those are directly tied to the outputs). We can then use this model on something like Caltech-101 dataset, which will allow us to gain good performance despite not training on the correct dataset. This works because the main model has been trained on a much larger dataset and thus understands images much better. We do however have to add our own classifier to the head of the existing model.</p>
+<figure class="note-figure"><img src="../images/note-11/image15.png" alt="Picture 15" loading="lazy" class="note-img" width="395" height="341" style="width: min(100%, 395px); aspect-ratio: 395 / 341;" /></figure>
+<p>For larger datasets for which directly using the existing model does not work well enough, we can still use the model weights as a starting point. This is called <strong><span style="color:#79B8FF;">fine-tuning</span></strong> and allows us to bypass much of the initial learning phase. Note that none of the layers are frozen in this case, so they are all trained further.</p>
+<p>A few pieces of advice when fine-tuning a model:</p>
+
+<ul class="note-list">
+  <li>You will most likely need to reduce the learning rate by a significant amount from the original model, to about 0.1 times the original value.
+  </li>
+  <li>It may still be beneficial to freeze at least the lower layers of the model which deal with the absolute fundamental features of what an image even is. These are unlikely to benefit from further finetuning.
+  </li>
+</ul>
+<p>Since the majority of models are initially trained on ImageNet, this gives us an easy chart to follow. The more data we have, the more layers we should fine-tune. The closer our data is to the ImageNet data (think similar looking objects being classified), the few layers we need to fine-tune. However if we do not have enough data and our data is different from ImageNet, transfer learning may not work too well.</p>
+<figure class="note-figure"><img src="../images/note-11/image16.png" alt="Picture 16" loading="lazy" class="note-img" width="380" height="296" style="width: min(100%, 380px); aspect-ratio: 380 / 296;" /></figure>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-10-training-neural-networks-part-1.html" class="prev">&larr; 10. Training Neural Networks – Part 1</a>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

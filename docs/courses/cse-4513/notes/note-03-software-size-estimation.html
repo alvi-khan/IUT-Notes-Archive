@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Software Size Estimation - CSE 4513 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4513</a><span>/</span><span class="current">03. Software Size Estimation</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4513: Software Engineering and Object-Oriented Design</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-software-engineering.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Software Engineering</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-software-development-life-cycle.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Software Development Life Cycle</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-software-size-estimation.html" class="nav-link active">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Software Size Estimation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-sdlc-models.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">SDLC Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-scrum.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Scrum</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-requirement-analysis-and-specification.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Requirement Analysis and Specifications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-user-interface-design.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">User Interface Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-software-design.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Software Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-solid.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">SOLID</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-component-principles.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Component Principles</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-object-oriented-design-with-uml.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Object-Oriented Design with UML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-design-patterns.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-clean-coding.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Clean Coding</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-debugging-and-unit-testing.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Debugging and Unit Testing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-version-control-system.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Version Control System</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-sofware-testing.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Software Testing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-open-source-compliance.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Open-Source Compliance</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-software-release-management.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Software Release Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-software-maintenance.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Software Maintenance</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 03</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4513</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204513%20%28Software%20Engineering%20and%20Object-Oriented%20Design%29/Notes/03.%20Software%20Size%20Estimation.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Software Size Estimation</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (7 sections)</summary>
+  <ul>
+    <li ><a href="#lines-of-code">Lines of Code</a></li>
+<li ><a href="#token-count">Token Count</a></li>
+<li ><a href="#function-point-analysis">Function Point Analysis</a></li>
+<li style="padding-left: 1rem;"><a href="#counting-boundary">Counting Boundary</a></li>
+<li style="padding-left: 1rem;"><a href="#data-functions-and-transactions-functions">Data Functions and Transactions Functions</a></li>
+<li style="padding-left: 1rem;"><a href="#unadjusted-function-point-count">Unadjusted Function Point Count</a></li>
+<li style="padding-left: 1rem;"><a href="#adjusted-function-point">Adjusted Function Point</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>Estimating the size of the software is important for various purposes during the software development process, such as determining how many engineers will be required or what the cost of the project might be. However, it can be difficult to measure.</p>
+<p>There are several approaches to determining software size:</p>
+
+<ul class="note-list">
+  <li>Lines of Code (LOC)
+  </li>
+  <li>Token Count (Halstead Product Metrics)
+  </li>
+  <li>Function Point Analysis (FPA)
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="lines-of-code" class="note-heading">Lines of Code <a href="#lines-of-code" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The LOC approach quite literally counts the <strong><span class="highlight-cyan">number of lines of code</span></strong> in the project. When doing this, <strong><span class="highlight-cyan">comments and blank lines are ignored</span></strong>. Often, the value is presented as <strong><span class="highlight-cyan">thousands of lines of code</span></strong> (KLOC).</p>
+<p>The LOC method allows us to measure the performance and contribution of individual engineers in a project.</p>
+<p><br></p>
+
+<h2 id="token-count" class="note-heading">Token Count <a href="#token-count" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The LOC approach is inconsistent, because it assumes that all code is the same. However, a hundred lines of complex code is not the same as a hundred lines of simple code. Thus, LOC can give us misleading results.</p>
+<p>To get around this problem, a person named Halstead stated that any software program can be measured by counting the number of <strong><span class="highlight-cyan">operators</span></strong> and <strong><span class="highlight-cyan">operands</span></strong>.</p>
+<p>Using these two numbers, he proposed three values:</p>
+
+<ul class="note-list">
+  <li>Program Vocabulary
+  </li>
+  <li>Program Length
+  </li>
+  <li>Program Volume
+  </li>
+</ul>
+<p>The <strong><span class="highlight-cyan">program vocabulary</span></strong> (<span class="math-inline"><span class="math-run math-style-p">n</span></span>) is the number of <strong><span class="highlight-cyan">unique operators</span></strong> (<span class="math-inline"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">1</span></sub></span>) plus the number of <strong><span class="highlight-cyan">unique operands</span></strong> (<span class="math-inline"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">2</span></sub></span>).</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">n=</span><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">2</span></sub></span></div>
+<p>The <strong><span class="highlight-cyan">program length</span></strong> (<span class="math-inline"><span class="math-run math-style-p">N</span></span>) is the <strong><span class="highlight-cyan">total</span></strong> number of <strong><span class="highlight-cyan">operators</span></strong> (<span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">1</span></sub></span>) plus the <strong><span class="highlight-cyan">total</span></strong> number of <strong><span class="highlight-cyan">operands</span></strong> (<span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">2</span></sub></span>) appearing in the program.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">N=</span><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">2</span></sub></span></div>
+<p>The <strong><span class="highlight-cyan">program volume</span></strong> (<span class="math-inline"><span class="math-run math-style-p">V</span></span>) is the size of the program and is given by</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V=N</span><span class="math-func"><span class="math-run math-style-p">log</span><sub><span class="math-run math-style-p">2</span></sub></span> <span class="math-run math-style-p">n</span></span></div>
+
+<h2 id="function-point-analysis" class="note-heading">Function Point Analysis <a href="#function-point-analysis" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>FPA is based on the idea that software size should be measured according to the <strong><span class="highlight-cyan">functionalities specified by the user</span></strong>. FPA is a standardized methodology for measuring various functions of a software from the user’s point of view. The size of the software is measured in <strong><span class="highlight-cyan">function points</span></strong>.</p>
+<p>The process of calculating function points goes as follows:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Determine the type of project</span></strong> for which the function point count is to be calculated.
+  </li>
+  <li>Identify the <strong><span class="highlight-cyan">counting scope</span></strong> and the <strong><span class="highlight-cyan">application boundary</span></strong>.
+  </li>
+  <li>Identify <strong><span class="highlight-cyan">data functions</span></strong> and their <strong><span class="highlight-cyan">complexity</span></strong>.
+  </li>
+  <li>Identify <strong><span class="highlight-cyan">transactional functions</span></strong> and their <strong><span class="highlight-cyan">complexity</span></strong>.
+  </li>
+  <li>Determine the <strong><span class="highlight-cyan">unadjusted function point count (UFP)</span></strong>.
+  </li>
+  <li>Determine the <strong><span class="highlight-cyan">value adjustment factor (VAF)</span></strong>, which is based on 14 <strong><span class="highlight-cyan">general system characteristics (GSCs)</span></strong>.
+  </li>
+  <li>Calculate the <strong><span class="highlight-cyan">adju</span><span class="highlight-cyan">sted function point count (AFP)</span></strong>.
+  </li>
+</ol>
+<p>There are lots of unknown words here, so let’s go over the steps in a little more detail.</p>
+
+<h3 id="counting-boundary" class="note-heading">Counting Boundary <a href="#counting-boundary" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Once the project type is identified, the first thing we need to do is identify the <strong><span class="highlight-cyan">counting boundary</span></strong>.</p>
+<p>The counting boundary defines the scope of the project, thus telling us which functions are part of the project and which functions are not. For example, if we create an application that allows users to buy products and we use a function from an external payment gateway to actually allow users to pay, that function is outside the counting boundary. We will not be counting those functions.</p>
+
+<h3 id="data-functions-and-transactions-functions" class="note-heading">Data Functions and Transactions Functions <a href="#data-functions-and-transactions-functions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Data functions relate to data that is stored somewhere. They are of two types, <strong><span class="highlight-cyan">Internal Logical Files (ILF)</span></strong> and <strong><span class="highlight-cyan">External Interface Files (EIF)</span></strong>.</p>
+<p>An ILF is a set of <strong><span class="highlight-cyan">data present within the system</span></strong>. The majority of the data will be interrelated and captured via the inputs received from external sources.</p>
+<p>An EIF is a set of data that the application will use or reference, but the data itself is <strong><span class="highlight-cyan">not maintained by the application</span></strong>.</p>
+<p>Transactional functions relate to data that is being transferred from one place to another. They are of three types, <strong><span class="highlight-cyan">External Inputs (EI)</span></strong>, <strong><span class="highlight-cyan">External Outputs (EO)</span></strong> and <strong><span class="highlight-cyan">External Inquiries (EQ)</span></strong>.</p>
+<p>EI are <strong><span class="highlight-cyan">end-user actions</span></strong>, such as the act of entering login details or clicking a button.</p>
+<p>EO are <strong><span class="highlight-cyan">outputs provided by the system</span></strong> to the end-users, such as information being printed to the display.</p>
+<p>EQ are <strong><span class="highlight-cyan">queries from the end-user</span></strong>, such as a search query. Essentially, the user is able to ‘search’ for an answer.</p>
+
+<h3 id="unadjusted-function-point-count" class="note-heading">Unadjusted Function Point Count <a href="#unadjusted-function-point-count" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Based on the complexity of each of the function types above, a <strong><span class="highlight-cyan">weight is assig</span><span class="highlight-cyan">ned</span></strong>.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Measurement Parameter</strong></p></th><th><p><strong>Low</strong></p></th><th><p><strong>Average</strong></p></th><th><p><strong>High</strong></p></th></tr></thead><tbody><tr><td><p>External<br>Inputs (EI)</p></td><td><p>7</p></td><td><p>10</p></td><td><p>15</p></td></tr><tr><td><p>External Outputs (EO)</p></td><td><p>5</p></td><td><p>7</p></td><td><p>10</p></td></tr><tr><td><p>External Inquiries (EQ)</p></td><td><p>3</p></td><td><p>4</p></td><td><p>6</p></td></tr><tr><td><p>Internal<br>Files (ILF)</p></td><td><p>4</p></td><td><p>5</p></td><td><p>7</p></td></tr><tr><td><p>External Interfaces (EIF)</p></td><td><p>3</p></td><td><p>4</p></td><td><p>6</p></td></tr></tbody></table></div><p>We <strong><span class="highlight-cyan">count</span></strong> the number of functions of each type, and <strong><span class="highlight-cyan">multiply</span></strong> the number by the appropriate <strong><span class="highlight-cyan">weight</span></strong> from the table above. The total is the <strong><span class="highlight-cyan">UFP</span></strong>.</p>
+<p>The question is, how do we know what complexity to assign to a particular function. There are details to this, but for now, we will assume that we already know the complexity.</p>
+
+<h3 id="adjusted-function-point" class="note-heading">Adjusted Function Point <a href="#adjusted-function-point" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Next, we need to find the VAF. Every system has 14 GSCs, listed below.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Factor</strong></p></th><th><p><strong>Meaning</strong></p></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">1</span></sub></span></div></td><td><p>Data Communications</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">2</span></sub></span></div></td><td><p>Performance</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">3</span></sub></span></div></td><td><p>Transaction Rate</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">4</span></sub></span></div></td><td><p>End-User Efficiency</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">5</span></sub></span></div></td><td><p>Complex Processing</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">6</span></sub></span></div></td><td><p>Installation Ease</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">7</span></sub></span></div></td><td><p>Multiple Sites</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">8</span></sub></span></div></td><td><p>Distributed Data Processing</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">9</span></sub></span></div></td><td><p>Heavily Used Configuration</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">10</span></sub></span></div></td><td><p>Online Data Entry</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">11</span></sub></span></div></td><td><p>Online Update</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">12</span></sub></span></div></td><td><p>Reusability</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">13</span></sub></span></div></td><td><p>Operational Ease</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">14</span></sub></span></div></td><td><p>Facilitate Change</p></td></tr></tbody></table></div><p>For each characteristic, we assign a <strong><span class="highlight-cyan">Degree of Influence (DI)</span></strong>, which is a value between <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">5</span></span>,  depending on how much influence that characteristic has on the project. The degrees are mapped as follows:</p>
+<p><span class="math-inline"><span class="math-run math-style-p">0</span></span>: No Influence&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">1</span></span>: Incidental&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">2</span></span>: Moderate&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">3</span></span>: Average</p>
+<p><span class="math-inline"><span class="math-run math-style-p">4</span></span>: Significant&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">5</span></span>: Essential</p>
+<p>Thus, we can calculate the <strong><span class="highlight-cyan">Total Degree of Influence (TDI)</span></strong> by summing up all the DI values for the 14 characteristics. From here, we can calculate the <strong><span class="highlight-cyan">VAF</span></strong>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">VAF=</span>(<span class="math-run math-style-p">TDI&#215;0.01</span>)<span class="math-run math-style-p">+0.065</span></span></div>
+<p>And finally, we can calculate the <strong><span class="highlight-cyan">AFP</span></strong>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">AFP=UFP&#215;VAF</span></span></div>
+<p>Example:</p>
+<p>Consider a project where <span class="math-inline"><span class="math-run math-style-p">EI=50</span></span>, <span class="math-inline"><span class="math-run math-style-p">EO=40</span></span>, <span class="math-inline"><span class="math-run math-style-p">EQ=35</span></span>, <span class="math-inline"><span class="math-run math-style-p">ILF=06</span></span>, <span class="math-inline"><span class="math-run math-style-p">ELF=04</span></span>. Consider that all weighing factors are average, the system has significant performance, average end-user efficiency, moderate distributed data processing and significant data communication. All other GSCs are incidental.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">UFP=</span>(<span class="math-run math-style-p">50&#215;10</span>)<span class="math-run math-style-p">+</span>(<span class="math-run math-style-p">40&#215;7</span>)<span class="math-run math-style-p">+</span>(<span class="math-run math-style-p">35&#215;4</span>)<span class="math-run math-style-p">+</span>(<span class="math-run math-style-p">6&#215;5</span>)<span class="math-run math-style-p">+</span>(<span class="math-run math-style-p">4&#215;4</span>)<span class="math-run math-style-p">=966</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">TDI=4+3+2+4+</span>(<span class="math-run math-style-p">10&#215;1</span>)<span class="math-run math-style-p">=23</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">VAF=</span>(<span class="math-run math-style-p">23&#215;0.01</span>)<span class="math-run math-style-p">+0.065=0.295</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">AFP=966&#215;0.295=284.97</span></span></div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-02-software-development-life-cycle.html" class="prev">&larr; 02. Software Development Life Cycle</a>
+  <a href="note-04-sdlc-models.html" class="next">04. SDLC Models &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

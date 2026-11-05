@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Chapter 02 – Digital Image Fundamentals - CSE 4733 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4733</a><span>/</span><span class="current">02. Chapter 02 – Digital Image Fundamentals</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4733: Digital Image Processing</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-digital-image-fundamentals.html" class="nav-link active">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 02 – Digital Image Fundamentals</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-intensity-transformations-and-spatial-filtering.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 03 - Intensity Transformations and Spatial Filtering</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-06-colour-image-processing.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 06: Colour Image Processing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-09-image-morphology.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 09: Image Morphology</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-04-image-enhancement-in-the-frequency-domain.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 04: Image Enhancement in the Frequency Domain</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-10-image-segmentation.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 10: Image Segmentation</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 02</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4733</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204733%20%28Digital%20Image%20Processing%29/Notes/02.%20Chapter%2002%20-%20Digital%20Image%20Fundamentals.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 02 – Digital Image Fundamentals</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (16 sections)</summary>
+  <ul>
+    <li ><a href="#light">Light</a></li>
+<li ><a href="#signals">Signals</a></li>
+<li ><a href="#digital-image-acquisition-process">Digital Image Acquisition Process</a></li>
+<li style="padding-left: 1rem;"><a href="#sampling-rate">Sampling Rate</a></li>
+<li style="padding-left: 1rem;"><a href="#quantization-levels">Quantization Levels</a></li>
+<li ><a href="#image-formation-model">Image Formation Model</a></li>
+<li style="padding-left: 1rem;"><a href="#illumination-and-reflectance">Illumination and Reflectance</a></li>
+<li style="padding-left: 1rem;"><a href="#grey-levels">Grey Levels</a></li>
+<li style="padding-left: 1rem;"><a href="#resolution">Resolution</a></li>
+<li ><a href="#relationships-among-pixels">Relationships Among Pixels</a></li>
+<li style="padding-left: 1rem;"><a href="#neighbours">Neighbours</a></li>
+<li style="padding-left: 1rem;"><a href="#connectivity">Connectivity</a></li>
+<li style="padding-left: 1rem;"><a href="#paths">Paths</a></li>
+<li style="padding-left: 1rem;"><a href="#adjacency">Adjacency</a></li>
+<li style="padding-left: 1rem;"><a href="#distance-measures">Distance Measures</a></li>
+<li style="padding-left: 1rem;"><a href="#operations">Operations</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="light" class="note-heading">Light <a href="#light" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Human beings are only capable of seeing light in a narrow spectrum of the entire electromagnetic spectrum, from <span class="math-inline">0.43μm</span> (violet) to <span class="math-inline">0.70μm</span> (red). Light reflects off of different objects and is absorbed to some extent, losing energy. The energy that remains bounces off the objects and into our eyes, which is why we see objects with different colours.</p>
+<p>Light that contains colour is said to be <strong><span style="color:#79B8FF;">chromatic</span></strong>, which light that is void of colour is said to be <strong><span style="color:#79B8FF;">achromatic</span></strong>. Achromatic light is just greyscale. Other attributes of light include:</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Radiance</span></strong> – The total amount of energy at the source of the light, measured in <strong><span style="color:#79B8FF;">watts</span></strong> (<span class="math-inline">W</span>).
+  </li>
+  <li><strong><span style="color:#79B8FF;">Luminance</span></strong> – The amount of energy the viewer perceives, measured in <strong><span style="color:#79B8FF;">lumens</span></strong> (<span class="math-inline">lm</span>).
+  </li>
+  <li><strong><span style="color:#79B8FF;">Brightness</span></strong> – This is a subjective descriptor and as such is basically impossible to measure. If we do want to measure it, we must measure it as intensity.
+  </li>
+</ul>
+<p>The last point is particularly interesting. At the point of an image where there is a drastic change in intensity (such as the edge of an object), our eyes tend to overshoot or undershoot the actual value of intensity, leading to a <strong><span style="color:#79B8FF;">staircase effect</span></strong> as shown below.</p>
+<figure class="note-figure"><img src="../images/note-02/image2.svg" alt="Picture 3" loading="lazy" class="note-img" width="292" height="329" style="width: min(100%, 292px); aspect-ratio: 292 / 329;" /></figure>
+<p>This is what gives us various types of optical illusions.</p>
+<figure class="note-figure"><img src="../images/note-02/image4.svg" alt="Picture 3" loading="lazy" class="note-img" width="361" height="120" style="width: min(100%, 361px); aspect-ratio: 361 / 120;" /></figure>
+<p>We can manipulate this information to modify images. For example, we can increase the contrast around edges of objects to make them appear sharper or decrease it to make them appear blurred.</p>
+<p><br></p>
+
+<h2 id="signals" class="note-heading">Signals <a href="#signals" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We normally think of signals in the time domain, i.e., <strong><span style="color:#79B8FF;">time-varying</span></strong> signals. However, signals for images work in the space domain, i.e., <strong><span style="color:#79B8FF;">spatially varying</span></strong> signals. Basically, for a point <span class="math-inline">(x,y)</span>, the value of <span class="math-inline">f(x,y)</span> is the intensity of the signal at that point. Some medical devices like CAT scanners can produce images that are 3D, i.e., <span class="math-inline">f(x,y,z)</span>. Videos can also be thought of as 3 dimensional in the sense that the third dimension is time, <span class="math-inline">f(x,y,t)</span>, which is a <strong><span style="color:#79B8FF;">spatio</span><span style="color:#79B8FF;">-temporal</span></strong> signal.</p>
+<p>In the real world, signals are said to be <strong><span style="color:#79B8FF;">analogue</span></strong>, which means they can be infinitely precise. To capture this information in the <strong><span style="color:#79B8FF;">digital</span></strong> world however, we can only store the information to a finite precision. Thus, if a signal has a continuous domain and range, it is analogue, and if it has a discrete domain and range, it is digital.</p>
+
+<h2 id="digital-image-acquisition-process" class="note-heading">Digital Image Acquisition Process <a href="#digital-image-acquisition-process" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>To capture the information from a real image digitally, we rely on a light source emitting light, that light reflecting off an object and then falling on a sensor which converts the analogue signals to digital ones.</p>
+<figure class="note-figure"><img src="../images/note-02/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="430" height="478" style="width: min(100%, 430px); aspect-ratio: 430 / 478;" /></figure>
+<p>The sensors make use of two concepts to perform the conversion, sampling, and quantization. Both concepts directly affect the quality of the digital image produced.</p>
+
+<h3 id="sampling-rate" class="note-heading">Sampling Rate <a href="#sampling-rate" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span style="color:#79B8FF;">sampling rate</span></strong> determines how often the sensor takes samples of the input signal. The analogue input signal is quite literally constantly sending a signal, but the sensor can only capture it at specific moments of time. If we try to capture all of the signal, we will have an infinitely large image. The more samples we take, the better the resolution of the image.</p>
+<figure class="note-figure"><img src="../images/note-02/image7.png" alt="Picture 4" loading="lazy" class="note-img" width="347" height="120" style="width: min(100%, 347px); aspect-ratio: 347 / 120;" /></figure>
+<p>Since sampling affects resolution, if we capture the same image at a lower sampling rate and zoom in, we will see a <strong><span style="color:#79B8FF;">pixelation effect</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-02/image8.png" alt="Picture 3" loading="lazy" class="note-img" width="344" height="283" style="width: min(100%, 344px); aspect-ratio: 344 / 283;" /></figure>
+<p>This effect is reduced in modern images using <strong><span style="color:#79B8FF;">interpolation</span></strong>, which is basically averaging. Instead of duplicating pixels when zooming in (like above), we can take the average of neighbouring pixels to approximate the value of a ‘missing’ one. There are two types of interpolation, bi-linear, which takes the average of 4 pixels surrounding the ‘missing’ pixel, or bi-cubic, which takes the average of 16 pixels surround the ‘missing’ pixel.</p>
+
+<h3 id="quantization-levels" class="note-heading">Quantization Levels <a href="#quantization-levels" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span style="color:#79B8FF;">quantization levels</span></strong> determine how accurately the samples we are taking will be able to represent the real image. Basically, the analogue input has an infinite number of shades in it. If we want to store this information, we need to define the number of shades we want to keep and place the captured information in those levels based on it.</p>
+<figure class="note-figure"><img src="../images/note-02/image9.png" alt="Picture 4" loading="lazy" class="note-img" width="226" height="102" style="width: min(100%, 226px); aspect-ratio: 226 / 102;" /></figure>
+<p>The result of lowering the number of quantization levels can be seen in the images below. The lower we go, the more prominent the changes in shading become.</p>
+<figure class="note-figure"><img src="../images/note-02/image11.svg" alt="Picture 3" loading="lazy" class="note-img" width="522" height="313" style="width: min(100%, 522px); aspect-ratio: 522 / 313;" /></figure>
+<p>The effect of too few quantization levels, as shown above, is called <strong><span style="color:#79B8FF;">false contouring</span></strong>.</p>
+
+<h2 id="image-formation-model" class="note-heading">Image Formation Model <a href="#image-formation-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="illumination-and-reflectance" class="note-heading">Illumination and Reflectance <a href="#illumination-and-reflectance" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Since light is a form of energy, the value of any point <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x,y</span>)</span> must be between <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">∞</span></span>. This value depends on two things, the <strong><span style="color:#79B8FF;">illumination</span></strong> of the light source, <span class="math-inline"><span class="math-run math-style-p">i</span></span>, and the <strong><span style="color:#79B8FF;">reflectance</span></strong> of the object, <span class="math-inline"><span class="math-run math-style-p">r</span></span>. Illumination is bounded to <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">∞</span></span>, while reflectance determines how much of the original light is reflected, and thus has a value between <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">1</span></span>. Thus, <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x,y</span>)<span class="math-run math-style-p">=i</span>(<span class="math-run math-style-p">x,y</span>)<span class="math-run math-style-p">r</span>(<span class="math-run math-style-p">x,y</span>)</span>.</p>
+
+<h4 id="grey-levels" class="note-heading">Grey Levels <a href="#grey-levels" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>For a <strong><span style="color:#79B8FF;">monochrome image</span></strong>, the intensity at a point <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x,y</span>)</span> is called the <strong><span style="color:#79B8FF;">grey level</span></strong> at that point, denoted by <span class="math-inline"><span class="math-run math-style-p">l</span></span>. This value is between <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">min</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">max</span></sub></span>, and is typically shifted to be between <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">L-1</span></span>, where <span class="math-inline"><span class="math-run math-style-p">0</span></span> corresponds to black and <span class="math-inline"><span class="math-run math-style-p">L-1</span></span> corresponds to white. The range covered by the grey levels is informally called the <strong><span style="color:#79B8FF;">dynamic range</span></strong>.</p>
+
+<h3 id="resolution" class="note-heading">Resolution <a href="#resolution" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span style="color:#79B8FF;">resolution</span></strong> of an image depends on the sampling rate (<span class="math-inline"><span class="math-run math-style-p">M</span></span> in one dimension and <span class="math-inline"><span class="math-run math-style-p">N</span></span> in the other dimension) and the grey levels (<span class="math-inline"><span class="math-run math-style-p">k</span></span>). However, this also affects the size (<span class="math-inline"><span class="math-run math-style-p">b</span></span>) of the image.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">b=M&#215;N&#215;k</span></span></div>
+<p>Due to storage and quantization hardware limitations, the number of intensity levels (<span class="math-inline"><span class="math-run math-style-p">L</span></span>) is typically a power of <span class="math-inline"><span class="math-run math-style-p">2</span></span>, i.e. <span class="math-inline"><span class="math-run math-style-p">L=</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">k</span></sup></span>.</p>
+<p><strong><span style="color:#79B8FF;">Spatial Resolution</span></strong> measures the smallest discernible detail of an image. It is measured in line pairs per unit distance or dots (pixels) per unit distance (DPI).</p>
+<p><strong><span style="color:#79B8FF;">Intensity Resolution</span></strong> measures the smallest discernible change in intensity level. It depends on the number of bits used to quantize the intensity.</p>
+
+<h2 id="relationships-among-pixels" class="note-heading">Relationships Among Pixels <a href="#relationships-among-pixels" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="neighbours" class="note-heading">Neighbours <a href="#neighbours" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can refer to the neighbours of a pixel in 3 ways, <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">4</span></sub>(<span class="math-run math-style-p">p</span>)</span>, which refers to the neighbours on the 4 sides, <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">D</span></sub>(<span class="math-run math-style-p">p</span>)</span>, which refers to the neighbours on the 4 diagonals, and <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">8</span></sub>(<span class="math-run math-style-p">p</span>)</span>, which refers to all 8 neighbours.</p>
+<figure class="note-figure"><img src="../images/note-02/image12.png" alt="Picture 4" loading="lazy" class="note-img" width="357" height="212" style="width: min(100%, 357px); aspect-ratio: 357 / 212;" /></figure>
+<p><br></p>
+
+<h3 id="connectivity" class="note-heading">Connectivity <a href="#connectivity" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Connectivity is defined in one of three ways based on the neighbours.</p>
+
+<ul class="note-list">
+  <li>A <strong><span style="color:#79B8FF;">4-connectivity</span></strong> occurs between two pixels <span class="math-inline"><span class="math-run math-style-p">p</span></span> and <span class="math-inline"><span class="math-run math-style-p">q</span></span> if <span class="math-inline"><span class="math-run math-style-p">q</span></span> is within <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">4</span></sub>(<span class="math-run math-style-p">p</span>)</span>.
+  </li>
+  <li>An <strong><span style="color:#79B8FF;">8-connectivity</span></strong> occurs if <span class="math-inline"><span class="math-run math-style-p">q</span></span> is within <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">8</span></sub>(<span class="math-run math-style-p">p</span>)</span>.
+  </li>
+  <li>A <strong><span style="color:#79B8FF;">mixed connectivity</span></strong> occurs if <span class="math-inline"><span class="math-run math-style-p">q</span></span> is either in <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">4</span></sub>(<span class="math-run math-style-p">p</span>)</span> or if it is in <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">D</span></sub>(<span class="math-run math-style-p">p</span>)</span>. The latter case can only be considered if we know that <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">4</span></sub>(<span class="math-run math-style-p">p</span>)</span> is empty.
+  </li>
+</ul>
+
+<h3 id="paths" class="note-heading">Paths <a href="#paths" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span style="color:#79B8FF;">path</span></strong> is a sequence of pixel points including the start point <span class="math-inline"><span class="math-run math-style-p">p</span></span> and the end point <span class="math-inline"><span class="math-run math-style-p">q</span></span>.</p>
+<p>An 8-connectivity can cause issues with multiple paths being available when trying to define a path, as shown below. In this case, we should consider a m-connectivity since it solves the issue.</p>
+<figure class="note-figure"><img src="../images/note-02/image13.png" alt="Picture 4" loading="lazy" class="note-img" width="360" height="93" style="width: min(100%, 360px); aspect-ratio: 360 / 93;" /></figure>
+<p>We can define 4-, 8- or m-paths depending on the <strong><span style="color:#79B8FF;">adjacency</span></strong> type.</p>
+<p><br></p>
+
+<h3 id="adjacency" class="note-heading">Adjacency <a href="#adjacency" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Two pixels <span class="math-inline"><span class="math-run math-style-p">p</span></span> and <span class="math-inline"><span class="math-run math-style-p">q</span></span> are said to be adjacent if they are <strong><span style="color:#79B8FF;">connected</span></strong>.</p>
+<p>Two image area subsets <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span> are said to be adjacent if some pixel in <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span> is adjacent to some pixel in <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span>.</p>
+<figure class="note-figure"><img src="../images/note-02/image15.svg" alt="Picture 4" loading="lazy" class="note-img" width="95" height="146" style="width: min(100%, 95px); aspect-ratio: 95 / 146;" /></figure>
+
+<h3 id="distance-measures" class="note-heading">Distance Measures <a href="#distance-measures" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>For three pixels <span class="math-inline"><span class="math-run math-style-p">p</span></span>, <span class="math-inline"><span class="math-run math-style-p">q</span></span> and <span class="math-inline"><span class="math-run math-style-p">z</span></span>, a function <span class="math-inline"><span class="math-run math-style-p">D</span></span> is a <strong><span style="color:#79B8FF;">distance metric</span></strong> if:</p>
+
+<ul class="note-list">
+  <li><span class="math-inline"><span class="math-run math-style-p">D</span>(<span class="math-run math-style-p">p,q</span>)<span class="math-run math-style-p">≥0</span></span> and <span class="math-inline"><span class="math-run math-style-p">D</span>(<span class="math-run math-style-p">p,q</span>)<span class="math-run math-style-p">=0</span></span> if <span class="math-inline"><span class="math-run math-style-p">p=q</span></span>
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">D</span>(<span class="math-run math-style-p">p,q</span>)<span class="math-run math-style-p">=D</span>(<span class="math-run math-style-p">q,p</span>)</span>
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">D</span>(<span class="math-run math-style-p">p,z</span>)<span class="math-run math-style-p">≤D</span>(<span class="math-run math-style-p">p,q</span>)<span class="math-run math-style-p">+D</span>(<span class="math-run math-style-p">q,z</span>)</span>
+  </li>
+</ul>
+<p>There are multiple distance metrics.</p>
+<p>The <strong><span style="color:#79B8FF;">Euclidian </span></strong>distance metric measures the shortest distance between two points.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">e</span></sub>(<span class="math-run math-style-p">p, q</span>)<span class="math-run math-style-p">=</span>[(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">p</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">q</span></sub>)<sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">+</span>(<span class="math-run math-style-p">y</span><sub><span class="math-run math-style-p">p</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sub><span class="math-run math-style-p">q</span></sub>)<sup><span class="math-run math-style-p">2</span></sup>]<sup><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></sup></span></div>
+<figure class="note-figure"><img src="../images/note-02/image16.png" alt="Picture 2" loading="lazy" class="note-img" width="323" height="165" style="width: min(100%, 323px); aspect-ratio: 323 / 165;" /></figure>
+<p>The <strong><span style="color:#79B8FF;">City</span><span style="color:#79B8FF;">-Block</span></strong> distance metric measures distance as a diamond centred at <span class="math-inline"><span class="math-run math-style-p">p</span></span>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">4</span></sub>(<span class="math-run math-style-p">p,q</span>)<span class="math-run math-style-p">=</span>|<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">p</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">q</span></sub>|<span class="math-run math-style-p">+</span>|<span class="math-run math-style-p">y</span><sub><span class="math-run math-style-p">p</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sub><span class="math-run math-style-p">q</span></sub>|</span></div>
+<figure class="note-figure"><img src="../images/note-02/image17.png" alt="Picture 4" loading="lazy" class="note-img" width="363" height="149" style="width: min(100%, 363px); aspect-ratio: 363 / 149;" /></figure>
+<p>The <strong><span style="color:#79B8FF;">Chessboard</span></strong> distance metric measures distance as a square centred at <span class="math-inline"><span class="math-run math-style-p">p</span></span>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">8</span></sub>(<span class="math-run math-style-p">p,q</span>)<span class="math-run math-style-p">=</span><span class="math-func"><span class="math-run math-style-p">max</span></span> (|<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">p</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">q</span></sub>|<span class="math-run math-style-p">,</span>|<span class="math-run math-style-p">y</span><sub><span class="math-run math-style-p">p</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sub><span class="math-run math-style-p">q</span></sub>|)</span></div>
+<figure class="note-figure"><img src="../images/note-02/image18.png" alt="Picture 4" loading="lazy" class="note-img" width="351" height="160" style="width: min(100%, 351px); aspect-ratio: 351 / 160;" /></figure>
+<p>The <strong><span style="color:#79B8FF;">M-Connectivity</span></strong> distance metric depends on the values of pixels. The examples below only consider distances between pixels <span class="math-inline"><span class="math-run math-style-p">p</span></span> and <span class="math-inline"><span class="math-run math-style-p">p</span><sub><span class="math-run math-style-p">4</span></sub></span> following paths that are connected via 1s.</p>
+<figure class="note-figure"><img src="../images/note-02/image19.png" alt="Picture 1" loading="lazy" class="note-img" width="386" height="100" style="width: min(100%, 386px); aspect-ratio: 386 / 100;" /></figure>
+
+<h3 id="operations" class="note-heading">Operations <a href="#operations" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>An operator <span class="math-inline"><span class="math-run math-style-p">H</span></span> is said to be <strong><span style="color:#79B8FF;">linear</span></strong> if it satisfies the following equation pixel by pixel for all pixels for two images <span class="math-inline"><span class="math-run math-style-p">f</span></span> and <span class="math-inline"><span class="math-run math-style-p">g</span></span>. The values <span class="math-inline"><span class="math-run math-style-p">a</span></span> and <span class="math-inline"><span class="math-run math-style-p">b</span></span> are some scalar value.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">H</span>(<span class="math-run math-style-p">af+bg</span>)<span class="math-run math-style-p">=aH</span>(<span class="math-run math-style-p">f</span>)<span class="math-run math-style-p">+bH</span>(<span class="math-run math-style-p">g</span>)</span></div>
+<p>Any operator that fails this test, e.g., <span class="math-inline">|<span class="math-run math-style-p">af-bg</span>|</span>, is said to be <strong><span style="color:#79B8FF;">non-linear</span></strong>.</p>
+<p>Arithmetic operators such as <span class="math-inline"><span class="math-run math-style-p">+</span></span>, <span class="math-inline"><span class="math-run math-style-p">-</span></span>, <span class="math-inline"><span class="math-run math-style-p">&#215;</span></span> and <span class="math-inline"><span class="math-run math-style-p">&#247;</span></span> work with images of the same size.</p>
+<p>Logical operators like union, intersection and complement work with the 1s and 0s of binary images.</p>
+<figure class="note-figure"><img src="../images/note-02/image21.svg" alt="Picture 3" loading="lazy" class="note-img" width="419" height="539" style="width: min(100%, 419px); aspect-ratio: 419 / 539;" /></figure>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-01-introduction.html" class="prev">&larr; 01. Introduction</a>
+  <a href="note-03-chapter-03-intensity-transformations-and-spatial-filtering.html" class="next">03. Chapter 03 - Intensity Transformations and Spatial Filtering &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

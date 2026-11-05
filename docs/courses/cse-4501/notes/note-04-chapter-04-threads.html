@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Chapter 04: Threads - CSE 4501 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4501</a><span>/</span><span class="current">04. Chapter 04: Threads</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4501: Operating Systems</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1: Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-operating-system-structures.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 02: Operating System Structures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-processes.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Processes</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-threads.html" class="nav-link active">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 04: Threads</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-process-synchronization.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 05: Process Synchronization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-cpu-scheduling.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 06: CPU Scheduling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-deadlocks.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 07: Deadlocks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-main-memory.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 08: Main Memory</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 04</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4501</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204501%20%28Operating%20Systems%29/Notes/Chapter%2004%20-%20Threads.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 04: Threads</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (13 sections)</summary>
+  <ul>
+    <li ><a href="#1-overview">4.1 Overview</a></li>
+<li style="padding-left: 1rem;"><a href="#advantages">Advantages</a></li>
+<li ><a href="#2-multicore-programming">4.2 Multicore Programming</a></li>
+<li style="padding-left: 1rem;"><a href="#amdahl-s-law">Amdahl’s Law</a></li>
+<li style="padding-left: 1rem;"><a href="#programming-challenges">Programming Challenges</a></li>
+<li ><a href="#3-multithreading-models">4.3 Multithreading Models</a></li>
+<li style="padding-left: 1rem;"><a href="#many-to-one-model">Many-to-One Model</a></li>
+<li style="padding-left: 1rem;"><a href="#one-to-one-model">One-to-One Model</a></li>
+<li style="padding-left: 1rem;"><a href="#many-to-many-model">Many-to-Many Model</a></li>
+<li ><a href="#5-implicit-threading">4.5 Implicit Threading</a></li>
+<li style="padding-left: 1rem;"><a href="#thread-pools">Thread Pools</a></li>
+<li ><a href="#6-threading-issues">4.6 Threading Issues</a></li>
+<li style="padding-left: 1rem;"><a href="#thread-cancellation">Thread Cancellation</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="1-overview" class="note-heading">4.1 Overview <a href="#1-overview" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Creating a <strong><span class="highlight-cyan">process</span></strong> is both time consuming and resource intensive. Because of this, generally, <strong><span class="highlight-cyan">threads</span></strong> are created. A thread is an <strong><span class="highlight-cyan">execution unit</span></strong> of a process.</p>
+<p>Say a client requests a server for a particular service. To provide this service, the server does not create a new process. The server already knows what possible services could be requested, so it already has the processes created. When the client requests the service, the server creates a thread for the required process and assigns it for use to the client.</p>
+<figure class="note-figure"><img src="../images/note-04/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="455" height="265" style="width: min(100%, 455px); aspect-ratio: 455 / 265;" /></figure>
+<p>The situation will look a little like the image above. We have a single process in both cases, but for the diagram on the left, only a single thread is running, whereas for the diagram on the right, multiple threads for the same process, using the same metadata, are running.</p>
+<p><br></p>
+
+<h3 id="advantages" class="note-heading">Advantages <a href="#advantages" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Multithreading</span></strong>, the process of creating multiple threads of a process, reduces the resource intensiveness of process creation. All the <strong><span class="highlight-cyan">resources</span></strong> given to the parent process are <strong><span class="highlight-cyan">shared</span></strong> amongst the threads.</p>
+<p>This causes:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Responsiveness</span></strong> – Multithreaded applications may allow a program to continue running even if a part of it is blocked or performing a lengthy operation. This seemingly increases responsiveness for the end-user.
+  </li>
+  <li><strong><span class="highlight-cyan">Resource Sharing</span></strong> – Since this happens by default, it is more convenient that resource sharing amongst processes, which must be explicitly programmed.
+  </li>
+  <li><strong><span class="highlight-cyan">Scalability</span></strong> – A single-threaded process can only run on one processor. Multithreading allows us to take advantage of multiprocessor architecture.
+  </li>
+  <li><strong><span class="highlight-cyan">Economy</span></strong> – The time saved and the resource sharing makes multithreading more economical than creating separate processes.
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="2-multicore-programming" class="note-heading">4.2 Multicore Programming <a href="#2-multicore-programming" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span class="highlight-cyan">parallel</span></strong> system is one that allows more than one task to run simultaneously.</p>
+<p>A <strong><span class="highlight-cyan">concurrent</span></strong> system is one that allows more than one task by allowing all the tasks to make progress.</p>
+<p>The difference here is, <strong><span class="highlight-cyan">concurrency</span></strong> is when multiple tasks can have <strong><span class="highlight-cyan">overlapping time periods</span></strong> but are not actually running at the <strong><span class="highlight-cyan">same time</span></strong>. For example, one task could start, pause, allow a different task to start, pause the second task and start the first one again. By contrast, <strong><span class="highlight-cyan">parallelism</span></strong> is when multiple tasks are literally running <strong><span class="highlight-cyan">simultaneously</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-04/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="395" height="186" style="width: min(100%, 395px); aspect-ratio: 395 / 186;" /></figure>
+
+<h3 id="amdahl-s-law" class="note-heading">Amdahl’s Law <a href="#amdahl-s-law" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Say we have an application that has one part that must be executed <strong><span class="highlight-cyan">serially</span></strong> and another part that can be executed <strong><span class="highlight-cyan">parallel</span><span class="highlight-cyan">l</span><span class="highlight-cyan">y</span></strong>. If we consider <span class="math-inline"><span class="math-run math-style-p">S</span></span> to be the portion of the application that must be executed serially, then the portion that can be executed parallelly is <span class="math-inline">(<span class="math-run math-style-p">1-S</span>)</span>.</p>
+<p><br></p>
+<p>In a system with <span class="math-inline"><span class="math-run math-style-p">N</span></span> cores, using the <span class="math-inline"><span class="math-run math-style-p">N</span></span> cores for the portion that can be executed parallelly leads to the following <strong><span class="highlight-cyan">speedup</span></strong>:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">speedup≤</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">S+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1-S</span></span><span class="math-den"><span class="math-run math-style-p">N</span></span></span></span></span></span></div>
+<p>For example, if <span class="math-inline"><span class="math-run math-style-p">S=0.25</span></span>, then having <span class="math-inline"><span class="math-run math-style-p">2</span></span> cores gets us a speedup of <span class="math-inline"><span class="math-run math-style-p">1.6</span></span> times, while having <span class="math-inline"><span class="math-run math-style-p">4</span></span> cores gets us a speedup of <span class="math-inline"><span class="math-run math-style-p">2.28</span></span> times.</p>
+<p>This is <strong><span class="highlight-cyan">Amdahl’s Law</span></strong>.</p>
+<p>As <span class="math-inline"><span class="math-run math-style-p">N</span></span> is increased, the speedup converges to <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">S</span></span></span></span>. We cannot have a speedup more than <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">S</span></span></span></span>, no matter how many cores we add. This is the fundamental principle behind the law. The <strong><span class="highlight-cyan">serial portion</span></strong> of an application can have a <strong><span class="highlight-cyan">disproportionate effect</span></strong> on the performance gains.</p>
+
+<h3 id="programming-challenges" class="note-heading">Programming Challenges <a href="#programming-challenges" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In general, five areas present challenges in programming for multicore systems:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Identifying Tasks</span></strong> – We must examine applications and identify areas that can be divided into separate, concurrent tasks. Tasks are ideally independent of one another.
+  </li>
+  <li><strong><span class="highlight-cyan">Balance</span></strong> – We also need to ensure that parallel tasks perform equal work of equal value. If one task does not contribute much to the overall process, assigning it a separate execution core might not be worth the cost.
+  </li>
+  <li><strong><span class="highlight-cyan">Data Splitting</span></strong> – The data accessed by the tasks must also be divided to run on separate cores.
+  </li>
+  <li><strong><span class="highlight-cyan">Data Dependency</span></strong> – When one task depends on the data from another, we need to ensure the tasks are synchronized to accommodate the dependency.
+  </li>
+  <li><strong><span class="highlight-cyan">Testing and Debugging</span></strong> – When a program is running in parallel on multiple cores, many different execution paths are possible. Testing and debugging concurrent programs is thus more difficult than it would be for single-threaded applications.
+  </li>
+</ol>
+<p><br></p>
+
+<h2 id="3-multithreading-models" class="note-heading">4.3 Multithreading Models <a href="#3-multithreading-models" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="many-to-one-model" class="note-heading">Many-to-One Model <a href="#many-to-one-model" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In the <strong><span class="highlight-cyan">many-to-one model</span></strong>, we have a <strong><span class="highlight-cyan">single kernel </span><span class="highlight-cyan">thread</span></strong> from which we create <strong><span class="highlight-cyan">multiple user threads</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-04/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="221" height="225" style="width: min(100%, 221px); aspect-ratio: 221 / 225;" /></figure>
+<p>This model is <strong><span class="highlight-cyan">efficient</span></strong> to some extent. However, if a single user thread makes a <strong><span class="highlight-cyan">blocking system call</span></strong>, the entire process will be blocked. Only <strong><span class="highlight-cyan">one thread</span></strong> can access the kernel at a time, which means we cannot have parallelism.</p>
+
+<h3 id="one-to-one-model" class="note-heading">One-to-One Model <a href="#one-to-one-model" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In the <strong><span class="highlight-cyan">one-to-one</span></strong> model, we have <strong><span class="highlight-cyan">multiple kernel </span><span class="highlight-cyan">thread</span></strong>, each with a <strong><span class="highlight-cyan">single user thread</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-04/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="329" height="128" style="width: min(100%, 329px); aspect-ratio: 329 / 128;" /></figure>
+<p>Since every user thread is attached to a different kernel thread, the <strong><span class="highlight-cyan">blocking system call</span></strong> issue is dealt with. However, there is <strong><span class="highlight-cyan">overhead</span></strong> due to the fact that we need to create a kernel thread for every user thread we create. Because of this, there is usually a <strong><span class="highlight-cyan">limit</span></strong> to the number of threads we can create.</p>
+
+<h3 id="many-to-many-model" class="note-heading">Many-to-Many Model <a href="#many-to-many-model" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In the <strong><span class="highlight-cyan">many-to-many model</span></strong>, we have <strong><span class="highlight-cyan">multiple kernel threads</span></strong> and <strong><span class="highlight-cyan">multiple user threads</span></strong>. However, we do not necessarily know which user thread is connected to which kernel thread.</p>
+<figure class="note-figure"><img src="../images/note-04/image10.svg" alt="Picture 5" loading="lazy" class="note-img" width="271" height="237" style="width: min(100%, 271px); aspect-ratio: 271 / 237;" /></figure>
+<p>Since multiple user threads are accessing a <strong><span class="highlight-cyan">smaller or equal number</span></strong> or kernel threads, <strong><span class="highlight-cyan">multiplexing</span></strong> is involved. There is some form of <strong><span class="highlight-cyan">hub</span></strong> in between. This model overcomes both the <strong><span class="highlight-cyan">blocking system call</span></strong> issue and the <strong><span class="highlight-cyan">overhead</span></strong> issue of the previous models.</p>
+<p><br></p>
+<p>A variation of the many-to-many model is called the <strong><span class="highlight-cyan">two-level model</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-04/image12.svg" alt="Picture 6" loading="lazy" class="note-img" width="292" height="199" style="width: min(100%, 292px); aspect-ratio: 292 / 199;" /></figure>
+<p><br></p>
+
+<h2 id="5-implicit-threading" class="note-heading">4.5 Implicit Threading <a href="#5-implicit-threading" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="thread-pools" class="note-heading">Thread Pools <a href="#thread-pools" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The concept of a <strong><span class="highlight-cyan">thread pool</span></strong> is that a number of threads are created when a process <strong><span class="highlight-cyan">first starts</span></strong>. By doing this, whenever a request is received, a thread from the pool, if available, can be <strong><span class="highlight-cyan">awakened</span></strong> and <strong><span class="highlight-cyan">assigned</span></strong> to work. Once the work is completed, the thread can be returned to the pool.</p>
+<p>The benefits of using thread pools are:</p>
+
+<ul class="note-list">
+  <li>It is <strong><span class="highlight-cyan">f</span><span class="highlight-cyan">aster</span></strong> than waiting to create a thread.
+  </li>
+  <li>It <strong><span class="highlight-cyan">l</span><span class="highlight-cyan">imits the number of threads</span></strong> that can be created, which can be beneficial for weaker systems.
+  </li>
+  <li>It separates the actual task from the mechanics of creating a task. A task simply comes and takes a thread. This allows us to use <strong><span class="highlight-cyan">different strategies</span></strong> for running the task.
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="6-threading-issues" class="note-heading">4.6 Threading Issues <a href="#6-threading-issues" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="thread-cancellation" class="note-heading">Thread Cancellation <a href="#thread-cancellation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Thread cancellation</span></strong> occurs when a thread is terminated <strong><span class="highlight-cyan">before it completes</span></strong> its work. For example, if multiple threads are searching a database and one thread finds the requested results, the other threads can be cancelled.</p>
+<p>A thread that is to be cancelled is called the <strong><span class="highlight-cyan">target thread</span></strong>.</p>
+<p>Thread cancellation can occur it two ways:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Asynchronous</span></strong> – One thread immediately terminates the target thread.
+  </li>
+  <li><strong><span class="highlight-cyan">Deferred</span></strong> – The target thread terminates itself by periodically checking if it needs to terminate.
+  </li>
+</ul>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-03-chapter-03-processes.html" class="prev">&larr; 03. Chapter 3: Processes</a>
+  <a href="note-05-chapter-05-process-synchronization.html" class="next">05. Chapter 05: Process Synchronization &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

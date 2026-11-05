@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11. Chapter 11: Variance-Reduction Techniques - CSE 4549 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4549</a><span>/</span><span class="current">11. Chapter 11: Variance-Reduction Techniques</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4549: Simulation and Modelling</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-basic-simulation-modeling.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 01: Basic Simulation Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-single-server-queuing-system.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Single Server Queuing System</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-inventory-system-analysis.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Inventory System Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-analytical-modelling.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Analytical Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multiple-server-queueing-systems.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multiple Server Queuing Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-random-number-generation.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 07: Random Number Generation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-generating-random-variates.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 08: Generating Random Variates</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-input-data-modelling.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Input Data Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-output-data-analysis.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Output Data Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-modelling-complex-systems.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 02: Modelling Complex Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-variance-reduction-techniques.html" class="nav-link active">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Variance-Reduction Techniques</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-experimental-design-and-optimization.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Experimental Design and Optimization</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 11</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4549</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204549%20%28Simulation%20and%20Modelling%29/Notes/11.%20Variance-Reduction%20Techniques.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 11: Variance-Reduction Techniques</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (3 sections)</summary>
+  <ul>
+    <li ><a href="#common-random-numbers">Common Random Numbers</a></li>
+<li style="padding-left: 1rem;"><a href="#configuration-differences">Configuration Differences</a></li>
+<li ><a href="#3-antithetic-variates">11.3 Antithetic Variates</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>The simulation <strong><span class="highlight-cyan">outputs</span></strong> we produce are <strong><span class="highlight-cyan">functions</span></strong> of the <strong><span class="highlight-cyan">inputs</span></strong>. The inputs in turn are <strong><span class="highlight-cyan">randomly generated</span></strong>. This means that the <strong><span class="highlight-cyan">expected values</span></strong> we get for the output data, i.e. the <strong><span class="highlight-cyan">average</span></strong> values, have some <strong><span class="highlight-cyan">variance</span></strong> associated with them.</p>
+<p>For a particular simulation run, we might not get exactly the expected value, but rather value that is within the range of the variance. The higher the variance, the higher the fluctuation from the expected value. Thus, we need to try to <strong><span class="highlight-cyan">reduce the variance</span></strong>.</p>
+<p>A lower variance also results in a <strong><span class="highlight-cyan">higher confidence interval</span></strong>. A low value of <span class="math-inline"><span class="math-run math-style-p">σ</span></span> will give us a less wide graph, which in turn means that a larger proportion of the values are inside the confidence interval.</p>
+<p>We previously studied one technique to increase the confidence interval without changing the value of <span class="math-inline"><span class="math-run math-style-p">α</span></span>, which was to simply take <strong><span class="highlight-cyan">more inputs</span></strong>. Essentially, <span class="math-inline"><span class="math-run math-style-p">90%</span></span> of <span class="math-inline"><span class="math-run math-style-p">100</span></span> inputs will give us a smaller confidence interval than if we take <span class="math-inline"><span class="math-run math-style-p">90%</span></span> of <span class="math-inline"><span class="math-run math-style-p">1000</span></span> inputs. However, taking more inputs is problematic. The variance reduction techniques we will study here will allow us to increase the confidence interval without taking a large number of inputs.</p>
+<p><br></p>
+
+<h2 id="common-random-numbers" class="note-heading">Common Random Numbers <a href="#common-random-numbers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">Common Random Numbers</span></strong> (CRN) mechanism essentially tells us to use the same random numbers in different system configurations. Suppose we are comparing two different systems to determine which has better overall performance. As always, we would be using random numbers for input. If we can ensure that the <strong><span class="highlight-cyan">same random numbers</span></strong> are used for both sets of inputs, then the variance when comparing the data will be reduced.</p>
+<p>Suppose we have <strong><span class="highlight-cyan">two configurations</span></strong> of a system. In the first configuration, we have a <strong><span class="highlight-cyan">single server</span></strong> and a <strong><span class="highlight-cyan">single queue</span></strong>, while in the second configuration, we have <strong><span class="highlight-cyan">two servers</span></strong> and a <strong><span class="highlight-cyan">single queue</span></strong>. For the first configuration, the server has an average <strong><span class="highlight-cyan">service rate</span></strong> that is <strong><span class="highlight-cyan">exponentially distributed</span></strong> with a mean of <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">0.9 min</span></span></span>. In the second configuration, the servers each have a <strong><span class="highlight-cyan">service rate</span></strong> that is <strong><span class="highlight-cyan">exponentially distributed</span></strong> with a mean of <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">1.8 min</span></span></span>. In both cases, the <strong><span class="highlight-cyan">arrival rate</span></strong> is <strong><span class="highlight-cyan">exponentially distributed</span></strong> with a mean of <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">1/min</span></span></span>. Thus, over time, the two configurations should be able to serve the <strong><span class="highlight-cyan">same number</span></strong> of customers within the same time.</p>
+<figure class="note-figure"><img src="../images/note-11/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="196" height="219" style="width: min(100%, 196px); aspect-ratio: 196 / 219;" /></figure>
+<p>We want to compare the <strong><span class="highlight-cyan">average queueing delay</span></strong> for both configurations. Let <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">ij</span></sub></span> be the average queueing delay for the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th configuration in the <span class="math-inline"><span class="math-run math-style-p">j</span></span>th run. The <strong><span class="highlight-cyan">difference</span></strong> between these values would be <span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1j</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">2j</span></sub></span>. Thus,</p>
+<div class="math-block"><span class="math-inline"><span class="math-bar math-bar-top"><span class="math-run math-style-p">Z</span></span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">∑</span><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">j</span></sub></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span></div>
+<p>From here, if we calculate the <strong><span class="highlight-cyan">variance</span></strong>,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Var</span>[<span class="math-bar math-bar-top"><span class="math-run math-style-p">Z</span></span>(<span class="math-run math-style-p">n</span>)]<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">Var</span>[<span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">j</span></sub>]</span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">Var</span>[<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1j</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">2j</span></sub>]</span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">Var</span>[<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1j</span></sub>]<span class="math-run math-style-p">+Var</span>[<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">2j</span></sub>]<span class="math-run math-style-p">-2Cov</span>(<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1j</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">2j</span></sub>)</span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span></div>
+<p>Here, <span class="math-inline"><span class="math-run math-style-p">Cov</span>(<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1j</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">2j</span></sub>)</span> is the <strong><span class="highlight-cyan">covariance</span></strong> of the two values and is given by</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Cov</span>(<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1j</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">2j</span></sub>)<span class="math-run math-style-p">=E</span>[(<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1j</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1j</span></sub></sub>)(<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">2j</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">2j</span></sub></sub>)]</span></div>
+<p>From the above equation, we can tell that is <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1j</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">2j</span></sub></span> are <strong><span class="highlight-cyan">positively correlated</span></strong>, then the <strong><span class="highlight-cyan">variance</span></strong> will be least. We can make them positively correlated by providing <strong><span class="highlight-cyan">identical </span></strong>and <strong><span class="highlight-cyan">synchronized</span></strong> input. What this means is that not only should the input be the same, but the <strong><span class="highlight-cyan">order</span></strong> of the input should be the same as well. Since we are using <strong><span class="highlight-cyan">random numbers</span></strong>, we can do this by simply providing the <strong><span class="highlight-cyan">same seed values</span></strong> for the corresponding runs of the configurations.</p>
+<p><br></p>
+
+<h3 id="configuration-differences" class="note-heading">Configuration Differences <a href="#configuration-differences" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>However, there is still an issue. Consider that we have a <strong><span class="highlight-cyan">single run</span></strong> of both systems, using the same seed value and thus the same set of random numbers. Say these random numbers are <span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">2</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">…</span></span>. Let’s have a look at the order of events.</p>
+<p>First, an <strong><span class="highlight-cyan">arrival</span></strong> must be scheduled. Both configurations use <span class="math-inline"><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-b">u</span></span><sub><span style="color:#66D9EE;"><span class="math-run math-style-b">1</span></span></sub></span></span> to set the arrival times. When the arrival occurs, immediately, the <strong><span class="highlight-cyan">second arrival</span></strong> must be scheduled. Both configurations use <span class="math-inline"><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-b">u</span></span><sub><span style="color:#66D9EE;"><span class="math-run math-style-b">2</span></span></sub></span></span> to do this. In both configurations, there is an <strong><span class="highlight-cyan">idle server</span></strong>, so <span class="math-inline"><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-b">u</span></span><sub><span style="color:#66D9EE;"><span class="math-run math-style-b">3</span></span></sub></span></span> is used to find the <strong><span class="highlight-cyan">service time</span></strong> for the first customer.</p>
+<p>When the <strong><span class="highlight-cyan">second arrival</span></strong> occurs, both configurations use <span class="math-inline"><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-b">u</span></span><sub><span style="color:#66D9EE;"><span class="math-run math-style-b">4</span></span></sub></span></span> to schedule the <strong><span class="highlight-cyan">third arrival</span></strong>. Now however, a difference occurs. In the <strong><span class="highlight-cyan">first configuration</span></strong>, the server is <strong><span class="highlight-cyan">busy</span></strong>, so a service time is not calculated yet. The customer joins the queue. In the <strong><span class="highlight-cyan">second configuration</span></strong> though, the <strong><span class="highlight-cyan">second server</span></strong> is <strong><span class="highlight-cyan">idle</span></strong>. This means that the second configuration uses <span class="math-inline"><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-b">u</span></span><sub><span style="color:#66D9EE;"><span class="math-run math-style-b">5</span></span></sub></span></span> to calculate the <strong><span class="highlight-cyan">service time</span></strong> of the <strong><span class="highlight-cyan">second customer</span></strong>, whereas the <strong><span class="highlight-cyan">first configuration</span></strong> will go on to use the same value to calculate the <strong><span class="highlight-cyan">arrival time</span></strong> of the <strong><span class="highlight-cyan">fourth customer</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-11/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="578" height="243" style="width: min(100%, 560px); aspect-ratio: 578 / 243;" /></figure>
+<p>Even though we used the exact <strong><span class="highlight-cyan">same random numbers</span></strong>, due to the difference in <strong><span class="highlight-cyan">configurations</span></strong>, we became <strong><span class="highlight-cyan">unsynchronized</span></strong>. The values we will get will not be <strong><span class="highlight-cyan">correlated</span></strong>.</p>
+<p>One way for us to solve this is to use <strong><span class="highlight-cyan">different streams</span></strong> for the different input types. Essentially, the arrival times will use one set of random numbers while the service times use a different one. This will prevent us from becoming unsynchronized. Note however, that the different streams all come from the <strong><span class="highlight-cyan">same cycle</span></strong> of random numbers. This will become clearer in the example coming next.</p>
+<p>Another way to solve this is to calculate the <strong><span class="highlight-cyan">service time</span></strong> for each customer when they <strong><span class="highlight-cyan">arrive</span></strong>. When they actually get service, that service time will be used. This will also work.</p>
+<p>Example 11.2</p>
+<p>This example considers an <strong><span class="highlight-cyan">Inventory System</span></strong>, with a <strong><span class="highlight-cyan">minimum order amount</span></strong>, <span class="math-inline"><span class="math-run math-style-p">s</span></span> and <strong><span class="highlight-cyan">maximum inventory size</span></strong>, <span class="math-inline"><span class="math-run math-style-p">S</span></span>. Such a system has <strong><span class="highlight-cyan">three input parameters</span></strong>:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Inter-demand Times
+  </li>
+  <li>Demand Amount
+  </li>
+  <li>Delivery Lag
+  </li>
+</ol>
+<p>Since we want to compare two systems, for the <strong><span class="highlight-cyan">first system</span></strong>, we will consider that <span class="math-inline"><span class="math-run math-style-p">s=20</span></span> and <span class="math-inline"><span class="math-run math-style-p">S=40</span></span> and for the <strong><span class="highlight-cyan">second system</span></strong> we will consider that <span class="math-inline"><span class="math-run math-style-p">s=20</span></span> and <span class="math-inline"><span class="math-run math-style-p">S=100</span></span>.</p>
+<p>Since we have three input parameters, the <strong><span class="highlight-cyan">cycle of random numbers</span></strong> will be divided into <strong><span class="highlight-cyan">three streams</span></strong>. Say we have a cycle from <span class="math-inline"><span class="math-run math-style-p">1</span></span> to <span class="math-inline"><span class="math-run math-style-p">300,000</span></span>. Thus, the <strong><span class="highlight-cyan">inter-demand times</span></strong> will use the stream from <span class="math-inline"><span class="math-run math-style-p">1</span></span> to <span class="math-inline"><span class="math-run math-style-p">100,000</span></span>, the <strong><span class="highlight-cyan">demand amounts</span></strong> will use the stream from <span class="math-inline"><span class="math-run math-style-p">100,001</span></span> to <span class="math-inline"><span class="math-run math-style-p">200,000</span></span> and the <strong><span class="highlight-cyan">delivery lags</span></strong> will use the stream from <span class="math-inline"><span class="math-run math-style-p">200,001</span></span> to <span class="math-inline"><span class="math-run math-style-p">300,000</span></span>.</p>
+<p>Since the inter-demand times and demand amounts for both systems will be the same, but the <strong><span class="highlight-cyan">inventory sizes</span></strong> are different, the system with the <strong><span class="highlight-cyan">smaller inventory</span></strong> will have to order from the supplier <strong><span class="highlight-cyan">more often</span></strong>. On the other hand, the <strong><span class="highlight-cyan">order amount</span></strong> will be much <strong><span class="highlight-cyan">smaller</span></strong>.</p>
+<p>There is one problem here. Say we run the systems <strong><span class="highlight-cyan">multiple times</span></strong>, and each time, the random numbers used continue from the point in the respective streams where it ended. This will not be a problem for the first two streams, but for the last stream, <strong><span class="highlight-cyan">delivery lags</span></strong>, it will.</p>
+<p>Say in the <strong><span class="highlight-cyan">first run</span></strong> we use <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">100</span></span></span><strong><span class="highlight-cyan"> delivery lag values</span></strong> for the <strong><span class="highlight-cyan">first system</span></strong> but just <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">10</span></span></span> for the <strong><span class="highlight-cyan">second system</span></strong>. In this case, in the <strong><span class="highlight-cyan">second run</span></strong>, the first delivery lag value for the <strong><span class="highlight-cyan">first system</span></strong> will be the <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">101</span></span></span><sup><strong><span class="highlight-cyan">st</span></strong></sup><strong><span class="highlight-cyan"> value</span></strong> in the stream, whereas for the <strong><span class="highlight-cyan">second system</span></strong>, it will be the <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">11</span></span></span><sup><strong><span class="highlight-cyan">th</span></strong></sup>. We have become <strong><span class="highlight-cyan">unsynchronized</span></strong>.</p>
+<p>One way to solve this is to use <strong><span class="highlight-cyan">separate streams</span></strong> for <strong><span class="highlight-cyan">each run</span></strong>, i.e. the second run will use the fourth stream for delivery lag values, the third run will use the fifth stream and so on.</p>
+<p>The above solution solves the problem, but there is another one. Within a <strong><span class="highlight-cyan">single run</span></strong>, if we use <strong><span class="highlight-cyan">different random numbers</span></strong> for <strong><span class="highlight-cyan">different deliveries</span></strong>, we will end up with <strong><span class="highlight-cyan">different delivery lags</span></strong>. This means that we want both systems to have the <strong><span class="highlight-cyan">same delivery lags</span></strong> if they are ordering in the <strong><span class="highlight-cyan">same month</span></strong>. This will not be the case in our current set up, since the first system could be using the 10<sup>th</sup> random number, while the second system uses the 2<sup>nd</sup>.</p>
+<p>The solution here could be to use up a random number whenever we make an <strong><span class="highlight-cyan">inspection</span></strong>. Since inspections occur at the same frequency for both systems, the same number of random numbers will be <strong><span class="highlight-cyan">consumed</span></strong>, even though not all of the random numbers will be <strong><span class="highlight-cyan">used</span></strong>. Thus, in a particular month, if both systems place an order, they will be using the <strong><span class="highlight-cyan">same random number</span></strong>. This also simultaneously solves the problem we pointed out first, since <strong><span class="highlight-cyan">further runs</span></strong> will also start from the <strong><span class="highlight-cyan">same point</span></strong> for both systems.</p>
+<p>Example 11.3</p>
+<p>This example repeats the example we already say, with an M/M/1 and M/M/2 system, for <strong><span class="highlight-cyan">four models</span></strong>. In the <strong><span class="highlight-cyan">first model</span></strong> (<span class="math-inline"><span class="math-run math-style-p">I</span></span>), we consider that there is <strong><span class="highlight-cyan">no synchronization</span></strong>. In the <strong><span class="highlight-cyan">second</span></strong> (<span class="math-inline"><span class="math-run math-style-p">A</span></span>), we consider that the <strong><span class="highlight-cyan">arrival times</span></strong> are synchronized but the service times are not. In the <strong><span class="highlight-cyan">third</span></strong> (<span class="math-inline"><span class="math-run math-style-p">S</span></span>), we consider the opposite. In the <strong><span class="highlight-cyan">fourth</span></strong> (<span class="math-inline"><span class="math-run math-style-p">A&amp;S</span></span>), we consider that <strong><span class="highlight-cyan">both are synchronized</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-11/image6.svg" alt="Picture 1" loading="lazy" class="note-img" width="514" height="96" style="width: min(100%, 514px); aspect-ratio: 514 / 96;" /></figure>
+<p>As can be seen in the results above, the <strong><span class="highlight-cyan">variance and confidence interval</span></strong> are <strong><span class="highlight-cyan">least</span></strong> when both inputs are <strong><span class="highlight-cyan">synchronized</span></strong>. Similarly, as we already know, the <strong><span class="highlight-cyan">highest correlation</span></strong> is achieved when both inputs are synchronized.</p>
+<p>Now to see how this is useful. The variable <span class="math-inline"><span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body"><span class="math-run math-style-p">p</span></span></span></span> tells us the <strong><span class="highlight-cyan">error rate</span></strong>. Our results should conclude that the M/M/1 queue has a <strong><span class="highlight-cyan">higher queueing delay</span></strong>. However, there are going to be runs in which the M/M/1 queue actually has a <strong><span class="highlight-cyan">lower queueing delay</span></strong>. This is because the <strong><span class="highlight-cyan">random numbers</span></strong> generated, not being <strong><span class="highlight-cyan">identical</span></strong>, just so happen to give the M/M/1 system <strong><span class="highlight-cyan">later arrival times</span></strong> or <strong><span class="highlight-cyan">quicker service times</span></strong>. All this just means that the results we got are due to the <strong><span class="highlight-cyan">input</span></strong> and not the system itself. These are <strong><span class="highlight-cyan">erroneous results</span></strong>. As can be seen, reducing the variance gives us the <strong><span class="highlight-cyan">lowest</span></strong> possible error rate.</p>
+<p><br></p>
+
+<h2 id="3-antithetic-variates" class="note-heading">11.3 Antithetic Variates <a href="#3-antithetic-variates" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We will now consider a method to reduce the variance in a <strong><span class="highlight-cyan">single model</span></strong> instead of when comparing with a second model. In this method, we make <strong><span class="highlight-cyan">pairs</span></strong> of runs of the model, e.g. the first run and second run are paired, the third and fourth are paired and so on.</p>
+<p>Unlike the previous method, in this method, we want the <strong><span class="highlight-cyan">inputs</span></strong> of the runs in a pair to be <strong><span class="highlight-cyan">negatively correlated</span></strong>. Then, if we use the <strong><span class="highlight-cyan">average</span></strong> of the pair instead of the individual runs, small values from one run will be offset by large values in the other run, thus reducing the overall <strong><span class="highlight-cyan">variance</span></strong>. More formally, since the values will be <strong><span class="highlight-cyan">negatively correlated</span></strong>, the <strong><span class="highlight-cyan">covariance</span></strong> will be negative, which will reduce the <strong><span class="highlight-cyan">variance</span></strong>, since the equation below will be used to calculate the variance:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Var</span>[<span class="math-bar math-bar-top"><span class="math-run math-style-p">X</span></span>(<span class="math-run math-style-p">n</span>)]<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">Var</span>(<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">j</span></sub>)</span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">Var</span>(<span class="math-run math-style-p">X</span><span class="math-scripts"><sub><span class="math-run math-style-p">j</span></sub><sup>(<span class="math-run math-style-p">1</span>)</sup></span>)<span class="math-run math-style-p">+Var</span>(<span class="math-run math-style-p">X</span><span class="math-scripts"><sub><span class="math-run math-style-p">j</span></sub><sup>(<span class="math-run math-style-p">2</span>)</sup></span>)<span class="math-run math-style-p">+2Cov</span>(<span class="math-run math-style-p">X</span><span class="math-scripts"><sub><span class="math-run math-style-p">j</span></sub><sup>(<span class="math-run math-style-p">1</span>)</sup></span><span class="math-run math-style-p">, </span><span class="math-run math-style-p">X</span><span class="math-scripts"><sub><span class="math-run math-style-p">j</span></sub><sup>(<span class="math-run math-style-p">2</span>)</sup></span>)</span><span class="math-den"><span class="math-run math-style-p">4n</span></span></span></span></div>
+<p>Now the question is, how do we ensure that the inputs for the runs in a pair are <strong><span class="highlight-cyan">negatively correlated</span></strong>. If we use the <strong><span class="highlight-cyan">random number</span></strong> <span class="math-inline"><span class="math-run math-style-p">U</span><sub><span class="math-run math-style-p">k</span></sub></span> for particular purpose, e.g. to generate the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th service time, in the <strong><span class="highlight-cyan">first run</span></strong>, we will use the <strong><span class="highlight-cyan">complementary random number</span></strong>, <span class="math-inline"><span class="math-run math-style-p">1-</span><span class="math-run math-style-p">U</span><sub><span class="math-run math-style-p">k</span></sub></span>, for the <strong><span class="highlight-cyan">same purpose</span></strong> in the <strong><span class="highlight-cyan">second run</span></strong>. This results in a <strong><span class="highlight-cyan">negative correlation</span></strong>, since if <span class="math-inline"><span class="math-run math-style-p">U</span><sub><span class="math-run math-style-p">k</span></sub></span> gives us a small service time in one run, <span class="math-inline"><span class="math-run math-style-p">1-</span><span class="math-run math-style-p">U</span><sub><span class="math-run math-style-p">k</span></sub></span> will give us a large service time in the other run, thus balancing them out in the overall pair.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-10-modelling-complex-systems.html" class="prev">&larr; 10. Chapter 02: Modelling Complex Systems</a>
+  <a href="note-12-experimental-design-and-optimization.html" class="next">12. Chapter 12: Experimental Design and Optimization &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

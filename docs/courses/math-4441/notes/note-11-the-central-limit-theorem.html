@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11. The Central Limit Theorem - MATH 4441 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">MATH 4441</a><span>/</span><span class="current">11. The Central Limit Theorem</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">MATH 4441: Probability and Statistics</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-probability.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Probability</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-discrete-random-variables.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Discrete Random Variables</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-continuous-random-variables.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Continuous Random Variables</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-joint-random-variables.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Joint Random Variables</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multiple-random-variables-and-random-vectors.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multiple Random Variables and Random Vectors</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-conditional-probability-models.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Conditional Probability Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-conditional-distribution-and-independence.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Conditional Distribution and Independence</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-inferential-statistics.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Inferential Statistics</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-distributions-related-to-normal-distributions.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Distributions Related to Normal Distributions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-random-samples.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Random Samples</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-the-central-limit-theorem.html" class="nav-link active">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">The Central Limit Theorem</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-distributions-of-sampling-statistics.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Distributions of Sampling Statistics</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-maximum-likelihood-estimation.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Maximum Likelihood Estimation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-hypothesis-testing.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Hypothesis Testing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-interval-estimates.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Interval Estimates</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-regression.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Regression</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 11</span>
+            <span class="sep">&bull;</span>
+            <span>MATH 4441</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2004/MATH%204441%20%28Probability%20and%20Statistics%29/Notes/11.%20The%20Central%20Limit%20Theorem.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">The Central Limit Theorem</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (1 sections)</summary>
+  <ul>
+    <li ><a href="#distribution-of-sample-mean">Distribution of Sample Mean</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>In the Central Limit Theorem (CLT), we have <span class="math-inline"><span class="math-run math-style-p">n</span></span> IID random variables, and the sum of the random variables</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X=</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">+…+</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub></span></div>
+<p>We are interested in the distribution of <span class="math-inline"><span class="math-run math-style-p">X</span></span>. In reality, we will get an approximate distribution. <span class="math-inline"><span class="math-run math-style-p">X</span></span> gives us the sum of the values collected in a random sample. The CLT tells us that <span class="math-inline"><span class="math-run math-style-p">X</span></span> is approximately normal,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span><span class="math-accent " data-math-accent="̇"><span class="math-accent-mark">˙</span><span class="math-accent-body"><span class="math-run math-style-p">~</span></span></span><span class="math-run math-style-p">N(μ, </span><span class="math-run math-style-p">σ</span><sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">)</span></span></div>
+<p>We need the mean, </p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">E</span>[<span class="math-run math-style-p">X</span>]<span class="math-run math-style-p">=E</span>[<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+…+</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub>]<span class="math-run math-style-p">=E</span>[<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub>]<span class="math-run math-style-p">+…+E</span>[<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub>]</span></div>
+<p>Since the random variables have the same distribution function, <span class="math-inline"><span class="math-run math-style-p">E</span>[<span class="math-run math-style-p">X</span>]<span class="math-run math-style-p">=nμ</span></span>.</p>
+<p>Similarly, the variance is given by</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Var</span>[<span class="math-run math-style-p">X</span>]<span class="math-run math-style-p">=Var</span>[<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+…+</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub>]<span class="math-run math-style-p">=Var</span>[<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub>]<span class="math-run math-style-p">+…+Var</span>[<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub>]<span class="math-run math-style-p">=n</span><span class="math-run math-style-p">σ</span><sup><span class="math-run math-style-p">2</span></sup></span></div>
+<p>Note that variances cannot be summed up like this generally. This is only applicable in this case since the random variables are independent.</p>
+<p>Thus,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span><span class="math-accent " data-math-accent="̇"><span class="math-accent-mark">˙</span><span class="math-accent-body"><span class="math-run math-style-p">~</span></span></span><span class="math-run math-style-p">N</span>(<span class="math-run math-style-p">nμ, n</span><span class="math-run math-style-p">σ</span><sup><span class="math-run math-style-p">2</span></sup>)</span></div>
+<p><br></p>
+
+<h2 id="distribution-of-sample-mean" class="note-heading">Distribution of Sample Mean <a href="#distribution-of-sample-mean" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Assume <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">,…,</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub></span> are IIDs and a random sample. Not all IIDs are random samples, but all random samples are IIDs. For this random sample, say the population mean is <span class="math-inline"><span class="math-run math-style-p">μ</span></span> and the population variance is <span class="math-inline"><span class="math-run math-style-p">σ</span><sup><span class="math-run math-style-p">2</span></sup></span>.</p>
+<p>The sample mean is given by</p>
+<div class="math-block"><span class="math-inline"><span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body"><span class="math-run math-style-p">X</span></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+…+</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span></div>
+<p><span class="math-inline"><span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body"><span class="math-run math-style-p">X</span></span></span></span> is a function of random variables. As such, it is a random variable as well. This makes sense. Every time we collect a random sample, the value of the average data is going to change, which means the value of <span class="math-inline"><span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body"><span class="math-run math-style-p">X</span></span></span></span> will also change.</p>
+<p>Since <span class="math-inline"><span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body"><span class="math-run math-style-p">X</span></span></span></span> is a random variable, we can have an expected value, variance, distribution etc.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">E</span>[<span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body"><span class="math-run math-style-p">X</span></span></span>]<span class="math-run math-style-p">=E</span>[<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+…+</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span>]<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-run math-style-p">E</span>[<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+…+</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub>]<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-run math-style-p">&#215;n&#215;μ=μ</span></span></div>
+<p>Thus, the expected value of the sample mean is the same as the population mean.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Var</span>[<span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body"><span class="math-run math-style-p">X</span></span></span>]<span class="math-run math-style-p">=Var</span>[<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+…+</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span>]<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span><sup><span class="math-run math-style-p">2</span></sup></span></span><span class="math-run math-style-p">&#215;n&#215;</span><span class="math-run math-style-p">σ</span><sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">σ</span><sup><span class="math-run math-style-p">2</span></sup></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span></div>
+<p>The variance of the sample mean is the <span class="math-inline"><span class="math-run math-style-p">n</span></span>-th fraction of the population variance. This means that as we increase the value of <span class="math-inline"><span class="math-run math-style-p">n</span></span>, the graph for the variance of the sample mean will begin to converge. Eventually, this value will become <span class="math-inline"><span class="math-run math-style-p">0</span></span> when we take the data from the entire population.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-10-random-samples.html" class="prev">&larr; 10. Random Samples</a>
+  <a href="note-12-distributions-of-sampling-statistics.html" class="next">12. Distributions of Sampling Statistics &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

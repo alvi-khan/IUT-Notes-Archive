@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Chapter 4: Intermediate SQL - CSE 4307 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4307</a><span>/</span><span class="current">04. Chapter 4: Intermediate SQL</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4307: Database Management Systems</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-database-management-systems.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-introduction-to-the-relational-model.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Introduction to the Relational Model</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-introduction-to-sql.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Introduction to SQL</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-intermediate-sql.html" class="nav-link active">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Intermediate SQL</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-advanced-sql.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Advanced SQL</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-database-design-and-the-e-r-model.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 7: Database Design and the E-R Model</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-relational-database-design.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 8: Relational Database Design</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 04</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4307</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204307%20%28Database%20Management%20Systems%29/Notes/04.%20Intermediate%20SQL.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 4: Intermediate SQL</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (9 sections)</summary>
+  <ul>
+    <li ><a href="#joined-relations">Joined Relations</a></li>
+<li ><a href="#views">Views</a></li>
+<li ><a href="#transactions">Transactions</a></li>
+<li ><a href="#integrity-constraints">Integrity Constraints</a></li>
+<li style="padding-left: 1rem;"><a href="#cascading-delete">Cascading Delete</a></li>
+<li ><a href="#date-and-time-in-sql">Date and Time in SQL</a></li>
+<li ><a href="#large-object-types">Large Object Types</a></li>
+<li ><a href="#creating-table-structures">Creating Table Structures</a></li>
+<li ><a href="#authorization">Authorization</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="joined-relations" class="note-heading">Joined Relations <a href="#joined-relations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We can join relations in several ways. The two basic types of joins are Inner Joins and Outer Joins. Inner Joins are just natural joins. Outer Joins can be divided into Left Outer Joins, Right Outer Joins and Full Outer Joins.</p>
+<p>We will be using these two tables as examples for this part:</p>
+<p><code>table1</code></p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>ID</code></p></th><th><p><code>Name</code></p></th></tr></thead><tbody><tr><td><p><code>001</code></p></td><td><p><code>&quot;A&quot;</code></p></td></tr><tr><td><p><code>002</code></p></td><td><p><code>&quot;B&quot;</code></p></td></tr></tbody></table></div><p><code>table2</code></p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>ID</code></p></th><th><p><code>CGPA</code></p></th></tr></thead><tbody><tr><td><p><code>001</code></p></td><td><p><code>3.00</code></p></td></tr><tr><td><p><code>003</code></p></td><td><p><code>4.00</code></p></td></tr></tbody></table></div><p>An Inner Joins returns the tuples for which some attribute is equal on both tables. They allow us to split large tables into smaller parts, and combine them as needed. This helps remove redundancy and inconsistency. Typically, we use a linking attribute called a foreign key. Although the join itself works with the data and does not require the foreign key at all, it is still best to use a foreign key to ensure that we get the data from the right source and the data is automatically updated when any changes take place.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT * FROM table1 INNER JOIN table2 ON table1.id = table2.id;</code></pre>
+</div>
+<p>This will give us a resulting table where tuples contain all of the attributes of <code>table1</code> and <code>table2</code>, but only the tuples for which the attribute <code>id</code> is the same in both tables are present.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>ID</code></p></th><th><p><code>Name</code></p></th><th><p><code>CGPA</code></p></th></tr></thead><tbody><tr><td><p><code>001</code></p></td><td><p><code>&quot;A&quot;</code></p></td><td><p><code>3.00</code></p></td></tr></tbody></table></div><p>A Left Outer Join gives us all the tuples from the left-hand side table, i.e <code>table1</code>. If the attribute being compared is present in the right-hand side table, <code>table2</code>, then the data from <code>table2</code> is also shown. If the attribute is not equal, <code>NULL</code> shown in the place of the attributes from <code>table2</code>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT * FROM table1 LEFT OUTER JOIN table2 ON table1.id = table2.id;</code></pre>
+</div>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>ID</code></p></th><th><p><code>Name</code></p></th><th><p><code>CGPA</code></p></th></tr></thead><tbody><tr><td><p><code>001</code></p></td><td><p><code>&quot;A&quot;</code></p></td><td><p><code>3.00</code></p></td></tr><tr><td><p><code>002</code></p></td><td><p><code>&quot;B&quot;</code></p></td><td><p><code>NULL</code></p></td></tr></tbody></table></div><p>A Right Outer Join does the opposite, taking every tuple from the right-hand side table and only the data that matches from the left-hand side table.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT * FROM table1 RIGHT OUTER JOIN table2 ON table1.id = table2.id;</code></pre>
+</div>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>ID</code></p></th><th><p><code>Name</code></p></th><th><p><code>CGPA</code></p></th></tr></thead><tbody><tr><td><p><code>001</code></p></td><td><p><code>&quot;A&quot;</code></p></td><td><p><code>3.00</code></p></td></tr><tr><td><p><code>003</code></p></td><td><p><code>NULL</code></p></td><td><p><code>4.00</code></p></td></tr></tbody></table></div><p>A Full Outer Join takes every tuple from both tables. The tuples on the left table for which there is no match in the right table show <code><span style="color:#F42069;">NULL</span></code> in place of the attributes from the right table and vice versa.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT * FROM table1 FULL OUTER JOIN table2 ON table1.id = table2.id;</code></pre>
+</div>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>ID</code></p></th><th><p><code>Name</code></p></th><th><p><code>CGPA</code></p></th></tr></thead><tbody><tr><td><p><code>001</code></p></td><td><p><code>&quot;A&quot;</code></p></td><td><p><code>3.00</code></p></td></tr><tr><td><p><code>002</code></p></td><td><p><code>&quot;B&quot;</code></p></td><td><p><code>NULL</code></p></td></tr><tr><td><p><code>003</code></p></td><td><p><code>NULL</code></p></td><td><p><code>4.00</code></p></td></tr></tbody></table></div><p>A Full Outer Join should not be confused with a Cartesian Product. A Cartesian Product joins every tuple on the left-hand side table with every tuple on the right-hand side table. This gives us lots of invalid data. A Full Outer Join joins every tuple on the left-hand side table with the tuples that match the given condition on the right-hand side table, while showing <code><span style="color:#F42069;">NULL</span></code> values in the places for which there are no matches. We do not get any invalid data with a Full Outer Join.</p>
+<p>Now let us look at another example, with the old syntax for joined relations. Consider the following tables and the data inserted into them:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">/* creating passports table */
+CREATE TABLE passports
+(
+    pid NUMBER PRIMARY KEY,
+    name VARCHAR2(10),
+    issued_on DATE,
+    expired_on DATE
+);
+
+/* data for passports table */
+INSERT INTO passports VALUES(301, &#39;a&#39;, sysdate-100, sysdate+360);
+INSERT INTO passports VALUES(302, &#39;b&#39;, sysdate-10, sysdate+265);
+INSERT INTO passports VALUES(303, &#39;c&#39;, sysdate-35, sysdate+163);
+
+COMMIT;
+
+/* creating driving licenses table */
+CREATE TABLE driving_lic
+(
+   did NUMBER PRIMARY KEY,
+   name VARCHAR2(10),
+   issued_on DATE,
+   expired_on DATE,
+   vehicle VARCHAR2(10),
+   passport NUMBER,
+   CONSTRAINT fk_driv FOREIGN KEY (passport) REFERENCES passports
+);
+
+
+
+
+/* data for driving licenses table */
+INSERT INTO driving_lic VALUES (801, &#39;a&#39;, SYSDATE-23, SYSDATE+230, &#39;Heavy&#39;, 301);
+INSERT INTO driving_lic VALUES (802, &#39;c&#39;, SYSDATE-24, SYSDATE+30, &#39;Light&#39;, 303);
+/* following entries have no passports */
+INSERT INTO driving_lic VALUES (803, &#39;n1&#39;, SYSDATE-24, SYSDATE+30, &#39;Light&#39;, NULL);
+INSERT INTO driving_lic VALUES (804, &#39;n2&#39;, SYSDATE-224, SYSDATE+432, &#39;Light&#39;, NULL);
+INSERT INTO driving_lic VALUES (805, &#39;n3&#39;, SYSDATE-56, SYSDATE+238, &#39;Light&#39;, NULL);
+
+commit;</code></pre>
+</div>
+<p>Note that a new data type, <code><span class="highlight-magenta">DATE</span></code>, is being used. This is a special data type that allows us a lot of functionality related to date and time. For example, <code><span style="color:#2ACA7C;">SYSDATE</span></code> gives us the current system date.</p>
+<p>Also note that the foreign key in the table, <code>driving_lic</code>, has been given a different name than the attribute it is referencing. The name could have been the same as well.</p>
+<p>Now let use look at the different types of joins. First, a typical inner join:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">/* natural join -&gt; old syntax */
+select p.pid, p.name, p.issued_on, d.did, d.issued_on, d.vehicle
+from passports p, driving_lic d
+where p.pid = d.passport;
+/* shows 2 records */</code></pre>
+</div>
+<p><br></p>
+<p>Next, a left-outer join:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">/* left outer -&gt; old syntax */
+select p.pid, p.name, p.issued_on, d.did, d.issued_on, d.vehicle
+from passports p, driving_lic d
+where p.pid = d.passport(+);
+/* shows 3 records */</code></pre>
+</div>
+<p>A right-outer join:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">/* right outer -&gt; old syntax */
+select p.pid, p.name, p.issued_on, d.did, d.issued_on, d.vehicle
+from passports p, driving_lic d
+where p.pid(+) = d.passport;
+/* shows 5 records */</code></pre>
+</div>
+<p>Finally, a full outer join. The full outer join did not exist earlier, and thus does not have an old syntax.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">* full outer -&gt; new syntax (no old syntax; did not exist) */
+select p.pid, p.name, p.issued_on, d.did, d.issued_on, d.vehicle
+from passports p full outer join driving_lic d
+on p.pid = d.passport;
+/* shows 6 records */</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="views" class="note-heading">Views <a href="#views" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>When we create a table and add data to it, the data needs to be stored somewhere in memory. We are not directly interacting with the memory, but rather interacting with the data through the table. The data that is stored is said to be in the physical view.</p>
+<p>When we perform some query on the table, such as <code><span class="highlight-magenta">SELECT </span>* <span class="highlight-magenta">FROM </span>table1</code>, the results we obtain contains the data that is stored in the physical view. The data in the results itself is not being stored anywhere, and is only being derived. This is called the logical view. We can save the logical view that we obtain when we perform a query, somewhat like a variable:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">CREATE OR REPLACE VIEW myview AS SELECT * FROM table1 WHERE table1.id &gt; 100;</code></pre>
+</div>
+<p>This gives us several advantages. We can reuse the code multiple times simply by calling <code>myview</code> without having to write the entire code again. Any changes in the original data is also automatically reflected without any update being required, since the data is not actually saved in the view, only the query, which means the data is extracted again when the view is called. Lastly, different people have different levels of access to data and should therefore get different views. This is possible using this method.</p>
+<p>A view mainly serves two purposes, to control access so that different users can be given different levels of access and control to data, and to help reuse code so that complicated code does not need to be repeatedly re-written.</p>
+<p><br></p>
+<p>When views were originally created, they were used as a method of viewing data only. It was considered laughable to try to update data through views, since that was not their purpose. However, in recent times, updating the database through a view is also allowed. Most SQL implementations only allow this to a limited extent, when a few conditions are satisfied. Note that these conditions apply when updating data using the view, not if we just want to create a view (without updating our data through it).</p>
+
+<ul class="note-list">
+  <li>Only DML statements can be executed, i.e. <code><span class="highlight-magenta">INSERT</span></code>, <code><span class="highlight-magenta">DELETE</span></code> and <code><span class="highlight-magenta">UPDATE</span></code>.
+  </li>
+  <li>The view should only deal with a single underlying database relation
+  </li>
+  <li>In the DML statements, the <code><span class="highlight-magenta">SELECT</span></code> clause cannot contain expressions, aggregates or distinct specifications, only attribute names.
+  </li>
+  <li>All attributes in the underlying table that have been set to <code><span class="highlight-magenta">NOT NULL</span> </code><em>must</em> be included in the view.
+  </li>
+</ul>
+<p>We can store a view and when we use it, we would also want it to be kept up-to-date, i.e. reflecting any changes to the underlying table. A view that is stored and kept up-to-date is called a materialized view. The process of keeping the views up-to-date is handled through a repository on a server, using a process called data warehousing. Materialized views help operations stay efficient and smooth and give quick access time.</p>
+<p>How and when we update views is also important. Consider a system where we have a huge number of databases spread throughout the world. The materialized views depend on all of this data, and we need to keep it up-to-date. One option would be to update the data in real-time. However, this would be a bad idea. All the applications we use work off of that database, so if it is constantly busy with sending updates to our views, it will slow down all the applications that our users need. Instead, batch processing is done at a suitable time, perhaps at midnight when servers are likely to be least busy with customers. The materialized view can then be used by business analysts to make business decisions.</p>
+
+<h2 id="transactions" class="note-heading">Transactions <a href="#transactions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A transaction is a unit of work that has an all or nothing property, i.e. it is done in its entirety from beginning to end or not done at all. For example, say we have five tasks occurring one after another. If all the tasks complete successfully, only then will we consider the transaction to be successful. If even one of the tasks fails, the transaction will be considered unsuccessful and whatever work the other tasks performed will be rolled back.</p>
+<p>Transactions are handled using two commands in databases, <code><span class="highlight-magenta">COMMIT</span></code> and <code><span class="highlight-magenta">ROLLBACK</span></code>. The <code><span class="highlight-magenta">COMMIT</span></code> command saves the changes made by a successful transaction. The <code><span class="highlight-magenta">ROLLBACK</span></code> command removes the changes made by an unsuccessful transaction, up to the last <code><span class="highlight-magenta">COMMIT</span></code> command.</p>
+<p><br></p>
+
+<h2 id="integrity-constraints" class="note-heading">Integrity Constraints <a href="#integrity-constraints" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Integrity constraints are a set of restrictions and rules that guard against accidental damage to the database by ensuring changes to the database do not result in a loss of data consistency. For example, the constraints we set for primary keys and <code><span class="highlight-magenta">NOT NULL</span></code> values are integrity constraints that ensure data remains consistent.</p>
+<p>Integrity constraints are introduced while designing the database schema and are specified within the DDL commands. It is possible to impose such restrictions from the UI design as well, but it is generally recommended to impose them on the back-end, i.e. the database itself, since that ensures better functionality. This is because UIs may be designed multiple times in different places. If the constraints are forgotten in even one of those places, our database will no longer be consistent.</p>
+<p>There are four integrity constraints:</p>
+
+<ul class="note-list">
+  <li><code><span class="highlight-magenta">NOT NULL</span></code>
+  </li>
+  <li><code><span class="highlight-magenta">PRIMARY KEY</span></code>
+  </li>
+  <li><code><span class="highlight-magenta">UNIQUE</span></code>
+  </li>
+  <li><code><span class="highlight-magenta">CHECK(</span>p<span class="highlight-magenta">)</span></code>
+  </li>
+</ul>
+<p>The only constraint that should be foreign to us at this point is <code><span class="highlight-magenta">CHECK</span></code>. This constraint makes it very easy for us to check the data being given as input. For example, the current semester for a student record should always be either ‘Summer’ or ‘Winter’. The <code><span class="highlight-magenta">CHECK</span></code> constraint can be used to make sure no other data is entered.</p>
+<p>All four of the integrity constraints above work with individual relations. There are also integrity constrains that work with multiple relations. These are called referential integrity constraints. The only referential integrity constraint we have worked with is the <code><span class="highlight-magenta">FOREIGN KEY</span></code> constraint.</p>
+<p>There is another type of referential integrity constraint called cascading actions. Cascading actions are theoretically supported for deletion and updating, but in reality, most SQL databases only support cascading delete. We will be looking at that next.</p>
+
+<h3 id="cascading-delete" class="note-heading">Cascading Delete <a href="#cascading-delete" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Say we have a <code>departments</code> relation, a <code>students</code> relation and a <code>grades</code> relation. Records from the <code>grades</code> relation are related to records from the <code>students</code> relation, and records form the <code>students</code> relation are related to records from the <code>departments </code>relation. Under cascading delete, if we try to delete a record from the <code>departments</code> relation, it will find all records in the <code>students</code> relation that are related to that record, and all records from the <code>grades</code> relation that are related to any relevant records from the <code>students</code> relation and delete all of those as well. The deletion occurs backwards, first deleting the required records from the <code>grades</code> relation, then from the <code>students</code> relation and finally the record we tried to delete from the <code>departments</code> relation. Cascading delete may not always be a good thing, but in many cases it is.</p>
+<p><code><span style="color:#808080;"><br></span></code></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">/* creating departments relation */
+CREATE TABLE depts
+(
+    id NUMBER PRIMARY KEY,
+    name VARCHAR2(10)
+);
+
+INSERT INTO depts VALUES (1, &#39;MCE&#39;);
+INSERT INTO depts VALUES (2, &#39;EEE&#39;);
+INSERT INTO depts VALUES (3, &#39;TVE&#39;);
+INSERT INTO depts VALUES (4, &#39;CSE&#39;);
+INSERT INTO depts VALUES (5, &#39;CEE&#39;);
+
+COMMIT;
+
+
+
+
+/* creating students relation */
+CREATE TABLE students
+(
+    sid NUMBER PRIMARY KEY,
+    name VARCHAR2(20),
+    cgpa NUMBER(7, 6),
+    dept NUMBER,
+    CONSTRAINT fk_stu FOREIGN KEY (dept) REFERENCES depts ON DELETE CASCADE
+    /* notice the cascading delete */
+);
+
+INSERT INTO students VALUES (401, &#39;a1&#39;, 3.6, 4);
+INSERT INTO students VALUES (402, &#39;a2&#39;, 3.3, 4);
+INSERT INTO students VALUES (403, &#39;a3&#39;, 3.9, 4);
+
+INSERT INTO students VALUES (501, &#39;b1&#39;, 3.2, 5);
+INSERT INTO students VALUES (502, &#39;b2&#39;, 3.1, 5);
+INSERT INTO students VALUES (503, &#39;b3&#39;, 3.7, 5);
+
+CREATE TABLE grades
+(
+    cid VARCHAR2(10),
+    sid NUMBER,
+    grade VARCHAR2(4),
+    CONSTRAINT fk_grades FOREIGN KEY (sid) REFERENCES students
+        ON DELETE CASCADE
+);
+
+INSERT INTO grades VALUES (&#39;CSE 4101&#39;, 401, &#39;A+&#39;);
+INSERT INTO grades VALUES (&#39;CSE 4101&#39;, 402, &#39;C&#39;);
+INSERT INTO grades VALUES (&#39;CSE 4101&#39;, 501, &#39;A+&#39;);
+
+COMMIT;
+
+DELETE depts WHERE id=5;
+/* all grades of CEE students delete;
+   all students of CEE deleted;
+   CEE deleted
+ */</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="date-and-time-in-sql" class="note-heading">Date and Time in SQL <a href="#date-and-time-in-sql" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><code><span class="highlight-magenta">D</span><span class="highlight-magenta">ATE</span></code> and <code><span style="color:#F92672;">TIME</span></code> are two data types that give us a larger range of functionality for dates and times respectively. Both are precise to a second. The default format for <code><span style="color:#F92672;">DATE</span></code> is DD-MON-YY. The default format can be changed using the <code><span style="color:#2ACA7C;">TO_CHAR</span><span class="highlight-magenta">(</span><span style="color:#F92672;">)</span></code> function to a large number of different formats.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT TO_CHAR(SYSDATE, &#39;YYYY-MM-DD&#39;) FROM dual;</code></pre>
+</div>
+<p>Notice the keyword <code>dual</code>. This is not really a table, but more like a placeholder to comply with SQL’s syntax. It can also be used to perform arithmetic.</p>
+<p><code><span style="color:#2ACA7C;">S</span><span style="color:#2ACA7C;">YSDATE</span></code> gives us the current system date.</p>
+<p>On the flip side, the <code><span style="color:#2ACA7C;">TO_DATE</span></code> function can be used to convert a string to a <code><span style="color:#F92672;">DATE</span></code> type in a specific format.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT TO_DATE(&#39;5 Jan 2020&#39;, &#39;DD MON YYYY&#39;) FROM dual;</code></pre>
+</div>
+<p>This gives us the ability to use it with other date related functions.</p>
+<p>Other date related functions include:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT ADD_MONTHS(SYSDATE, 13) FROM dual;
+/* prints the date 13 months from the system date */
+
+SELECT NEXT_DAY(SYSDATE, &#39;FRIDAY&#39;) FROM dual;
+/* prints the date of the next Friday from the system date */
+
+SELECT MONTHS_BETWEEN(&#39;18-FEB-92&#39;, &#39;14-MAY-89&#39;) FROM dual;
+/* prints the number of months (even fractions) between two dates */</code></pre>
+</div>
+
+<h2 id="large-object-types" class="note-heading">Large Object Types <a href="#large-object-types" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Photos, videos and other large files are stored in databases as large objects. These are stored in two ways:</p>
+
+<ul class="note-list">
+  <li>Blob – Binary large object. The object is stored as a large collection of binary data that the database system cannot work with. It will require an external application to work with.
+  </li>
+  <li>Clob – Character large object. The object is stored as a large collection of character data.
+  </li>
+</ul>
+<p>When a query returns a large object, a pointer to the object is returned instead of the object itself. Special programming is needed to manipulate it. This is because command line SQL cannot show us the large objects.</p>
+<p><br></p>
+
+<h2 id="creating-table-structures" class="note-heading">Creating Table Structures <a href="#creating-table-structures" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Very often, we will find ourselves working with similar table structures. It would be useful to borrow the structure for such tables from existing ones. While copying, we can copy the data as well, which is what happens by default. To exclude the data, we will need to use a trick.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">CREATE TABLE student2 AS (SELECT sid, name, cgpa FROM students WHERE 1=2);</code></pre>
+</div>
+<p>Here, we copied the table <code>students</code> onto the new table <code>students2</code>. Due to the invalid condition we gave in the <code><span style="color:#F92672;">WHERE</span></code> clause, none of the actual data is copied, only the structure.</p>
+<p><br></p>
+
+<h2 id="authorization" class="note-heading">Authorization <a href="#authorization" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Authorization is also called role-based access control. It is used to distribute large systems into a number of users with different access control. A role is like a package of access controls which is customized and distributed to different users. Then the owner can grant or revoke the created role to specific users. Roles can also be defined using other roles.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">GRANT &lt;privilege list&gt; ON &lt;relation or view name&gt; TO &lt;user or role list&gt;;</code></pre>
+</div>
+<p>The privilege list includes the commands <code><span style="color:#F92672;">SELECT</span></code>, <code><span style="color:#F92672;">UPDATE</span></code>, <code><span style="color:#F92672;">INSERT</span></code>, <code><span style="color:#F92672;">DELETE</span></code> and <code><span style="color:#F92672;">EXECUTE</span></code>, the last of which we have not yet covered.</p>
+<p>For example, consider a grading system. The owner is the result processing system (RPS), and roles could be of three types, one for viewing marks only, one for editing marks, and one for updating student information. Student accounts would be given the first role, teacher accounts the second role and administrative staff accounts the third role.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">/* creating new user */
+
+CREATE USER rps IDENTIFIED BY test123;
+GRANT DBA TO rps;
+
+/* switching to rps */
+
+disc
+conn rps/test123
+
+/* lets pretend we made a bunch of tables and added data here */
+
+
+
+
+/* creating views */
+
+CREATE OR REPLACE VIEW emp_v
+AS
+SELECT name, designation, roomNo, counselHour
+FROM employees readonly;
+/* notice read only */
+
+/* creating roles */
+
+CREATE ROLE role_readonly;
+CREATE ROLE role_marks_entry;
+
+/* granting SELECT permission on these tables and views */
+
+GRANT SELECT ON course_info TO role_readonly;
+GRANT SELECT ON depts TO role_readonly;
+GRANT SELECT ON emp_v TO role_readonly;
+GRANT SELECT ON grades TO role_readonly;
+GRANT SELECT ON students TO role_readonly;
+
+/* granting INSERT and UPDATE permissions on this table */
+
+GRANT INSERT, UPDATE ON grades TO role_marks_entry;
+
+/* granting one role to another role */
+
+GRANT role_readonly TO role_marks_entry;
+
+/* creating users and giving them roles */
+
+CREATE USER hod IDENTIFIED BY test123;
+/* this account has been created for the head of department */
+GRANT role_readonly, role_marks_entry to hod;
+
+/* connect to hod account */
+disc
+conn hod/test123
+
+/* this account can read all those tables and views and edit marks but nothing else */</code></pre>
+</div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-03-introduction-to-sql.html" class="prev">&larr; 03. Chapter 3: Introduction to SQL</a>
+  <a href="note-05-advanced-sql.html" class="next">05. Chapter 5: Advanced SQL &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

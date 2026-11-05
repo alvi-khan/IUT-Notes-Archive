@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05. Chapter 5: Advanced SQL - CSE 4307 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4307</a><span>/</span><span class="current">05. Chapter 5: Advanced SQL</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4307: Database Management Systems</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-database-management-systems.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-introduction-to-the-relational-model.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Introduction to the Relational Model</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-introduction-to-sql.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Introduction to SQL</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-intermediate-sql.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Intermediate SQL</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-advanced-sql.html" class="nav-link active">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Advanced SQL</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-database-design-and-the-e-r-model.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 7: Database Design and the E-R Model</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-relational-database-design.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 8: Relational Database Design</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 05</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4307</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204307%20%28Database%20Management%20Systems%29/Notes/05.%20Advanced%20SQL.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 5: Advanced SQL</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (16 sections)</summary>
+  <ul>
+    <li ><a href="#accessing-sql-from-a-programming-language">Accessing SQL from a Programming Language</a></li>
+<li style="padding-left: 1rem;"><a href="#java-database-connectivity">Java Database Connectivity</a></li>
+<li style="padding-left: 1rem;"><a href="#sql-injections">SQL Injections</a></li>
+<li style="padding-left: 1rem;"><a href="#metadata-features">Metadata Features</a></li>
+<li style="padding-left: 1rem;"><a href="#transaction-control">Transaction Control</a></li>
+<li style="padding-left: 1rem;"><a href="#working-with-large-objects">Working with Large Objects</a></li>
+<li ><a href="#procedural-constructs-in-sql">Procedural Constructs in SQL</a></li>
+<li ><a href="#pl-sql">PL/SQL</a></li>
+<li style="padding-left: 1rem;"><a href="#anonymous-and-named-blocks">Anonymous and Named Blocks</a></li>
+<li style="padding-left: 1rem;"><a href="#conditional-statements">Conditional Statements</a></li>
+<li style="padding-left: 1rem;"><a href="#functions">Functions</a></li>
+<li ><a href="#the-decode-function">The DECODE Function</a></li>
+<li ><a href="#the-rank-function">The RANK Function</a></li>
+<li ><a href="#triggers">Triggers</a></li>
+<li style="padding-left: 1rem;"><a href="#row-level-triggers">Row-Level Triggers</a></li>
+<li style="padding-left: 1rem;"><a href="#statement-level-triggers">Statement-Level Triggers</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="accessing-sql-from-a-programming-language" class="note-heading">Accessing SQL from a Programming Language <a href="#accessing-sql-from-a-programming-language" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We can access an SQL database using other programming languages. To achieve this, Open Database Connectivity (ODBC) and Java Database Connectivity (JDBC) are used. ODBC is for languages developed by Microsoft like C, C++ and C# while JDBC is for Java. ODBC and JDBC are Application Program Interfaces (APIs), which are interfaces used by programs to interact with database servers.</p>
+<p>Applications can be built on top of a database. For these applications to be able to access the database, the essential steps are:</p>
+
+<ul class="note-list">
+  <li>Connect with the database server
+  </li>
+  <li>Send SQL commands to the database server
+  </li>
+  <li>Fetch tuples of results one by one into program variables
+  </li>
+</ul>
+
+<h3 id="java-database-connectivity" class="note-heading">Java Database Connectivity <a href="#java-database-connectivity" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We will only be looking into JDBC in depth here, not ODBC. JDBC is a Java API for communicating with database systems that support SQL. It supports a variety of features for querying and updating data and retrieving query results. JDBC also supports metadata retrieval, such as queries about relations present in the database and the names and types of relation attributes.</p>
+<p>The process for communication with the database is:</p>
+
+<ul class="note-list">
+  <li>Open a connection
+  </li>
+  <li>Creates a ‘statement’ object
+  </li>
+  <li>Execute queries using the statement object to send and fetch results
+  </li>
+  <li>Exception mechanism to handle errors
+  </li>
+</ul>
+<p>Below, there is an example of some Java code to send SQL queries to a database. Note that it is not essential to understand every single bit of this code. Understanding the general idea is enough.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public static void JDBCexample(String dbid, String userid, String passwd)
+// this function needs the name of the database, the username and password
+{
+    try
+    {
+        Class.forName(&quot;oracle.jdbc.driver.OracleDriver&quot;);   // load driver
+        // create connection
+        Connection conn = DriverManager.getConnection(
+                &quot;jdbc:oracle:thin:@db.yale.edu:2000:univdb&quot;, userid, passwd);
+        Statement stmt = conn.createStatement();    // create statement
+        // actual work with statement
+        stmt.close();   // close statement
+        conn.close();   // close connection
+    }
+    catch (SQLException sqle)
+    {
+        System.out.println(&quot;SQLException : &quot; + sqle);
+    }
+}</code></pre>
+</div>
+<p>We have created a function that accepts the database name, the username and the password as arguments. It is a public static function, so it can be called from anywhere in the program without any object.</p>
+<p>Inside the function, the first thing we did is to load the JDBC driver. This driver needs to be downloaded from the Oracle website and set in the PATH for the environment variables of Windows so it can be used from anywhere in our system easily. It is just a .jar file that contains a number of class files that each have some separate functions related to JDBC.</p>
+<p>Next, we created a connection to the database we want to use. This consists of a string that is used to identify the database, the username and the password. The part of the string after the <code><span style="color:#2ACA7C;">@</span></code> symbol gives the IP name of the database, the port number and the type of the database.</p>
+<p>Finally, we create a statement to which we will pass our SQL queries and work with them. We will be examining how to do this next.</p>
+<p>After our work is done, we need to close the statement object and the connection we made to the database.</p>
+<p>This entire process is put inside a <code><span class="highlight-magenta">t</span><span class="highlight-magenta">ry</span></code> block. The <code><span class="highlight-magenta">t</span><span class="highlight-magenta">ry</span></code> and <code><span class="highlight-magenta">except</span></code> blocks essentially allow us to catch any exceptions that may occur. Whenever we are taking any input from the user, there is always the possibility that an error will occur due to the user giving an invalid input. When it comes to connections that go outside our program, like this one, it may not be possible to know that an error will occur beforehand. The <code><span class="highlight-magenta">t</span><span class="highlight-magenta">ry</span></code> block attempts to execute the code, and if it fails, the code in the <code><span class="highlight-magenta">except</span></code> block is executed (which is just printing out an error in this case). This prevents the program from simply crashing when an error occurs. We are only catching one type of error here. In actual programs, there will most likely be more errors to catch.</p>
+<p><br></p>
+<p>Now let us look at examples of the actual work that can be done inside this function.</p>
+<p>We could update our database by passing a query like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">try
+{
+    stmt.executeUpdate(
+            &quot;INSERT INTO instructor VALUES(77987, &#39;Kim&#39;, &#39;Physics&#39;, 98000)&quot;);
+}
+catch (SQLException sqle)
+{
+    System.out.println(&quot;Could not insert tuple. &quot; + sqle);
+}</code></pre>
+</div>
+<p>Notice that the actual queries are put inside double quotes. Normally, the actual data inside these queries would be collected from the user via the user interface, using checkboxes, buttons etc. and then the query would be created by concatenating everything.</p>
+<p>We have also used another try-except statement here. This is because, in general, we should have a separate try-except statement for each step of the program where an error might occur, instead of having a general one that encapsulates everything.</p>
+<p><br></p>
+<p>Updating the database is relatively simple compared to retrieving data. When we retrieve data, we also have to store it.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">ResultSet rset = stmt.executeQuery(
+        &quot;SELECT dept_name, AVG(salary) FROM instructor GROUP BY dept_name&quot;);
+while (rset.next())
+{
+    System.out.println(rset.getString(&quot;dept_name&quot;) + &quot; &quot; + rset.getFloat(2));
+}</code></pre>
+</div>
+<p>Here, we are storing the results from the query in a variable and while there are still results available, we are printing them one tuple at a time.</p>
+<p>The print statement is interesting, since we are essentially having to search for each attribute separately depending on the type of the attribute. There is another method to retrieve attributes though. Instead of using <code>rset<span class="highlight-magenta">.</span>getString<span class="highlight-magenta">(</span><span style="color:#2ACA7C;">&quot;dept_name&quot;</span><span class="highlight-magenta">)</span></code>, we could have used <code>rset<span class="highlight-magenta">.</span>getString<span class="highlight-magenta">(</span><span style="color:#AE81FF;">1</span><span class="highlight-magenta">)</span></code>. This would retrieve the first attribute from the results, assuming it is a string. We used this second method for the second attribute we printed.</p>
+<p>Also notice that we are using a different method, <code>executeQuery</code> as opposed to <code>executeUpdate</code>.</p>
+<p>Things get even more complicated if there is a possibility for a value to be NULL, since then, we have to check for that as well.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">int a = rset.getInt(&quot;a&quot;);
+if (rset.wasNull()) Systems.out.println(&quot;Got null value&quot;);</code></pre>
+</div>
+<p>Notice that this part of the program did not need its own try-except block, since we are not taking any input for the data directly into the program, which means there is much less scope for things to do wrong.</p>
+
+<h3 id="sql-injections" class="note-heading">SQL Injections <a href="#sql-injections" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When taking inputs from the user to create queries, we should never concatenate strings with the inputs to create the queries, such as what is done below:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">ResultSet rset = stmt.executeQuery(
+        &quot;SELECT * FROM instructor WHERE name = &quot; + name);</code></pre>
+</div>
+<p>This is because the user could potentially give some input that would wreak havoc on our database or steal data. For example, it is entirely possible to give an input like <code><span style="color:#2ACA7C;">X; UPDATE instructor SET salary = salary + 10000</span></code> which would make the actual query:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">ResultSet rset = stmt.executeQuery(
+        &quot;SELECT * FROM instructor WHERE name = X;&quot; +
+        &quot;UPDATE instructor SET salary = salary + 10000&quot;);</code></pre>
+</div>
+<p>This sort of an attack is called an SQL injection attack, and it was a huge problem at a time. Now however, programs are developed so as to prevent such attacks from happening. One easy way to prevent such an attack is to use prepared statements. This is essentially an SQL statement that has some question marks in it that are replaced later on.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">PreparedStatement pStmt = conn.prepareStatement(
+        &quot;INSERT INTO instructor VALUES(?, ?)&quot;);
+pStmt.setString(1, &quot;88877&quot;);</code></pre>
+</div>
+<p>This prevents an SQL injection attack since, if the input is not in the right format, the query will fail anyways. There is no scope to add statements to the original query.</p>
+
+<h3 id="metadata-features" class="note-heading">Metadata Features <a href="#metadata-features" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can retrieve metadata information about our database using queries like this one:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">ResultSetMetaData rsmd = rs.getMetaData();
+for(int i = 1; i &lt;= rsmd.getColumnCount(); i++) {
+    System.out.println(rsmd.getColumnName(i));
+    System.out.println(rsmd.getColumnTypeName(i));
+}</code></pre>
+</div>
+
+<h3 id="transaction-control" class="note-heading">Transaction Control <a href="#transaction-control" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>By default, each SQL statement is treated as a separate transaction and committed automatically. This can be a bad idea for some situations where atomicity must be maintained while executing several statements together. In these situations, it is possible to turn off the automatic commits and make the commits or rollbacks manually.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">conn.setAutoCommit(false);
+// turn off auto commits
+// some statements that are checked to see if they all succeeded
+if ()    // statements all succeeded
+    conn.commit();
+else    // something went wrong
+    conn.rollback();
+conn.setAutoCommit(true);</code></pre>
+</div>
+
+<h3 id="working-with-large-objects" class="note-heading">Working with Large Objects <a href="#working-with-large-objects" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The functions <code>getBlob<span class="highlight-magenta">()</span></code> and <code>getClob<span class="highlight-magenta">()</span></code> allow us to retrieve large objects. The data from these objects can be read using the <code>getBytes<span class="highlight-magenta">()</span></code> function.</p>
+<p>To update a large object, we need to associate it with an open stream:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">blob.setBlob(int parameterIndex, InputStream inputStream);</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="procedural-constructs-in-sql" class="note-heading">Procedural Constructs in SQL <a href="#procedural-constructs-in-sql" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Procedural constructs use something called modular coding. Generally, when we write code, instead of doing all our work in one go, we divide it into parts by using functions. This allows us to keep things much more organized and reuse code.</p>
+<p>So far, we have been using pure SQL. SQL also provides a module language, which permits us to create procedures. These procedures allow us to use everything from if else statements to for loops. This means we can store these procedures in our database and then call them when we need. It also allows external applications to operate on the database using the procedures without knowing the internal details of the database. We can even create the procedures in other languages and then use it with our SQL database. There are some object-oriented aspects to modular SQL, but that is not covered here.</p>
+<p>To be more accurate, procedures are not functions. Functions also exist in SQL. The main difference is that a function must have a <code><span class="highlight-magenta">RETURN</span></code> statement, while a procedure must not (even though it can return values in other ways, as we will see later on).</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">/* this function counts the number of instructors in some department */
+CREATE OR REPLACE FUNCTION dept_count (dept_name VARCHAR2)
+/* function name and parameter name with type */
+    RETURNS INTEGER
+    /* return type */
+    BEGIN
+    DECLARE d_count INTEGER;
+    /* create an integer and send count into the integer */
+        SELECT COUNT(*) INTO d_count
+        FROM instructor
+        WHERE instructor.dept_name = dept_name
+    RETURN d_count;
+    END</code></pre>
+</div>
+<p>If we wanted to create a procedure instead of a function, we would just replace the word <code><span class="highlight-magenta">FUNCTION</span></code> with the word <code><span class="highlight-magenta">P</span><span class="highlight-magenta">ROCEDURE</span></code>.</p>
+<p>A fun thing about functions is that, while declaring variables, we do not need to explicitly state what the data type is. Instead, we can perform dynamic type casting by writing something like <code>employee<span class="highlight-magenta">.</span>salary<span class="highlight-magenta">%</span><span class="highlight-magenta">TYPE</span></code>. This would give the variable the same data type that we used for that particular attribute, which makes it very useful in situations where we might not know what data type to use or it may change.</p>
+<p>If we wanted to select more than one attribute and store the results in other variables, we would list the variables one after another in the same fashion, separated by commas.</p>
+<p>Another problem with the given function is that we might get a NULL value as a result, which is a problem. Instead of just returning the value like we did, we should return <code>NVL<span class="highlight-magenta">(</span><span class="highlight-cyan">d_count</span><span class="highlight-magenta">, </span><span class="highlight-magenta">-</span><span style="color:#AE81FF;">1</span><span class="highlight-magenta">)</span></code>. This is a function that will return <code><span class="highlight-magenta">-</span><span style="color:#AE81FF;">1</span></code> if the value of <code><span class="highlight-cyan">d_count</span></code> is <code><span class="highlight-magenta">NULL</span></code>.</p>
+<p>In SQL, we can use the function or procedure like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT dept_count FROM dual;</code></pre>
+</div>
+<p>And in Java we call it like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">CallableStatement cStmt1 = conn.prepareCall(&quot;{? = call some function(?)}&quot;);
+CallableStatement cStmt2 = conn.prepareCall(&quot;{call some procedure(?,?)}&quot;);</code></pre>
+</div>
+
+<h2 id="pl-sql" class="note-heading">PL/SQL <a href="#pl-sql" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>SQL is extremely strict about the way we write code, which can make it uncomfortable, or sometimes even frustrating, to write code that fulfils our intentions. Fortunately, all the databases in the world support some simple logic manipulation such as if-else statements, loops etc. In Oracle, this is called Programmable SQL, or PL/SQL. Essentially, it allows a programming environment inside the database unit.</p>
+
+<h3 id="anonymous-and-named-blocks" class="note-heading">Anonymous and Named Blocks <a href="#anonymous-and-named-blocks" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A block is the smallest meaningful grouping of code. It is a unit of code that provides execution and scoping boundaries for variable declarations and exception handling.</p>
+<p>The first block we will look at is the anonymous block. It does not have a name and thus cannot be called from anywhere. They simply serve as containers that execute PL/SQL statements. They are not stored in the server.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">-- this is a comment
+SET SERVEROUTPUT ON
+-- output is now visible
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(&#39;Hello World!&#39;);
+END;
+-- this symbol is used at the end to execute the code
+/</code></pre>
+</div>
+<p>Anonymous blocks are normally used for debugging purposes by programmers in the development phase.</p>
+<p>Named blocks on the other hand, are stored in the database and can be reused. The functions and procedures we have already seen were named blocks. The entire code for a function or a procedure is stored on the database, with comments and all.</p>
+
+<h3 id="conditional-statements" class="note-heading">Conditional Statements <a href="#conditional-statements" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">BEGIN
+    IF 1=2
+        THEN    DBMS_OUTPUT.PUT_LINE(&#39;True&#39;);
+    ELSIF 1=(2/2)
+        THEN    DBMS_OUTPUT.put_line (&#39;Kinda True&#39;);
+    ELSE        DBMS_OUTPUT.put_line (&#39;False&#39;);
+END IF;
+END;
+/</code></pre>
+</div>
+<p>Notice the spelling for <code><span class="highlight-magenta">ELSIF</span></code>.</p>
+<p><br></p>
+
+<h3 id="functions" class="note-heading">Functions <a href="#functions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We have already gone over functions, but here are a few more points.</p>
+
+<ul class="note-list">
+  <li>The basic structure of a function looks like this:
+  </li>
+</ul>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">CREATE OR REPLACE FUNCTION function_name(parameter_name parameter_type)
+    RETURNS return_type
+    IS
+    local_variable_name INT := 0;
+
+    BEGIN
+        -- executable statements
+    EXCEPTION
+        -- exception handling statements
+    END;</code></pre>
+</div>
+
+<ul class="note-list">
+  <li>Functions have two types of parameters, <code>IN</code> parameters that are just normal parameters, and <code>OUT</code> parameters which are another way to return values from the function.
+  </li>
+  <li>In the parameter type and return type, precision is not allowed. This means <code><span class="highlight-magenta">VARCHAR2(</span><span style="color:#AE81FF;">20</span><span class="highlight-magenta">)</span></code> is invalid but <code><span class="highlight-magenta">VARCHAR2</span></code> is valid.
+  </li>
+  <li>Notice the <code><span class="highlight-magenta">:=</span></code> symbol in the local variable declaration. This symbol is used for initialization.
+  </li>
+  <li>When writing the executable statements, if we use a <code><span class="highlight-magenta">SELECT</span></code> statement, we also need to use an <code><span class="highlight-magenta">INTO</span></code> statement. This is because the results of the <code><span class="highlight-magenta">SELECT</span></code> statement need to be stored in a variable for us to be able to work with it.
+  </li>
+</ul>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT SUM(unit_price * quantity), COUNT(quantity)
+INTO local_variable_name, another_local_variable
+FROM ordered_items
+WHERE status = &#39;Shipped&#39;;
+RETURN local_variable_name;</code></pre>
+</div>
+<p>There are three ways in which we can call a function. One way, is to call it readily using a fixed parameter.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT some_function(&#39;CSE&#39;) FROM dual;</code></pre>
+</div>
+<p>Note that <code>dual</code> is a dummy table. It does not actually exist and is simply used to make SQL statements valid when there is actually no table to select anything from.</p>
+<p>Another way is to print the output of the function without a parameter.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">DBMS_OUTPUT.PUT_LINE(&#39;Sales: &#39; || get_total_sales);</code></pre>
+</div>
+<p>Note that the <code><span class="highlight-magenta">||</span></code> sign is for concatenation.</p>
+<p>The third way is to call the function on the result of some query we are running.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT id, get_cgpa(id) FROM students;</code></pre>
+</div>
+<p><br></p>
+<p>Example:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">CREATE OR REPLACE FUNCTION get_status(PID IN NUMBER)
+    RETURNS VARCHAR2
+    IS
+
+    v_status VARCHAR2(20);
+    v_cgpa students.cgpa%TYPE;
+
+    BEGIN
+
+        SELECT cgpa INTO v_cgpa
+        FROM students
+        WHERE sid = PID;
+
+        IF v_cgpa BETWEEN 3.7 AND 4.0
+            THEN    v_status := &#39;Studious&#39;;
+        ELSE        v_status := &#39;Not Studious&#39;;
+        END IF;
+
+    RETURN v_status;
+    END;
+/
+SQL
+
+
+SELECT id, get_status(id) AS status FROM students;</code></pre>
+</div>
+<p>Since functions are stored on the database, we can even retrieve the entire function from the database if we needed to.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT text FROM user_source WHERE name = &#39;GET_STATUS&#39; ORDER BY line;</code></pre>
+</div>
+
+<h2 id="the-decode-function" class="note-heading">The <code><span class="highlight-magenta">DECODE</span></code> Function <a href="#the-decode-function" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><code><span class="highlight-magenta">DECODE</span></code> compares an expression to a set of search values and returns a result if they are found to be equal. If no matches are found, a default result is returned. If no default value is given, <code><span class="highlight-magenta">NULL</span></code> is returned.</p>
+<p>The <code><span class="highlight-magenta">DECODE</span></code> function is similar to a switch statement from traditional programming languages. It is not available in all databases.</p>
+<p>Consider a scenario where an integer <code><span style="color:#AE81FF;">0</span></code> or <code><span style="color:#AE81FF;">1</span></code> has been used to specify whether a particular student is an undergraduate student or a postgraduate student. We can print the data for the students like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT sid, name, cgpa, student_status FROM students;</code></pre>
+</div>
+<p>This will of course print the <code><span style="color:#AE81FF;">1</span></code>s and <code><span style="color:#AE81FF;">0</span></code>s under the <code>student_status</code> attribute. However, an end program may want to avoid this and print the actual strings <code><span style="color:#2ACA7C;">undergraduate</span></code> or <code><span style="color:#2ACA7C;">postgraduate</span></code>, but without changing the underlying data. This is where the <code><span class="highlight-magenta">DECODE</span></code> function comes in.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT sid, name, cgpa, DECODE(student_status, 0, &#39;Undergraduate&#39;, 1, &#39;Postgraduate&#39;) AS status FROM students;</code></pre>
+</div>
+
+<h2 id="the-rank-function" class="note-heading">The <code><span class="highlight-magenta">RANK</span></code> Function <a href="#the-rank-function" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <code><span class="highlight-magenta">RANK</span></code> function is an analytical function that calculates the rank of a value in a set of values. Essentially, it assigns a rank for the records based on some value. If there are equal values, the highest value is assigned to all the records that have the equal value and the corresponding number of ranks is skipped after that. E.g. if 3 people have an equal score and they all qualify for 3<sup>rd</sup> place, they will all be given the rank <code><span style="color:#AE81FF;">3</span></code>, the ranks <code><span style="color:#AE81FF;">4</span></code> and <code><span style="color:#AE81FF;">5</span></code> will be skipped, and the person who comes next will be given the rank <code><span style="color:#AE81FF;">6</span></code>.</p>
+<p>The query below assigns a rank to the students based on their CGPA, with the highest CGPA getting the top rank. Note that the query also orders the results based on the CGPA (and thus rank).</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT sid, name, cgpa, RANK() OVER (ORDER BY cgpa DESC) AS position FROM students;</code></pre>
+</div>
+<p><strong><br></strong></p>
+
+<h2 id="triggers" class="note-heading">Triggers <a href="#triggers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A trigger is an event-oriented process. It is similar to a function, in that it executes some code, but it is not something that can be called. It occurs automatically whenever some event, such as an insertion, update or deletion, occurs. For example, clicking on a button that causes some event is a type of trigger.</p>
+<p>To design a trigger mechanism, we must specify the condition under which the trigger will be executed and the actions to be taken when the trigger is executed. Since triggers are event-oriented, they are not explicitly called like functions, but are automatically fired whenever the condition is met. In fact, it is not even possible to call a trigger manually.</p>
+<p>Triggers are of two types, system-level triggers and DML triggers. For now, we will be ignoring system-level triggers. DML triggers can be further subdivided into two categories, row-level triggers and statement-level triggers.</p>
+
+<h3 id="row-level-triggers" class="note-heading">Row-Level Triggers <a href="#row-level-triggers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Some examples of row-level triggers are:</p>
+
+<ul class="note-list">
+  <li>An account holder withdrawing money from their account must have a balance greater than the withdrawal amount.
+  </li>
+  <li>A new student should have an automatically generated student ID.
+  </li>
+  <li>When there is an update to a table, then time of the update should automatically be recorded.
+  </li>
+</ul>
+<p>All three of these examples have something in common. They are all executed for each possible record’s change. For example, if we add 5 new students to our database at the same time, student IDs will be generated for all 5 of them individually. Note that the trigger executes when we make a commit.</p>
+<p>Triggers that behave in this manner are called row-level triggers. They are executed for each applicable change in each record. The number of rows determine the number of executions.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">CREATE OR REPLACE TRIGGER trigger_name
+    BEFORE | AFTER
+    INSERT OR DELETE OR UPDATE OF column1, column2,
+    ON table_name
+    FOR EACH ROW
+    REFERENCING OLD AS old_name
+    NEW AS new_name
+    WHEN (conditions)
+    DECLARE
+    BEGIN
+
+    EXCEPTION
+
+    END;</code></pre>
+</div>
+<p>This trigger is executed before or after there is an update on either <code>column1</code> or <code>column2</code> of <code>table_name</code>. The keywords <code><span class="highlight-magenta">FOR EACH ROW</span></code> indicates that it is a row-level trigger. The old data is referenced as <code>old_name</code> and the new data is referenced as <code>new_name</code>. Note that the code is incomplete since the actual work of the trigger is not defined here, only the declaration. This code may seem a little confusing, but will not be discussed further here.</p>
+<p><br></p>
+
+<h3 id="statement-level-triggers" class="note-heading">Statement-Level Triggers <a href="#statement-level-triggers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Statement-level triggers work in the same way as row-level triggers, except that they are executed just one time when the change occurs, no matter how many rows are affected. Thus, if we add 5 new students to our database, a statement-level trigger would only execute once.</p>
+<p>The syntax for a statement-level trigger is the same as for a row-level trigger, except that the line <code><span class="highlight-magenta">FOR EACH ROW</span></code> is removed.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-04-intermediate-sql.html" class="prev">&larr; 04. Chapter 4: Intermediate SQL</a>
+  <a href="note-06-database-design-and-the-e-r-model.html" class="next">06. Chapter 7: Database Design and the E-R Model &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

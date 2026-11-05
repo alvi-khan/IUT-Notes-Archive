@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Traditional Symmetric-Key Ciphers - CSE 4743 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4743</a><span>/</span><span class="current">02. Traditional Symmetric-Key Ciphers</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4743: Cryptography and Network Security</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-traditional-symmetric-key-ciphers.html" class="nav-link active">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Traditional Symmetric-Key Ciphers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-modern-symmetric-key-ciphers.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Modern Symmetric-Key Ciphers</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 02</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4743</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204743%20%28Cryptography%20and%20Network%20Security%29/Notes/02.%20Traditional%20Symmetric-Key%20Ciphers.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Traditional Symmetric-Key Ciphers</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (16 sections)</summary>
+  <ul>
+    <li ><a href="#general-structure">General Structure</a></li>
+<li ><a href="#cryptanalysis">Cryptanalysis</a></li>
+<li ><a href="#categories-of-traditional-ciphers">Categories of Traditional Ciphers</a></li>
+<li ><a href="#monoalphabetic-substitution-ciphers">Monoalphabetic Substitution Ciphers</a></li>
+<li style="padding-left: 1rem;"><a href="#additive-ciphers">Additive Ciphers</a></li>
+<li style="padding-left: 1rem;"><a href="#multiplicative-ciphers">Multiplicative Ciphers</a></li>
+<li style="padding-left: 1rem;"><a href="#affine-ciphers">Affine Ciphers</a></li>
+<li ><a href="#polyalphabetic-substitution-ciphers">Polyalphabetic Substitution Ciphers</a></li>
+<li style="padding-left: 1rem;"><a href="#autokey-ciphers">Autokey Ciphers</a></li>
+<li style="padding-left: 1rem;"><a href="#playfair-ciphers">Playfair Ciphers</a></li>
+<li style="padding-left: 1rem;"><a href="#vigen-re-cipher">Vigen&#232;re Cipher</a></li>
+<li style="padding-left: 1rem;"><a href="#hill-cipher">Hill Cipher</a></li>
+<li ><a href="#transposition-ciphers">Transposition Ciphers</a></li>
+<li style="padding-left: 1rem;"><a href="#keyless-transposition-ciphers">Keyless Transposition Ciphers</a></li>
+<li style="padding-left: 1rem;"><a href="#keyed-transposition-ciphers">Keyed Transposition Ciphers</a></li>
+<li ><a href="#stream-and-block-ciphers">Stream and Block Ciphers</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="general-structure" class="note-heading">General Structure <a href="#general-structure" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-02/image2.svg" alt="Picture 5" loading="lazy" class="note-img" width="564" height="199" style="width: min(100%, 560px); aspect-ratio: 564 / 199;" /></figure>
+<p>The general structure for a traditional symmetric-key cipher involves a <strong><span style="color:#79B8FF;">shared secret key</span></strong>. This follows <strong><span style="color:#79B8FF;">Kerckhoff’s Principle</span></strong>, which says that every client pair needs their own key. For <span class="math-inline"><span class="math-run math-style-p">m</span></span> clients, there are <span class="math-inline"><span class="math-run math-style-p">m</span>(<span class="math-run math-style-p">m-1</span>)</span> keys. The shared secret key is used to encode the data before sending it and decode the data on the other end.</p>
+
+<h2 id="cryptanalysis" class="note-heading">Cryptanalysis <a href="#cryptanalysis" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Cryptography</span></strong> is the science and art of creating secret codes. <strong><span style="color:#79B8FF;">Cryptanalysis</span></strong> is the science and art of breaking those codes. This is important to find vulnerabilities in the cryptosystem.</p>
+<p>Cryptanalysis attacks are of 4 types.</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Ciphertext Only</span></strong> – The attacker only has the ciphertext, not the key to decode it. This is done using brute force attacks, statistical attacks and pattern attacks. Statistical attacks rely on the properties of language to figure out what the text is. Pattern attacks rely on patterns in the cipher.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Known Plaintext</span></strong> – The attacker managed to obtain one of the initial unencrypted plaintexts and the corresponding ciphers. This allows them to decipher all the future ciphertexts.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Chosen Plaintext</span></strong> – The attacker accesses the sender’s computer and specifies the plaintext/ciphertext pair themselves.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Chosen Ciphertext</span></strong> – The attacker accesses the receiver’s computer and specifies the plaintext/ciphertext pair themselves.
+  </li>
+</ul>
+
+<h2 id="categories-of-traditional-ciphers" class="note-heading">Categories of Traditional Ciphers <a href="#categories-of-traditional-ciphers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-02/image4.svg" alt="Graphic 2" loading="lazy" class="note-img" width="485" height="239" style="width: min(100%, 485px); aspect-ratio: 485 / 239;" /></figure>
+<p><br></p>
+
+<h2 id="monoalphabetic-substitution-ciphers" class="note-heading">Monoalphabetic Substitution Ciphers <a href="#monoalphabetic-substitution-ciphers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Substitution ciphers are ciphers that rely on replacing one symbol with another. For example, replacing every alphabet with the alphabet which comes 3 characters after it.</p>
+<p>Monoalphabetic ciphers are substitution ciphers that replace each character with exactly one character. The replacement character is always the same.</p>
+
+<h3 id="additive-ciphers" class="note-heading">Additive Ciphers <a href="#additive-ciphers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>These are monoalphabetic substitution ciphers and are also called <strong><span style="color:#79B8FF;">shift ciphers</span></strong> or <strong><span style="color:#79B8FF;">Caesar</span><span style="color:#79B8FF;"> ciphers</span></strong>. The cipher, <span class="math-inline"><span class="math-run math-style-p">C</span></span>, is created by adding a key <span class="math-inline"><span class="math-run math-style-p">k</span></span> to the plaintext, <span class="math-inline"><span class="math-run math-style-p">P</span></span>. It is decrypted by subtracting <span class="math-inline"><span class="math-run math-style-p">k</span></span>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C=</span>(<span class="math-run math-style-p">P+k</span>)<span class="math-run math-style-p"> % 26</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P=</span>(<span class="math-run math-style-p">C-k</span>)<span class="math-run math-style-p"> % 26</span></span></div>
+<p>For example,</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Plaintext</p></th><th><p>h</p></th><th><p>e</p></th><th><p>l</p></th><th><p>l</p></th><th><p>o</p></th></tr></thead><tbody><tr><td><p>Value</p></td><td><p>07</p></td><td><p>04</p></td><td><p>11</p></td><td><p>11</p></td><td><p>14</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C=</span>(<span class="math-run math-style-p">P+k</span>)<span class="math-run math-style-p"> % 26</span></span></div></td><td><div class="math-block"><span class="math-inline">(<span class="math-run math-style-p">07+15</span>)<span class="math-run math-style-p"> % 26</span></span></div><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=22</span></span></div></td><td><div class="math-block"><span class="math-inline">(<span class="math-run math-style-p">04+15</span>)<span class="math-run math-style-p"> % 26</span></span></div><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=19</span></span></div></td><td><div class="math-block"><span class="math-inline">(<span class="math-run math-style-p">11+15</span>)<span class="math-run math-style-p"> % 26</span></span></div><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=0</span></span></div></td><td><div class="math-block"><span class="math-inline">(<span class="math-run math-style-p">11+15</span>)<span class="math-run math-style-p"> % 26</span></span></div><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=0</span></span></div></td><td><div class="math-block"><span class="math-inline">(<span class="math-run math-style-p">14+15</span>)<span class="math-run math-style-p"> % 26</span></span></div><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=3</span></span></div></td></tr><tr><td><p>Ciphertext</p></td><td><p>W</p></td><td><p>T</p></td><td><p>A</p></td><td><p>A</p></td><td><p>D</p></td></tr></tbody></table></div><p>In examples, the plaintext should always be in <strong><span style="color:#79B8FF;">small letters</span></strong> while the ciphertext is in <strong><span style="color:#79B8FF;">capital letters</span></strong>. The calculation above should always be shown when encrypting or decrypting text.</p>
+<p>Additive ciphers are susceptible to brute force and statistical attacks. This is because the key domain is small (26 keys), and there are lots of common words in English text that occur repeatedly (the, he, ing, etc.).</p>
+
+<h3 id="multiplicative-ciphers" class="note-heading">Multiplicative Ciphers <a href="#multiplicative-ciphers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Like additive ciphers, <strong><span style="color:#79B8FF;">multiplicative ciphers</span></strong> are also monoalphabetic, substitution ciphers. Instead of adding the key to the plain text, we <strong><span style="color:#79B8FF;">multiply</span></strong> it.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C=</span>(<span class="math-run math-style-p">P&#215;k</span>)<span class="math-run math-style-p"> % 26</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P=</span>(<span class="math-run math-style-p">C&#215;</span><span class="math-run math-style-p">k</span><sup><span class="math-run math-style-p">-1</span></sup>)<span class="math-run math-style-p"> % 26</span></span></div>
+<p>There is, however, a catch. Notice that we are not simply dividing by <span class="math-inline"><span class="math-run math-style-p">k</span></span> when decrypting the text. This is because we need to multiply <span class="math-inline"><span class="math-run math-style-p">C</span></span> by the <strong><span style="color:#79B8FF;">multiplicative inverse</span></strong>. We did the same thing with additive ciphers, except that the additive inverse of <span class="math-inline"><span class="math-run math-style-p">k</span></span> is just <span class="math-inline"><span class="math-run math-style-p">-k</span></span>. The problem with multiplicative inverses though, is that not all values of <span class="math-inline"><span class="math-run math-style-p">k</span></span> have them. The list is provided below.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Number</p></th><th><p>1</p></th><th><p>3</p></th><th><p>5</p></th><th><p>7</p></th><th><p>9</p></th><th><p>11</p></th><th><p>15</p></th><th><p>17</p></th><th><p>19</p></th><th><p>21</p></th><th><p>23</p></th><th><p>25</p></th></tr></thead><tbody><tr><td><p>Multiplicative Inverse</p></td><td><p>1</p></td><td><p>9</p></td><td><p>21</p></td><td><p>15</p></td><td><p>3</p></td><td><p>19</p></td><td><p>7</p></td><td><p>23</p></td><td><p>11</p></td><td><p>5</p></td><td><p>17</p></td><td><p>25</p></td></tr></tbody></table></div><p>Thus, our key domain has shrunk to just <strong><span style="color:#79B8FF;">12 values</span></strong>.</p>
+
+<h3 id="affine-ciphers" class="note-heading">Affine Ciphers <a href="#affine-ciphers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span style="color:#79B8FF;">Affine Ciphers</span></strong> are a combination of additive and multiplicative ciphers. They work by first applying an additive cipher with the key <span class="math-inline"><span class="math-run math-style-p">k</span><sub><span class="math-run math-style-p">1</span></sub></span> and then applying a multiplicative cipher with the key <span class="math-inline"><span class="math-run math-style-p">k</span><sub><span class="math-run math-style-p">2</span></sub></span>. Changing the order of the additive and multiplicative ciphers is acceptable. We just need to be careful that whichever order we use, the reverse is done when decrypting the text.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">T=</span>(<span class="math-run math-style-p">P&#215;</span><span class="math-run math-style-p">k</span><sub><span class="math-run math-style-p">1</span></sub>)<span class="math-run math-style-p"> % 26</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C=</span>(<span class="math-run math-style-p">T+</span><span class="math-run math-style-p">k</span><sub><span class="math-run math-style-p">2</span></sub>)<span class="math-run math-style-p"> % 26</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">T=</span>(<span class="math-run math-style-p">C-</span><span class="math-run math-style-p">k</span><sub><span class="math-run math-style-p">2</span></sub>)<span class="math-run math-style-p"> % 26</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P=</span>(<span class="math-run math-style-p">T&#215;</span><span class="math-run math-style-p">k</span><span class="math-scripts"><sub><span class="math-run math-style-p">1</span></sub><sup><span class="math-run math-style-p">-1</span></sup></span>)<span class="math-run math-style-p"> % 26</span></span></div>
+<p>The key domain is of <span class="math-inline"><span class="math-run math-style-p">12&#215;26=312</span></span> keys.</p>
+
+<h2 id="polyalphabetic-substitution-ciphers" class="note-heading">Polyalphabetic Substitution Ciphers <a href="#polyalphabetic-substitution-ciphers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In <strong><span style="color:#79B8FF;">Polyalphabetic Ciphers</span></strong>, each occurrence of a character may be mapped to a different substitute character, meaning there is a <strong><span style="color:#79B8FF;">one-to-many</span><span style="color:#79B8FF;">&#173;</span></strong> relationship. The substitute character depends on the original character as well as the position of the character. For example, the character ‘a’ could be substituted with ‘N’ or with ‘D’ depending on the position of ‘a’. This requires that our key be a <strong><span style="color:#79B8FF;">stream of subkeys</span></strong>.</p>
+
+<h3 id="autokey-ciphers" class="note-heading">Autokey Ciphers <a href="#autokey-ciphers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In <strong><span style="color:#79B8FF;">Autokey Ciphers</span></strong>, the subkey is automatically created from the plaintext characters during the encryption process.</p>
+<div class="table-wrapper"><table class="note-table"><tbody><tr><th rowspan="2"><p>Plaintext</p></th><th><p>a</p></th><th><p>t</p></th><th><p>t</p></th><th><p>a</p></th><th><p>c</p></th><th><p>k</p></th><th><p>i</p></th><th><p>s</p></th><th><p>t</p></th><th><p>o</p></th><th><p>d</p></th><th><p>a</p></th><th><p>y</p></th></tr><tr><td><p>00</p></td><td><p>19</p></td><td><p>19</p></td><td><p>00</p></td><td><p>02</p></td><td><p>10</p></td><td><p>08</p></td><td><p>18</p></td><td><p>19</p></td><td><p>14</p></td><td><p>03</p></td><td><p>00</p></td><td><p>24</p></td></tr><tr><td><p>Key Stream</p></td><td><p>12</p></td><td><p>00</p></td><td><p>19</p></td><td><p>19</p></td><td><p>00</p></td><td><p>02</p></td><td><p>10</p></td><td><p>08</p></td><td><p>18</p></td><td><p>19</p></td><td><p>14</p></td><td><p>03</p></td><td><p>00</p></td></tr><tr><td rowspan="2"><p>Ciphertext</p></td><td><p>12</p></td><td><p>19</p></td><td><p>12</p></td><td><p>19</p></td><td><p>02</p></td><td><p>12</p></td><td><p>18</p></td><td><p>00</p></td><td><p>11</p></td><td><p>7</p></td><td><p>17</p></td><td><p>03</p></td><td><p>24</p></td></tr><tr><td><p>M</p></td><td><p>T</p></td><td><p>M</p></td><td><p>T</p></td><td><p>C</p></td><td><p>M</p></td><td><p>S</p></td><td><p>A</p></td><td><p>L</p></td><td><p>H</p></td><td><p>R</p></td><td><p>D</p></td><td><p>Y</p></td></tr></tbody></table></div><p>For the plaintext above, we take the plaintext value for each character and use that as the subkey for the next character. For example, the first ‘a’ has the value 00, which is why the key value for the next character, ‘t’, is 00. The <strong><span style="color:#79B8FF;">first subkey value</span></strong> is agreed upon beforehand between the sender and receiver. The final encrypted character’s value is the sum of the key and the plaintext character’s value, the same process as an <strong><span style="color:#79B8FF;">additive cipher</span></strong>.</p>
+<p>Cryptoanalysis attacks on autokey ciphers are affected by <strong><span style="color:#79B8FF;">brute-force attacks</span></strong>, due to the small key domain, but they are not affected by single-letter frequency statistical attacks.</p>
+
+<h3 id="playfair-ciphers" class="note-heading">Playfair Ciphers <a href="#playfair-ciphers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In the <strong><span style="color:#79B8FF;">Playfair Cipher</span></strong>, the secret key comes from a <strong><span style="color:#79B8FF;">5 x 5 matrix</span></strong>. In the matrix, the characters ‘I’ and ‘J’ are considered to be the same. Different arrangements of the keys in the matrix can create different keys.</p>
+<p>Secret Key:&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>L</p></th><th><p>G</p></th><th><p>D</p></th><th><p>B</p></th><th><p>A</p></th></tr></thead><tbody><tr><td><p>Q</p></td><td><p>M</p></td><td><p>H</p></td><td><p>E</p></td><td><p>C</p></td></tr><tr><td><p>U</p></td><td><p>R</p></td><td><p>N</p></td><td><p>I/J</p></td><td><p>F</p></td></tr><tr><td><p>X</p></td><td><p>V</p></td><td><p>S</p></td><td><p>O</p></td><td><p>K</p></td></tr><tr><td><p>Z</p></td><td><p>Y</p></td><td><p>W</p></td><td><p>T</p></td><td><p>P</p></td></tr></tbody></table></div><p>To stay on the same page, we will be following 2 rules for creating the matrix:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>A secret key will be provided beforehand, e.g., Playfair. The alphabets of this key should be placed on the cells from left to right and top to bottom, ignoring repeated characters.
+  </li>
+  <li>The remaining alphabets from the English language should fill the rest of the cells in alphabetic order.
+  </li>
+</ol>
+<p>When encrypting a piece of text, such as ‘hello’, we first divide the text into pairs of two characters each, i.e., ‘he’, ‘ll’ and ‘o’. From this, we create the ciphertext.</p>
+<p>Before we create the cipher, we need to make sure of two things:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>If two letters in a pair are the same, they must be separated by a <strong><span style="color:#79B8FF;">bogus letter</span></strong>. Thus, ‘he’, ‘ll’ and ‘o’ becomes ‘he’, ‘lx’ and ‘lo’.
+  </li>
+  <li>If the total number of characters in the plaintext is <strong><span style="color:#79B8FF;">odd</span></strong>, an extra bogus character is added to the last pair to make the characters even. This does not apply to our current example.
+  </li>
+</ol>
+<p>In the encryption process, 3 rules are followed:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>If both letters in a pair are located on the <strong><span style="color:#79B8FF;">same row</span></strong> in the secret key, the encrypted character will be the <strong><span style="color:#79B8FF;">next letter to the right</span></strong> in the same row. If the character is the last in a row, the first character in the next row is used.
+  </li>
+  <li>If both letters in a pair are located on the <strong><span style="color:#79B8FF;">same column</span></strong> in the secret key, the encrypted character will be the <strong><span style="color:#79B8FF;">next letter below</span></strong> in the same column. If the character is a the last in a column, the first character in the next column is used.
+  </li>
+  <li>If both letters in a pair are not in the same row or column, the encrypted character is the one that is on the <strong><span style="color:#79B8FF;">same row</span></strong> as the plaintext character and on the <strong><span style="color:#79B8FF;">same column</span></strong> as the other plaintext character in the pair.
+  </li>
+</ol>
+<p>Following these three rules with the above secret key, our pairs become:</p>
+
+<ul class="note-list">
+  <li>‘he’ <span class="math-inline">→</span> ‘EC’
+  </li>
+  <li>‘lx’ <span class="math-inline">→</span> ‘QZ’
+  </li>
+  <li>‘lo’ <span class="math-inline">→</span> ‘BX’
+  </li>
+</ul>
+<p>Thus, the ciphertext is ECQZBX.</p>
+
+<h3 id="vigen-re-cipher" class="note-heading">Vigen&#232;re Cipher <a href="#vigen-re-cipher" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>This cipher is named after Blaise de Vigen&#232;re, a 16<sup>th</sup> century French mathematician. In this cipher, a <strong><span style="color:#79B8FF;">key stream</span></strong> of length <span class="math-inline">m</span> (<span class="math-inline">1≤m≤26</span>) is chosen and this is repeated across the entire text. As before, the value of the plaintext character is added to the corresponding subkey to generate the ciphertext character.</p>
+<p>Suppose we have the plaintext ‘she is listening’ and the key stream is PASCAL (15, 0, 18, 2, 0 11).</p>
+<div class="table-wrapper"><table class="note-table"><tbody><tr><th rowspan="2"><p>Plaintext</p></th><th style="background-color:#30353D;"><p>s</p></th><th style="background-color:#30353D;"><p>h</p></th><th style="background-color:#30353D;"><p>e</p></th><th style="background-color:#30353D;"><p>i</p></th><th style="background-color:#30353D;"><p>s</p></th><th style="background-color:#30353D;"><p>l</p></th><th><p>i</p></th><th><p>s</p></th><th><p>t</p></th><th><p>e</p></th><th><p>n</p></th><th><p>i</p></th><th style="background-color:#30353D;"><p>n</p></th><th style="background-color:#30353D;"><p>g</p></th></tr><tr><td style="background-color:#30353D;"><p>18</p></td><td style="background-color:#30353D;"><p>07</p></td><td style="background-color:#30353D;"><p>04</p></td><td style="background-color:#30353D;"><p>08</p></td><td style="background-color:#30353D;"><p>18</p></td><td style="background-color:#30353D;"><p>11</p></td><td><p>08</p></td><td><p>18</p></td><td><p>19</p></td><td><p>04</p></td><td><p>13</p></td><td><p>08</p></td><td style="background-color:#30353D;"><p>13</p></td><td style="background-color:#30353D;"><p>06</p></td></tr><tr><td><p>Key Stream</p></td><td style="background-color:#30353D;"><p>15</p></td><td style="background-color:#30353D;"><p>00</p></td><td style="background-color:#30353D;"><p>18</p></td><td style="background-color:#30353D;"><p>02</p></td><td style="background-color:#30353D;"><p>00</p></td><td style="background-color:#30353D;"><p>11</p></td><td><p>15</p></td><td><p>00</p></td><td><p>18</p></td><td><p>02</p></td><td><p>00</p></td><td><p>11</p></td><td style="background-color:#30353D;"><p>15</p></td><td style="background-color:#30353D;"><p>00</p></td></tr><tr><td rowspan="2"><p>Ciphertext</p></td><td style="background-color:#30353D;"><p>07</p></td><td style="background-color:#30353D;"><p>07</p></td><td style="background-color:#30353D;"><p>22</p></td><td style="background-color:#30353D;"><p>10</p></td><td style="background-color:#30353D;"><p>18</p></td><td style="background-color:#30353D;"><p>22</p></td><td><p>23</p></td><td><p>18</p></td><td><p>11</p></td><td><p>06</p></td><td><p>13</p></td><td><p>19</p></td><td style="background-color:#30353D;"><p>02</p></td><td style="background-color:#30353D;"><p>06</p></td></tr><tr><td style="background-color:#30353D;"><p>H</p></td><td style="background-color:#30353D;"><p>H</p></td><td style="background-color:#30353D;"><p>W</p></td><td style="background-color:#30353D;"><p>K</p></td><td style="background-color:#30353D;"><p>S</p></td><td style="background-color:#30353D;"><p>W</p></td><td><p>X</p></td><td><p>S</p></td><td><p>L</p></td><td><p>G</p></td><td><p>N</p></td><td><p>T</p></td><td style="background-color:#30353D;"><p>C</p></td><td style="background-color:#30353D;"><p>G</p></td></tr></tbody></table></div>
+<h3 id="hill-cipher" class="note-heading">Hill Cipher <a href="#hill-cipher" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Invented by Lester S. Hill, the <strong><span style="color:#79B8FF;">Hill Cipher</span></strong> uses an <span class="math-inline">m&#215;m</span> sized matrix as the key. The plaintext is wrapped into a block with <span class="math-inline">m</span> columns and <span class="math-inline">l</span> rows (an <span class="math-inline">l&#215;m</span> matrix). The matrices are <strong><span style="color:#79B8FF;">multiplied</span></strong> to give the ciphertext.</p>
+<p>Suppose <span class="math-inline">m=3</span>, <span class="math-inline">l=1</span> and we have the following key:</p>
+<div class="math-block"><span class="math-inline">[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">6</span><span class="math-matrix-cell">24</span><span class="math-matrix-cell">1</span></span><span class="math-matrix-row"><span class="math-matrix-cell">13</span><span class="math-matrix-cell">16</span><span class="math-matrix-cell">10</span></span><span class="math-matrix-row"><span class="math-matrix-cell">20</span><span class="math-matrix-cell">17</span><span class="math-matrix-cell">15</span></span></span>]</span></div>
+<p>Let the plaintext string be ‘act’. Thus, the ciphertext is generated as:</p>
+<div class="math-block"><span class="math-inline">[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">6</span><span class="math-matrix-cell">24</span><span class="math-matrix-cell">1</span></span><span class="math-matrix-row"><span class="math-matrix-cell">13</span><span class="math-matrix-cell">16</span><span class="math-matrix-cell">10</span></span><span class="math-matrix-row"><span class="math-matrix-cell">20</span><span class="math-matrix-cell">17</span><span class="math-matrix-cell">15</span></span></span>][<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">0</span></span><span class="math-matrix-row"><span class="math-matrix-cell">2</span></span><span class="math-matrix-row"><span class="math-matrix-cell">19</span></span></span>]=[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">67</span></span><span class="math-matrix-row"><span class="math-matrix-cell">222</span></span><span class="math-matrix-row"><span class="math-matrix-cell">319</span></span></span>] % 26=[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">15</span></span><span class="math-matrix-row"><span class="math-matrix-cell">14</span></span><span class="math-matrix-row"><span class="math-matrix-cell">7</span></span></span>]</span></div>
+<p>Notice that the result of the multiplication is brought into the range of 0 to 25.</p>
+<p>To get back the plaintext, we simply multiply the ciphertext with the inverse of the key.</p>
+<div class="math-block"><span class="math-inline">[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">6</span><span class="math-matrix-cell">24</span><span class="math-matrix-cell">1</span></span><span class="math-matrix-row"><span class="math-matrix-cell">13</span><span class="math-matrix-cell">16</span><span class="math-matrix-cell">10</span></span><span class="math-matrix-row"><span class="math-matrix-cell">20</span><span class="math-matrix-cell">17</span><span class="math-matrix-cell">15</span></span></span>]<sup>-1</sup>[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">15</span></span><span class="math-matrix-row"><span class="math-matrix-cell">14</span></span><span class="math-matrix-row"><span class="math-matrix-cell">7</span></span></span>]=[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">8</span><span class="math-matrix-cell">5</span><span class="math-matrix-cell">10</span></span><span class="math-matrix-row"><span class="math-matrix-cell">21</span><span class="math-matrix-cell">8</span><span class="math-matrix-cell">21</span></span><span class="math-matrix-row"><span class="math-matrix-cell">21</span><span class="math-matrix-cell">12</span><span class="math-matrix-cell">8</span></span></span>][<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">15</span></span><span class="math-matrix-row"><span class="math-matrix-cell">14</span></span><span class="math-matrix-row"><span class="math-matrix-cell">7</span></span></span>]=[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">260</span></span><span class="math-matrix-row"><span class="math-matrix-cell">574</span></span><span class="math-matrix-row"><span class="math-matrix-cell">539</span></span></span>] % 26=[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">0</span></span><span class="math-matrix-row"><span class="math-matrix-cell">2</span></span><span class="math-matrix-row"><span class="math-matrix-cell">19</span></span></span>]</span></div>
+<p>Since the process requires multiplication, we need to make sure that the key matrix has a <strong><span style="color:#79B8FF;">multiplicative inverse</span></strong>.</p>
+
+<h2 id="transposition-ciphers" class="note-heading">Transposition Ciphers <a href="#transposition-ciphers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Instead of substituting one character for another, <strong><span style="color:#79B8FF;">transposition ciphers</span></strong> rely on changing the location of the characters. For example, a symbol at the 1<sup>st</sup> position might be exchanged with one at the 10<sup>th</sup> position.</p>
+
+<h3 id="keyless-transposition-ciphers" class="note-heading">Keyless Transposition Ciphers <a href="#keyless-transposition-ciphers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are two <strong><span style="color:#79B8FF;">Keyless Transposition Ciphers</span></strong>, Zigzag and Fixed Columns.</p>
+<p>In the <strong><span style="color:#79B8FF;">Zigzag</span></strong> method, we split the text in a zigzag fashion into two rows and then create the ciphertext row by row. For the plaintext ‘meet me at the park’, the zigzag would look like this:</p>
+<figure class="note-figure"><img src="../images/note-02/image6.svg" alt="Picture 4" loading="lazy" class="note-img" width="546" height="59" style="width: min(100%, 546px); aspect-ratio: 546 / 59;" /></figure>
+<p>The corresponding ciphertext is thus ‘MEMATEAKETETHPR’.</p>
+<p>In the <strong><span style="color:#79B8FF;">Fixed Columns</span></strong> method, the number of columns is agreed upon beforehand. The plaintext is wrapped with the fixed number of columns in mind, as below:</p>
+<figure class="note-figure"><img src="../images/note-02/image8.svg" alt="Picture 8" loading="lazy" class="note-img" width="137" height="139" style="width: min(100%, 137px); aspect-ratio: 137 / 139;" /></figure>
+<p>The ciphertext is then generated column by column. For the above text, it is ‘MMTAEEHREAEKTTP’.</p>
+
+<h3 id="keyed-transposition-ciphers" class="note-heading">Keyed Transposition Ciphers <a href="#keyed-transposition-ciphers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In a <strong><span style="color:#79B8FF;">Keyed Transposition Cipher</span></strong>, the plaintext is divided into blocks of <span class="math-inline">m</span> characters each. If the last block does not have enough characters, dummy characters are inserted. Suppose the plaintext is ‘enemy attacks tonight’ and <span class="math-inline">m=5</span>. Thus,</p>
+<figure class="note-figure"><img src="../images/note-02/image10.svg" alt="Picture 5" loading="lazy" class="note-img" width="170" height="134" style="width: min(100%, 170px); aspect-ratio: 170 / 134;" /></figure>
+<p>For each block, the letters are transposed based on a key. Suppose the key is ‘31452’, meaning the 3<sup>rd</sup> character should come first, the 1<sup>st</sup> character should come second and so on. From this, the text becomes:</p>
+<figure class="note-figure"><img src="../images/note-02/image12.svg" alt="Picture 12" loading="lazy" class="note-img" width="170" height="134" style="width: min(100%, 170px); aspect-ratio: 170 / 134;" /></figure>
+<p>The ciphertext can be generated from this column by column or row by row. If we do it column by column, the ciphertext is ETTHEAKIMAOTYCNZNTSG. If we do it row by row, the ciphertext is EEMYNTAACTTKONSHITZG. When decrypting the text, we just need to remember to reverse this process properly.</p>
+
+<h2 id="stream-and-block-ciphers" class="note-heading">Stream and Block Ciphers <a href="#stream-and-block-ciphers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The ciphers we have seen so far fall into one of two categories, stream ciphers or block ciphers.</p>
+<p><strong><span style="color:#79B8FF;">Stream Ciphers</span></strong> process the plaintext one symbol at a time. The symbol can be a character or a bit. Monoalphabetic ciphers, autokey ciphers and Vigen&#232;re ciphers are stream ciphers.</p>
+<p><strong><span style="color:#79B8FF;">Block Ciphers</span></strong> process the plaintext in groups of size <span class="math-inline">m</span>, where <span class="math-inline">m&gt;1</span>. The generated ciphers are of the same size. The entire group is encrypted using a <strong><span style="color:#79B8FF;">single key</span></strong>, although the key can consist of multiple subkeys. Playfair ciphers, Hill ciphers and keyed transposition ciphers are block ciphers.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-01-introduction.html" class="prev">&larr; 01. Introduction</a>
+  <a href="note-03-modern-symmetric-key-ciphers.html" class="next">03. Modern Symmetric-Key Ciphers &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

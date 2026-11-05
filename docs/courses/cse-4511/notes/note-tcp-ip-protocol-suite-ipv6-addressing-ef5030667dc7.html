@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>26. Chapter 26: IPv6 Addressing - CSE 4511 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4511</a><span>/</span><span class="current">26. Chapter 26: IPv6 Addressing</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4511: Computer Networks</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-data-communications-and-networking-multiple-access-412d4797bce1.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 12: Multiple Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-wired-lans-ethernet-ab62eb68a1a9.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 13: Wired LANs – Ethernet</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-wireless-lans-c29d899abded.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 14: Wireless LANs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-connecting-lans-backbone-networks-and-virtual-lans-b8d7c0fb0f33.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 15: Connecting LANs, Backbone Networks and Virtual LANs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-network-layer-3f61895a14c2.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 04: Introduction to Network Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv4-addressing-f0a90b4a071e.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 05: IPv4 Addressing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-delivery-and-forwarding-of-ip-packets-ed4e7afa6f1e.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 06: Delivery and Forwarding of IP Packets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-internet-protocol-version-4-5e560e6dd3a8.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 07: Internet Protocol Version 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-address-resolution-protocol-1cf9ece8f997.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 08: Address Resolution Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-internet-control-message-protocol-version-4-aed2452c5416.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 09: Internet Control Message Protocol Version 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-unicast-routing-protocols-50b1750a9f91.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 11: Unicast Routing Protocols</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-the-transport-layer-9174f8f2422f.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 13: Introduction to the Transport Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-transmission-control-protocol-28d483a22010.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 15: Transmission Control Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-stream-control-transmission-protocol-06f443a8a8fd.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 16: Stream Control Transmission Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv6-addressing-ef5030667dc7.html" class="nav-link active">
+    <span class="nav-num">26.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 26: IPv6 Addressing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv6-protocol-19ffa06b7a1b.html" class="nav-link ">
+    <span class="nav-num">27.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 27: IPv6 Protocol</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 26</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4511</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204511%20%28Computer%20Networks%29/Notes/TCP%20IP%20Protocol%20Suite/26.%20IPv6%20Addressing.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 26: IPv6 Addressing</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (16 sections)</summary>
+  <ul>
+    <li ><a href="#colon-hexadecimal-notation">Colon Hexadecimal Notation</a></li>
+<li style="padding-left: 1rem;"><a href="#zero-compression">Zero Compression</a></li>
+<li style="padding-left: 1rem;"><a href="#cidr-address">CIDR Address</a></li>
+<li ><a href="#2-address-space-allocation">26.2 Address Space Allocation</a></li>
+<li style="padding-left: 1rem;"><a href="#prefixes">Prefixes</a></li>
+<li style="padding-left: 1rem;"><a href="#unspecified-address">Unspecified Address</a></li>
+<li style="padding-left: 1rem;"><a href="#loopback-address">Loopback Address</a></li>
+<li style="padding-left: 1rem;"><a href="#embedded-addresses">Embedded Addresses</a></li>
+<li style="padding-left: 1rem;"><a href="#unique-local-unicast-address">Unique Local Unicast Address</a></li>
+<li style="padding-left: 1rem;"><a href="#link-local-address">Link Local Address</a></li>
+<li style="padding-left: 1rem;"><a href="#multicast-address">Multicast Address</a></li>
+<li ><a href="#3-global-unicast-addresses">26.3 Global Unicast Addresses</a></li>
+<li style="padding-left: 1rem;"><a href="#interface-identifier">Interface Identifier</a></li>
+<li style="padding-left: 1rem;"><a href="#mapping-eui-64-addresses">Mapping EUI-64 Addresses</a></li>
+<li style="padding-left: 1rem;"><a href="#mapping-ethernet-mac-addresses">Mapping Ethernet MAC Addresses</a></li>
+<li ><a href="#4-autoconfiguration">26.4 Autoconfiguration</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p><strong><span class="highlight-cyan"><br></span></strong></p>
+<p><strong><span class="highlight-cyan">IPv4</span></strong> uses 32-bit addresses, which causes a problem. Basically, we are running out of addresses and are having to come up with increasingly creative ways to distribute the addresses that we do have. This is why we have techniques like subnetting or the use of NAT routers.</p>
+<p>IPv6 on the other hand, provides <strong><span class="highlight-cyan">16 byte</span></strong> or <strong><span class="highlight-cyan">128-bit</span></strong> addresses. This won’t get exhausted anytime soon. Of this, <strong><span class="highlight-cyan">64 bits</span></strong> are used as the <strong><span class="highlight-cyan">Network Identifier</span></strong> and <strong><span class="highlight-cyan">64 bits</span></strong> are used as the <strong><span class="highlight-cyan">Interface Identifier</span></strong> by default. Note that this fixed definition only applies for unicast and anycast addresses, not multicast ones.</p>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="colon-hexadecimal-notation" class="note-heading">Colon Hexadecimal Notation <a href="#colon-hexadecimal-notation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In IPv4, we used <strong><span class="highlight-cyan">Dotted Decimal Notation</span></strong>, where each octet was converted to a decimal number, with the four octets separated by dots. If we use this with IPv6, we will end up with 16 octets, which is hard to manage.</p>
+<p>Instead, we use the <strong><span class="highlight-cyan">Colon Hexadecimal Notation</span></strong>, where the 128 bits are divided into <strong><span class="highlight-cyan">8 sections</span></strong>, each of <strong><span class="highlight-cyan">16 bits</span></strong>, and each section’s value is represented as its <strong><span class="highlight-cyan">hexadecimal</span></strong> equivalent. The sections are separated with <strong><span class="highlight-cyan">colons</span></strong>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">FDEC :BA98 :7654 :3210 :ADBF :BBFF :2922 :FFFF</span></span></div>
+
+<h3 id="zero-compression" class="note-heading">Zero Compression <a href="#zero-compression" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Most of time, we get <span class="math-inline"><span class="math-run math-style-p">0</span></span>s in most of the octets. To make things easier for us, we can compress the address. This process is called <strong><span class="highlight-cyan">zero compression</span></strong>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">FDEC :0 :0 :0 :0 :BBFF :0 :FFFF</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">FDEC : :BBFF :0 :FFFF</span></span></div>
+<p>Note that zero compression can only be done once per address. The above address had two sections of <span class="math-inline"><span class="math-run math-style-p">0</span></span>s, but only one was compressed. This is because we would be unable to tell how many <span class="math-inline"><span class="math-run math-style-p">0</span></span>s were compressed from the first section and how many from the second section.</p>
+<p>There was another type of compression here, where the <span class="math-inline"><span class="math-run math-style-p">0000</span></span> was converted to <span class="math-inline"><span class="math-run math-style-p">0</span></span>.</p>
+
+<h3 id="cidr-address" class="note-heading">CIDR Address <a href="#cidr-address" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can also use <strong><span class="highlight-cyan">CIDR</span></strong> notation with IPv6 addresses to denote how many bits are being used for the network portion.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">FDEC : :BBFF :0 :FFFF/64</span></span></div>
+<p><br></p>
+
+<h2 id="2-address-space-allocation" class="note-heading">26.2 Address Space Allocation <a href="#2-address-space-allocation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The total address space available in IPv6 consists of <span class="math-inline"><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-b">2</span></span><sup><span style="color:#66D9EE;"><span class="math-run math-style-b">128</span></span></sup></span></span><strong><span class="highlight-cyan"> addresses</span></strong>. This address space can be divided into 8 portions:</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-ef5030667dc7/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="602" height="74" style="width: min(100%, 560px); aspect-ratio: 602 / 74;" /></figure>
+<p>As can be see, 5/8<sup>th</sup> of the total space is completely reserved and not being used for anything. Only 1/8<sup>th</sup> is used for <strong><span class="highlight-cyan">Global Unicast</span></strong> addresses, which is just normal usage. The first and last 1/8<sup>th</sup> of the address space are <strong><span class="highlight-cyan">Reserved/Assigned</span></strong>. Essentially, those addresses have special uses.</p>
+<p>The first Reserved/Assigned space is further divided into <strong><span class="highlight-cyan">6 parts</span></strong>. Here, the first part, <strong><span class="highlight-cyan">Part A</span></strong>, consists of 1/256<sup>th</sup> of the total address space. It is the only portion that is used. All the others are reserved.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-ef5030667dc7/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="231" height="161" style="width: min(100%, 231px); aspect-ratio: 231 / 161;" /></figure>
+<p>Part A is used for <strong><span class="highlight-cyan">IPv4 compatibility</span></strong>. Basically, this section consists of IPv6 addresses that are IPv4 compatible. How this works will be covered later. If we face a scenario where the source uses IPv6 but the destination uses IPv4 or some router in between uses IPv4, then we use one of the addresses from this portion. Such addresses are also called <strong><span class="highlight-cyan">embedded</span></strong> addresses, since an IPv4 address is embedded inside an IPv6 address.</p>
+<p>The last Reserved/Assigned space is divided into 8 portions. Even here, only the parts J, L and N are used while the other five are reserved.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-ef5030667dc7/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="261" height="177" style="width: min(100%, 261px); aspect-ratio: 261 / 177;" /></figure>
+<p>Part J consists of 1/128<sup>th</sup> of the total address space. It contains <strong><span class="highlight-cyan">Unique Local Unicast</span></strong> addresses. In IPv4, we had <strong><span class="highlight-cyan">private address</span></strong>, which were used to allow subdivisions inside a single network. However, in IPv6, we do not need to do this, since there are an abundance of addresses. We still need private addresses though, since some may wish to have addresses that are not routable via the internet.</p>
+<p>Part L consists of 1/1024<sup>th</sup> of the total address space. It contains <strong><span class="highlight-cyan">Link Local</span></strong> addresses. These are also private addresses. The difference is that these are at <strong><span class="highlight-cyan">link-level</span></strong>, while those in Part J are at <strong><span class="highlight-cyan">site-level</span></strong>. Site-level addresses are for large organizations. Again, we will be looking into the details of this later.</p>
+<p>Part N consists of 1/256<sup>th</sup> of the total address space. It contains <strong><span class="highlight-cyan">multicast</span></strong> addresses. IPv6 does not use broadcast addresses. Instead, it uses multicast addresses for broadcast purposes.</p>
+<p><br></p>
+
+<h3 id="prefixes" class="note-heading">Prefixes <a href="#prefixes" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Each of the sections of the address space can be identified using some <strong><span class="highlight-cyan">prefixes</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-ef5030667dc7/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="520" height="346" style="width: min(100%, 520px); aspect-ratio: 520 / 346;" /></figure>
+<p>In the above table, block prefixes actually consist of the first 16 bits, which is how we are getting the CIDR notation. However, only the first few bits of the 16 bits is required to identify the block.</p>
+<p>For <strong><span class="highlight-cyan">Global Unicast</span></strong> addresses, just the first 3 bits are reserved. This leaves us with <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">125</span></sup></span> addresses.</p>
+<p><br></p>
+
+<h3 id="unspecified-address" class="note-heading">Unspecified Address <a href="#unspecified-address" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In IPv4, we had a special address called an <strong><span class="highlight-cyan">All-Zeroes Address</span></strong>. This was used during the bootstrap process, when the host did not know its own address, so it uses this address as the source address.</p>
+<p>In IPv6, we have a similar address called an <strong><span class="highlight-cyan">Unspecified Address</span></strong>, <span class="math-inline"><span class="math-run math-style-p">∷/128</span></span>. This is <strong><span class="highlight-cyan">compatible with IPv4</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-ef5030667dc7/image10.svg" alt="Picture 5" loading="lazy" class="note-img" width="510" height="58" style="width: min(100%, 510px); aspect-ratio: 510 / 58;" /></figure>
+
+<h3 id="loopback-address" class="note-heading">Loopback Address <a href="#loopback-address" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">Loopback Address</span></strong> is used by a host to send a packet to itself, for testing purposes. In IPv6, this address is <span class="math-inline"><span class="math-run math-style-p">∷1/128</span></span>, meaning all <span class="math-inline"><span class="math-run math-style-p">0</span></span>s and the last bit set to <span class="math-inline"><span class="math-run math-style-p">1</span></span>. This is <strong><span class="highlight-cyan">compatible with IPv4</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-ef5030667dc7/image12.svg" alt="Picture 6" loading="lazy" class="note-img" width="510" height="55" style="width: min(100%, 510px); aspect-ratio: 510 / 55;" /></figure>
+<p>Notice that we only have a <strong><span class="highlight-cyan">single address</span></strong> as a loopback address in IPv6, whereas we had an entire block of addresses, <span class="math-inline"><span class="math-run math-style-p">127⋅0⋅0⋅0</span></span>, in IPv4.</p>
+
+<h3 id="embedded-addresses" class="note-heading">Embedded Addresses <a href="#embedded-addresses" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Embedded Addresses</span></strong> are used when we need an IPv6 address to be IPv4 compatible. They can be of two types, <strong><span class="highlight-cyan">Compatible Addresses</span></strong> and <strong><span class="highlight-cyan">Mapped Addresses</span></strong>.</p>
+<p>A <strong><span class="highlight-cyan">Compatible Address</span></strong> contains all <span class="math-inline">0</span>s and just has the <strong><span class="highlight-cyan">last 32 bits</span></strong> as an IPv4 address.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-ef5030667dc7/image14.svg" alt="Picture 7" loading="lazy" class="note-img" width="510" height="51" style="width: min(100%, 510px); aspect-ratio: 510 / 51;" /></figure>
+<p>Because of this, IPv4 compatible addresses use <strong><span class="highlight-cyan">mixed representation</span></strong>. For example, <span class="math-inline"><span class="math-run math-style-p">0∷2⋅13⋅17⋅14</span></span> is an example of an IPv4 compatible address.</p>
+<p>A <strong><span class="highlight-cyan">Mapped Address</span></strong> is used when just the <strong><span class="highlight-cyan">receiver</span></strong> does not support IPv6. This is exactly the same as a Compatible Address, except an extra <strong><span class="highlight-cyan">16 bits</span></strong> before the actual IPv4 address are set to <span class="math-inline"><span class="math-run math-style-p">1</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-ef5030667dc7/image16.svg" alt="Picture 8" loading="lazy" class="note-img" width="510" height="53" style="width: min(100%, 510px); aspect-ratio: 510 / 53;" /></figure>
+<p>Again, we use <strong><span class="highlight-cyan">mixed representation</span></strong>, so an example of a Mapped Address could be <span class="math-inline"><span class="math-run math-style-p">0∷FFFF :2⋅13⋅17⋅14</span></span>.</p>
+
+<h3 id="unique-local-unicast-address" class="note-heading">Unique Local Unicast Address <a href="#unique-local-unicast-address" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>As mentioned above, a <strong><span class="highlight-cyan">Unique Local Unicast Address</span></strong> is essentially a <strong><span class="highlight-cyan">private address</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-ef5030667dc7/image18.svg" alt="Picture 9" loading="lazy" class="note-img" width="510" height="74" style="width: min(100%, 510px); aspect-ratio: 510 / 74;" /></figure>
+<p>Here, the right-most 64 bits, the <strong><span class="highlight-cyan">Interface ID</span></strong>, is essentially the physical address. MAC addresses are 48 bits, but there is a different format, called the Extended Unique Identifier (EUI) – 64, which uses 64 bits.</p>
+<p>In the left-most 64 bits, we have a <strong><span class="highlight-cyan">7-bit prefix</span></strong>, the 8<sup>th</sup> bit is either a <span class="math-inline"><span class="math-run math-style-p">0</span></span> or a <span class="math-inline"><span class="math-run math-style-p">1</span></span> as decided by the assigning authority, the next <span class="math-inline"><span class="math-run math-style-p">40</span></span> bits is a <strong><span class="highlight-cyan">random number</span></strong> generated by the device and finally, we have a 16 bit <strong><span class="highlight-cyan">subnet ID</span></strong>. Because of this, it means that a single organization can have <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">16</span></sup></span> subnets, which is more than 65000 subnets.</p>
+
+<h3 id="link-local-address" class="note-heading">Link Local Address <a href="#link-local-address" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-ef5030667dc7/image20.svg" alt="Picture 10" loading="lazy" class="note-img" width="510" height="60" style="width: min(100%, 510px); aspect-ratio: 510 / 60;" /></figure>
+<p>A <strong><span class="highlight-cyan">Link Local Address</span></strong> is essentially an address used inside a private network, which is why all that is needed is the <strong><span class="highlight-cyan">prefix</span></strong> to identify it and the <strong><span class="highlight-cyan">Interface ID</span></strong> to identify devices.</p>
+<p>The format has been chosen to make it compatible with <strong><span class="highlight-cyan">Unique Global Addresses</span></strong>, which we will be looking into shortly.</p>
+
+<h3 id="multicast-address" class="note-heading">Multicast Address <a href="#multicast-address" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-ef5030667dc7/image22.svg" alt="Picture 11" loading="lazy" class="note-img" width="510" height="93" style="width: min(100%, 510px); aspect-ratio: 510 / 93;" /></figure>
+<p>In a <strong><span class="highlight-cyan">Multicast Address</span></strong>, we have an 8-bit prefix, all <span class="math-inline"><span class="math-run math-style-p">1</span></span>s, used to identify the address. Multicast addresses identify <strong><span class="highlight-cyan">groups</span></strong> of addresses, as defined by the <strong><span class="highlight-cyan">Group ID</span></strong>.</p>
+<p>Groups may be <strong><span class="highlight-cyan">Permanent</span></strong> or <strong><span class="highlight-cyan">Transient</span></strong>, with the former being defined by the Internet authority and accessible at all times and the latter being temporary. The group type is identified using the 4-bit <strong><span class="highlight-cyan">Flag</span></strong>.</p>
+<p>We also have a 4-bit <strong><span class="highlight-cyan">Scope</span></strong>, which identifies the scope of the group address, as shown in the figure.</p>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="3-global-unicast-addresses" class="note-heading">26.3 Global Unicast Addresses <a href="#3-global-unicast-addresses" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-ef5030667dc7/image24.svg" alt="Picture 12" loading="lazy" class="note-img" width="510" height="49" style="width: min(100%, 510px); aspect-ratio: 510 / 49;" /></figure>
+<p>A <strong><span class="highlight-cyan">Global Un</span><span class="highlight-cyan">icast </span><span class="highlight-cyan">Address</span></strong> has an <span class="math-inline"><span class="math-run math-style-p">n</span></span>-bit <strong><span class="highlight-cyan">Global Routing Prefix</span></strong>, which can be used to identify the network on the global internet. The <span class="math-inline"><span class="math-run math-style-p">m</span></span>-bit <strong><span class="highlight-cyan">Interface Identifier</span></strong> is used to identify specific hosts within the network. In between these two, we have the <strong><span class="highlight-cyan">Subnet Identifier</span></strong>, which has the size <span class="math-inline"><span class="math-run math-style-p">128-n-m</span></span> bits.</p>
+<p>Generally, <span class="math-inline"><span class="math-run math-style-p">n=48</span></span> and <span class="math-inline"><span class="math-run math-style-p">m=64</span></span>, which makes the subnet sizes <span class="math-inline"><span class="math-run math-style-p">16</span></span> bits. Notice that this makes <strong><span class="highlight-cyan">Link Local Addresses</span></strong> perfectly compatible with this format.</p>
+<p>If an organization is assigned the block <span class="math-inline"><span class="math-run math-style-p">2000 :1456 :2474/48</span></span>, its subnets would be <span class="math-inline"><span class="math-run math-style-p">2000 :1456 :2474 :0001/64</span></span>, <span class="math-inline"><span class="math-run math-style-p">2000 :1456 :2474 :0002/64</span></span> and so on.</p>
+
+<h3 id="interface-identifier" class="note-heading">Interface Identifier <a href="#interface-identifier" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>As mentioned before, the <strong><span class="highlight-cyan">Interface Identifier</span></strong> is just the physical address of the machine. This brings up the question of why we don’t just use the physical address itself, since it is unique for literally every device in the world.</p>
+<p>With IPv4, it was possible to argue that IPv4 addresses were shorter than physical addresses and therefore less powerful routers were able to process them. However, this is no longer true for IPv6. Now, the argument becomes that IPv6 addresses (and IPv4 addresses as well) are <strong><span class="highlight-cyan">hierarchical</span></strong>, whereas physical addresses are <strong><span class="highlight-cyan">flat</span></strong>.</p>
+<p>Essentially, there are levels of groupings in IP addresses that create a situation where no router in the world needs to store all possible IP addresses. They simply store the network addresses and some default address to which they send the packets if the network address required is not in their own routing table. If we used physical addresses, every router in the world would have to store potentially every physical address in the world, making it virtually impossible to find a single one.</p>
+
+<h3 id="mapping-eui-64-addresses" class="note-heading">Mapping EUI-64 Addresses <a href="#mapping-eui-64-addresses" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>To map an <strong><span class="highlight-cyan">EUI-64 address</span></strong> to an Interface Identifier address, we simply need to change the <strong><span class="highlight-cyan">Global/Local Bit</span></strong> from <span class="math-inline"><span class="math-run math-style-p">0</span></span> to <span class="math-inline"><span class="math-run math-style-p">1</span></span>. This is the second bit in the left-most octet of the EUI-64 address.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-ef5030667dc7/image26.svg" alt="Picture 13" loading="lazy" class="note-img" width="602" height="96" style="width: min(100%, 560px); aspect-ratio: 602 / 96;" /></figure>
+<p>For an EUI-64 address <span class="math-inline"><span class="math-run math-style-p">F5-A9-23-EF-07-14-7A-D2</span></span>, we convert <span class="math-inline"><span class="math-run math-style-p">F5</span></span> (<span class="math-inline"><span class="math-run math-style-p">11110101</span></span>) to <span class="math-inline"><span class="math-run math-style-p">F7</span></span> (<span class="math-inline"><span class="math-run math-style-p">11110111</span></span>), thus producing <span class="math-inline"><span class="math-run math-style-p">F7A9 :23EF :0714 :7AD2</span></span>.</p>
+
+<h3 id="mapping-ethernet-mac-addresses" class="note-heading">Mapping Ethernet MAC Addresses <a href="#mapping-ethernet-mac-addresses" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>To map an <strong><span class="highlight-cyan">Ethernet MAC address</span></strong> to an Interface Identifier address, we first change the <strong><span class="highlight-cyan">Global/Local Bit</span></strong> from <span class="math-inline"><span class="math-run math-style-p">0</span></span> to <span class="math-inline"><span class="math-run math-style-p">1</span></span> in the left-most octet. Then, in between the third and fourth octets, we <strong><span class="highlight-cyan">add 16 bits</span></strong>, <span class="math-inline"><span class="math-run math-style-p">FFFE</span></span>, or 15 <span class="math-inline"><span class="math-run math-style-p">1</span></span>s followed by a <span class="math-inline"><span class="math-run math-style-p">0</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-ef5030667dc7/image28.svg" alt="Picture 14" loading="lazy" class="note-img" width="590" height="110" style="width: min(100%, 560px); aspect-ratio: 590 / 110;" /></figure>
+<p>For the Ethernet MAC address <span class="math-inline"><span class="math-run math-style-p">F5-A9-23-14-7A-D2</span></span>, we first change the Global/Local Bit, so <span class="math-inline"><span class="math-run math-style-p">F5</span></span> becomes <span class="math-inline"><span class="math-run math-style-p">F7</span></span>, and then we add <span class="math-inline"><span class="math-run math-style-p">FFFE</span></span> in between <span class="math-inline"><span class="math-run math-style-p">23</span></span> and <span class="math-inline"><span class="math-run math-style-p">14</span></span>, thus making the complete Interface Identifier <span class="math-inline"><span class="math-run math-style-p">F7A9 :23FF :FE14 :7AD2</span></span>.</p>
+<p>In conclusion, if we have an organization that has been assigned the block <span class="math-inline"><span class="math-run math-style-p">2000 :1456 :2474/48</span></span> and we have a device with the Ethernet MAC <span class="math-inline"><span class="math-run math-style-p">F5-A9-23-14-7A-D2</span></span> in the third subnet, the complete IPv6 Address would be:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">2000 :1456 :2474 :0003 :F7A9 :23FF :FE14 :7AD2</span><span class="math-run math-style-p">/128</span></span></div>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="4-autoconfiguration" class="note-heading">26.4 Autoconfiguration <a href="#4-autoconfiguration" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In IPv4, hosts and routers are <strong><span class="highlight-cyan">configured manually</span></strong>. However, using the <strong><span class="highlight-cyan">Dynamic Host Configuration Protocol</span></strong> (DHCP), it is possible to allocate an IPv4 address to any new host that joins a network.</p>
+<p>In IPv6, DHCP can still be used, but a host can also configure itself. This is called <strong><span class="highlight-cyan">Autoconfiguration</span></strong>.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The host creates a <strong><span class="highlight-cyan">link local address</span></strong> by taking the 10-bit link local prefix (<span class="math-inline"><span class="math-run math-style-p">1111 1110 10</span></span>), adding 54 <span class="math-inline"><span class="math-run math-style-p">0</span></span>s behind it and then adding its own 64-bit interfaces identifier, generated from its own physical address.
+  </li>
+  <li>The link local address generated should be unique, since the physical address of the device is supposed to be unique. Just in case it is not though, the new host sends out a <strong><span class="highlight-cyan">neighbour solicitation message</span></strong> and waits for a <strong><span class="highlight-cyan">neighbour advertisement message</span></strong>. It there is another host with the same link local address, the process fails. The new host must be configured using DHCP.
+  </li>
+  <li>If the link local address is unique, the host next needs a <strong><span class="highlight-cyan">global unicast address</span></strong>. For this, it sends out a <strong><span class="highlight-cyan">router solicitation message</span></strong> to which the router responds with a <strong><span class="highlight-cyan">router advertisement message</span></strong>, which includes the <strong><span class="highlight-cyan">global unicast prefix</span></strong> and <strong><span class="highlight-cyan">subnet prefix</span></strong> which the host needs to add to its interface identifier to generate the global unicast address. If the router cannot help for some reason, it informs the host using a flag in the router advertisement message, at which point other mechanisms for configuration are used.
+  </li>
+</ol>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-tcp-ip-protocol-suite-stream-control-transmission-protocol-06f443a8a8fd.html" class="prev">&larr; 16. Chapter 16: Stream Control Transmission Protocol</a>
+  <a href="note-tcp-ip-protocol-suite-ipv6-protocol-19ffa06b7a1b.html" class="next">27. Chapter 27: IPv6 Protocol &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

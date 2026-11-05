@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Modern Symmetric-Key Ciphers - CSE 4743 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4743</a><span>/</span><span class="current">03. Modern Symmetric-Key Ciphers</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4743: Cryptography and Network Security</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-traditional-symmetric-key-ciphers.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Traditional Symmetric-Key Ciphers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-modern-symmetric-key-ciphers.html" class="nav-link active">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Modern Symmetric-Key Ciphers</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 03</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4743</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204743%20%28Cryptography%20and%20Network%20Security%29/Notes/03.%20Modern%20Symmetric-Key%20Ciphers.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Modern Symmetric-Key Ciphers</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (16 sections)</summary>
+  <ul>
+    <li ><a href="#substitution-and-transposition">Substitution and Transposition</a></li>
+<li ><a href="#components">Components</a></li>
+<li ><a href="#p-boxes">P-Boxes</a></li>
+<li ><a href="#s-boxes">S-Boxes</a></li>
+<li ><a href="#xor-operations">XOR Operations</a></li>
+<li ><a href="#product-ciphers">Product Ciphers</a></li>
+<li style="padding-left: 1rem;"><a href="#diffusion">Diffusion</a></li>
+<li style="padding-left: 1rem;"><a href="#confusion">Confusion</a></li>
+<li ><a href="#feistel-ciphers">Feistel Ciphers</a></li>
+<li style="padding-left: 1rem;"><a href="#basic-structure">Basic Structure</a></li>
+<li style="padding-left: 1rem;"><a href="#improvement">Improvement</a></li>
+<li style="padding-left: 1rem;"><a href="#final-design">Final Design</a></li>
+<li ><a href="#data-encryption-standard">Data Encryption Standard</a></li>
+<li ><a href="#des-function">DES Function</a></li>
+<li style="padding-left: 1rem;"><a href="#expansion-p-box">Expansion P-Box</a></li>
+<li style="padding-left: 1rem;"><a href="#s-box">S-Box</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>All the symmetric key ciphers we have seen so far were <strong><span style="color:#79B8FF;">character oriented</span></strong>. However, there are various forms of data in the digital world that do not have any characters, such as images or videos. These require <strong><span style="color:#79B8FF;">bit-oriented</span></strong> ciphers. Bit-oriented ciphers are more secure, since we have a larger number of symbols, which increases security.</p>
+<p>The process takes an <span class="math-inline">n</span>-bit plaintext and encrypts it using a <span class="math-inline">k</span>-bit key, producing an <span class="math-inline">n</span>-bit ciphertext. If the plaintext has less than <span class="math-inline">n</span> bits, <strong><span style="color:#79B8FF;">padding</span></strong> is added. If there is more, then the text is divided into blocks of <span class="math-inline">n</span> bits. Common values for <span class="math-inline">n</span> are 64, 128, 256 and 512.</p>
+
+<h2 id="substitution-and-transposition" class="note-heading">Substitution and Transposition <a href="#substitution-and-transposition" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The ciphers can be either substitution ciphers or transposition ciphers. <strong><span style="color:#79B8FF;">Substitution ciphers</span></strong> are harder to crack since they change the number of 1s and 0s in the text. Transposition ciphers just change the positions of the 1s and 0s, but leave the number of 1s and 0s intact. Modern ciphers use the substitution method because transposition is vulnerable to <strong><span style="color:#79B8FF;">exhaustive search attacks</span></strong>.</p>
+
+<h2 id="components" class="note-heading">Components <a href="#components" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Modern block ciphers are <strong><span style="color:#79B8FF;">keyed substitution ciphers</span></strong>. The key only allows partial mappings from the possible inputs to the possible outputs. Normally, they contain <strong><span style="color:#79B8FF;">multiple units</span></strong>.</p>
+<p>Modern block ciphers have two required properties:</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Diffusion</span></strong> – The relationship between the plaintext and the ciphertext must be hidden. This implies that each symbol in the ciphertext depends on multiple symbols in the plaintext. A small change in the plaintext will result in a large change in the ciphertext.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Confusion</span></strong> – The relationship between the key and the ciphertext must be hidden. Thus, if there is a small change in the key, there will be a large change in the ciphertext.
+  </li>
+</ul>
+<p>To do this, the block ciphers use a combination of several units, such as the <strong><span style="color:#79B8FF;">transposition units</span></strong> (called P-Boxed) and <strong><span style="color:#79B8FF;">substitution units</span></strong> (called S-Boxes).</p>
+
+<h2 id="p-boxes" class="note-heading">P-Boxes <a href="#p-boxes" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">Permutation Box</span></strong> (P-Box) is responsible for transposing bits. There are three types of P-Boxes, Straight P-Boxes, Expansion P-Boxes and Compression P-Boxes.</p>
+<p>A <strong><span style="color:#79B8FF;">Straight P-Box</span></strong> has <span class="math-inline"><span class="math-run math-style-p">n</span></span> inputs and <span class="math-inline"><span class="math-run math-style-p">n</span></span> outputs. It simply changes the position of the bits. An <strong><span style="color:#79B8FF;">Expansion P-Box</span></strong> not only changes the position of the bits, but also adds new bits. The new bits come from the input. Thus, there are <span class="math-inline"><span class="math-run math-style-p">n</span></span> inputs and <span class="math-inline"><span class="math-run math-style-p">m</span></span> outputs, where <span class="math-inline"><span class="math-run math-style-p">n&lt;m</span></span>. A <strong><span style="color:#79B8FF;">Compression P-Box</span></strong> reduces the number of bits and also changes their positions. It has <span class="math-inline"><span class="math-run math-style-p">n</span></span> inputs and <span class="math-inline"><span class="math-run math-style-p">m</span></span> outputs where <span class="math-inline"><span class="math-run math-style-p">n&gt;m</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-03/image2.svg" alt="Picture 4" loading="lazy" class="note-img" width="546" height="215" style="width: min(100%, 546px); aspect-ratio: 546 / 215;" /></figure>
+<p>Among the different P-Boxes, only the <strong><span style="color:#79B8FF;">Straight P-Box</span></strong> is reversible. For the other two, we either have lost a few bits or have duplicated them leading to us being unable to identify the duplicates. This makes them irreversible. Thus, only the Straight P-Box can be used in the encryption process, with its inverse being used in the decryption process.</p>
+<p>For all three P-Boxes, the mapping from inputs to outputs (i.e., the way that they are transposed) is <strong><span style="color:#79B8FF;">pre-determined</span></strong>.</p>
+
+<h2 id="s-boxes" class="note-heading">S-Boxes <a href="#s-boxes" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">Substitution Box</span></strong> (S-Box) takes words of <span class="math-inline"><span class="math-run math-style-p">n</span></span> bits and translates them into words of <span class="math-inline"><span class="math-run math-style-p">m</span></span> bits. <span class="math-inline"><span class="math-run math-style-p">n</span></span> might be equal to <span class="math-inline"><span class="math-run math-style-p">m</span></span>, in which case the substitution is reversible, but they might also be different, in which case the substitution is irreversible. S-Boxes can be keyed or keyless, but modern ciphers use the keyless variant which have <strong><span style="color:#79B8FF;">pre-determined mappings</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-03/image4.svg" alt="Graphic 15" loading="lazy" class="note-img" width="250" height="102" style="width: min(100%, 250px); aspect-ratio: 250 / 102;" /></figure>
+<figure class="note-figure"><img src="../images/note-03/image6.svg" alt="Picture 6" loading="lazy" class="note-img" width="388" height="152" style="width: min(100%, 388px); aspect-ratio: 388 / 152;" /></figure>
+
+<h2 id="xor-operations" class="note-heading">XOR Operations <a href="#xor-operations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Most block ciphers use the <strong><span style="color:#79B8FF;">XOR Operation</span></strong>, so a brief review of them is provided. The XOR operation over two operands returns true only if the values of the operands are different and returns false otherwise. This operation has 5 properties:</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Associativity</span></strong> - <span class="math-inline"><span class="math-run math-style-p">x⊕</span>(<span class="math-run math-style-p">y⊕z</span>)<span class="math-run math-style-p">↔</span>(<span class="math-run math-style-p">x⊕y</span>)<span class="math-run math-style-p">⊕z</span></span>
+  </li>
+  <li><strong><span style="color:#79B8FF;">Commutativity</span></strong> - <span class="math-inline"><span class="math-run math-style-p">x⊕y↔y⊕x</span></span>
+  </li>
+  <li><strong><span style="color:#79B8FF;">Existence of Identity</span></strong> - <span class="math-inline"><span class="math-run math-style-p">x⊕</span>(<span class="math-run math-style-p">00…0</span>)<span class="math-run math-style-p">=x</span></span>
+  </li>
+  <li><strong><span style="color:#79B8FF;">Existence of Inverse</span></strong> - <span class="math-inline"><span class="math-run math-style-p">x⊕x=</span>(<span class="math-run math-style-p">00…0</span>)</span>
+  </li>
+  <li><strong><span style="color:#79B8FF;">Complement</span></strong> - <span class="math-inline"><span class="math-run math-style-p">x⊕</span><span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body"><span class="math-run math-style-p">x</span></span></span><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">11…1</span>)</span> and <span class="math-inline"><span class="math-run math-style-p">x⊕</span>(<span class="math-run math-style-p">11…1</span>)<span class="math-run math-style-p">=</span><span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body"><span class="math-run math-style-p">x</span></span></span></span>
+  </li>
+</ul>
+<p>The <strong><span style="color:#79B8FF;">inverse</span></strong> of an XOR operation only makes sense if one of the inputs is <strong><span style="color:#79B8FF;">fixed</span></strong> during both the encryption and decryption process. This fixed input is the key. In this case, the XOR operation is <strong><span style="color:#79B8FF;">self-inversible</span></strong>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">y=x⊕k→x=k⊕y</span></span></div>
+
+<h2 id="product-ciphers" class="note-heading">Product Ciphers <a href="#product-ciphers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">Product Cipher</span></strong> combines S-Boxes, P-Boxes and XOR operations in multiple rounds. For each round, a <strong><span style="color:#79B8FF;">Key Generator</span></strong> creates an <strong><span style="color:#79B8FF;">8-bit key</span></strong>. For <span class="math-inline"><span class="math-run math-style-p">N</span></span> rounds, the plaintext will be encrypted <span class="math-inline"><span class="math-run math-style-p">N</span></span> times and the ciphertext will have to be decrypted <span class="math-inline"><span class="math-run math-style-p">N</span></span> times. The text between two rounds is referred to as the <strong><span style="color:#79B8FF;">middle text</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-03/image8.svg" alt="Picture 5" loading="lazy" class="note-img" width="394" height="436" style="width: min(100%, 394px); aspect-ratio: 394 / 436;" /></figure>
+<p>The <strong><span style="color:#79B8FF;">Key Mixer</span></strong> is said to <strong><span style="color:#79B8FF;">whiten</span></strong> then text. This involved an <strong><span style="color:#79B8FF;">XOR operation</span></strong> between the 8-bit word and the 8-bit key. The output from this is fed to <strong><span style="color:#79B8FF;">4 S-Boxes</span></strong> as <strong><span style="color:#79B8FF;">2-bit groups</span></strong>. The number of outputs from the S-Boxes is the same. This is then given to a <strong><span style="color:#79B8FF;">Straight P-Box</span></strong> which permutes the bits and gives the 8-bit output for that round.</p>
+
+<h3 id="diffusion" class="note-heading">Diffusion <a href="#diffusion" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-03/image10.svg" alt="Picture 4" loading="lazy" class="note-img" width="328" height="351" style="width: min(100%, 328px); aspect-ratio: 328 / 351;" /></figure>
+<p>To understand how a product cipher provides us with <strong><span style="color:#79B8FF;">diffusion</span></strong>, consider the 8<sup>th</sup> bit in the plaintext word. In the first round, it is XORed with <span class="math-inline"><span class="math-run math-style-p">K</span><sub><span class="math-run math-style-p">1</span></sub></span> and passed to the S-Box <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">4</span></sub></span>, where it affects bits 7 and 8. These get permutated to bits 2 and 4 by the P-Box. In the second round, bits 2 and 4 are XORed with <span class="math-inline"><span class="math-run math-style-p">K</span><sub><span class="math-run math-style-p">2</span></sub></span> and given to the S-Boxes <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">2</span></sub></span>, where they affect bits 1 though. These in turn are passed through a P-Box where they get transposed to bits 1, 3, 6 and 7. Thus, by the end of just 2 rounds, the single 8<sup>th</sup> bit from the original plaintext word has affected 4 bits in the ciphertext.</p>
+<p>Going through this process in the reverse direction shows that each bit in the ciphertext is affected by several bits from the plaintext.</p>
+
+<h3 id="confusion" class="note-heading">Confusion <a href="#confusion" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span style="color:#79B8FF;">Confusion</span></strong> can also be seen from the same diagram. The 4 bits in the ciphertext, bits 1, 3, 6 and 7, are affected by 2 bits from <span class="math-inline"><span class="math-run math-style-p">K</span><sub><span class="math-run math-style-p">2</span></sub></span>, bits 2 and 4, and 1 bit from <span class="math-inline"><span class="math-run math-style-p">K</span><sub><span class="math-run math-style-p">1</span></sub></span>, bit 8. Thus, each bit from a key affects multiple bits from the ciphertext, obscuring the relationship between them.</p>
+
+<h2 id="feistel-ciphers" class="note-heading">Feistel Ciphers <a href="#feistel-ciphers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Modern block ciphers are all <strong><span style="color:#79B8FF;">product ciphers</span></strong>. They can be divided into two categories, Feistel Ciphers and Non-Feistel Ciphers.</p>
+<p><strong><span style="color:#79B8FF;">Feistel Ciphers</span></strong> consist of self-invertible, invertible and non-invertible components. A commonly used Feistel Cipher is the block cipher used by the <strong><span style="color:#79B8FF;">Data Encryption Standard</span></strong> (DES). <strong><span style="color:#79B8FF;">Non-Feistel Ciphers</span></strong> consist of only invertible components. A commonly used Non-Feistel Cipher is the block cipher used by the <strong><span style="color:#79B8FF;">Advanced Encryption Standard</span></strong> (AES).</p>
+<p>In this section, we will be studying Feistel Ciphers.</p>
+
+<h3 id="basic-structure" class="note-heading">Basic Structure <a href="#basic-structure" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-03/image12.svg" alt="Picture 4" loading="lazy" class="note-img" width="377" height="144" style="width: min(100%, 377px); aspect-ratio: 377 / 144;" /></figure>
+<p>The Feistel cipher combines all of its non-invertible components into one unit, denoted by <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">K</span>)</span> in the diagram above. This same unit is used in both the encryption and decryption process. This ensures that the effect of the non-invertible units <strong><span style="color:#79B8FF;">cancel out</span></strong>, allowing us to invert the encryption process despite using non-invertible units.</p>
+<p>First, we have the plaintext <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span>. This undergoes a XOR operation with the output of <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">K</span>)</span>, producing <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub></span>. On the decryption side, <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub></span> is denoted as <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">2</span></sub></span>, but they are exactly the same. This undergoes another XOR operation with the output of <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">K</span>)</span>, producing <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">⨁f</span>(<span class="math-run math-style-p">K</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">⨁f</span>(<span class="math-run math-style-p">K</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">⨁f</span>(<span class="math-run math-style-p">K</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">⨁f</span>(<span class="math-run math-style-p">K</span>)<span class="math-run math-style-p">⨁f</span>(<span class="math-run math-style-p">K</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">⨁</span>(<span class="math-run math-style-p">00…0</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span></div>
+
+<h3 id="improvement" class="note-heading">Improvement <a href="#improvement" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-03/image14.svg" alt="Picture 5" loading="lazy" class="note-img" width="443" height="186" style="width: min(100%, 443px); aspect-ratio: 443 / 186;" /></figure>
+<p>As an improvement over the existing process, the input can be first divided into two sections, marked as <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span>. <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">1</span></sub></span> undergoes an XOR operation with the output of <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">,K</span>)</span>, producing <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">2</span></sub></span>, while <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span> is exactly the same as <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span>. These go to the decryption end, where <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">3</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span> are used to denote <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">2</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span> respectively, despite the pairs being exactly the same. <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">3</span></sub></span> undergoes an XOR operation with the output of <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">,K</span>)</span>, producing <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">4</span></sub></span>, while <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span> is directly mapped onto <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">⨁f</span>(<span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">,K</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">⨁f</span>(<span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">,K</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">⨁f</span>(<span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">,K</span>)<span class="math-run math-style-p">⨁f</span>(<span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">,K</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">1</span></sub></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span></div>
+
+<h3 id="final-design" class="note-heading">Final Design <a href="#final-design" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Notice that <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span> remained unchanged and directly went to <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span> in the improvement. That would however, mean that the right half of our text is unencrypted. In reality, the final design has multiple rounds of the improved operation, where the bits are flipped after each round.</p>
+<figure class="note-figure"><img src="../images/note-03/image16.svg" alt="Picture 4" loading="lazy" class="note-img" width="390" height="390" style="width: min(100%, 390px); aspect-ratio: 390 / 390;" /></figure>
+
+<h2 id="data-encryption-standard" class="note-heading">Data Encryption Standard <a href="#data-encryption-standard" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">Data Encryption Standard</span></strong> (DES) is a standard which uses a block Feistel cipher. It works with <strong><span style="color:#79B8FF;">64-bit plaintexts</span></strong> and <strong><span style="color:#79B8FF;">56-bit cipher keys</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-03/image18.svg" alt="Picture 4" loading="lazy" class="note-img" width="377" height="309" style="width: min(100%, 377px); aspect-ratio: 377 / 309;" /></figure>
+<p>The block itself uses <strong><span style="color:#79B8FF;">16 rounds</span></strong> and starts and ends with a <strong><span style="color:#79B8FF;">P-Box</span></strong>. Each round uses a <strong><span style="color:#79B8FF;">48-bit round key</span></strong> generated from the 56-bit cipher key using a <strong><span style="color:#79B8FF;">Round-Key Generator</span></strong>, which internally uses a predefined algorithm.</p>
+<p>The Initial and Final P-Boxes permute the bits based on a pre-defined rule. They are both <strong><span style="color:#79B8FF;">keyless straight permutations</span></strong> and are the inverses of each other, meaning if the Initial P-Box makes the 58<sup>th</sup> bit the 1<sup>st</sup> one, the Final P-Box will make the 1<sup>st</sup> bit the 58<sup>th</sup> one. Overall, they do nothing and the reason they were included at all is unclear, but is assumed to have been to thwart software simulation.</p>
+<figure class="note-figure"><img src="../images/note-03/image20.svg" alt="Picture 5" loading="lazy" class="note-img" width="422" height="255" style="width: min(100%, 422px); aspect-ratio: 422 / 255;" /></figure>
+<p>Each of the rounds themselves work exactly the same way as the final design of the Feistel cipher.</p>
+<figure class="note-figure"><img src="../images/note-03/image22.svg" alt="Picture 4" loading="lazy" class="note-img" width="280" height="295" style="width: min(100%, 280px); aspect-ratio: 280 / 295;" /></figure>
+
+<h2 id="des-function" class="note-heading">DES Function <a href="#des-function" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>So far, we have avoided talking about what exactly happens inside the function <span class="math-inline"><span class="math-run math-style-p">f</span></span>. The exact implementation will vary in different implementations of Feistel ciphers, but DES uses the following implementation. The DES function is called the <strong><span style="color:#79B8FF;">heart</span></strong> of DES.</p>
+<figure class="note-figure"><img src="../images/note-03/image24.svg" alt="Picture 5" loading="lazy" class="note-img" width="325" height="268" style="width: min(100%, 325px); aspect-ratio: 325 / 268;" /></figure>
+<p>The 32-bit right-half of the plaintext goes through an <strong><span style="color:#79B8FF;">expansion P-Box</span></strong>, which gives a 48-bit output. This undergoes an XOR operation with the 48-bit round key. The output of this is divided into groups of 6, each group going to a separate S-Box (a total of 8 S-Boxes). Finally, the S-Boxes give a 32-bit output combined, which goes through a <strong><span style="color:#79B8FF;">straight P-Box</span></strong>, which produces the final output.</p>
+
+<h3 id="expansion-p-box" class="note-heading">Expansion P-Box <a href="#expansion-p-box" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-03/image26.svg" alt="Picture 4" loading="lazy" class="note-img" width="598" height="87" style="width: min(100%, 560px); aspect-ratio: 598 / 87;" /></figure>
+<p>In the <strong><span style="color:#79B8FF;">Expansion P-Box</span></strong>, the 32 bits are divided into 8 <strong><span style="color:#79B8FF;">4-bit sections</span></strong>, each of which are expanded to 6 bits. Bits 1 through 4 become bits 2 through 5 of the output bits. Bit 1 of the output bit is input bit 4 from the previous section, while bit 6 of the output bits is input bit 1 from the next section.</p>
+
+<h3 id="s-box" class="note-heading">S-Box <a href="#s-box" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-03/image28.svg" alt="Picture 3" loading="lazy" class="note-img" width="566" height="147" style="width: min(100%, 560px); aspect-ratio: 566 / 147;" /></figure>
+<p>The S-Box takes each of the 6-bit outputs from the P-Box sections and substitutes them for 4-bit outputs, creating a 32-bit output in total.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-02-traditional-symmetric-key-ciphers.html" class="prev">&larr; 02. Traditional Symmetric-Key Ciphers</a>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

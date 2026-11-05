@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07. Pushdown Automata - CSE 4703 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4703</a><span>/</span><span class="current">07. Pushdown Automata</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4703: Theory of Computing</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-finite-state-machines.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Finite State Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-non-deterministic-finite-state-machines.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Non-Deterministic Finite State Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-regular-expressions.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Regular Expressions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-pumping-lemma.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Pumping Lemma</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-context-free-grammar.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Context Free Grammar</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-pushdown-automata.html" class="nav-link active">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Pushdown Automata</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-turing-machines.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Turing Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-decidability.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Decidability</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 07</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4703</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204703%20%28Theory%20of%20Computing%29/Notes/07.%20Pushdown%20Automata.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Pushdown Automata</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (4 sections)</summary>
+  <ul>
+    <li ><a href="#properties-of-cfls">Properties of CFLs</a></li>
+<li ><a href="#cfg-to-pda">CFG to PDA</a></li>
+<li ><a href="#the-cyk-algorithm">The CYK Algorithm</a></li>
+<li ><a href="#pumping-lemma-for-cfl">Pumping Lemma for CFL</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p><strong><span style="color:#79B8FF;">Pushdown Automata</span></strong> (PDA) are machines that accept CFLs. They are exactly like FSMs, except that they also have a <strong><span style="color:#79B8FF;">stack</span></strong> which allows us to push and pop items, thus acting as memory. PDA can be both deterministic and non-deterministic, but we will only be examining the non-deterministic variant.</p>
+<p>The transition from one state to another now depends on not just the input symbol, but also the top of the stack. When transitioning, we also push an item onto the stack. These two properties can be manipulated in a variety of ways for our convenience, as we will see soon. Thus, <span class="math-inline">Q&#215;<span class="math-run math-style-p">Σ</span>&#215;<span class="math-run math-style-p">Γ</span>→Q&#215;<span class="math-run math-style-p">Γ</span></span>.</p>
+<p>In the above equation, <span class="math-inline"><span class="math-run math-style-p">Γ</span></span> is being used to denote the <strong><span style="color:#79B8FF;">stack alphabet</span></strong>. This is a set of alphabets which have special meaning with reference to the stack. They may or may not overlap with <span class="math-inline"><span class="math-run math-style-p">Σ</span></span>. For example, <span class="math-inline">z<sub>0</sub></span> or <span class="math-inline">$</span> is used to denote the initial top of the stack, i.e., to denote that the stack is empty.</p>
+<p>Consider the following example of an FSM:</p>
+<figure class="note-figure"><img src="../images/note-07/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="227" height="57" style="width: min(100%, 227px); aspect-ratio: 227 / 57;" /></figure>
+<p>A corresponding PDA would look like this:</p>
+<figure class="note-figure"><img src="../images/note-07/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="227" height="57" style="width: min(100%, 227px); aspect-ratio: 227 / 57;" /></figure>
+<p>Here, <span class="math-inline">a</span> is the input symbol, <span class="math-inline">b</span> is the value popped from the stack and <span class="math-inline">c</span> is the value to be pushed to the stack. <span class="math-inline">a</span>, <span class="math-inline">b</span> and <span class="math-inline">c</span> can all be <span class="math-inline">ε</span>.</p>
+<div class="math-block"><span class="math-inline">L={a<sup>n</sup>b<sup>n</sup> | n≥1}</span></div>
+<figure class="note-figure"><img src="../images/note-07/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="416" height="103" style="width: min(100%, 416px); aspect-ratio: 416 / 103;" /></figure>
+<div class="math-block"><span class="math-inline">L={a<sup>n</sup>b<sup>2n</sup> | n≥1}</span></div>
+<figure class="note-figure"><img src="../images/note-07/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="416" height="103" style="width: min(100%, 416px); aspect-ratio: 416 / 103;" /></figure>
+<div class="math-block"><span class="math-inline">L={a<sup>2n</sup>b<sup>n</sup> | n≥1}</span></div>
+<figure class="note-figure"><img src="../images/note-07/image10.svg" alt="Picture 5" loading="lazy" class="note-img" width="416" height="103" style="width: min(100%, 416px); aspect-ratio: 416 / 103;" /></figure>
+<div class="math-block"><span class="math-inline">L={a<sup>n</sup>b<sup>n</sup>c<sup>m</sup> | n,m≥1}</span></div>
+<figure class="note-figure"><img src="../images/note-07/image12.svg" alt="Picture 6" loading="lazy" class="note-img" width="416" height="98" style="width: min(100%, 416px); aspect-ratio: 416 / 98;" /></figure>
+<div class="math-block"><span class="math-inline">L={a<sup>n</sup>b<sup>2n+1</sup> | n≥1}</span></div>
+<figure class="note-figure"><img src="../images/note-07/image14.svg" alt="Graphic 7" loading="lazy" class="note-img" width="416" height="103" style="width: min(100%, 416px); aspect-ratio: 416 / 103;" /></figure>
+<div class="math-block"><span class="math-inline">L={w | #a(w)==#b(w)}</span></div>
+<figure class="note-figure"><img src="../images/note-07/image16.svg" alt="Graphic 8" loading="lazy" class="note-img" width="283" height="172" style="width: min(100%, 283px); aspect-ratio: 283 / 172;" /></figure>
+<div class="math-block"><span class="math-inline">S→aSbS | bSaS | ε</span></div>
+<p><span class="math-inline">L={w | w is a palindrome}</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline">w∈{0, 1}<sup>*</sup></span></p>
+<figure class="note-figure"><img src="../images/note-07/image18.svg" alt="Graphic 9" loading="lazy" class="note-img" width="416" height="103" style="width: min(100%, 416px); aspect-ratio: 416 / 103;" /></figure>
+<div class="math-block"><span class="math-inline">S→ε | 0 | 1 | 0S0 | 1S1</span></div>
+
+<h2 id="properties-of-cfls" class="note-heading">Properties of CFLs <a href="#properties-of-cfls" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Let <span class="math-inline">G<sub>1</sub></span> be one CFG with the rules <span class="math-inline">S<sub>1</sub>→…</span> and <span class="math-inline">G<sub>2</sub></span> be another CFG with the rules <span class="math-inline">S<sub>2</sub>→…</span>.</p>
+
+<ul class="note-list">
+  <li><span class="math-inline">G:G<sub>1</sub>∪G<sub>2</sub></span>, where <span class="math-inline">S→S<sub>1</sub> | S<sub>2</sub></span>, meaning <span class="math-inline">G<sub>1</sub></span> and <span class="math-inline">G<sub>2</sub></span> are closed under union.
+  </li>
+  <li><span class="math-inline">G:G<sub>1</sub>G<sub>2</sub></span>, where <span class="math-inline">S→S<sub>1</sub>S<sub>2</sub></span>, meaning <span class="math-inline">G<sub>1</sub></span> and <span class="math-inline">G<sub>2</sub></span> are closed under concatenation.
+  </li>
+  <li><span class="math-inline">G<sub>1</sub></span> and <span class="math-inline">G<sub>2</sub></span> are not closed under complement.
+  </li>
+  <li><span class="math-inline">G<sub>1</sub></span> and <span class="math-inline">G<sub>2</sub></span> are not closed under intersection.
+  </li>
+</ul>
+<p>To see why <span class="math-inline">G<sub>1</sub></span> and <span class="math-inline">G<sub>2</sub></span> are not closed under intersection, let the corresponding languages be <span class="math-inline">L<sub>1</sub>=a<sup>n</sup>b<sup>n</sup>c<sup>m</sup></span> and <span class="math-inline">L<sub>2</sub>=a<sup>m</sup>b<sup>n</sup>c<sup>n</sup></span>, which we have previously seen are both CFL. However, their intersection, <span class="math-inline">L=a<sup>n</sup>b<sup>n</sup>c<sup>n</sup></span>, is not a CFL.</p>
+<p>To see why <span class="math-inline">G<sub>1</sub></span> and <span class="math-inline">G<sub>2</sub></span> are not closed under complement, consider that if <span class="math-inline"><span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body">L<sub>1</sub></span></span></span> and <span class="math-inline"><span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body">L<sub>2</sub></span></span></span> are both CFLs, we know that <span class="math-inline">L=<span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body">L<sub>1</sub></span></span>∪<span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body">L<sub>2</sub></span></span></span> should also be a CFL. However, <span class="math-inline"><span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body">L</span></span></span> cannot be a CFL, since <span class="math-inline"><span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body">L</span></span>=<span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body"><span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body">L<sub>1</sub></span></span>∪<span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body">L<sub>2</sub></span></span></span></span>=L<sub>1</sub>∩L<sub>2</sub></span>, which we now is not a CFL. Thus, <span class="math-inline">G<sub>1</sub></span> and <span class="math-inline">G<sub>2</sub></span> cannot be closed under complement.</p>
+
+<h2 id="cfg-to-pda" class="note-heading">CFG to PDA <a href="#cfg-to-pda" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Theorem: A language is a CFL if and only if some PDA recognizes it.</p>
+<p>To prove this theorem, there are two parts.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Given a CFG, show that a PDA that recognizes it can be constructed.
+  </li>
+  <li>Given a PDA, show that a CFG that it recognizes can be constructed.
+  </li>
+</ol>
+<p>The second part of this proof is a bit complicated, so we will not be looking into it here.</p>
+<p>Suppose we have the following CFG:</p>
+<div class="math-block"><span class="math-inline">S→BS | A</span></div>
+<div class="math-block"><span class="math-inline">A→0A | ε</span></div>
+<div class="math-block"><span class="math-inline">B→BB1 | 2</span></div>
+<p>This can be expanded using <strong><span style="color:#79B8FF;">left-most derivation</span></strong>, where we take the left-most non-terminal symbol in the current string and expand it using one of the production rules.</p>
+<div class="math-block"><span class="math-inline">S</span></div>
+<div class="math-block"><span class="math-inline">BS</span></div>
+<div class="math-block"><span class="math-inline">BB1S</span></div>
+<div class="math-block"><span class="math-inline">2B1S</span></div>
+<div class="math-block"><span class="math-inline">221S</span></div>
+<div class="math-block"><span class="math-inline">221A</span></div>
+<div class="math-block"><span class="math-inline">221ε</span></div>
+<div class="math-block"><span class="math-inline">221</span></div>
+<p>The final string we got is one of the strings in the CFL.</p>
+<p>Any of the strings we got in one of the middle steps is said to be in a <strong><span style="color:#79B8FF;">left sentential form</span></strong>. This can be written as <span class="math-inline">aaaa</span> <span class="math-inline">BaBC</span>, i.e., there is one part on the left that only contains terminal symbols while the rest of the string contains a mixture of terminal and non-terminal symbols. In the PDA, we assume that the terminal section has already been scanned, and the rest of the symbols are stored in the stack.</p>
+<figure class="note-figure"><img src="../images/note-07/image20.svg" alt="Graphic 10" loading="lazy" class="note-img" width="289" height="38" style="width: min(100%, 289px); aspect-ratio: 289 / 38;" /></figure>
+<p>(The stack is shown horizontally here.)</p>
+<p>Next, we take the top-most element in the stack and replace it with a rule. Suppose we have a rule <span class="math-inline">B→ASAxBA</span>. Thus, the PDA becomes:</p>
+<figure class="note-figure"><img src="../images/note-07/image22.svg" alt="Graphic 11" loading="lazy" class="note-img" width="433" height="38" style="width: min(100%, 433px); aspect-ratio: 433 / 38;" /></figure>
+<p>The actual transition would look like this, for a rule <span class="math-inline">A→BCD</span>:</p>
+<figure class="note-figure"><img src="../images/note-07/image24.svg" alt="Graphic 12" loading="lazy" class="note-img" width="339" height="214" style="width: min(100%, 339px); aspect-ratio: 339 / 214;" /></figure>
+<p>Note that nothing is read, meaning the input position remains the same.</p>
+<p>If the top of the stack is a terminal symbol, we just read the input without pushing anything to the stack.</p>
+<figure class="note-figure"><img src="../images/note-07/image26.svg" alt="Graphic 13" loading="lazy" class="note-img" width="520" height="83" style="width: min(100%, 520px); aspect-ratio: 520 / 83;" /></figure>
+<figure class="note-figure"><img src="../images/note-07/image28.svg" alt="Graphic 14" loading="lazy" class="note-img" width="95" height="172" style="width: min(100%, 95px); aspect-ratio: 95 / 172;" /></figure>
+<p>Using this process, we can check if other strings are part of the CFL. The final PDA looks like this:</p>
+<figure class="note-figure"><img src="../images/note-07/image30.svg" alt="Graphic 15" loading="lazy" class="note-img" width="570" height="133" style="width: min(100%, 560px); aspect-ratio: 570 / 133;" /></figure>
+
+<h2 id="the-cyk-algorithm" class="note-heading">The CYK Algorithm <a href="#the-cyk-algorithm" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><a href="https://www.youtube.com/watch?v=VTH1k-xiswM" target="_blank" rel="noopener" class="doc-link">Surprisingly, not an Indian YouTuber!</a></p>
+<p>Given a grammar <span class="math-inline">G</span> and a string <span class="math-inline">w</span>, determine if <span class="math-inline">w</span> is in <span class="math-inline">L(G)</span> (i.e., the language of <span class="math-inline">G</span>).</p>
+<p>To accomplish this, we can use the <strong><span style="color:#79B8FF;">CYK Algorithm</span></strong>. This requires the grammar to be in CNF and uses a table-filling algorithm.</p>
+<p>The table must be triangular, starting with 1 cell and increasing 1 cell in each row until the last row, which has a number of cells equal to the length of the string. For a string of length 5, the table will look like this:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">X<sub>1,5</sub></span></div></th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline">X<sub>1,4</sub></span></div></td><td><div class="math-block"><span class="math-inline">X<sub>2,5</sub></span></div></td><td></td><td></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline">X<sub>1,3</sub></span></div></td><td><div class="math-block"><span class="math-inline">X<sub>2,4</sub></span></div></td><td><div class="math-block"><span class="math-inline">X<sub>3,5</sub></span></div></td><td></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline">X<sub>1,2</sub></span></div></td><td><div class="math-block"><span class="math-inline">X<sub>2,3</sub></span></div></td><td><div class="math-block"><span class="math-inline">X<sub>3,4</sub></span></div></td><td><div class="math-block"><span class="math-inline">X<sub>4,5</sub></span></div></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline">X<sub>1,1</sub></span></div></td><td><div class="math-block"><span class="math-inline">X<sub>2,2</sub></span></div></td><td><div class="math-block"><span class="math-inline">X<sub>3,3</sub></span></div></td><td><div class="math-block"><span class="math-inline">X<sub>4,4</sub></span></div></td><td><div class="math-block"><span class="math-inline">X<sub>5,5</sub></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline">w<sub>1</sub></span></div></td><td><div class="math-block"><span class="math-inline">w<sub>2</sub></span></div></td><td><div class="math-block"><span class="math-inline">w<sub>3</sub></span></div></td><td><div class="math-block"><span class="math-inline">w<sub>4</sub></span></div></td><td><div class="math-block"><span class="math-inline">w<sub>5</sub></span></div></td></tr></tbody></table></div><p>To examine how this algorithm works, we will be using an example.</p>
+<div class="math-block"><span class="math-inline">S→AB | BC</span></div>
+<div class="math-block"><span class="math-inline">A→BA | a</span></div>
+<div class="math-block"><span class="math-inline">B→CC | b</span></div>
+<div class="math-block"><span class="math-inline">C→AB | a</span></div>
+<div class="math-block"><span class="math-inline">w=baaba</span></div>
+<p>Each row represents the set of substrings of length <span class="math-inline">i</span>, where <span class="math-inline">i</span> is the row number, starting from the bottom. We need to identify the set of non-terminal symbols that can be used to used to create that substring.</p>
+<p>For example, the first substring in the bottom row is <span class="math-inline">b</span>,  which can be created using <span class="math-inline">B</span>, while the second, <span class="math-inline">a</span>, can be created using <span class="math-inline">A</span> or <span class="math-inline">C</span>.Similarly, we can fill the rest of the table.</p>
+<p><br></p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td><p>{B}</p></td><td><p>{A, C}</p></td><td><p>{A, C}</p></td><td><p>{B}</p></td><td><p>{A, C}</p></td></tr><tr><td><p>b</p></td><td><p>a</p></td><td><p>a</p></td><td><p>b</p></td><td><p>a</p></td></tr></tbody></table></div><p>In the second row, the first substring of length 2 is <span class="math-inline">ba</span>. We know that <span class="math-inline">B=b</span> and <span class="math-inline">{A,C}=a</span>. There are two possible combinations of this, <span class="math-inline">BA</span> and <span class="math-inline">BC</span>. <span class="math-inline">BA</span> can be produced using <span class="math-inline">A</span> and <span class="math-inline">BC</span> can be produced using <span class="math-inline">S</span>.</p>
+<p>The second substring is <span class="math-inline">aa</span>, and <span class="math-inline">a</span> can only be produced using <span class="math-inline">{A,C}</span>. Thus, the combinations we get are <span class="math-inline">AA</span>, <span class="math-inline">AC</span>, <span class="math-inline">CA</span> and <span class="math-inline">CC</span>. Amongst these, only <span class="math-inline">CC</span> can be produced using <span class="math-inline">B</span>.</p>
+<p>Similarly, we fill the rest of the row.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td><p>{S, A}</p></td><td><p>{B}</p></td><td><p>{S, C}</p></td><td><p>{S, A}</p></td><td></td></tr><tr><td><p>{B}</p></td><td><p>{A, C}</p></td><td><p>{A, C}</p></td><td><p>{B}</p></td><td><p>{A, C}</p></td></tr><tr><td><p>b</p></td><td><p>a</p></td><td><p>a</p></td><td><p>b</p></td><td><p>a</p></td></tr></tbody></table></div><p>The third row starts to get a little difficult. The first substring is <span class="math-inline">baa</span>. We can take this in two parts, <span class="math-inline">b</span> followed by <span class="math-inline">aa</span> or <span class="math-inline">ba</span> followed by <span class="math-inline">a</span>. From the existing diagram we know that <span class="math-inline">B=b</span>, <span class="math-inline">B=aa</span>, <span class="math-inline">{S,A}=ba</span> and <span class="math-inline">{A,C}=a</span>. Thus, the possible combinations are <span class="math-inline">BB</span>, <span class="math-inline">SA</span>, <span class="math-inline">SC</span>, <span class="math-inline">AA</span> or <span class="math-inline">AC</span>. None of these can be created using the given grammar.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline">∅</span></div></td><td></td><td></td><td></td><td></td></tr><tr><td><p>{S, A}</p></td><td><p>{B}</p></td><td><p>{S, C}</p></td><td><p>{S, A}</p></td><td></td></tr><tr><td><p>{B}</p></td><td><p>{A, C}</p></td><td><p>{A, C}</p></td><td><p>{B}</p></td><td><p>{A, C}</p></td></tr><tr><td><p>b</p></td><td><p>a</p></td><td><p>a</p></td><td><p>b</p></td><td><p>a</p></td></tr></tbody></table></div><p>The second substring in this row is <span class="math-inline">aab</span>. Again, breaking it into two parts, we get <span class="math-inline">{A,C}=a</span>, <span class="math-inline">{S,C}=ab</span>, <span class="math-inline">B=aa</span> and <span class="math-inline">B=b</span>. Thus, the possible combinations are <span class="math-inline">AS</span>, <span class="math-inline">AC</span>, <span class="math-inline">CS</span>, <span class="math-inline">CC</span> and <span class="math-inline">BB</span>. Amongst these, <span class="math-inline">CC</span> can be produced using <span class="math-inline">B</span>.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline">∅</span></div></td><td><p>{B}</p></td><td></td><td></td><td></td></tr><tr><td><p>{S, A}</p></td><td><p>{B}</p></td><td><p>{S, C}</p></td><td><p>{S, A}</p></td><td></td></tr><tr><td><p>{B}</p></td><td><p>{A, C}</p></td><td><p>{A, C}</p></td><td><p>{B}</p></td><td><p>{A, C}</p></td></tr><tr><td><p>b</p></td><td><p>a</p></td><td><p>a</p></td><td><p>b</p></td><td><p>a</p></td></tr></tbody></table></div><p>Similarly, we can complete the last cell in the row.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline">∅</span></div></td><td><p>{B}</p></td><td><p>{B}</p></td><td></td><td></td></tr><tr><td><p>{S, A}</p></td><td><p>{B}</p></td><td><p>{S, C}</p></td><td><p>{S, A}</p></td><td></td></tr><tr><td><p>{B}</p></td><td><p>{A, C}</p></td><td><p>{A, C}</p></td><td><p>{B}</p></td><td><p>{A, C}</p></td></tr><tr><td><p>b</p></td><td><p>a</p></td><td><p>a</p></td><td><p>b</p></td><td><p>a</p></td></tr></tbody></table></div><p>For the first four letter substring, <span class="math-inline">baab</span>, we can have multiple splits:</p>
+
+<ul class="note-list">
+  <li><span class="math-inline">b,aab</span>, which is produced by <span class="math-inline">BB</span>.
+  </li>
+  <li><span class="math-inline">ba</span>, <span class="math-inline">ab</span>, which is produced by <span class="math-inline">{S,A}{S,C}={SS,SC,AS,AC}</span>.
+  </li>
+  <li><span class="math-inline">baa</span>, <span class="math-inline">b</span>, which is produced by <span class="math-inline">{∅}{B}={∅}</span>.
+  </li>
+</ul>
+<p>None of these can be produced, so the result is <span class="math-inline">∅</span>.</p>
+<p>The second four letter substring is <span class="math-inline">aaba</span>. This can be split as:</p>
+
+<ul class="note-list">
+  <li><span class="math-inline">a</span>, <span class="math-inline">aba</span>, which is produced by <span class="math-inline">{A,C}{B}={AB,CB}</span>.
+  </li>
+  <li><span class="math-inline">aa</span>, <span class="math-inline">ba</span>, which is produced by <span class="math-inline">{B}{S,A}={BS,BA}</span>.
+  </li>
+  <li><span class="math-inline">aab</span>, <span class="math-inline">a</span>, which is produced by <span class="math-inline">{B}{A,C}={BA,BC}</span>.
+  </li>
+</ul>
+<p>From these, <span class="math-inline">{S,C}=AB</span> and <span class="math-inline">A=BA</span>.</p>
+<p><br></p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline">∅</span></div></td><td><p>{S, A, C}</p></td><td></td><td></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline">∅</span></div></td><td><p>{B}</p></td><td><p>{B}</p></td><td></td><td></td></tr><tr><td><p>{S, A}</p></td><td><p>{B}</p></td><td><p>{S, C}</p></td><td><p>{S, A}</p></td><td></td></tr><tr><td><p>{B}</p></td><td><p>{A, C}</p></td><td><p>{A, C}</p></td><td><p>{B}</p></td><td><p>{A, C}</p></td></tr><tr><td><p>b</p></td><td><p>a</p></td><td><p>a</p></td><td><p>b</p></td><td><p>a</p></td></tr></tbody></table></div><p>Finally, the entire string, <span class="math-inline">baaba</span>, can be split as:</p>
+
+<ul class="note-list">
+  <li><span class="math-inline">b</span>, <span class="math-inline">aaba</span>, given by <span class="math-inline">{B}{S,A,C}={BS,BA,BC}={A,S}</span>.
+  </li>
+  <li><span class="math-inline">ba</span>, <span class="math-inline">aba</span>, given by <span class="math-inline">{S,A}{B}={SB,AB}={S,C}</span>.
+  </li>
+  <li><span class="math-inline">baa</span>, <span class="math-inline">ba</span>, given by <span class="math-inline">{∅}{S,A}={∅}</span>.
+  </li>
+  <li><span class="math-inline">baab</span>, <span class="math-inline">a</span>, given by <span class="math-inline">{∅}{A,C}={∅}</span>.
+  </li>
+</ul>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>{S, A, C}</p></th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline">∅</span></div></td><td><p>{S, A, C}</p></td><td></td><td></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline">∅</span></div></td><td><p>{B}</p></td><td><p>{B}</p></td><td></td><td></td></tr><tr><td><p>{S, A}</p></td><td><p>{B}</p></td><td><p>{S, C}</p></td><td><p>{S, A}</p></td><td></td></tr><tr><td><p>{B}</p></td><td><p>{A, C}</p></td><td><p>{A, C}</p></td><td><p>{B}</p></td><td><p>{A, C}</p></td></tr><tr><td><p>b</p></td><td><p>a</p></td><td><p>a</p></td><td><p>b</p></td><td><p>a</p></td></tr></tbody></table></div><p>Thus, <span class="math-inline">baaba</span> is a valid string for this CFG.</p>
+
+<h2 id="pumping-lemma-for-cfl" class="note-heading">Pumping Lemma for CFL <a href="#pumping-lemma-for-cfl" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">pumping lemma</span></strong> can also be used to prove that a language is not a context-free language.</p>
+<p>If <span class="math-inline">A</span> is a context-free language, then <span class="math-inline">A</span> has a pumping length <span class="math-inline">P</span> such that any string <span class="math-inline">S</span>, where <span class="math-inline">|S|≥P</span>, can be divided into five parts, <span class="math-inline">S=uvxyz</span>, such that:</p>
+
+<ol class="note-list" style="list-style-type: none;">
+  <li><span class="word-number">i)</span> <span class="math-inline">uv<sup>i</sup>xy<sup>i</sup>z</span> is in <span class="math-inline">A</span> for every <span class="math-inline">i≥0</span>.
+  </li>
+  <li><span class="word-number">ii)</span> <span class="math-inline">|vy|&gt;0</span>
+  </li>
+  <li><span class="word-number">iii)</span> <span class="math-inline">|vxy|&lt;P</span>
+  </li>
+</ol>
+<p>Suppose <span class="math-inline">L={a<sup>N</sup>b<sup>N</sup>c<sup>N</sup> | N≥0}</span>. For <span class="math-inline">N=4</span>, <span class="math-inline">S=aaaabbbbcccc</span>. The following cases are possible for this:</p>
+
+<ul class="note-list">
+  <li><span class="math-inline">v</span> and <span class="math-inline">y</span> each contain only one type of symbol, for example <span class="math-inline">u=a</span>, <span class="math-inline">v=aa</span>, <span class="math-inline">x=abbbbc</span>, <span class="math-inline">y=c</span>, <span class="math-inline">z=cc</span>. For <span class="math-inline">i=3</span>, this does not work.
+  </li>
+  <li>Either <span class="math-inline">v</span> or <span class="math-inline">y</span> has more than one kind of symbol, for example <span class="math-inline">u=aa</span>, <span class="math-inline">v=aabb</span>, <span class="math-inline">x=b</span>, <span class="math-inline">y=b</span>, <span class="math-inline">z=cccc</span>. For <span class="math-inline">i=3</span>, this does not work.
+  </li>
+</ul>
+<p>Thus, the language is not context-free.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-06-context-free-grammar.html" class="prev">&larr; 06. Context Free Grammar</a>
+  <a href="note-08-turing-machines.html" class="next">08. Turing Machines &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

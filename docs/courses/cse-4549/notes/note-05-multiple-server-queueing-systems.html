@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05. Multiple Server Queuing Systems - CSE 4549 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4549</a><span>/</span><span class="current">05. Multiple Server Queuing Systems</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4549: Simulation and Modelling</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-basic-simulation-modeling.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 01: Basic Simulation Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-single-server-queuing-system.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Single Server Queuing System</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-inventory-system-analysis.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Inventory System Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-analytical-modelling.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Analytical Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multiple-server-queueing-systems.html" class="nav-link active">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multiple Server Queuing Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-random-number-generation.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 07: Random Number Generation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-generating-random-variates.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 08: Generating Random Variates</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-input-data-modelling.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Input Data Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-output-data-analysis.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Output Data Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-modelling-complex-systems.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 02: Modelling Complex Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-variance-reduction-techniques.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Variance-Reduction Techniques</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-experimental-design-and-optimization.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Experimental Design and Optimization</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 05</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4549</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204549%20%28Simulation%20and%20Modelling%29/Notes/05.%20Multiple%20Server%20Queueing%20Systems.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Multiple Server Queuing Systems</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (6 sections)</summary>
+  <ul>
+    <li ><a href="#infinite-server-queueing-system">Infinite Server Queueing System</a></li>
+<li style="padding-left: 1rem;"><a href="#state-transitions">State Transitions</a></li>
+<li style="padding-left: 1rem;"><a href="#steady-state-probabilities">Steady State Probabilities</a></li>
+<li ><a href="#server-queueing-system">m Server Queueing System</a></li>
+<li style="padding-left: 1rem;"><a href="#state-transition-diagram">State Transition Diagram</a></li>
+<li style="padding-left: 1rem;"><a href="#steady-state-probabilities-1">Steady State Probabilities</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="infinite-server-queueing-system" class="note-heading">Infinite Server Queueing System <a href="#infinite-server-queueing-system" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Imagine that we have the same system as an <strong><span class="highlight-cyan">SSQS</span></strong>, but this time, we have an <strong><span class="highlight-cyan">infinite number of queues</span></strong>, an <span class="math-inline"><span class="math-run math-style-p">M/M/∞</span></span> system. Of course, such a system would be purely hypothetical, but let’s analyse it anyways.</p>
+<p>In an infinite server queueing system, we would not need a <strong><span class="highlight-cyan">queue</span></strong> at all. Since we have an <strong><span class="highlight-cyan">infinite</span></strong> number of <strong><span class="highlight-cyan">servers</span></strong>, every customer would be assigned a server immediately after arriving.</p>
+
+<h3 id="state-transitions" class="note-heading">State Transitions <a href="#state-transitions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The state transition diagram for such a system would look like this:</p>
+<figure class="note-figure"><img src="../images/note-05/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="438" height="89" style="width: min(100%, 438px); aspect-ratio: 438 / 89;" /></figure>
+<p>Each state tells us the number of customers in the system. Thus, since customers are <strong><span class="highlight-cyan">arriving</span></strong> at a rate of <span class="math-inline"><span class="math-run math-style-p">λ</span></span>, the system moves from each state to the next at the rate of <span class="math-inline"><span class="math-run math-style-p">λ</span></span>. However, the <strong><span class="highlight-cyan">departure rate</span></strong> is interesting.</p>
+<p>The rate at which the system goes from one state to the previous state is proportional to the<strong><span class="highlight-cyan"> number of customers</span></strong> in the system. This is why the system goes from state <span class="math-inline"><span class="math-run math-style-p">1</span></span> to state <span class="math-inline"><span class="math-run math-style-p">0</span></span> at the rate <span class="math-inline"><span class="math-run math-style-p">μ</span></span>, but goes from state <span class="math-inline"><span class="math-run math-style-p">2</span></span> to state <span class="math-inline"><span class="math-run math-style-p">1</span></span> at the rate <span class="math-inline"><span class="math-run math-style-p">2μ</span></span>.</p>
+<p><br></p>
+<p>Think about why this is. In an SSQS system, we had a <strong><span class="highlight-cyan">single server</span></strong>. This meant that one customer could not be served until the previous one had been served. This kept the departure rate <strong><span class="highlight-cyan">constant</span></strong>. In this system however, we can server 2 (or more) customers <strong><span class="highlight-cyan">parallelly</span></strong>. This means that the service rate must increase by a factor equal to the number of services being performed parallelly. Thus, the service rate becomes <span class="math-inline"><span class="math-run math-style-p">nμ</span></span>, <span class="math-inline"><span class="math-run math-style-p">n</span></span> being the number of customers in the system.</p>
+
+<h3 id="steady-state-probabilities" class="note-heading">Steady State Probabilities <a href="#steady-state-probabilities" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>For an SSQS system, we saw that the steady state probabilities were:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">1+</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">k=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">∞</span></span></span><span class="math-nary-body"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span><sub><span class="math-run math-style-p">k-1</span></sub><span class="math-run math-style-p">λ</span><sub><span class="math-run math-style-p">k-2</span></sub><span class="math-run math-style-p">…</span><span class="math-run math-style-p">λ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">λ</span><sub><span class="math-run math-style-p">0</span></sub></span><span class="math-den"><span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">k</span></sub><span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">k-1</span></sub><span class="math-run math-style-p">…</span><span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">1</span></sub></span></span></span></span></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span><sub><span class="math-run math-style-p">i-1</span></sub><span class="math-run math-style-p">λ</span><sub><span class="math-run math-style-p">i-2</span></sub><span class="math-run math-style-p">…</span><span class="math-run math-style-p">λ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">λ</span><sub><span class="math-run math-style-p">0</span></sub></span><span class="math-den"><span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">i-1</span></sub><span class="math-run math-style-p">…</span><span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">1</span></sub></span></span></span></div>
+<p>Since the departure rates have changed, for this system, the equations become:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">1+</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">k=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">∞</span></span></span><span class="math-nary-body"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span><sub><span class="math-run math-style-p">k-1</span></sub><span class="math-run math-style-p">λ</span><sub><span class="math-run math-style-p">k-2</span></sub><span class="math-run math-style-p">…</span><span class="math-run math-style-p">λ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">λ</span><sub><span class="math-run math-style-p">0</span></sub></span><span class="math-den"><span class="math-run math-style-p">k</span><span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">k</span></sub>(<span class="math-run math-style-p">k-1</span>)<span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">k-1</span></sub><span class="math-run math-style-p">…2</span><span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">1</span></sub></span></span></span></span></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span><sub><span class="math-run math-style-p">i-1</span></sub><span class="math-run math-style-p">λ</span><sub><span class="math-run math-style-p">i-2</span></sub><span class="math-run math-style-p">…</span><span class="math-run math-style-p">λ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">λ</span><sub><span class="math-run math-style-p">0</span></sub></span><span class="math-den"><span class="math-run math-style-p">i</span><span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">i</span></sub>(<span class="math-run math-style-p">i-1</span>)<span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">i-1</span></sub><span class="math-run math-style-p">…2</span><span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">μ</span><sub><span class="math-run math-style-p">1</span></sub></span></span></span></div>
+<p><br></p>
+<p>However, since all <span class="math-inline"><span class="math-run math-style-p">λ</span></span> are equal and all <span class="math-inline"><span class="math-run math-style-p">μ</span></span> are equal,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">1+</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">k=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">∞</span></span></span><span class="math-nary-body"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">k!</span></span></span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">μ</span></span></span>)<sup><span class="math-run math-style-p">k</span></sup></span></span></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">k=0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">∞</span></span></span><span class="math-nary-body"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">k!</span></span></span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">μ</span></span></span>)<sup><span class="math-run math-style-p">k</span></sup></span></span></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">e</span><sup><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">μ</span></span></span></sup></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">-ρ</span></sup></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">i!</span></span></span><span class="math-run math-style-p">&#215;</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">μ</span></span></span>)<sup><span class="math-run math-style-p">i</span></sup></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">-ρ</span></sup><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num">(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">μ</span></span></span>)<sup><span class="math-run math-style-p">i</span></sup></span><span class="math-den"><span class="math-run math-style-p">i!</span></span></span></span></div>
+<p>This is just a <strong><span class="highlight-cyan">Poisson distribution</span></strong>. The <strong><span class="highlight-cyan">average</span></strong> value for a Poisson distribution is given by:</p>
+<div class="math-block"><span class="math-inline"><span class="math-bar math-bar-top"><span class="math-run math-style-p">N</span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">μ</span></span></span></span></div>
+<p>From here, applying <strong><span class="highlight-cyan">Little’s Formula</span></strong>,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">T=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">μ</span></span></span></span></div>
+<p><br></p>
+
+<h2 id="server-queueing-system" class="note-heading"><span class="math-inline"><span class="math-run math-style-b">m</span></span> Server Queueing System <a href="#server-queueing-system" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Now consider a system with <span class="math-inline"><span class="math-run math-style-p">m</span></span> servers. In this system, the <strong><span class="highlight-cyan">maximum</span></strong> departure rate is <span class="math-inline"><span class="math-run math-style-p">mμ</span></span>. If we get more than <span class="math-inline"><span class="math-run math-style-p">m</span></span> customers, the extra customers join the <strong><span class="highlight-cyan">queue</span></strong>.</p>
+
+<h3 id="state-transition-diagram" class="note-heading">State Transition Diagram <a href="#state-transition-diagram" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-05/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="420" height="168" style="width: min(100%, 420px); aspect-ratio: 420 / 168;" /></figure>
+<p>The diagram above shows the same situation. The departure rates get larger as we go into higher states, but the maximum rate of <span class="math-inline"><span class="math-run math-style-p">mμ</span></span> is not crossed.</p>
+
+<h3 id="steady-state-probabilities-1" class="note-heading">Steady State Probabilities <a href="#steady-state-probabilities-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The steady state probabilities are:</p>
+<p><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">i!</span></span></span><span class="math-run math-style-p">&#215;</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">μ</span></span></span>)<sup><span class="math-run math-style-p">i</span></sup></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">i&lt;m</span></span></p>
+<p><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">m!</span></span></span><span class="math-run math-style-p">&#215;</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">μ</span></span></span>)<sup><span class="math-run math-style-p">m</span></sup><span class="math-run math-style-p">&#215;</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">mμ</span></span></span>)<sup><span class="math-run math-style-p">i-m</span></sup></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">i≥m</span></span> </p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">&#215;</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">μ</span></span></span>)<sup><span class="math-run math-style-p">i</span></sup><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">m!</span></span></span><span class="math-run math-style-p">&#215;</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span>)<sup><span class="math-run math-style-p">i-m</span></sup></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num">(<span class="math-run math-style-p">mρ</span>)<sup><span class="math-run math-style-p">i</span></sup></span><span class="math-den"><span class="math-run math-style-p">i!</span></span></span></span><span class="math-matrix-cell"><span class="math-run math-style-p">i&lt;m</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">m</span><sup><span class="math-run math-style-p">m</span></sup><span class="math-run math-style-p">ρ</span><sup><span class="math-run math-style-p">i</span></sup></span><span class="math-den"><span class="math-run math-style-p">m!</span></span></span></span><span class="math-matrix-cell"><span class="math-run math-style-p">i≥m</span></span></span></span></span></div>
+<p>Here, <span class="math-inline"><span class="math-run math-style-p">ρ=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">mμ</span></span></span></span>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">k=0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m-1</span></span></span><span class="math-nary-body"><span class="math-frac"><span class="math-num">(<span class="math-run math-style-p">mρ</span>)<sup><span class="math-run math-style-p">k</span></sup></span><span class="math-den"><span class="math-run math-style-p">k!</span></span></span><span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num">(<span class="math-run math-style-p">mρ</span>)<sup><span class="math-run math-style-p">m</span></sup></span><span class="math-den"><span class="math-run math-style-p">m!</span></span></span><span class="math-run math-style-p">⋅</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">1-ρ</span></span></span></span></span></span></span></span></div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-04-analytical-modelling.html" class="prev">&larr; 04. Analytical Modelling</a>
+  <a href="note-06-random-number-generation.html" class="next">06. Chapter 07: Random Number Generation &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Heaps and Heapsort - CSE 4303 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4303</a><span>/</span><span class="current">04. Heaps and Heapsort</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4303: Data Structures</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-asymptotic-complexity-and-big-o-notation.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Asymptotic Complexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-binary-search-trees-and-avl-trees.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Binary Search Tree</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-hashing.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Hash Tables</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-heaps-and-heapsort.html" class="nav-link active">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Heaps and Heapsort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-insertion-sort.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Insertion Sort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-introduction-to-algorithms.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Introduction to Algorithms</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-linked-list.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Linked List</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-priority-queue.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Priority Queue</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-queue.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Queue</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-segment-trees.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Segment Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-stacks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Stacks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-trie-prefix-tree.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Trie/Prefix Tree</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 04</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4303</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204303%20%28Data%20Structures%29/Notes/Heaps%20and%20Heapsort.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Heaps and Heapsort</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (7 sections)</summary>
+  <ul>
+    <li ><a href="#binary-trees">Binary Trees</a></li>
+<li ><a href="#heaps">Heaps</a></li>
+<li ><a href="#maintaining-the-heap-property">Maintaining the Heap Property</a></li>
+<li ><a href="#building-a-heap">Building A Heap</a></li>
+<li style="padding-left: 1rem;"><a href="#proving-buildheapmax-works">Proving buildHeapMax Works</a></li>
+<li style="padding-left: 1rem;"><a href="#time-complexity-of-buildmaxheap">Time Complexity of buildMaxHeap</a></li>
+<li ><a href="#heap-sort">Heap Sort</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><strong><br></strong></p>
+
+<h2 id="binary-trees" class="note-heading">Binary Trees <a href="#binary-trees" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Until now, we have used arrays and linked lists. Both of these are linear storage systems. A tree on the other hand, is non-linear. Data is stored as nodes, with different pieces of data being connected with edges. A tree is set up in a way such that some nodes are parents, and they are connected to children below them. Visually, this is what a tree would look like:</p>
+<figure class="note-figure"><img src="../images/note-04/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="505" height="122" style="width: min(100%, 505px); aspect-ratio: 505 / 122;" /></figure>
+<p>Keep in mind that there is no actual tree structure. This is simply a way of visualizing how everything is set up. In a binary tree like this one, each node has a maximum of two children. A node with no parent is called the root node. A node with no children is called a leaf node.</p>
+<p><br></p>
+
+<h2 id="heaps" class="note-heading">Heaps <a href="#heaps" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A heap is a nearly complete or complete binary tree. This means, for the allowed number of levels, all levels are filled or nearly filled with nodes. If there are <span class="math-inline">n</span> levels, there can be <span class="math-inline">(2<sup>n</sup>-1)</span> nodes at most. In a heap, for any one level, children are added left to right.</p>
+<p>There are two types of heaps, max heap and min heap. In max heap, the value of any parent node is greater than all its child nodes. In a min heap, the value of any parent node is less than all its child nodes. Thus, for max heap, <span class="math-inline">A[parent(i)]≥A[i]</span> for all values of <span class="math-inline">i</span> other than when <span class="math-inline">A[i]</span> is the root, and for min heap, <span class="math-inline">A[parent(i)]≤A[i]</span> for all values of <span class="math-inline">i</span> other than when <span class="math-inline">A[i]</span> is the root. These are the invariants for a heap.</p>
+<p>The heap data structure is actually an array. The tree above, which is for a max heap, has this array:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>16</p></th><th><p>14</p></th><th><p>10</p></th><th><p>8</p></th><th><p>7</p></th><th><p>9</p></th><th><p>3</p></th><th><p>2</p></th><th><p>4</p></th><th><p>1</p></th></tr></thead></table></div><div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Parent Index</p></th><th><p>Child Indices</p></th></tr></thead><tbody><tr><td><p>1</p></td><td><p>2, 3</p></td></tr><tr><td><p>2</p></td><td><p>4, 5</p></td></tr><tr><td><p>3</p></td><td><p>6, 7</p></td></tr><tr><td><p>4</p></td><td><p>8, 9</p></td></tr><tr><td><p>5</p></td><td><p>10</p></td></tr></tbody></table></div><p>All nodes after <span class="math-inline"><span class="math-frac"><span class="math-num">n</span><span class="math-den">2</span></span></span> are leaves. For every node <span class="math-inline">i</span> before <span class="math-inline"><span class="math-frac"><span class="math-num">n</span><span class="math-den">2</span></span></span>, the left child <span class="math-inline">=2i</span> and the right child <span class="math-inline">=2i+1</span>.</p>
+
+<h2 id="maintaining-the-heap-property" class="note-heading">Maintaining the Heap Property <a href="#maintaining-the-heap-property" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Now we will look at how to create a heap from an array of integers. This code takes an array <code>A</code>, and a certain position on the array <code>i</code> is considered as the parent. It assumes that everything ‘below’ that position are already max heaps.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">maxHeapify (A, i, heapSize)
+left = LEFT(i)
+right = RIGHT(i)
+
+if left&lt;=heapsize and A[left]&gt;A[i]    largest = left
+else   largest = i
+
+if right&lt;=heapsize and A[right]&gt;A[largest]    largest = right
+if largest != i
+    swap A[i] with A[largest]
+    maxHeapify (A, largest, heapSize)</code></pre>
+</div>
+<p>Both left and right children for that index are found and compared to the index member. If the largest member is not the parent, it is exchanged with the parent.</p>
+<p>The last line recursively calls the function again in case there has been an exchange. The reason for this is that the change may mean that the branches below this are no longer max heaped, so they must be heapified again.</p>
+<p><strong><br></strong></p>
+
+<h2 id="building-a-heap" class="note-heading">Building A Heap <a href="#building-a-heap" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>From the way the pseudocode is set up, it should be obvious that it must be worked with from bottom up. Also, this code is for just one parent. We must call it for each parent in turn. We know that there are no parents after <code><span class="highlight-magenta">(</span>A<span class="highlight-magenta">.</span>heapsize<span class="highlight-magenta">)/</span><span style="color:#AE81FF;">2</span></code>. Thus,</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">buildMaxHeap(A, heapSize)
+for i = (A.heapsize)/2 to i = 1
+    maxHeapify (A, i, heapSize)</code></pre>
+</div>
+
+<h3 id="proving-buildheapmax-works" class="note-heading">Proving buildHeapMax Works <a href="#proving-buildheapmax-works" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The algorithm goes bottom up, making each index it goes to the root of a max heap and fixing everything below it accordingly. This mean for each node the function is called on, that node becomes the maximum node, so we always have at least that part as a max heap. This is similar to how we had a sorted part of the array at all times with insertion sort.</p>
+<p>Formally, for every iteration <code>i</code>, every item from <code>i+1</code> to the end of the array are each the root of a max heap. Thus, at the end, every single node is the root of a max heap, which makes the entire structure a max heap.</p>
+<p><strong><br></strong></p>
+
+<h3 id="time-complexity-of-buildmaxheap" class="note-heading">Time Complexity of <code>buildMaxHeap</code> <a href="#time-complexity-of-buildmaxheap" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Consider the following binary tree:</p>
+<figure class="note-figure"><img src="../images/note-04/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="492" height="119" style="width: min(100%, 492px); aspect-ratio: 492 / 119;" /></figure>
+<p>Say we declare the tree to have 4 levels, from 0 to 3 from top to bottom. We can say that each level has a height, <span class="math-inline">h</span>, from 0 at the bottom to 3 at the top. If the tree were full, it would have 15 nodes in it. For the complete binary tree, the height of the root is <span class="math-inline">h=⌊<span class="math-func"><span class="math-run math-style-p">log</span><sub>2</sub></span> 15⌋=3</span>.</p>
+<p>In the <code>maxHeapify</code> function, in the worst case, a node at height <span class="math-inline">h</span> thus has <span class="math-inline">h</span> swaps due to recursive calls (since there are <span class="math-inline">h</span> levels below it). The root would thus have the most possible swaps. If there are <span class="math-inline">n</span> elements, the root would be at a height of <span class="math-inline"><span class="math-func"><span class="math-run math-style-p">log</span><sub>2</sub></span> n</span>, and thus it would make <span class="math-inline"><span class="math-func"><span class="math-run math-style-p">log</span><sub>2</sub></span> n</span> swaps in the worst case. Since we call the <code>maxHeapify</code> function <span class="math-inline"><span class="math-frac"><span class="math-num">n</span><span class="math-den">2</span></span></span> times in total, the total worst case time complexity for building a max heap is <span class="math-inline"><span class="math-frac"><span class="math-num">n</span><span class="math-den">2</span></span><span class="math-func"><span class="math-run math-style-p">log</span><sub>2</sub></span> n</span>, thus <code>O(n log n)</code>.</p>
+<p>We could make a slightly more complicated analysis though. Going from bottom up, at <span class="math-inline">h=0</span>, there are <span class="math-inline"><span class="math-frac"><span class="math-num">n</span><span class="math-den">2</span></span></span> elements, with each element making <span class="math-inline">0</span> swaps in the worst case. At <span class="math-inline">h=1</span>, there are <span class="math-inline"><span class="math-frac"><span class="math-num">n</span><span class="math-den">4</span></span></span> elements, with each element making <span class="math-inline">1</span> swap in the worst case. Moving on in the same fashion, if we consider each swap to take time <span class="math-inline">c</span>, we get an equation that looks a little like this (may be slightly inaccurate but that’s not the point):</p>
+<p><br></p>
+<div class="math-block"><span class="math-inline">T(n)=<span class="math-frac"><span class="math-num">n</span><span class="math-den">2</span></span>(c⋅0)+<span class="math-frac"><span class="math-num">n</span><span class="math-den">4</span></span>(c⋅1)+<span class="math-frac"><span class="math-num">n</span><span class="math-den">8</span></span>(c⋅2)+…+1(c⋅<span class="math-func"><span class="math-run math-style-p">log</span><sub>2</sub></span> n)</span></div>
+<p>Let <span class="math-inline"><span class="math-frac"><span class="math-num">n</span><span class="math-den">4</span></span>=2<sup>k</sup></span></p>
+<div class="math-block"><span class="math-inline">∴n=2<sup>k+2</sup></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-func"><span class="math-run math-style-p">log</span><sub><span class="math-run math-style-p">2</span></sub></span> n=(k+2)</span></div>
+<div class="math-block"><span class="math-inline">∴T(n)=<span class="math-frac"><span class="math-num">n</span><span class="math-den">4</span></span>⋅c{<span class="math-frac"><span class="math-num">1</span><span class="math-den">2<sup>0</sup></span></span>+<span class="math-frac"><span class="math-num">2</span><span class="math-den">2<sup>1</sup></span></span>+<span class="math-frac"><span class="math-num">3</span><span class="math-den">2<sup>2</sup></span></span>+…+<span class="math-frac"><span class="math-num">k+1</span><span class="math-den">2<sup>k</sup></span></span>}</span></div>
+<p>Since <span class="math-inline">c</span> is a constant, and the value of <span class="math-inline">k</span> is much smaller than the value of <span class="math-inline">n</span>, for larger values of <span class="math-inline">n</span>, we can ignore both of those terms. Thus, we are left with,</p>
+<div class="math-block"><span class="math-inline">T(n)=<span class="math-frac"><span class="math-num">n</span><span class="math-den">4</span></span>⋅c⋅d</span></div>
+<p>Thus, <code>buildMaxHeap</code> is <code>O(n)</code>.</p>
+<p><br></p>
+
+<h2 id="heap-sort" class="note-heading">Heap Sort <a href="#heap-sort" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In a max heap, we know that the top element is the maximum of the array. Thus, in heap sort, we can repeatedly add the top element to an array, and then heapify the entire thing again. To avoid breaking the top link and thus creating two separate heaps, we replace the top element with the last element of the heap (this may not be the least value), and break the link of the last element with its parent. Then we heapify the heap again. Notice that we get a smaller heap and we need to keep track of the ending position. We do this with a separate variable called <code>heapSize</code>.</p>
+<p>Visually, the process looks something like this:</p>
+<figure class="note-figure"><img src="../images/note-04/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="507" height="477" style="width: min(100%, 507px); aspect-ratio: 507 / 477;" /></figure>
+<p>We are creating an extra array to store our sorted array. This means we have a space complexity of <code>O(n)</code>. We can reduce this though. Instead of creating a new array, we can simply swap the position of the top element with the position of the end element, the one whose link we have broken. Since that position is no longer a part of the heap, doing this does not affect our algorithm. And since we are reusing space that we already had, no extra space is needed. Thus, the space complexity becomes <code>O(1)</code>. Heap sort is thus linear in terms of time complexity, and constant in terms of space complexity. It is an in-place sorting algorithm.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">heapSort(A, heapSize)
+length = heapSize;
+buildMaxHeap(A, length);
+while (length&gt;0)
+    maxHeapify(A, 1, length);
+    temp = A[1];
+    A[1] = A[length];
+    A[length] = temp;
+    length--;</code></pre>
+</div>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-03-hashing.html" class="prev">&larr; 03. Hash Tables</a>
+  <a href="note-05-insertion-sort.html" class="next">05. Insertion Sort &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

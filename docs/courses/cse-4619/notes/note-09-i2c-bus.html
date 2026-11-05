@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09. I2C Bus - CSE 4619 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4619</a><span>/</span><span class="current">09. I2C Bus</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4619: Peripherals and Interfacing</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-peripherals-interfacing-and-embedded-systems.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Peripherals, Interfacing and Embedded Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-basic-io-system-design.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Basic I/O System Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-microcontrollers.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Microcontrollers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-analogue-to-digital-and-digital-to-analogue-converters-and-circuits.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Analogue to Digital and Digital to Analogue Converters and Circuits</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-interfacing-data-transfer-models.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Interfacing Data Transfer Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-programmable-peripheral-interface.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Programmable Peripheral Interface</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-revolutions-towards-embedded-systems.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Revolutions towards Embedded Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-controlled-area-network-bus.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Controlled Area Network Bus</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-i2c-bus.html" class="nav-link active">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">I2C Bus</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-programmable-interrupt-controller.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Programmable Interrupt Controller</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-programmable-dma-controller.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Programmable DMA Controller</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-lorawan.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">LoRaWAN</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-serial-and-network-interfaces.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Serial and Network Interfaces</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 09</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4619</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204619%20%28Peripherals%20and%20Interfacing%29/Notes/09.%20I2C%20Bus.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">I<sup>2</sup>C Bus</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (12 sections)</summary>
+  <ul>
+    <li ><a href="#data-transfer">Data Transfer</a></li>
+<li ><a href="#addressing-ics">Addressing ICs</a></li>
+<li ><a href="#special-addresses">Special Addresses</a></li>
+<li ><a href="#acknowledgements">Acknowledgements</a></li>
+<li ><a href="#data-formats">Data Formats</a></li>
+<li ><a href="#multi-master-systems">Multi-Master Systems</a></li>
+<li ><a href="#error-checking">Error Checking</a></li>
+<li ><a href="#bus-recovery">Bus Recovery</a></li>
+<li ><a href="#available-i2c-devices">Available I2C Devices</a></li>
+<li ><a href="#end-uses">End Uses</a></li>
+<li ><a href="#designer-benefits">Designer Benefits</a></li>
+<li ><a href="#manufacturer-benefits">Manufacturer Benefits</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>The <strong><span class="highlight-cyan">Inter-Integrated Circuit Bus</span></strong> (I<sup>2</sup>C Bus) is used by <strong><span class="highlight-cyan">small-scale embedded systems</span></strong>, as opposed to the CAN bus which was used by large-scale embedded systems. It has two wires, with the <strong><span class="highlight-cyan">outer wire</span></strong> carrying serial data (SDA) and the <strong><span class="highlight-cyan">inner wire</span></strong> carrying serial clock (SCL) signals for synchronization.</p>
+<figure class="note-figure"><img src="../images/note-09/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="411" height="284" style="width: min(100%, 411px); aspect-ratio: 411 / 284;" /></figure>
+<p>I<sup>2</sup>C busses have three modes, a classic mode, a fast mode and a high-speed mode.</p>
+
+<h2 id="data-transfer" class="note-heading">Data Transfer <a href="#data-transfer" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The SCL line simply has alternative high and low states, since it is a clock. The SDA line holds data. As a rule, the SDA line is only allowed to <strong><span class="highlight-cyan">transition</span></strong> during the low state of the SCL line.</p>
+<figure class="note-figure"><img src="../images/note-09/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="602" height="227" style="width: min(100%, 560px); aspect-ratio: 602 / 227;" /></figure>
+<p>If the SDA line transitions during the high state of the SCL line, it is treated as a <strong><span class="highlight-cyan">start</span></strong> or a <strong><span class="highlight-cyan">stop</span></strong> signal for data transfer. The start signal is indicated by a transition from high to low, while the stop signal is indicated by a transition from low to high. During the time between the start and stop signals, the bus is considered to be busy. These two signals can only ever come from the coordinator.</p>
+
+<h2 id="addressing-ics" class="note-heading">Addressing ICs <a href="#addressing-ics" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>I<sup>2</sup>C busses use a <strong><span class="highlight-cyan">master-slave relationship</span></strong>, meaning there is a <strong><span class="highlight-cyan">microcontroller</span></strong> which controls all the other devices connected to the bus. <strong><span class="highlight-cyan">7-bit addresses</span></strong> are used to identify the devices, although the specifications allow an extension up to 10-bit addresses.</p>
+<figure class="note-figure"><img src="../images/note-09/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="503" height="122" style="width: min(100%, 503px); aspect-ratio: 503 / 122;" /></figure>
+<p>The first byte in the data transfer process consists of the 8 bits shown above. The first 7 bits are the address of the device while the 8<sup>th</sup> bit indicates whether the device should read the data being sent by the microcontroller or write data onto the bus to be read by the microcontroller. Notice that the read/write byte is an instruction to the IC about what to do.</p>
+<p>Once the appropriate device has received this byte, it sends an <strong><span class="highlight-cyan">ACK</span></strong> signal.</p>
+
+<h2 id="special-addresses" class="note-heading">Special Addresses <a href="#special-addresses" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Apart from the addressing scheme discussed above, there are also some special addresses that can be used:</p>
+
+<ul class="note-list">
+  <li>0000000 – General Call Address
+  </li>
+  <li>0000001 – Null Address
+  </li>
+  <li>1111XXX – Address Extension
+  </li>
+  <li>1111111 – Address Extension; Next bytes are the actual address
+  </li>
+</ul>
+
+<h2 id="acknowledgements" class="note-heading">Acknowledgements <a href="#acknowledgements" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Since the data consist of a total of <strong><span class="highlight-cyan">8 bytes</span></strong>, it requires <strong><span class="highlight-cyan">8 clock pulses</span></strong> to transfer. At the <strong><span class="highlight-cyan">9</span></strong><sup><strong><span class="highlight-cyan">th</span></strong></sup><strong><span class="highlight-cyan"> clock pulse</span></strong>, the receiver sends a <strong><span class="highlight-cyan">low signal</span></strong> on the <strong><span class="highlight-cyan">SDA</span></strong>. This works as an <strong><span class="highlight-cyan">ACK</span></strong> signal.</p>
+<figure class="note-figure"><img src="../images/note-09/image4.png" alt="Picture 4" loading="lazy" class="note-img" width="506" height="197" style="width: min(100%, 506px); aspect-ratio: 506 / 197;" /></figure>
+<p>The receiver may also send a <strong><span class="highlight-cyan">negative acknowledgement</span></strong> (NAK) by holding the SDA line <strong><span class="highlight-cyan">high</span></strong> at the 9<sup>th</sup> clock pulse. An NAK could be issued due to:</p>
+
+<ul class="note-list">
+  <li>Incorrectly received address
+  </li>
+  <li>Incorrectly received data byte
+  </li>
+  <li>Device not being connected to the bus
+  </li>
+</ul>
+<p>Notice that, by default, the SDA line is high, so unless a device explicitly makes it low to issue an ACK, an NAK is assumed. This is why a device not being connected to the bus at all can still cause an NAK.</p>
+<p>Thus, the overall process for data transfer is: Start → Address + R/W → Data Bytes → Stop.</p>
+<figure class="note-figure"><img src="../images/note-09/image5.png" alt="Picture 5" loading="lazy" class="note-img" width="534" height="187" style="width: min(100%, 534px); aspect-ratio: 534 / 187;" /></figure>
+
+<h2 id="data-formats" class="note-heading">Data Formats <a href="#data-formats" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Based on the above discussion, we can create some data formats for the data transfer process. There are only two cases, the microcontroller writing to a device or the microcontroller reading from a device.</p>
+<p>For the first case, we have the following data format:</p>
+<figure class="note-figure"><img src="../images/note-09/image6.png" alt="Picture 6" loading="lazy" class="note-img" width="602" height="107" style="width: min(100%, 560px); aspect-ratio: 602 / 107;" /></figure>
+<p>Here, <span class="math-inline">S</span> indicates a start condition, <span class="math-inline">A</span> indicates an ACK, <span class="math-inline"><span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body">A</span></span></span> indicates an NAK and <span class="math-inline">P</span> indicates a stop condition. The shaded boxes are for data being placed on the SDA by the microcontroller, while the clear boxes are for data being placed on the SDA by a device.</p>
+<p>Following a similar formatting, we can have the data format for the second case:</p>
+<figure class="note-figure"><img src="../images/note-09/image7.png" alt="Picture 7" loading="lazy" class="note-img" width="541" height="125" style="width: min(100%, 541px); aspect-ratio: 541 / 125;" /></figure>
+<p>We can also have a <strong><span class="highlight-cyan">combined format</span></strong>, with the direction of transfer varying. In this case, the controller does not release the bus at all. This requires a special Sr signal.</p>
+<figure class="note-figure"><img src="../images/note-09/image8.png" alt="Picture 8" loading="lazy" class="note-img" width="602" height="218" style="width: min(100%, 560px); aspect-ratio: 602 / 218;" /></figure>
+<p>The need to not release the bus indicates the presence of a competing entity which can take over the bus if it is released. This is where <strong><span class="highlight-cyan">multiple controllers</span></strong> come in. Contentions between controllers are resolved using the <strong><span class="highlight-cyan">arbitration</span></strong> method.</p>
+
+<h2 id="multi-master-systems" class="note-heading">Multi-Master Systems <a href="#multi-master-systems" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>It is possible to have <strong><span class="highlight-cyan">multiple controllers</span></strong> in a single I2C bus. In that case, contentions are resolved by using an <strong><span class="highlight-cyan">arbitration</span></strong> technique.</p>
+
+<h2 id="error-checking" class="note-heading">Error Checking <a href="#error-checking" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Error checking is performed in the I2C bus using a <strong><span class="highlight-cyan">checksum</span></strong>.</p>
+<p>At the sender side, an 8-bit value is available. The <strong><span class="highlight-cyan">1’s complement</span></strong> of this value is the checksum value. At the receiver’s end, the 8-bit value and the checksum value are added, and the 1’s complement of the result is checked. If there are no errors, this value should be 0.</p>
+<p>The CAN bus used the <strong><span class="highlight-cyan">CRC mechanism</span></strong> to check for errors.</p>
+
+<h2 id="bus-recovery" class="note-heading">Bus Recovery <a href="#bus-recovery" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are several scenarios in which the I2C bus can get <strong><span class="highlight-cyan">locked</span></strong>:</p>
+
+<ul class="note-list">
+  <li>The controller and the devices become out of sync
+  </li>
+  <li>A stop signal is omitted or missed (possibly due to noise)
+  </li>
+  <li>Any device holds one of the lines low improperly
+  </li>
+  <li>The bus line gets shorted
+  </li>
+</ul>
+<p>If the bus is locked, the controller can fix it. If the SCL is still usable, the controller can keep sending extra clock signals until the SDA becomes high and then send a stop signal. If the SCL is stuck in the low state, only the device using it can fix the problem.</p>
+
+<h2 id="available-i2c-devices" class="note-heading">Available I2C Devices <a href="#available-i2c-devices" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ul class="note-list">
+  <li>AD and DA Convertors
+  </li>
+  <li>Bus Controllers
+  </li>
+  <li>Bus Repeaters, Hubs and Expanders
+  </li>
+  <li>Real-Time Clocks and Calendars
+  </li>
+  <li>DIP Switches
+  </li>
+  <li>LCD and LED Display Drivers
+  </li>
+  <li>General Purpose I/O Expanders and LED Display Controls
+  </li>
+  <li>Multiplexers and Switches
+  </li>
+  <li>Serial RAM and EEPROM
+  </li>
+  <li>Temperature and Voltage Monitors
+  </li>
+  <li>Voltage Level Translates
+  </li>
+</ul>
+
+<h2 id="end-uses" class="note-heading">End Uses <a href="#end-uses" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ul class="note-list">
+  <li>Telecom devices (base stations, mobile phones, etc.)
+  </li>
+  <li>Data processing devices (laptops, servers, etc.)
+  </li>
+  <li>Instrumentation
+  </li>
+  <li>Automotive devices (dashboards, etc.)
+  </li>
+  <li>Consumer devices (audio systems, TVs, etc.)
+  </li>
+</ul>
+
+<h2 id="designer-benefits" class="note-heading">Designer Benefits <a href="#designer-benefits" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ul class="note-list">
+  <li>Blocks in block diagram correspond to actual ICs
+  </li>
+  <li>No need to design bus interfaces
+  </li>
+  <li>Integrated addressing and data-transfer protocols allow systems to be completely software defined
+  </li>
+  <li>ICs using the bus can be used with multiple different applications
+  </li>
+  <li>Blocks in ICs using the bus are frequently encountered and become familiar
+  </li>
+  <li>ICs can be added and removed without affecting other circuitry
+  </li>
+  <li>Fault diagnosis and debugging is easy
+  </li>
+  <li>Software modules can be reused
+  </li>
+  <li>Fewer interconnections lead to smaller and cheaper PCBs
+  </li>
+</ul>
+
+<h2 id="manufacturer-benefits" class="note-heading">Manufacturer Benefits <a href="#manufacturer-benefits" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ul class="note-list">
+  <li>No need to address decoders
+  </li>
+  <li>Rapid testing and alignment of end-user equipment via external connections to an assembly line
+  </li>
+  <li>Increased design flexibility due to simple construction of equipment variants and easy upgrading
+  </li>
+  <li>De-facto world standard
+  </li>
+</ul>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-08-controlled-area-network-bus.html" class="prev">&larr; 08. Controlled Area Network Bus</a>
+  <a href="note-10-programmable-interrupt-controller.html" class="next">10. Programmable Interrupt Controller &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

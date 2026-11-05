@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07. Convolutional Networks - CSE 4835 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4835</a><span>/</span><span class="current">07. Convolutional Networks</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4835: Pattern Recognition</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-deep-learning-for-computer-vision.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Deep Learning for Computer Vision</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-image-classification.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Image Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-linear-classifiers.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Linear Classifiers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-optimization.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Optimization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-neural-networks.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-convolutional-networks.html" class="nav-link active">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Convolutional Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-backpropagation.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Backpropagation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-cnn-architectures.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">CNN Architectures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-training-neural-networks-part-1.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Training Neural Networks – Part 1</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-training-neural-networks-part-2.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Training Neural Networks – Part 2</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 07</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4835</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2008/CSE%204835%20%28Pattern%20Recognition%29/Notes/07.%20Convolutional%20Networks.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Convolutional Networks</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (13 sections)</summary>
+  <ul>
+    <li ><a href="#convolution-layers">Convolution Layers</a></li>
+<li style="padding-left: 1rem;"><a href="#stacking-convolutions">Stacking Convolutions</a></li>
+<li style="padding-left: 1rem;"><a href="#spatial-dimensions">Spatial Dimensions</a></li>
+<li style="padding-left: 1rem;"><a href="#receptive-fields">Receptive Fields</a></li>
+<li style="padding-left: 1rem;"><a href="#strided-convolutions">Strided Convolutions</a></li>
+<li style="padding-left: 1rem;"><a href="#1x1-convolutions">1x1 Convolutions</a></li>
+<li style="padding-left: 1rem;"><a href="#1d-and-3d-convolutions">1D and 3D convolutions</a></li>
+<li ><a href="#pooling-layers">Pooling Layers</a></li>
+<li ><a href="#lenet-5">LeNet-5</a></li>
+<li ><a href="#normalization">Normalization</a></li>
+<li style="padding-left: 1rem;"><a href="#scaling-and-shifting">Scaling and Shifting</a></li>
+<li style="padding-left: 1rem;"><a href="#inference">Inference</a></li>
+<li style="padding-left: 1rem;"><a href="#convnets">ConvNets</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>So far, we have only looked at linear networks and neural networks. When dealing with images, these networks require that we <strong><span style="color:#79B8FF;">flatten</span></strong> the images into a single column to be able to pass them as input. Unfortunately, doing this <strong><span style="color:#79B8FF;">destroys the spatial information</span></strong> of the images. <strong><span style="color:#79B8FF;">Convolutional networks</span></strong> allow us to avoid doing this and keep the 2D form of the images.</p>
+<p>Convolutional networks have three major parts, convolution layers, pooling layers and normalization. We will be studying each of these parts in turn.</p>
+
+<h2 id="convolution-layers" class="note-heading">Convolution Layers <a href="#convolution-layers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Suppose we have a 32x32x3 RGB image. Fully connected layers require that this image be flattened to 3072x1.</p>
+<figure class="note-figure"><img src="../images/note-07/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="489" height="70" style="width: min(100%, 489px); aspect-ratio: 489 / 70;" /></figure>
+<p>A single row of weights is multiplied by the input vector to give a single output unit.</p>
+<p>A <strong><span style="color:#79B8FF;">convolution layer</span></strong> on the other hand, preserves the original shape of the image. Instead of weights, it uses a <strong><span style="color:#79B8FF;">filter</span></strong> that has the <strong><span style="color:#79B8FF;">same depth</span></strong> as the image, but a <strong><span style="color:#79B8FF;">different width and height</span></strong>. The filter is <strong><span style="color:#79B8FF;">convolved</span></strong> (slid) over the image covering all the spatial locations. At each position, we get a single output. Thus, a single filter can be compared to a single layer of neurons in a neural network. The size of the filter is comparable to the number of neurons in the layer.</p>
+<figure class="note-figure"><img src="../images/note-07/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="193" height="247" style="width: min(100%, 193px); aspect-ratio: 193 / 247;" /></figure>
+<figure class="note-figure"><img src="../images/note-07/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="487" height="261" style="width: min(100%, 487px); aspect-ratio: 487 / 261;" /></figure>
+<p>The output of a single filter is called an <strong><span style="color:#79B8FF;">activation map</span></strong>. Typically, convolution layers have multiple filters, which results in multiple activation maps. Each filter has different weights and works to capture different information from the input. For example, one filter could be capturing horizontal edges while another captures vertical edges. Thus, the filters are capturing <strong><span style="color:#79B8FF;">local image templates</span></strong> as opposed to global ones like linear layers and neural networks. The more layers we use, the more variations of information we can capture.</p>
+<figure class="note-figure"><img src="../images/note-07/image4.png" alt="Picture 8" loading="lazy" class="note-img" width="211" height="211" style="width: min(100%, 211px); aspect-ratio: 211 / 211;" /></figure>
+<p>The combination of all the filters being used at once is called a <strong><span style="color:#79B8FF;">convolution layer</span></strong>. The activation maps of all the filters are finally stacked to create an output ‘image’.</p>
+<figure class="note-figure"><img src="../images/note-07/image5.png" alt="Picture 4" loading="lazy" class="note-img" width="507" height="267" style="width: min(100%, 507px); aspect-ratio: 507 / 267;" /></figure>
+<p>In additional to this, each filter has a corresponding <strong><span style="color:#79B8FF;">bias vector</span></strong> added to it.</p>
+<figure class="note-figure"><img src="../images/note-07/image6.png" alt="Picture 5" loading="lazy" class="note-img" width="442" height="236" style="width: min(100%, 442px); aspect-ratio: 442 / 236;" /></figure>
+<p>We can also have a batch of inputs instead of a single input. This will result in a batch of outputs.</p>
+<figure class="note-figure"><img src="../images/note-07/image7.png" alt="Picture 6" loading="lazy" class="note-img" width="454" height="213" style="width: min(100%, 454px); aspect-ratio: 454 / 213;" /></figure>
+<p>It is important to note the <strong><span style="color:#79B8FF;">dimensions</span></strong> of each of the components. The depth of each filter is equal to the depth of the input. The width and height can be different but are usually 3x3, 5x5 or 7x7. The number of filters in the convolution layer is equal to the depth of the output. The number of batches in the input and the output are equal. Formally, for an <span class="math-inline">N&#215;C<sub>in</sub>&#215;H&#215;W</span> input and a <span class="math-inline">C<sub>out</sub>&#215;C<sub>in</sub>&#215;K<sub>W</sub>&#215;K<sub>H</sub></span> convolution layer, we get an <span class="math-inline">N&#215;C<sub>out</sub>&#215;H<sup>&#39;</sup>&#215;W<sup>&#39;</sup></span>.</p>
+
+<h3 id="stacking-convolutions" class="note-heading">Stacking Convolutions <a href="#stacking-convolutions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If we stack one convolution layer after another, the result is the same as a single convolution layer. This is similar to the issue of stacking multiple linear layers together in a neural network. Doing this will prevent the model from learning complex decision patterns. To resolve this, as before, we use <strong><span style="color:#79B8FF;">activation layers</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-07/image8.png" alt="Picture 7" loading="lazy" class="note-img" width="523" height="194" style="width: min(100%, 523px); aspect-ratio: 523 / 194;" /></figure>
+
+<h3 id="spatial-dimensions" class="note-heading">Spatial Dimensions <a href="#spatial-dimensions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Suppose we have a 7x7 image and a 3x3 filter. The convolution operation for this case looks like this:</p>
+<figure class="note-figure"><img src="../images/note-07/image9.png" alt="Picture 9" loading="lazy" class="note-img" width="173" height="174" style="width: min(100%, 173px); aspect-ratio: 173 / 174;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-07/image10.png" alt="Picture 10" loading="lazy" class="note-img" width="176" height="174" style="width: min(100%, 176px); aspect-ratio: 176 / 174;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-07/image11.png" alt="Picture 11" loading="lazy" class="note-img" width="173" height="174" style="width: min(100%, 173px); aspect-ratio: 173 / 174;" /></figure>
+<p>Since each convolution operation gives a single output unit, the entire process will result in a 5x5 image. The problem is, the image has <strong><span style="color:#79B8FF;">shrunk</span></strong>. If we keep doing this over multiple layers, we will have nothing left to work with.</p>
+<p>In general, for a <span class="math-inline">W</span> sized input and a <span class="math-inline">K</span> sized filter, we get a <span class="math-inline">W-K+1</span> sized output.</p>
+<p>The solution to avoiding the shrinkage is to <strong><span style="color:#79B8FF;">pad the image</span></strong>. To make the output the same size as the input, we need to add a padding of <span class="math-inline">P=<span class="math-frac"><span class="math-num">K-1</span><span class="math-den">2</span></span></span>.</p>
+<figure class="note-figure"><img src="../images/note-07/image12.png" alt="Picture 12" loading="lazy" class="note-img" width="245" height="244" style="width: min(100%, 245px); aspect-ratio: 245 / 244;" /></figure>
+<p>With a padding of <span class="math-inline">P</span>, the output size becomes <span class="math-inline">W-K+1+2P</span>.</p>
+
+<h3 id="receptive-fields" class="note-heading">Receptive Fields <a href="#receptive-fields" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>For a filter size of <span class="math-inline">K&#215;K</span>, a single output unit depends on a <span class="math-inline">K&#215;K</span> units of the input. This size is called the <strong><span style="color:#79B8FF;">receptive field</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-07/image13.png" alt="Picture 13" loading="lazy" class="note-img" width="371" height="210" style="width: min(100%, 371px); aspect-ratio: 371 / 210;" /></figure>
+<p>If we have multiple convolution layers, each layer adds <span class="math-inline">K-1</span> to the receptive field size. With <span class="math-inline">L</span> layers, the total receptive field size becomes <span class="math-inline">1+L&#215;(K-1)</span>.</p>
+<figure class="note-figure"><img src="../images/note-07/image14.png" alt="Picture 14" loading="lazy" class="note-img" width="526" height="147" style="width: min(100%, 526px); aspect-ratio: 526 / 147;" /></figure>
+<p>Clearly, the receptive field determines how much of the input information is available at the final output layer. The problem is, for a single unit of the input to be able to ‘see’ the entire input, we need to have a large number of convolution layers in between. We can increase the receptive field size in each layer by using a larger filter. Using a 9x9 filter will create an equivalent effect to using two 3x3 filters for example. However, this is computationally expensive and results in aggressive downsampling.</p>
+<p>To avoid issues like this and still ensure that we can ‘see’ the entire image without having an absurd number of convolution layers, we can use <strong><span style="color:#79B8FF;">strided</span><span style="color:#79B8FF;"> convolution</span></strong>.</p>
+
+<h3 id="strided-convolutions" class="note-heading">Strided Convolutions <a href="#strided-convolutions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Normally, the convolution operation shifts the filter by a single column or a single row.</p>
+<figure class="note-figure"><img src="../images/note-07/image9.png" alt="Picture 15" loading="lazy" class="note-img" width="173" height="174" style="width: min(100%, 173px); aspect-ratio: 173 / 174;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-07/image10.png" alt="Picture 16" loading="lazy" class="note-img" width="176" height="174" style="width: min(100%, 176px); aspect-ratio: 176 / 174;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-07/image11.png" alt="Picture 17" loading="lazy" class="note-img" width="173" height="174" style="width: min(100%, 173px); aspect-ratio: 173 / 174;" /></figure>
+<p>Strided convolution allows us to vary the number of rows and columns to shift. This is called the <strong><span style="color:#79B8FF;">stride</span></strong>. For a stride of 2, the convolution operation looks like this:</p>
+<figure class="note-figure"><img src="../images/note-07/image15.png" alt="Picture 18" loading="lazy" class="note-img" width="169" height="171" style="width: min(100%, 169px); aspect-ratio: 169 / 171;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-07/image16.png" alt="Picture 19" loading="lazy" class="note-img" width="168" height="170" style="width: min(100%, 168px); aspect-ratio: 168 / 170;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-07/image17.png" alt="Picture 20" loading="lazy" class="note-img" width="170" height="171" style="width: min(100%, 170px); aspect-ratio: 170 / 171;" /></figure>
+<p>The output size for strided convolution is <span class="math-inline">⌊<span class="math-frac"><span class="math-num">(W-K+2P)</span><span class="math-den">S</span></span>⌋+1</span>.</p>
+<p>Example</p>
+<p>Suppose we have a 3x32x32 input and 10 5x5 filters with a stride of 1 and padding of 2. Thus, the output is of size 10x32x32.</p>
+<p>The total number of learnable parameters here is <span class="math-inline">((3&#215;5&#215;5)+1)&#215;10=760</span>.</p>
+<p>There are a total of <span class="math-inline">10&#215;32&#215;32=10240</span> output units. Each unit is the result of a <span class="math-inline">3&#215;5&#215;5</span> multiplication, which gives 75 multiplications. Thus, there are a total of <span class="math-inline">768000</span> multiplications.</p>
+
+<h3 id="1x1-convolutions" class="note-heading">1x1 Convolutions <a href="#1x1-convolutions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>An interesting use case of convolution operations is the <strong><span style="color:#79B8FF;">1x1 convolution</span></strong>. Here, the filter size is 1x1, so the height and width of the input do not change. However, depending on the number of filters we use, we can change the number of channels in the output.</p>
+<figure class="note-figure"><img src="../images/note-07/image18.png" alt="Picture 22" loading="lazy" class="note-img" width="420" height="194" style="width: min(100%, 420px); aspect-ratio: 420 / 194;" /></figure>
+<p><br></p>
+
+<h3 id="1d-and-3d-convolutions" class="note-heading">1D and 3D convolutions <a href="#1d-and-3d-convolutions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Convolution operations can also be 1D or 3D.</p>
+<p>For a 1D convolution, if the input size is <span class="math-inline">C<sub>in</sub>&#215;W</span>, the filter size can be <span class="math-inline">C<sub>out</sub>&#215;C<sub>in</sub>&#215;K</span>.</p>
+<figure class="note-figure"><img src="../images/note-07/image19.png" alt="Picture 23" loading="lazy" class="note-img" width="325" height="163" style="width: min(100%, 325px); aspect-ratio: 325 / 163;" /></figure>
+<p>For a 3D convolution, if the input size is <span class="math-inline">C<sub>in</sub>&#215;W&#215;H&#215;D</span>, the filter size can be <span class="math-inline">C<sub>out</sub>&#215;C<sub>in</sub>&#215;K&#215;K&#215;K</span>.</p>
+<figure class="note-figure"><img src="../images/note-07/image20.png" alt="Picture 24" loading="lazy" class="note-img" width="182" height="196" style="width: min(100%, 182px); aspect-ratio: 182 / 196;" /></figure>
+<p><br></p>
+
+<h2 id="pooling-layers" class="note-heading">Pooling Layers <a href="#pooling-layers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>An alternative way to downsample images is to use a <strong><span style="color:#79B8FF;">pooling layer</span></strong>. This can be a max-pooling layer, a min-pooling layer or an average-pooling layer.</p>
+<figure class="note-figure"><img src="../images/note-07/image21.png" alt="Picture 21" loading="lazy" class="note-img" width="386" height="302" style="width: min(100%, 386px); aspect-ratio: 386 / 302;" /></figure>
+<p>A pooling layer can provide some benefits as opposed to striding sometimes. For example, striding requires adding a filter, which has weights that must be learnt. A pooling layer does not, which means less computational expense. Pooling layers are also <strong><span style="color:#79B8FF;">invariant to small spatial variances</span></strong>. For example, the bottom-right region in the image below has a maximum value of 4. Even if that pixel shifts one pixel to the top or to the left, the maximum value for the region remains unchanged.</p>
+<figure class="note-figure"><img src="../images/note-07/image22.png" alt="Picture 25" loading="lazy" class="note-img" width="178" height="181" style="width: min(100%, 178px); aspect-ratio: 178 / 181;" /></figure>
+<p>Pooling layers also introduce <strong><span style="color:#79B8FF;">non-linearity</span></strong>, which has been used in the past to justify the lack of activation functions in some architectures.</p>
+
+<h2 id="lenet-5" class="note-heading">LeNet-5 <a href="#lenet-5" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A classical architecture based on CNN is the <strong><span style="color:#79B8FF;">LeNet-5</span></strong> architecture.</p>
+<figure class="note-figure"><img src="../images/note-07/image23.png" alt="Picture 26" loading="lazy" class="note-img" width="503" height="151" style="width: min(100%, 503px); aspect-ratio: 503 / 151;" /></figure>
+<figure class="note-figure"><img src="../images/note-07/image24.png" alt="Picture 27" loading="lazy" class="note-img" width="363" height="279" style="width: min(100%, 363px); aspect-ratio: 363 / 279;" /></figure>
+<p>The pattern seen here, where the <strong><span style="color:#79B8FF;">spatial dimensions decrease</span></strong> and the <strong><span style="color:#79B8FF;">depth dimension increases</span></strong> as we go deeper into the network, will be seen repeatedly in later architectures as well. These changes preserve the <strong><span style="color:#79B8FF;">total volume</span></strong>.</p>
+
+<h2 id="normalization" class="note-heading">Normalization <a href="#normalization" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>One of the issues that we might run into when working with deep networks is that the outputs of each layer may be on very different scales. Even if we normalize the inputs, each layer changes the distribution which may reintroduce or even worse the issue. Having an un-normalized output makes it harder for the model to learn the behaviour of the data.</p>
+<p>The process of normalizing the output from a hidden layer is called <strong><span style="color:#79B8FF;">batch normalization</span></strong>. Normalizing the outputs causes them to have <strong><span style="color:#79B8FF;">zero mean</span></strong> and <strong><span style="color:#79B8FF;">unit variance</span></strong>. This <strong><span style="color:#79B8FF;">reduces the internal covariate shift</span></strong>, which in turn <strong><span style="color:#79B8FF;">improves optimization</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-07/image25.png" alt="Picture 28" loading="lazy" class="note-img" width="284" height="94" style="width: min(100%, 284px); aspect-ratio: 284 / 94;" /></figure>
+<p>The batch normalization function is <strong><span style="color:#79B8FF;">differentiable</span></strong>, which means we can just add batch normalization as a layer to our network.</p>
+<p>The normalization process occurs <strong><span style="color:#79B8FF;">per channel</span></strong> across each dimension of the input. If we consider a 2D input, similar to an image, then each pixel is being normalized based on the values of the pixels at the same position across all the inputs in the batch.</p>
+<figure class="note-figure"><img src="../images/note-07/image26.png" alt="Picture 29" loading="lazy" class="note-img" width="392" height="239" style="width: min(100%, 392px); aspect-ratio: 392 / 239;" /></figure>
+
+<h3 id="scaling-and-shifting" class="note-heading">Scaling and Shifting <a href="#scaling-and-shifting" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>One issue with this setup is that a zero mean and unit variance requirement may be too strict. It may be the case that it is better for the model to have a slightly un-normalized input for a specific layer. To allow for this, we can introduce two additional learnable parameters, <span class="math-inline">γ</span> and <span class="math-inline">β</span>, called the <strong><span style="color:#79B8FF;">scale</span></strong> and <strong><span style="color:#79B8FF;">shift</span></strong> parameters respectively.</p>
+<figure class="note-figure"><img src="../images/note-07/image27.png" alt="Picture 30" loading="lazy" class="note-img" width="198" height="132" style="width: min(100%, 198px); aspect-ratio: 198 / 132;" /></figure>
+<p>The values of <span class="math-inline">γ</span> and <span class="math-inline">β</span> can be used by the model to offset the effect of batch normalization. Notice that if <span class="math-inline">γ=σ</span> and <span class="math-inline">β=μ</span>, the original input is returned.</p>
+
+<h3 id="inference" class="note-heading">Inference <a href="#inference" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>One issue with batch normalization is that the values of <span class="math-inline">μ</span> and <span class="math-inline">σ</span> depend on which images are present in the batch. Although this is not an issue during training, since the values are finetuned based on all of the data eventually, it becomes an issue during <strong><span style="color:#79B8FF;">inference</span></strong>. The values should not change during inference. As such, the values of <span class="math-inline">μ</span>, <span class="math-inline">σ</span>, <span class="math-inline">γ</span> and <span class="math-inline">β</span> are all fixed to the learned values during inference.</p>
+
+<h3 id="convnets" class="note-heading">ConvNets <a href="#convnets" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We discussed that for a <span class="math-inline">N&#215;D</span> dimensional input, with <span class="math-inline">N</span> images in the batch, the <span class="math-inline">μ</span> and <span class="math-inline">σ</span> values are <span class="math-inline">1&#215;D</span> dimensional, meaning the values are being normalized along the batches. ConvNets have a <span class="math-inline">N&#215;C&#215;H&#215;W</span> dimensional input. In this case, the <span class="math-inline">μ</span> and <span class="math-inline">σ</span> values are <span class="math-inline">1&#215;C&#215;1&#215;1</span> dimensional, meaning the values are being normalized along the batches, heights and widths.</p>
+<figure class="note-figure"><img src="../images/note-07/image28.png" alt="Picture 31" loading="lazy" class="note-img" width="267" height="107" style="width: min(100%, 267px); aspect-ratio: 267 / 107;" /></figure>
+<p>Batch normalization is usually done after <strong><span style="color:#79B8FF;">fully connected</span></strong> and <strong><span style="color:#79B8FF;">convolution layers</span></strong> and before <strong><span style="color:#79B8FF;">activation layers</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-07/image29.png" alt="Picture 32" loading="lazy" class="note-img" width="143" height="302" style="width: min(100%, 143px); aspect-ratio: 143 / 302;" /></figure>
+<p>The use of batch normalization allows for faster convergence, makes the network more robust to variances in the initial weights, and acts as a regulariser since it introduces noise from other images in the batch. The graph below shows how batch normalization can be used to make the model converge far faster than it normally does.</p>
+<figure class="note-figure"><img src="../images/note-07/image30.png" alt="Picture 33" loading="lazy" class="note-img" width="440" height="215" style="width: min(100%, 440px); aspect-ratio: 440 / 215;" /></figure>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-06-neural-networks.html" class="prev">&larr; 06. Neural Networks</a>
+  <a href="note-08-backpropagation.html" class="next">08. Backpropagation &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

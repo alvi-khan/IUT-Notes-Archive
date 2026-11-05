@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Chapter 02: Operating System Structures - CSE 4501 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4501</a><span>/</span><span class="current">02. Chapter 02: Operating System Structures</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4501: Operating Systems</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1: Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-operating-system-structures.html" class="nav-link active">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 02: Operating System Structures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-processes.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Processes</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-threads.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 04: Threads</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-process-synchronization.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 05: Process Synchronization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-cpu-scheduling.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 06: CPU Scheduling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-deadlocks.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 07: Deadlocks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-main-memory.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 08: Main Memory</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 02</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4501</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204501%20%28Operating%20Systems%29/Notes/Chapter%2002%20-%20Operating%20System%20Structures.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 02: Operating System Structures</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (25 sections)</summary>
+  <ul>
+    <li ><a href="#1-operating-system-services">2.1 Operating System Services</a></li>
+<li ><a href="#2-user-and-operating-system-interface">2.2 User and Operating System Interface</a></li>
+<li style="padding-left: 1rem;"><a href="#command-interpreter">Command Interpreter</a></li>
+<li style="padding-left: 1rem;"><a href="#graphical-user-interface">Graphical User Interface</a></li>
+<li style="padding-left: 1rem;"><a href="#choice-of-interface">Choice of Interface</a></li>
+<li ><a href="#3-system-calls">2.3 System Calls</a></li>
+<li style="padding-left: 1rem;"><a href="#application-programming-interfaces">Application Programming Interfaces</a></li>
+<li style="padding-left: 1rem;"><a href="#system-call-interfaces">System Call Interfaces</a></li>
+<li style="padding-left: 1rem;"><a href="#system-call-parameters">System Call Parameters</a></li>
+<li ><a href="#4-types-of-system-calls">2.4 Types of System Calls</a></li>
+<li style="padding-left: 1rem;"><a href="#process-control">Process Control</a></li>
+<li style="padding-left: 1rem;"><a href="#file-management">File Management</a></li>
+<li style="padding-left: 1rem;"><a href="#device-management">Device Management</a></li>
+<li style="padding-left: 1rem;"><a href="#information-maintenance">Information Maintenance</a></li>
+<li style="padding-left: 1rem;"><a href="#communication">Communication</a></li>
+<li style="padding-left: 1rem;"><a href="#protection">Protection</a></li>
+<li ><a href="#5-system-programs">2.5 System Programs</a></li>
+<li ><a href="#6-operating-system-design-and-implementation">2.6 Operating System Design and Implementation</a></li>
+<li style="padding-left: 1rem;"><a href="#design-goals">Design Goals</a></li>
+<li ><a href="#7-operating-system-structure">2.7 Operating System Structure</a></li>
+<li style="padding-left: 1rem;"><a href="#layered-approach">Layered Approach</a></li>
+<li style="padding-left: 1rem;"><a href="#microkernels">Microkernels</a></li>
+<li style="padding-left: 1rem;"><a href="#modules">Modules</a></li>
+<li ><a href="#9-operating-system-generation">2.9 Operating System Generation</a></li>
+<li ><a href="#10-system-boot">2.10 System Boot</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>The design of an operating system varies greatly based on what <strong><span class="highlight-cyan">goals</span></strong> it is meant to achieve. These goals form the basis for choices between various <strong><span class="highlight-cyan">algorithms</span></strong> and <strong><span class="highlight-cyan">strategies</span></strong>. We can view these from different perspectives, based on what <strong><span class="highlight-cyan">services</span></strong> the system provides or on the <strong><span class="highlight-cyan">interface</span><span class="highlight-cyan">s</span></strong> available to users and programmers or on the <strong><span class="highlight-cyan">components and interconnections</span></strong>.</p>
+<p><br></p>
+
+<h2 id="1-operating-system-services" class="note-heading">2.1 Operating System Services <a href="#1-operating-system-services" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Operating systems provide a range of services to programs and to users to make <strong><span class="highlight-cyan">programming easier</span></strong>. The exact services vary, but a few common ones can be identified.</p>
+<figure class="note-figure"><img src="../images/note-02/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="578" height="289" style="width: min(100%, 560px); aspect-ratio: 578 / 289;" /></figure>
+<p>One set of services exist to help the <strong><span class="highlight-cyan">user</span></strong>:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">User Interface</span></strong> – This can be of several types. A <strong><span class="highlight-cyan">command-line</span></strong> interface uses text commands. A <strong><span class="highlight-cyan">batch</span></strong> interface executes files that contain the commands. A <strong><span class="highlight-cyan">graphical user interface</span></strong>, which takes input with a mouse and keyboard, allows users to choose from menus, make selections and enter text. An operating system may have one or more of these interfaces.
+  </li>
+  <li><strong><span class="highlight-cyan">Program Execution</span></strong> – Programs can be <strong><span class="highlight-cyan">loaded</span></strong> into memory and <strong><span class="highlight-cyan">executed</span></strong>. The programs can end execution normally, or end abruptly due to an error.
+  </li>
+  <li><strong><span class="highlight-cyan">I/O Operations </span></strong>– Programs must be able to use I/O operations, either with <strong><span class="highlight-cyan">I/O devices</span></strong> or with <strong><span class="highlight-cyan">files</span></strong>. Some devices, like recording to CDs, may even require special functions. Users cannot be allowed to do this themselves to keep the system efficient and protected.
+  </li>
+  <li><strong><span class="highlight-cyan">File-System Manipulation</span></strong> – Programs must be able to <strong><span class="highlight-cyan">read</span></strong> and <strong><span class="highlight-cyan">write</span></strong> files and directories and <strong><span class="highlight-cyan">create</span></strong>, <strong><span class="highlight-cyan">delete</span></strong> and <strong><span class="highlight-cyan">search</span></strong> for them by name. Some operating systems also provide <strong><span class="highlight-cyan">permissions</span></strong> to allow or deny specific actions based on user.
+  </li>
+  <li><strong><span class="highlight-cyan">Communications</span></strong> – Processes, either on the same computer or computers tied by a network, need to be able to <strong><span class="highlight-cyan">exchange information</span></strong>. This is done using either a <strong><span class="highlight-cyan">shared memory</span></strong>, or <strong><span class="highlight-cyan">message passing</span></strong>, where packets of information in a pre-defined format are moved between processes.
+  </li>
+  <li><strong><span class="highlight-cyan">Error Detection</span></strong> – Errors can occur in the CPU, memory hardware, I/O devices or user programs. For each type of error, the OS must be able to take appropriate <strong><span class="highlight-cyan">action</span></strong>, sometimes by halting the process or even the system. It may also return an error code to the process which caused the error.
+  </li>
+</ul>
+<p>Another set of services exist to make the <strong><span class="highlight-cyan">system</span></strong> efficient:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Resource Allocation</span></strong> – For <strong><span class="highlight-cyan">multiple users</span></strong> running multiple tasks, the OS needs to allocate computing resources in such a way so as to achieve maximum efficiency. This involves many considerations, such as CPU speed, tasks being executed, number of registers available, etc. Even peripherals may need to be allocated, though sometimes this is done with a simple request and release process.
+  </li>
+  <li><strong><span class="highlight-cyan">Accounting</span></strong> – The OS must keep track of which users are using which resources and how intensively. This could be used for <strong><span class="highlight-cyan">billing</span></strong> purposes or just for <strong><span class="highlight-cyan">usage statistics</span></strong>, which are valuable if we want to improve the system.
+  </li>
+  <li><strong><span class="highlight-cyan">Protection and Security</span></strong> – Processes should not be able to interfere with each other or with the OS itself. This means all access to computing resources needs to be controlled. Security from outside interference is also important, such as by user authentication and recording invalid access attempts.
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="2-user-and-operating-system-interface" class="note-heading">2.2 User and Operating System Interface <a href="#2-user-and-operating-system-interface" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="command-interpreter" class="note-heading">Command Interpreter <a href="#command-interpreter" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A command interpreter, or a <strong><span class="highlight-cyan">command-line interface</span><span class="highlight-cyan"> (CLI)</span></strong>, either exists in the <strong><span class="highlight-cyan">kernel</span></strong> or a special program that is running right from user login. If there are multiple interpreters in a system, they are called <strong><span class="highlight-cyan">shells</span></strong>. There are even third-party shells available. Most shells are similar and the choice between them is mostly about user preference.</p>
+<p>The main job of the CLI is to get the next user-specified command and execute it. Many of these commands involve files, creating, deleting, listing, printing, copying, executing, etc. These can be implemented in two ways. In one approach, the CLI itself contains the code needed to execute the commands. This means the number of acceptable commands determines the size of the CLI. In another approach, the CLI uses the command to identify a file in memory that it executes. That file contains the code required to perform the required action. This is the approach taken by UNIX. It allows new commands to be added in the future without having to change and enlarge the CLI.</p>
+
+<h3 id="graphical-user-interface" class="note-heading">Graphical User Interface <a href="#graphical-user-interface" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">GUI</span></strong>s are far more <strong><span class="highlight-cyan">user friendly</span></strong>. They use a mouse-based window-and-menu system, commonly called a <strong><span class="highlight-cyan">desktop</span></strong>. The user moves the mouse pointer to icons on the screen, clicking items which causes programs to execute, files or directories to open or other system functions to execute depending on what is being clicked.</p>
+<p><br></p>
+<p>For smartphones and other mobile operating systems, <strong><span class="highlight-cyan">touchscreens</span></strong> are used instead of mice. They depend on <strong><span class="highlight-cyan">gestures</span></strong>, such as swipes or presses, to perform different tasks. Earlier smartphones had physical keyboards, but newer ones use a virtual keyboard.</p>
+<p>UNIX systems have traditionally used CLIs, but GUIs also exist, Linux being one of the most famous.</p>
+
+<h3 id="choice-of-interface" class="note-heading">Choice of Interface <a href="#choice-of-interface" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The choice between CLIs and GUIs is mostly about personal preference. System administrators with deep knowledge of the system may prefer <strong><span class="highlight-cyan">CLI</span></strong>s, since those are more <strong><span class="highlight-cyan">efficient</span></strong> to use. CLIs also tend to make <strong><span class="highlight-cyan">repetitive tasks</span></strong> easier, for example by using <strong><span class="highlight-cyan">shell scripts</span></strong>, which are files with the required commands. General users however, may prefer <strong><span class="highlight-cyan">GUI</span></strong>s, which, though far less efficient and perhaps not even containing all the possible commands, are admittedly <strong><span class="highlight-cyan">easier</span></strong> to use. The design of a user-friendly GUI has nothing to do with the actual OS.</p>
+<p><br></p>
+
+<h2 id="3-system-calls" class="note-heading">2.3 System Calls <a href="#3-system-calls" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>System calls provide an <strong><span class="highlight-cyan">interface</span></strong> to the services made available by an OS. These are generally available as <strong><span class="highlight-cyan">routines</span></strong> written in C or C++, although some low-level tasks may use Assembly Language. Note that the system calls we will be seeing are <strong><span class="highlight-cyan">generic</span></strong>. Actual system calls vary from system to system.</p>
+<p>If we want to write a simple program that reads data from one file and copies it to another, we will first need to provide the names of the files. In an interactive system, just this step will involve several I/O system calls. At the very least, a prompt will need to be displayed asking for the file names and the input will need to be recorded. On a modern system, a menu may need to be displayed with the different directories and file names from where the user can select the required files using their mouse. The entire program will most likely involve a huge number of system calls.</p>
+<figure class="note-figure"><img src="../images/note-02/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="413" height="276" style="width: min(100%, 413px); aspect-ratio: 413 / 276;" /></figure>
+<p><br></p>
+
+<h3 id="application-programming-interfaces" class="note-heading">Application Programming Interfaces <a href="#application-programming-interfaces" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Systems frequently execute <strong><span class="highlight-cyan">thousands</span></strong> of system calls each second. Most programmers however, use an <strong><span class="highlight-cyan">application programming interface (API)</span></strong>, which specifies a set of functions available to the programmer. The API in turn makes the actual system calls. APIs are accessed via a <strong><span class="highlight-cyan">library</span></strong> of code provided by the OS. For UNIX and Linux programs written in C, the library is called <code>libc</code>.</p>
+<p>One of the benefits of using an API instead of making the system calls ourselves is <strong><span class="highlight-cyan">portability</span></strong>. If we use an API, any OS that supports the API will be able to compile and execute the program we write. Also, APIs are <strong><span class="highlight-cyan">easier</span></strong> to deal with than system calls, although there are a lot of cases where the API functions and the system calls are actually very similar.</p>
+
+<h3 id="system-call-interfaces" class="note-heading">System Call Interfaces <a href="#system-call-interfaces" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>For most programming languages, the <strong><span class="highlight-cyan">run-time support system</span></strong> (a set of functions built into libraries in the compiler) provides a <strong><span class="highlight-cyan">system call interface</span></strong>. This serves as a link to the system calls available in the OS. The system call interface accepts function calls in the API, invokes the necessary system calls within the OS kernel and returns the status of the system call as well as any return values. Typically, a <strong><span class="highlight-cyan">number</span></strong> is associated with each system call and the system call interface maintains an index.</p>
+<figure class="note-figure"><img src="../images/note-02/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="479" height="293" style="width: min(100%, 479px); aspect-ratio: 479 / 293;" /></figure>
+<p>All of this means the programmer does not need to know how the system call works or what it does. They only need to obey the API and understand what the OS will do as a result of executing a certain API function. Most of the details of the OS interface are hidden by the API and managed by the run-time support library.</p>
+
+<h3 id="system-call-parameters" class="note-heading">System Call Parameters <a href="#system-call-parameters" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>System calls are more complicated than just calling a function. They often need to know <strong><span class="highlight-cyan">more information</span></strong>. For example, taking input requires information about whether to take input from a file or from a device as well as the address and size of the buffer into which the input will be taken. Of course, some of this information may be implicit, but others may need to be passed as <strong><span class="highlight-cyan">parameters</span></strong>.</p>
+<p><br></p>
+<p>There are three approaches to passing parameters:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Registers</span></strong> – Parameters can simply be stored in registers. However, there may be more parameters than registers, which will cause this approach to fail.
+  </li>
+  <li><strong><span class="highlight-cyan">Memory</span></strong> – If there are too many parameters, they could be stored in a block or a table in memory and the address of the block passed as a parameter in a register. This approach is taken by Linux.
+  </li>
+  <li><strong><span class="highlight-cyan">Stack</span></strong> – Parameters can also be pushed onto a stack by the program and popped from the stack by the OS.
+  </li>
+</ol>
+<p>The latter two approaches are preferred by many operating systems since they do not limit the number or length of parameters.</p>
+<p><br></p>
+
+<h2 id="4-types-of-system-calls" class="note-heading">2.4 Types of System Calls <a href="#4-types-of-system-calls" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are <strong><span class="highlight-cyan">six</span></strong> types of system calls:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Process Control
+  </li>
+  <li>File Manipulation
+  </li>
+  <li>Device Manipulation
+  </li>
+  <li>Information Maintenance
+  </li>
+  <li>Communications
+  </li>
+  <li>Protection
+  </li>
+</ol>
+
+<h3 id="process-control" class="note-heading">Process Control <a href="#process-control" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Process control</span></strong> system calls include basic things like ending a program, either normally or abnormally, dealing with any errors, moving between processes and so on. Errors are generally indicated with some <strong><span class="highlight-cyan">error code</span></strong>, with higher values indicating more serious errors.</p>
+<p>Regarding shared memory between processes, process control system calls may allow a process to <strong><span class="highlight-cyan">lock</span></strong> the shared memory while it is being used so that other processes cannot mess things up.</p>
+<p>Regarding the switching of processes, multiple approaches could be taken. For example, control could go back to the previous program, or move onto the next one. Multiple programs may even be able to run concurrently on some systems.</p>
+
+<h3 id="file-management" class="note-heading">File Management <a href="#file-management" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">File management</span></strong> system calls include all the basic file management activities, such as creating, reading and writing files, but also involve editing attributes or metadata related to the files.</p>
+
+<h3 id="device-management" class="note-heading">Device Management <a href="#device-management" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A device may refer to physical devices, but they could also refer to files in a scenario where files cannot immediately be accessed. Essentially, any resource that forces the user program to first make a <strong><span class="highlight-cyan">request</span></strong> may be considered a device. Once allocated, the device can be used similarly to files, read and writing data. Once it is no longer being used, the device must be <strong><span class="highlight-cyan">released</span></strong>. All of these actions are done using <strong><span class="highlight-cyan">device management</span></strong> system calls.</p>
+
+<h3 id="information-maintenance" class="note-heading">Information Maintenance <a href="#information-maintenance" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Information maintenance</span></strong> system calls exist to simply <strong><span class="highlight-cyan">exchange information</span></strong>. For example, the user program may need to know the number of active users and would ask the OS for this information. This would involve an information maintenance system call. Memory dumps after errors and accounting information also involve these system calls.</p>
+<p><br></p>
+
+<h3 id="communication" class="note-heading">Communication <a href="#communication" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Messages between processes are exchanged in two ways, <strong><span class="highlight-cyan">message-passing</span></strong> or <strong><span class="highlight-cyan">shared-memory</span></strong>.</p>
+<p>In message-passing, a common <strong><span class="highlight-cyan">mailbox</span></strong> is essentially opened, be it a process on the same system or a process on a different system, communicating through a network.</p>
+<p>In the shared-memory model, regions of memory are owned by <strong><span class="highlight-cyan">both processes</span></strong>. This involves bypassing the operating systems insistence on protecting the memory used by one process from other processes, by both processes agreeing to lift this restriction. At this point, the OS lets them be. The processes are on their own and need to ensure things like a common data format and not writing to the same location simultaneously.</p>
+<p>The prior method is easier with smaller amounts of data and for intercomputer communication, while the latter is faster. <strong><span class="highlight-cyan">Communication</span></strong> system calls deal with system calls related to these actions.</p>
+
+<h3 id="protection" class="note-heading">Protection <a href="#protection" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Protection</span></strong> system calls involve reading and writing <strong><span class="highlight-cyan">permissions</span></strong> for users and processes to access specific resources.</p>
+<p><br></p>
+
+<h2 id="5-system-programs" class="note-heading">2.5 System Programs <a href="#5-system-programs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>System programs, or system utilities, provide a convenient environment for program development and execution. Some are just user interfaces to system calls, while others are more complex. Users see the OS through these programs, along with the application programs. They do not see system calls.</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">File Management</span></strong> – Programs to create, delete, copy, rename, print, dump, list and generally manipulate files and directories.
+  </li>
+  <li><strong><span class="highlight-cyan">Status Information </span></strong>– Some just ask the OS for basic information like the date or time, while others are more complex, providing performance, logging and debugging information. Usually, these programs present the information in a terminal or a GUI window or output it to a file. Some systems also keep a <strong><span class="highlight-cyan">registry</span></strong>, which stores configuration information.
+  </li>
+  <li><strong><span class="highlight-cyan">File Modification </span></strong>– There may be several text editors to modify the contents of files, search through them or transform them in different ways.
+  </li>
+  <li><strong><span class="highlight-cyan">Programming Language Support</span></strong> – Compilers, assemblers, debuggers and interpreters for common programming languages are often provided by the OS or available for download.
+  </li>
+  <li><strong><span class="highlight-cyan">Program Loading and Execution </span></strong>– There are programs that load user programs into memory and execute them.
+  </li>
+  <li><strong><span class="highlight-cyan">Communications </span></strong>– Specific programs are used to create virtual connections between processes, users and computer systems to allow sending messages between users, browsing web pages, using email, to log in remotely or to transfer files.
+  </li>
+  <li><strong><span class="highlight-cyan">Background Services</span></strong> – There are certain processes that are constantly running while the computer is running. These are called services, subsystems or daemons. For example, there could be a service that constantly listens to attempts to access the system via a network.
+  </li>
+</ul>
+<p>Most operating systems also have several <strong><span class="highlight-cyan">application programs</span></strong> that can provide solutions to general tasks, such as Web Browsers, Word Processors, etc.</p>
+<p><br></p>
+
+<h2 id="6-operating-system-design-and-implementation" class="note-heading">2.6 Operating System Design and Implementation <a href="#6-operating-system-design-and-implementation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="design-goals" class="note-heading">Design Goals <a href="#design-goals" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The first step to designing an OS is to define the <strong><span class="highlight-cyan">goals</span></strong> and <strong><span class="highlight-cyan">specifications</span></strong>. At the highest level, this depends on what <strong><span class="highlight-cyan">hardware</span></strong> we use and the <strong><span class="highlight-cyan">type</span></strong> of system we choose to make, batch, time-sharing, single-user, multi-user, distributed, real-time or general purpose.</p>
+<p>Beyond this though, requirements are harder to define. We can still divide requirements into two parts, <strong><span class="highlight-cyan">user goals</span></strong> and <strong><span class="highlight-cyan">system goals</span></strong>.</p>
+<p>User goals define what end-users want from the system. This includes things like convenience, speed, safety, reliability, etc. These requirements do not help with system design due to how vague they are. There are multiple ways to achieve each of these requirements and things like what qualifies as ‘fast’ are debatable.</p>
+<p>A similar set of requirements can be found from those who will create and maintain the system. The system should be easy to design and maintain, flexible, error-free, efficient, etc. Again, the requirements are vague.</p>
+<p>All of this proves that there is no way to decide upon the requirements. This can be seen in the large range of systems in existence that solve common problems in a variety of ways. Large, multiuser, multi-access systems used on mainframes are wildly different from the average Windows OS. Some general principles on design exist in the field of software engineering, but overall, the process is highly creative.</p>
+<p><br></p>
+
+<h2 id="7-operating-system-structure" class="note-heading">2.7 Operating System Structure <a href="#7-operating-system-structure" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>It should be obvious by now that a modern OS is very large and complex. Such a system needs to be built carefully to make sure it functions properly and can be modified easily. A common approach to doing this is to partition the OS into small components, or <strong><span class="highlight-cyan">modules</span></strong>.</p>
+<p>Breaking down the OS into modules allows for <strong><span class="highlight-cyan">greater control</span></strong> over the computer as well as more <strong><span class="highlight-cyan">freedom</span></strong> in changing the inner workings of each module. The overall functionality and features can be determined and divided into components, and each of those components can be implemented however the programmer sees fit. As long as the external interface is uniform and the module does what it is meant to, the inner workings are no one else’s concern. Essentially, each module can be a well-defined portion of the system with carefully defined inputs, outputs and functions.</p>
+
+<h3 id="layered-approach" class="note-heading">Layered Approach <a href="#layered-approach" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Under the <strong><span class="highlight-cyan">layered approach</span></strong>, the OS is divided into layers. The exact number varies, but the bottom layer is <strong><span class="highlight-cyan">hardware</span></strong> and the top-layer is the <strong><span class="highlight-cyan">user interface</span></strong>. Each layer consists of some <strong><span class="highlight-cyan">data structures</span></strong> and a set of <strong><span class="highlight-cyan">routines</span></strong> to operate on the data structures. Higher layers can invoke operations on lower layers without knowing how those operations work.</p>
+<p>The main advantage to this approach is the <strong><span class="highlight-cyan">simplicity</span></strong> of construction and debugging. Each layer uses only the services of the layers below it, so if we start debugging from the bottom, any error at a given layer is guaranteed to be caused at that layer, since everything below it has already been debugged and proven to be working properly.</p>
+<p>The major issue to this approach is that it requires <strong><span class="highlight-cyan">careful planning</span></strong>. The order in which we place layers is important and can be difficult to figure out. Another issue is that this approach is relatively <strong><span class="highlight-cyan">less efficient</span></strong>. Every action by the user needs to go down to the hardware level layer by layer. At each layer, functions are called, data is manipulated and parameters are passed. This causes a significant amount of overhead.</p>
+
+<h3 id="microkernels" class="note-heading">Microkernels <a href="#microkernels" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>As UNIX expanded, the kernel became large and difficult to manage. To solve this, an OS called Mach was created that modularized the kernel using the <strong><span class="highlight-cyan">microkernel</span></strong> approach.</p>
+<p>In this method, all <strong><span class="highlight-cyan">non-essential components</span></strong> are removed from the kernel and implemented as system and user-level programs. Exactly which components should remain is slightly debatable, but generally, minimal process and memory management is kept, as well as a communication facility.</p>
+<figure class="note-figure"><img src="../images/note-02/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="516" height="248" style="width: min(100%, 516px); aspect-ratio: 516 / 248;" /></figure>
+<p><br></p>
+<p>The main function of the microkernel is actually to allow the client program and the various services running in the user space to communicate. This is achieved through <strong><span class="highlight-cyan">message passing</span></strong>. The client program and the service never interact directly. Unfortunately, this system-function overhead<strong><span class="highlight-cyan"> </span></strong>can affect <strong><span class="highlight-cyan">performance</span></strong>.</p>
+<p>Benefits to this approach include:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">E</span><span class="highlight-cyan">xtending the OS</span></strong> is easier. New services are just added to the user space without modifying the actual kernel. On the rare occasion that the kernel is modified, there are fewer changes to be made.
+  </li>
+  <li>The OS created is <strong><span class="highlight-cyan">easier to port</span></strong> from one hardware design to another.
+  </li>
+  <li><strong><span class="highlight-cyan">Security</span></strong> is increased, since most services are not running on the kernel.
+  </li>
+  <li><strong><span class="highlight-cyan">Reliability</span></strong> is increased, since if one service fails, the OS can continue operating.
+  </li>
+</ul>
+
+<h3 id="modules" class="note-heading">Modules <a href="#modules" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The best methodology for OS design is to use <strong><span class="highlight-cyan">loadable kernel modules</span></strong>. The kernel has a set of core components and loads in additional services via modules, either during boot time or during run time.</p>
+<p>The idea is that non-core services can be implemented <strong><span class="highlight-cyan">dynamically</span></strong> using the modules as the kernel is running. This is preferable to adding features to the kernel directly, which would require recompiling the kernel every time a change was made. The overall result is similar to a <strong><span class="highlight-cyan">layered approach</span></strong>, in that each kernel section has defined, protected interfaces, but more flexible than a layered approach. The feature of the <strong><span class="highlight-cyan">microkernel</span></strong> approach, where only the core functions are kept in the kernel, is also present, while the overhead of message passing for communication is removed.</p>
+<figure class="note-figure"><img src="../images/note-02/image10.svg" alt="Picture 5" loading="lazy" class="note-img" width="421" height="198" style="width: min(100%, 421px); aspect-ratio: 421 / 198;" /></figure>
+<p>The diagram above shows the approach taken by the Solaris OS.</p>
+<p><br></p>
+
+<h2 id="9-operating-system-generation" class="note-heading">2.9 Operating System Generation <a href="#9-operating-system-generation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>It is possible to design, code and implement an OS for just one specific machine. More commonly though, operating systems are designed to run on any of a class of machines at different places with different peripheral configurations. Consider how the Windows OS needs to be able to operate on thousands of different configurations of computers. In this case, the OS must be generated for each computer when it is being installed onto the computer. This process is called <strong><span class="highlight-cyan">system generation</span></strong>, or <strong><span class="highlight-cyan">SYSGEN</span></strong>.</p>
+<p>SYSGEN is a special program. It reads from a given file, or asks the operator of the system, or directly probes hardware to determine what <strong><span class="highlight-cyan">components</span></strong> are present in the system. It needs answers to a range of questions such as:</p>
+
+<ul class="note-list">
+  <li>What CPU is to be used?
+  </li>
+  <li>How will the boot disk be formatted?
+  </li>
+  <li>How much memory is available?
+  </li>
+  <li>What devices are available?
+  </li>
+  <li>What operating-system options are desired?
+  </li>
+</ul>
+<p>Once this information is determined, it can be used in several ways.</p>
+
+<ul class="note-list">
+  <li>The system administrator may choose to use it to <strong><span class="highlight-cyan">modify</span></strong> the OS to their preference. This causes the OS to be completely recompiled.
+  </li>
+  <li>Modules could be selected from a <strong><span class="highlight-cyan">precompiled</span></strong> library and linked together to generate the OS. In this way, device drivers for all supported I/O devices are present in the library, but only those required are linked to the OS. This is faster, but the system may be overly general.
+  </li>
+  <li>It is possible to have all of the code constantly present, with selection occurring during execution. The actual system generation is very fast, since it just involves creating <strong><span class="highlight-cyan">tables</span></strong> that describe the system.
+  </li>
+</ul>
+<p>The differences between these approaches are about size, generality and ease of modification when hardware is changed.<br></p>
+
+<h2 id="10-system-boot" class="note-heading">2.10 System Boot <a href="#10-system-boot" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Once an OS is generated, it still needs to be made available for use by the hardware. The process of loading the kernel is called <strong><span class="highlight-cyan">booting</span></strong> the system. On most computers, this is done by a small program called the <strong><span class="highlight-cyan">bootstrap program</span></strong> or the <strong><span class="highlight-cyan">bootstrap loader</span></strong>. It locates the kernel and loads it into the main memory. On some computers, like PCs, this is a two-step process, where a simple bootstrap program loads a more complex one from disk, which in turn loads the kernel.</p>
+<p>When a CPU is <strong><span class="highlight-cyan">reset</span></strong>, either by powering it up or by restarting it, the instruction register is set to a <strong><span class="highlight-cyan">predefined memory location</span></strong> from where execution starts. The initial bootstrap program is at that location.</p>
+<p>The program itself is on <strong><span class="highlight-cyan">ROM</span></strong>, which is convenient since it does not need to be initialized and cannot be infected by viruses. The program does a variety of tasks, from performing diagnostics to initializing different parts of the system. Finally, it loads the OS.</p>
+<p>Some systems, like phones, store the <strong><span class="highlight-cyan">entire OS</span></strong> on ROM. This is only suitable for a small OS with simple hardware. A problem with this approach is to change to OS, we would need to change ROM <strong><span class="highlight-cyan">hardware chips</span></strong>. A workaround is to use <strong><span class="highlight-cyan">EPROM</span></strong>.</p>
+<p>All forms of ROM are called <strong><span class="highlight-cyan">firmware</span></strong>, since they are a mixture of hardware and software. A general problem with firmware is that it is <strong><span class="highlight-cyan">slower</span></strong> to execute code there than it is on RAM. Some systems get around this by keeping a copy of the OS on RAM as well. A final issue is that it is relatively <strong><span class="highlight-cyan">expensive</span></strong>.</p>
+<p><br></p>
+<p>For large operating systems, just the bootstrap loader is stored in firmware while the actual OS is stored on <strong><span class="highlight-cyan">disk</span></strong>. Once the bootstrap has run diagnostics, it reads a single block at a <strong><span class="highlight-cyan">fixed location</span></strong> from disk. This block is called the <strong><span class="highlight-cyan">boot block</span></strong>. It is loaded onto memory and executed.</p>
+<p>The program in the boot block could be sophisticated enough to load the entire OS into memory and begin execution. More commonly, it is a simple program that just knows the address on disk and the length of the rest of the bootstrap program. Once the entire bootstrap program is loaded, it can find the OS kernel, load it to memory and start execution. At this point, we can say that the system is ‘running’.</p>
+<p>All of the disk-bound bootstrap and the OS itself can be easily changed by writing a new version to disk. A disk that has a boot partition is called a <strong><span class="highlight-cyan">boot disk</span></strong> or a <strong><span class="highlight-cyan">system disk</span></strong>.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-01-chapter-01-introduction.html" class="prev">&larr; 01. Chapter 1: Introduction</a>
+  <a href="note-03-chapter-03-processes.html" class="next">03. Chapter 3: Processes &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

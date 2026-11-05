@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. SDLC Models - CSE 4513 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4513</a><span>/</span><span class="current">04. SDLC Models</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4513: Software Engineering and Object-Oriented Design</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-software-engineering.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Software Engineering</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-software-development-life-cycle.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Software Development Life Cycle</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-software-size-estimation.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Software Size Estimation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-sdlc-models.html" class="nav-link active">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">SDLC Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-scrum.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Scrum</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-requirement-analysis-and-specification.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Requirement Analysis and Specifications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-user-interface-design.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">User Interface Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-software-design.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Software Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-solid.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">SOLID</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-component-principles.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Component Principles</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-object-oriented-design-with-uml.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Object-Oriented Design with UML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-design-patterns.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-clean-coding.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Clean Coding</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-debugging-and-unit-testing.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Debugging and Unit Testing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-version-control-system.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Version Control System</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-sofware-testing.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Software Testing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-open-source-compliance.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Open-Source Compliance</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-software-release-management.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Software Release Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-software-maintenance.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Software Maintenance</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 04</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4513</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204513%20%28Software%20Engineering%20and%20Object-Oriented%20Design%29/Notes/04.%20SDLC%20Models.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">SDLC Models</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (25 sections)</summary>
+  <ul>
+    <li ><a href="#problems-with-software-development">Problems with Software Development</a></li>
+<li ><a href="#constraints-of-software-development-projects">Constraints of Software Development Projects</a></li>
+<li ><a href="#popular-sdlc-models">Popular SDLC Models</a></li>
+<li ><a href="#waterfall-model">Waterfall Model</a></li>
+<li ><a href="#v-shaped-model">V-Shaped Model</a></li>
+<li ><a href="#iterative-incremental-model">Iterative Incremental Model</a></li>
+<li ><a href="#spiral-model">Spiral Model</a></li>
+<li style="padding-left: 1rem;"><a href="#spiral-areas">Spiral Areas</a></li>
+<li style="padding-left: 1rem;"><a href="#steps">Steps</a></li>
+<li ><a href="#prototyping-model">Prototyping Model</a></li>
+<li style="padding-left: 1rem;"><a href="#throwaway-or-rapid-prototyping">Throwaway or Rapid Prototyping</a></li>
+<li style="padding-left: 1rem;"><a href="#evolutionary-prototyping">Evolutionary Prototyping</a></li>
+<li style="padding-left: 1rem;"><a href="#incremental-prototyping">Incremental Prototyping</a></li>
+<li style="padding-left: 1rem;"><a href="#extreme-prototyping">Extreme Prototyping</a></li>
+<li ><a href="#agile-development">Agile Development</a></li>
+<li style="padding-left: 1rem;"><a href="#agile-methodologies">Agile Methodologies</a></li>
+<li style="padding-left: 1rem;"><a href="#agile-manifesto">Agile Manifesto</a></li>
+<li ><a href="#scrum">Scrum</a></li>
+<li ><a href="#xp">XP</a></li>
+<li ><a href="#lean">Lean</a></li>
+<li ><a href="#kanban">Kanban</a></li>
+<li ><a href="#feature-driven-development">Feature-Driven Development</a></li>
+<li ><a href="#dynamic-system-development-method">Dynamic System Development Method</a></li>
+<li ><a href="#crystal">Crystal</a></li>
+<li ><a href="#selecting-the-right-sdlc">Selecting the Right SDLC</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="problems-with-software-development" class="note-heading">Problems with Software Development <a href="#problems-with-software-development" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Requirements are </span><span class="highlight-cyan">complex</span></strong>. The client does not know the functional requirements in advance.
+  </li>
+  <li><strong><span class="highlight-cyan">Requirements</span><span class="highlight-cyan"> change</span></strong>. This happens so frequently that many companies have a process laid out to deal with requirement changes.
+  </li>
+  <li><strong><span class="highlight-cyan">Frequent </span><span class="highlight-cyan">c</span><span class="highlight-cyan">hanges</span></strong> are difficult to manage.
+  </li>
+  <li>There is <strong><span class="highlight-cyan">more than one software system</span></strong>. New systems must be backwards compatible with existing systems (legacy systems).
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="constraints-of-software-development-projects" class="note-heading">Constraints of Software Development Projects <a href="#constraints-of-software-development-projects" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ul class="note-list">
+  <li>Computer Resources
+  </li>
+  <li>Time
+  </li>
+  <li>Money
+  </li>
+  <li>Staff – This includes programmers, designers, managers, etc.
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="popular-sdlc-models" class="note-heading">Popular SDLC Models <a href="#popular-sdlc-models" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ul class="note-list">
+  <li>Waterfall Model
+  </li>
+  <li>V-Shaped Model
+  </li>
+  <li>Iterative Incremental Model
+  </li>
+  <li>Spiral Model 
+  </li>
+  <li>Prototyping Model
+  </li>
+  <li>Agile development
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="waterfall-model" class="note-heading">Waterfall Model <a href="#waterfall-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The Waterfall Model was originally described in 1970 as an example of a <strong><span class="highlight-cyan">flawed</span></strong>, <strong><span class="highlight-cyan">non-working</span></strong> model. So obviously, it is the most widely used SDLC model in the world. &#128512;</p>
+<p>The Waterfall Model has <strong><span class="highlight-cyan">5 stages</span></strong>.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Requirements
+  </li>
+  <li>Design
+  </li>
+  <li>Implementation
+  </li>
+  <li>Verification
+  </li>
+  <li>Maintenance
+  </li>
+</ol>
+<p>The reason the model is called a ‘waterfall’ model is because it is <strong><span class="highlight-cyan">not possible to go back</span></strong> to any previous phase. It is a <strong><span class="highlight-cyan">sequential</span></strong> approach, where a single phase must be finished completely before moving forwards. In fact, the process to go back to the previous phase is not even defined.</p>
+<p>The waterfall model can provide structure to inexperienced staff. We should use the Waterfall Model when:</p>
+
+<ul class="note-list">
+  <li>The <strong><span class="highlight-cyan">requirements</span></strong> are <strong><span class="highlight-cyan">clear</span></strong> and <strong><span class="highlight-cyan">frozen</span></strong>.
+  </li>
+  <li><strong><span class="highlight-cyan">Technology is </span><span class="highlight-cyan">well </span><span class="highlight-cyan">understood</span></strong> by the team.
+  </li>
+  <li>The project cannot be delivered in an <strong><span class="highlight-cyan">iterative manner</span></strong>.
+  </li>
+  <li><strong><span class="highlight-cyan">Documentation</span></strong> is essential.
+  </li>
+  <li>Professional <strong><span class="highlight-cyan">project management skills</span></strong> are available.
+  </li>
+  <li>The project <strong><span class="highlight-cyan">cost</span></strong> is defined. This could not have been done if requirements were changing.
+  </li>
+</ul>
+<p>Advantages:</p>
+
+<ul class="note-list">
+  <li>It is very <strong><span class="highlight-cyan">easy to explain</span></strong> to the business users and explain the output of each phase.
+  </li>
+  <li>It has a <strong><span class="highlight-cyan">s</span><span class="highlight-cyan">tructured approach</span></strong>.
+  </li>
+  <li>The stages and activities are <strong><span class="highlight-cyan">well defined</span></strong>.
+  </li>
+  <li>It is easier for project managers to <strong><span class="highlight-cyan">plan</span></strong>, <strong><span class="highlight-cyan">schedule</span></strong> the project, <strong><span class="highlight-cyan">utilize</span></strong> <strong><span class="highlight-cyan">resources</span></strong>, and <strong><span class="highlight-cyan">define milestones</span></strong>.
+  </li>
+  <li>There is validation and verification at each phase to ensure <strong><span class="highlight-cyan">early detection of errors</span></strong> or misunderstandings at the same phase.
+  </li>
+  <li>Each phase has <strong><span class="highlight-cyan">specific deliverables</span></strong>.
+  </li>
+</ul>
+<p>Disadvantages</p>
+
+<ul class="note-list">
+  <li>It takes the <strong><span class="highlight-cyan">full lifecycle</span></strong> to deliver a workable solution to the customer.
+  </li>
+  <li>It is very difficult to <strong><span class="highlight-cyan">go back</span></strong> to any phase after it has finished.
+  </li>
+  <li>It assumes that the <strong><span class="highlight-cyan">requirements</span></strong> of a system can be <strong><span class="highlight-cyan">frozen</span></strong> without any changes or enhancements.
+  </li>
+  <li>Even a little <strong><span class="highlight-cyan">flexibility</span></strong> and adjustment is <strong><span class="highlight-cyan">difficult</span></strong> and expensive.
+  </li>
+  <li>It requires <strong><span class="highlight-cyan">more time</span></strong> for the detailed plan upfront of the project, as the requirements are clear and frozen and it should be visible to have the detailed plan delivered to the customer.
+  </li>
+  <li>It <strong><span class="highlight-cyan">delays the testing phase</span></strong> which can discover a lot of issues in requirements, design, and implementation as well.
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="v-shaped-model" class="note-heading">V-Shaped Model <a href="#v-shaped-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">V-Shaped Model</span></strong> is an extension of the Waterfall Model. <strong><span class="highlight-cyan">All the phases</span></strong> that exist in the Waterfall Model <strong><span class="highlight-cyan">also exist</span></strong> in the V-Shaped Model. The major difference is that we are allowed to <strong><span class="highlight-cyan">plan</span></strong> the tests for the phase we just completed.</p>
+<figure class="note-figure"><img src="../images/note-04/image2.svg" alt="Picture 4" loading="lazy" class="note-img" width="477" height="477" style="width: min(100%, 477px); aspect-ratio: 477 / 477;" /></figure>
+<p>For example, directly after the <strong><span class="highlight-cyan">Requirement Analysis</span></strong> phase, we can plan the <strong><span class="highlight-cyan">Acceptance Tests</span></strong>. These are tests that check whether the <strong><span class="highlight-cyan">requirements</span></strong> set by the client are <strong><span class="highlight-cyan">met</span></strong> or not. The actual test occurs at the end of the model, but we can plan it now.</p>
+<p><br></p>
+<p>We should use the V-Shaped Model when:</p>
+
+<ul class="note-list">
+  <li>The <strong><span class="highlight-cyan">r</span><span class="highlight-cyan">equirements</span></strong> are well defined, clearly documented and <strong><span class="highlight-cyan">fixed</span></strong>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">p</span><span class="highlight-cyan">roduct definition </span></strong>is <strong><span class="highlight-cyan">stable</span></strong>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">t</span><span class="highlight-cyan">echnology</span></strong> being used is <strong><span class="highlight-cyan">not dynamic</span></strong> and is <strong><span class="highlight-cyan">well understood</span></strong> by the project team.
+  </li>
+  <li>There are no ambiguous or <strong><span class="highlight-cyan">no u</span><span class="highlight-cyan">ndefined requirements</span></strong>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">project is short</span></strong> in nature.
+  </li>
+</ul>
+<p>Advantages:</p>
+
+<ul class="note-list">
+  <li>It is <strong><span class="highlight-cyan">s</span><span class="highlight-cyan">imple</span></strong> and easy to use.
+  </li>
+  <li>Each phase has <strong><span class="highlight-cyan">specific deliverables</span></strong>.
+  </li>
+  <li>It has a <strong><span class="highlight-cyan">h</span><span class="highlight-cyan">igher chance of success</span></strong> over the waterfall model due to the development of test plans early on during the life cycle.
+  </li>
+  <li>It <strong><span class="highlight-cyan">w</span><span class="highlight-cyan">orks well</span></strong> for where <strong><span class="highlight-cyan">requirements</span></strong> are easily <strong><span class="highlight-cyan">understood</span></strong>.
+  </li>
+  <li>There is <strong><span class="highlight-cyan">v</span><span class="highlight-cyan">erification and validation</span></strong> of the product in the <strong><span class="highlight-cyan">early stages</span></strong> of product development.
+  </li>
+</ul>
+<p>Disadvantages:</p>
+
+<ul class="note-list">
+  <li>It is very <strong><span class="highlight-cyan">inflexible</span></strong>, like the waterfall model.
+  </li>
+  <li>The <strong><span class="highlight-cyan">a</span><span class="highlight-cyan">djust</span><span class="highlight-cyan">ment</span></strong> scope is <strong><span class="highlight-cyan">difficult</span></strong> and <strong><span class="highlight-cyan">expensive</span></strong>.
+  </li>
+  <li>The software is developed during the implementation phase, so <strong><span class="highlight-cyan">no early prototypes</span></strong> of the software are produced.
+  </li>
+  <li>The model does not provide a clear path for <strong><span class="highlight-cyan">problems found</span></strong> during testing phases.
+  </li>
+  <li><strong><span class="highlight-cyan">Costly</span></strong> and requires <strong><span class="highlight-cyan">more time</span></strong>, in addition to a <strong><span class="highlight-cyan">detailed plan</span></strong>.
+  </li>
+</ul>
+
+<h2 id="iterative-incremental-model" class="note-heading">Iterative Incremental Model <a href="#iterative-incremental-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">Iterative Incremental Model</span></strong> was developed to <strong><span class="highlight-cyan">overcome the weaknesses</span></strong> of the Waterfall Model. It starts with an <strong><span class="highlight-cyan">Initial Planning</span></strong> stage and ends with a <strong><span class="highlight-cyan">Deployment</span></strong> stage, but everything in between happens in a <strong><span class="highlight-cyan">cyclic</span></strong> manner.</p>
+<p>The basic idea is to develop the system through <strong><span class="highlight-cyan">repeated iterations</span></strong> (iterative) and in <strong><span class="highlight-cyan">smaller portions</span></strong> (incremental) at a time. This allows developers to take <strong><span class="highlight-cyan">advantage</span></strong> of what they learnt during the development of <strong><span class="highlight-cyan">earlier parts</span></strong>. The cycles may consist of <strong><span class="highlight-cyan">mini-Waterfall Models</span></strong> or mini-V-Shaped Models.</p>
+<p>We should use the Iterative Incremental Model when:</p>
+
+<ul class="note-list">
+  <li>Most of the requirements are <strong><span class="highlight-cyan">known up-front</span></strong> but are expected to <strong><span class="highlight-cyan">evolve</span></strong>.
+  </li>
+  <li>The requirements are <strong><span class="highlight-cyan">prioritized</span></strong>.
+  </li>
+  <li>There is a need to get the basic functionality <strong><span class="highlight-cyan">delivered fast</span></strong>.
+  </li>
+  <li>A project has <strong><span class="highlight-cyan">lengthy development schedules</span></strong>.
+  </li>
+  <li>A project has <strong><span class="highlight-cyan">new technology</span></strong> or the <strong><span class="highlight-cyan">domain is new</span></strong> to the team.
+  </li>
+</ul>
+<p>Advantages:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Prioritized requirements </span></strong>can be developed first.
+  </li>
+  <li>The <strong><span class="highlight-cyan">i</span><span class="highlight-cyan">nitial product delivery is faster</span></strong>.
+  </li>
+  <li>Customers gets important functionality <strong><span class="highlight-cyan">early</span></strong>.
+  </li>
+  <li>It <strong><span class="highlight-cyan">l</span><span class="highlight-cyan">owers initial delivery cost</span></strong>.
+  </li>
+  <li>Each release is a product increment, so that the customer will have a <strong><span class="highlight-cyan">working product</span></strong> at hand all the time.
+  </li>
+  <li>The customer can provide <strong><span class="highlight-cyan">feedback</span></strong> to each product increment, thus <strong><span class="highlight-cyan">avoiding surprises</span></strong> at the end of development.
+  </li>
+  <li>Requirements <strong><span class="highlight-cyan">changes</span></strong> can be easily <strong><span class="highlight-cyan">accommodated</span></strong>.
+  </li>
+</ul>
+<p>Disadvantages:</p>
+
+<ul class="note-list">
+  <li>It requires <strong><span class="highlight-cyan">effective planning</span></strong> of iterations.
+  </li>
+  <li>It requires <strong><span class="highlight-cyan">efficient design</span></strong> to ensure inclusion of the required functionality and provision for changes later.
+  </li>
+  <li>It requires <strong><span class="highlight-cyan">early definition</span></strong> of a complete and fully functional system to allow the definition of increments.
+  </li>
+  <li><strong><span class="highlight-cyan">Well-defined module interfaces</span></strong> are required, as some are developed long before others are developed.
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="spiral-model" class="note-heading">Spiral Model <a href="#spiral-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">Spiral Model </span></strong>is a combination of the Waterfall Model and Iterative Model. Each phase in the spiral model begins with a <strong><span class="highlight-cyan">design goal</span></strong> and ends with the client <strong><span class="highlight-cyan">reviewing</span></strong> the progress.</p>
+<p>The development team starts with a <strong><span class="highlight-cyan">small set of requiremen</span><span class="highlight-cyan">ts</span></strong> and goes through each development phase for those set of requirements. The software engineering team <strong><span class="highlight-cyan">adds functionality</span></strong> for the additional requirements in ever-increasing spirals until the application is ready for the production phase.</p>
+
+<h3 id="spiral-areas" class="note-heading">Spiral Areas <a href="#spiral-areas" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are mainly <strong><span class="highlight-cyan">four</span></strong> areas in the Spiral Model.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Planning</span></strong> – This includes estimating the <strong><span class="highlight-cyan">cost</span></strong>, <strong><span class="highlight-cyan">schedule</span></strong> and <strong><span class="highlight-cyan">resources</span></strong> for the iteration. It also involves understanding the <strong><span class="highlight-cyan">system requirements</span></strong> for continuous communication between the system analyst and the customer.
+  </li>
+  <li><strong><span class="highlight-cyan">Risk Analysis</span></strong> – Potential risks must be <strong><span class="highlight-cyan">identified</span></strong> and <strong><span class="highlight-cyan">risk mitigation strategies</span></strong> must be planned and finalized.
+  </li>
+  <li><strong><span class="highlight-cyan">Engineering</span></strong> – This includes <strong><span class="highlight-cyan">testing</span></strong>, <strong><span class="highlight-cyan">coding</span></strong> and <strong><span class="highlight-cyan">deploying</span></strong> software at the customer site.
+  </li>
+  <li><strong><span class="highlight-cyan">Evaluation</span></strong> – The customer <strong><span class="highlight-cyan">evaluates</span></strong> the software. Additionally, risks like <strong><span class="highlight-cyan">schedule slippages</span></strong> and <strong><span class="highlight-cyan">cost overruns</span></strong> must be monitored.
+  </li>
+</ol>
+<p><br></p>
+<p>Diagrammatically, the phases are traversed like this:</p>
+<figure class="note-figure"><img src="../images/note-04/image4.svg" alt="Picture 7" loading="lazy" class="note-img" width="425" height="412" style="width: min(100%, 425px); aspect-ratio: 425 / 412;" /></figure>
+<p>Once the development stage has started, it is called the <strong><span class="highlight-cyan">point of no return</span></strong>. We cannot go backwards for that iteration anymore.</p>
+
+<h3 id="steps" class="note-heading">Steps <a href="#steps" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Define requirements</span></strong> with user involvement and analysis of existing system
+  </li>
+  <li>Initial new <strong><span class="highlight-cyan">system design</span></strong>
+  </li>
+  <li>Construct and evaluate an <strong><span class="highlight-cyan">initial prototype</span></strong>, a rough (skeletal) system attribute framework.
+  </li>
+  <li>Construct a further <strong><span class="highlight-cyan">(refined) prototype</span></strong>, basing it on evaluation of initial prototype, defining its scope, planning its development and implementing it
+  </li>
+  <li>Overall (system-wide) <strong><span class="highlight-cyan">risk assessment</span></strong>
+  </li>
+  <li><strong><span class="highlight-cyan">Prototype assessment</span></strong> (as per step 4) and possible development of further prototypes
+  </li>
+  <li><strong><span class="highlight-cyan">Repeat steps 1-5</span></strong> until refined prototype meets user expectations
+  </li>
+  <li><strong><span class="highlight-cyan">Construct the system</span></strong> (based on final refined prototype)
+  </li>
+  <li>Test and maintain the system
+  </li>
+</ol>
+<p>We should use the Spiral Model when:</p>
+
+<ul class="note-list">
+  <li>The project is <strong><span class="highlight-cyan">large</span></strong>
+  </li>
+  <li><strong><span class="highlight-cyan">R</span><span class="highlight-cyan">eleases</span></strong> are required to be <strong><span class="highlight-cyan">frequent</span></strong>
+  </li>
+  <li>Creation of a <strong><span class="highlight-cyan">prototype</span></strong> is applicable
+  </li>
+  <li><strong><span class="highlight-cyan">R</span><span class="highlight-cyan">isk and costs evaluation</span></strong> is important
+  </li>
+  <li>The project is <strong><span class="highlight-cyan">medium to high-risk</span></strong>
+  </li>
+  <li>Requirements are <strong><span class="highlight-cyan">unclear</span></strong> and complex
+  </li>
+  <li><strong><span class="highlight-cyan">C</span><span class="highlight-cyan">hanges</span></strong> may be required at any time
+  </li>
+</ul>
+<p>Advantages:</p>
+
+<ul class="note-list">
+  <li>Additional functionality or <strong><span class="highlight-cyan">changes</span></strong> can be done at a <strong><span class="highlight-cyan">later stage</span></strong>
+  </li>
+  <li><strong><span class="highlight-cyan">Cost estimation becomes easy</span></strong> as the prototype building is done in small fragments
+  </li>
+  <li>Continuous or repeated development helps in <strong><span class="highlight-cyan">risk management</span></strong>
+  </li>
+  <li><strong><span class="highlight-cyan">Development is fast</span></strong> and features are added in a systematic way
+  </li>
+  <li>There is always space for <strong><span class="highlight-cyan">customer feedback</span></strong>
+  </li>
+</ul>
+<p><br></p>
+<p>Disadvantages:</p>
+
+<ul class="note-list">
+  <li>There is a risk of <strong><span class="highlight-cyan">not meeting the schedule or budget</span></strong>
+  </li>
+  <li>It works best for <strong><span class="highlight-cyan">large projects only</span></strong> and also demands <strong><span class="highlight-cyan">risk assessment expertise</span></strong>
+  </li>
+  <li>For its smooth operation, <strong><span class="highlight-cyan">spiral model protocol</span></strong> needs to be <strong><span class="highlight-cyan">followed strictly</span></strong>
+  </li>
+  <li>There is <strong><span class="highlight-cyan">more documentation</span></strong> as it has intermediate phases
+  </li>
+  <li>It is <strong><span class="highlight-cyan">not advisable for smaller project</span></strong>, since it might <strong><span class="highlight-cyan">cost</span></strong> a lot
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="prototyping-model" class="note-heading">Prototyping Model <a href="#prototyping-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Prototyping</span></strong> is the process of quickly putting together a working model (a prototype) in order to test various aspects of a design, illustrate ideas or features and gather early user feedback.</p>
+<p>There are <strong><span class="highlight-cyan">four</span></strong> major software prototyping types:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Throwaway or Rapid Prototyping
+  </li>
+  <li>Evolutionary Prototyping
+  </li>
+  <li>Incremental Prototyping
+  </li>
+  <li>Extreme Prototyping
+  </li>
+</ol>
+
+<h3 id="throwaway-or-rapid-prototyping" class="note-heading">Throwaway or Rapid Prototyping <a href="#throwaway-or-rapid-prototyping" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In <strong><span class="highlight-cyan">Rapid Prototyping</span></strong>, we use very little effort to build a prototype that has just the bare <strong><span class="highlight-cyan">minimum features</span></strong> initially gathered from <strong><span class="highlight-cyan">minimal requirement analysis</span></strong>. Once the actual requirements are understood, this prototype is <strong><span class="highlight-cyan">discarded</span></strong> and the actual system can be developed with a far clearer understanding of user requirements.</p>
+
+<h3 id="evolutionary-prototyping" class="note-heading">Evolutionary Prototyping <a href="#evolutionary-prototyping" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Evolutionary Prototypes</span></strong> are actual, <strong><span class="highlight-cyan">functional</span></strong> prototypes that just have minimal functionality to start with. Once <strong><span class="highlight-cyan">well-understood requirements</span></strong> are included and more are added when they are understood.</p>
+<figure class="note-figure"><img src="../images/note-04/image6.svg" alt="Picture 1" loading="lazy" class="note-img" width="492" height="444" style="width: min(100%, 492px); aspect-ratio: 492 / 444;" /></figure>
+
+<h3 id="incremental-prototyping" class="note-heading">Incremental Prototyping <a href="#incremental-prototyping" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In <strong><span class="highlight-cyan">Incremental Prototyping</span></strong>, multiple functional prototypes of the <strong><span class="highlight-cyan">different subsystems</span></strong> are built and later <strong><span class="highlight-cyan">integrated</span></strong> to create the complete system.</p>
+
+<h3 id="extreme-prototyping" class="note-heading">Extreme Prototyping <a href="#extreme-prototyping" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Extreme Prototyping</span></strong> is for <strong><span class="highlight-cyan">Web Development</span></strong>. It consists of three phases.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>A <strong><span class="highlight-cyan">basic</span></strong> prototype with the existing pages is presented in <strong><span class="highlight-cyan">HTML</span></strong> format.
+  </li>
+  <li><strong><span class="highlight-cyan">Data Processing</span></strong> is simulated using a <strong><span class="highlight-cyan">prototype services layer</span></strong>.
+  </li>
+  <li>Services are <strong><span class="highlight-cyan">implemented</span></strong> and <strong><span class="highlight-cyan">integrated</span></strong> in the final prototype.
+  </li>
+</ol>
+<p>Prototyping is used:</p>
+
+<ul class="note-list">
+  <li>When the <strong><span class="highlight-cyan">requirements</span></strong> are <strong><span class="highlight-cyan">unclear</span></strong>
+  </li>
+  <li> If requirements are <strong><span class="highlight-cyan">changing quickly</span></strong>
+  </li>
+  <li>To develop user interfaces, high technology software-intensive systems, and systems with <strong><span class="highlight-cyan">complex algorithms and interfaces</span></strong>
+  </li>
+  <li>To determine the <strong><span class="highlight-cyan">technical feasibility</span></strong> of the product
+  </li>
+</ul>
+<p>Advantages:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">E</span><span class="highlight-cyan">rrors</span></strong> can be detected in the <strong><span class="highlight-cyan">initial stage</span></strong> of the development process
+  </li>
+  <li><strong><span class="highlight-cyan">Missing functionality</span></strong> can be <strong><span class="highlight-cyan">identified</span></strong>, which reduces the risk of failure
+  </li>
+  <li><strong><span class="highlight-cyan">Customer satisfaction</span></strong> exists because the customer can feel the product at a very early stage.
+  </li>
+  <li>As customers are involved from the early stage, there will be hardly any chance of <strong><span class="highlight-cyan">software rejection</span></strong>
+  </li>
+  <li><strong><span class="highlight-cyan">Quicker user feedback</span></strong> helps achieve better solutions
+  </li>
+  <li>It is a <strong><span class="highlight-cyan">straightforward</span></strong> model, so it is easy to understand.
+  </li>
+  <li>No need for <strong><span class="highlight-cyan">specialized experts</span></strong> to build the model
+  </li>
+  <li>The prototype serves as a <strong><span class="highlight-cyan">basis</span></strong> for deriving a system specification
+  </li>
+  <li>The prototype helps to gain a <strong><span class="highlight-cyan">better understanding</span></strong> of the customer&#39;s needs
+  </li>
+  <li>Prototypes may offer <strong><span class="highlight-cyan">early training</span></strong> for future users of the software system
+  </li>
+</ul>
+<p>Disadvantages:</p>
+
+<ul class="note-list">
+  <li>Lots of <strong><span class="highlight-cyan">variation in requirements</span></strong> each time the prototype is evaluated
+  </li>
+  <li><strong><span class="highlight-cyan">Poor </span><span class="highlight-cyan">d</span><span class="highlight-cyan">ocumentation</span></strong> due to continuously changing customer requirements
+  </li>
+  <li>Difficult for the developers to <strong><span class="highlight-cyan">accommodate all the changes</span></strong> demanded
+  </li>
+  <li>There is uncertainty in determining the <strong><span class="highlight-cyan">number of iterations</span></strong> that would be required before the prototype is finally accepted by the customer
+  </li>
+  <li>After seeing an early prototype, the customers sometimes <strong><span class="highlight-cyan">demand the actual product</span></strong> to be delivered quickly
+  </li>
+  <li>Developers hurrying to build prototypes may create <strong><span class="highlight-cyan">sub-optimal solutions</span></strong>
+  </li>
+  <li>The customer might <strong><span class="highlight-cyan">lose interest</span></strong> in the product if he/she is <strong><span class="highlight-cyan">not satisfied</span></strong> with the <strong><span class="highlight-cyan">initial prototype</span></strong>
+  </li>
+</ul>
+<p>Based on all this, the final question is, do we need prototyping? The answer tends to be <strong><span class="highlight-cyan">yes</span></strong>, mainly due to two factors:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>They reduce the <strong><span class="highlight-cyan">cost</span></strong> and <strong><span class="highlight-cyan">time-to-market</span></strong> of a system.
+  </li>
+  <li>For companies building <strong><span class="highlight-cyan">critical systems</span></strong>, prototyping would help them perform <strong><span class="highlight-cyan">formal verification</span></strong> when required. These methodologies provide a high level of <strong><span class="highlight-cyan">reliability</span></strong> in the system design and implementation.
+  </li>
+</ol>
+<p><br></p>
+
+<h2 id="agile-development" class="note-heading">Agile Development <a href="#agile-development" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Some of the models we have seen before were able to adjust to changes through the use of iterations. However, this is not fast enough. Those models simply took feedback and implemented features in the next iteration. Nowadays, it is expected that priorities will be shifted and changes will be implemented immediately. This is where <strong><span class="highlight-cyan">Agile Development </span></strong>comes in.</p>
+<p>Agility is:</p>
+
+<ul class="note-list">
+  <li>The ability to create and <strong><span class="highlight-cyan">respond to change</span></strong> in order to profit
+  </li>
+  <li>The ability to <strong><span class="highlight-cyan">quickly reprioritize</span></strong> use of resources when requirements, technology, and knowledge shift
+  </li>
+  <li>The use of evolutionary, incremental, and iterative delivery to converge on an <strong><span class="highlight-cyan">optimal customer solution</span></strong>
+  </li>
+  <li>Maximizing <strong><span class="highlight-cyan">business value</span></strong> with right sized, just enough, and just-in-time processes and documentation
+  </li>
+</ul>
+<p><strong><span class="highlight-cyan">Agile</span></strong> is a set of practices, values and principles for software development. The core ideas of Agile Development are:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Adaptability</span></strong>, meaning the teams and the process should be able to adjust to rapid changes.
+  </li>
+  <li><strong><span class="highlight-cyan">Incremental and Iterative</span></strong> workflow, meaning products are produced in stages, a growing set of complete and working software.
+  </li>
+  <li>Being ‘<strong><span class="highlight-cyan">People-Oriented</span></strong>’, meaning the people involved in the project are the priority.
+  </li>
+</ul>
+<p>In the previous models, our goal was to <strong><span class="highlight-cyan">provide</span></strong> <strong><span class="highlight-cyan">a product</span></strong>. We achieved this in several different ways. In agile however, we take a vision of building a product and a good team of people and aim to create an <strong><span class="highlight-cyan">improved team</span></strong>. Essentially, the team needs to be able to be better at agile development at the end of the project.</p>
+<p>One example could be a situation where a member from a different team needs to be contacted urgently. A traditional process would involve emails and phone calls, all of which could potentially take more time than we have at hand. Agile skips over these formalities and encourages team members to simply go over and talk immediately, thus saving a huge amount of time.</p>
+<p>At the end of each iteration, called a <strong><span class="highlight-cyan">sprint</span></strong> in agile, we may have a potentially releasable product. Even in the middle of a sprint, we can accommodate changes. We do this by reprioritizing our tasks.</p>
+
+<h3 id="agile-methodologies" class="note-heading">Agile Methodologies <a href="#agile-methodologies" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are actually several Agile Development Methodologies:</p>
+
+<ul class="note-list">
+  <li>Scrum
+  </li>
+  <li>Kanban
+  </li>
+  <li>XP
+  </li>
+  <li>FDD
+  </li>
+  <li>DSDM
+  </li>
+  <li>Lean
+  </li>
+  <li>Crystal
+  </li>
+</ul>
+
+<h3 id="agile-manifesto" class="note-heading">Agile Manifesto <a href="#agile-manifesto" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">Agile Manifesto</span></strong> states:</p>
+
+<ul class="note-list">
+  <li>Individuals and interactions over processes and tools
+  </li>
+  <li>Working software over comprehensive documentation
+  </li>
+  <li>Customer collaboration over contract negotiation
+  </li>
+  <li>Responding to change over following a plan
+  </li>
+</ul>
+<p>Although this may make it sound like there is no documentation, process or plan, that is entirely untrue. Those things still exist, but are simply given less priority.</p>
+<p>The complete Agile Manifesto is given below:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The highest priority is to satisfy the customer through early and continuous delivery of software.
+  </li>
+  <li>Welcome changing requirements, even late in development.
+  </li>
+  <li>Deliver working software frequently, in a few of weeks to a few of months.
+  </li>
+  <li>Business people and developers must work together daily.
+  </li>
+  <li>Build projects around motivated individuals. Provide the environment and support they need.
+  </li>
+  <li>The most efficient and effective method of conveying information to and within a development team is face-to-face conversation.
+  </li>
+  <li>Working software is the primary measure of progress.
+  </li>
+  <li>Agile processes promote sustainable development at a constant pace indefinitely.
+  </li>
+  <li>Continuous attention to technical excellence and good design enhances agility.
+  </li>
+  <li>Simplicity, the art of maximizing the amount of work not done, is essential.
+  </li>
+  <li>The best architectures, requirements, and designs emerge from self-organizing teams.
+  </li>
+  <li>At regular intervals, the team reflects on how to become more effective, then tunes and adjusts its behaviour accordingly.
+  </li>
+</ol>
+<p>We should use agile when:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">N</span><span class="highlight-cyan">ew changes</span></strong> are need to be implemented and the project needs to be delivered in a <strong><span class="highlight-cyan">short amount of time</span></strong>.
+  </li>
+  <li>The project involves <strong><span class="highlight-cyan">iterative</span></strong>, or cyclical, processes in which <strong><span class="highlight-cyan">incremental</span></strong> results will add value to the project.
+  </li>
+  <li>There is some <strong><span class="highlight-cyan">budget flexibility</span></strong>
+  </li>
+  <li>Trying to build something <strong><span class="highlight-cyan">innovative</span></strong> that does not exist
+  </li>
+  <li>There is high <strong><span class="highlight-cyan">p</span><span class="highlight-cyan">roduct </span><span class="highlight-cyan">o</span><span class="highlight-cyan">wner </span><span class="highlight-cyan">i</span><span class="highlight-cyan">nvolvement</span></strong>. 
+  </li>
+  <li>The organization does not have <strong><span class="highlight-cyan">strict processes</span></strong> to follow and there is the luxury of being able to work flexibly
+  </li>
+</ul>
+<p>Advantages:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Customer satisfaction</span></strong> by rapid, continuous delivery of useful software.
+  </li>
+  <li><strong><span class="highlight-cyan">People and interactions</span></strong> are emphasized rather than process and tools. 
+  </li>
+  <li>Customers, developers and testers constantly <strong><span class="highlight-cyan">interact</span></strong> with each other.
+  </li>
+  <li><strong><span class="highlight-cyan">Working software</span></strong> is delivered frequently (weeks rather than months).
+  </li>
+  <li><strong><span class="highlight-cyan">Face-to-face conversation</span></strong> is the best form of communication.
+  </li>
+  <li>Close, daily <strong><span class="highlight-cyan">cooperation</span></strong> between business people and developers.
+  </li>
+  <li>Continuous attention to <strong><span class="highlight-cyan">technical excellence</span></strong> and <strong><span class="highlight-cyan">good design</span></strong>.
+  </li>
+  <li>Regular <strong><span class="highlight-cyan">adaptation</span></strong> to changing circumstances.
+  </li>
+  <li>Even <strong><span class="highlight-cyan">late changes</span></strong> in requirements are welcomed
+  </li>
+</ul>
+<p>Disadvantages</p>
+
+<ul class="note-list">
+  <li>In case of some software deliverables, especially the large ones, it is <strong><span class="highlight-cyan">difficult to assess the effort required</span></strong> at the beginning of the software development life cycle.
+  </li>
+  <li>There is <strong><span class="highlight-cyan">lack of emphasis</span></strong> on necessary <strong><span class="highlight-cyan">designing and documentation</span></strong>.
+  </li>
+  <li>The project can easily get taken <strong><span class="highlight-cyan">off track</span></strong> if the customer representative is not clear what final outcome they want.
+  </li>
+  <li>Only <strong><span class="highlight-cyan">senior programmers </span></strong>are capable of taking the kind of decisions required during the development process. Hence, it has no place for newbie programmers, unless combined with <strong><span class="highlight-cyan">experienced resources</span></strong>.
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="scrum" class="note-heading">Scrum <a href="#scrum" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Scrum is the most commonly used Agile methodology. It allows us to focus on delivering the <strong><span class="highlight-cyan">highest business value</span></strong> in the <strong><span class="highlight-cyan">shortest time</span></strong> and rapidly and repeatedly <strong><span class="highlight-cyan">inspect actual working software</span></strong>, every two weeks to one-month in fact.</p>
+<p>The business sets the <strong><span class="highlight-cyan">priorities</span></strong>. Teams self-organize to determine the best way to deliver the highest priority features. Every two-weeks to a month, anyone can see <strong><span class="highlight-cyan">real working software</span></strong> and decide to release it as is or continue to enhance it for another sprint.</p>
+<p><br></p>
+
+<h2 id="xp" class="note-heading">XP <a href="#xp" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Extreme Programming</span></strong>, more commonly called XP, is a disciplined approach to delivering high-quality software quickly and continuously. It is intended to improve <strong><span class="highlight-cyan">software quality</span></strong> and <strong><span class="highlight-cyan">responsiveness</span></strong> in the face of changing customer requirements.</p>
+<p>The original XP method is based on <strong><span class="highlight-cyan">four</span></strong> simple values:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Simplicity
+  </li>
+  <li>Communication
+  </li>
+  <li>Feedback
+  </li>
+  <li>Courage
+  </li>
+</ol>
+<p>It also has <strong><span class="highlight-cyan">twelve supporting practices</span></strong>:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Planning Game</span></strong> – This refers to planning for the <strong><span class="highlight-cyan">upcoming iteration</span></strong> and <strong><span class="highlight-cyan">user stories</span></strong> provided by the customer. Technical persons determine schedules, estimates, costs, etc. It is a result of <strong><span class="highlight-cyan">collaboration</span></strong> between the customer and the developers.
+  </li>
+  <li><strong><span class="highlight-cyan">Small Releases</span></strong> – The releases should be small in terms of <strong><span class="highlight-cyan">functionality</span></strong>. Less functionality means releases happen more frequently. This practice supports the Planning Game.
+  </li>
+  <li><strong><span class="highlight-cyan">Metaphor</span></strong> – Metaphors are used to explain the <strong><span class="highlight-cyan">architecture</span></strong> of the system. This makes it quick and easy and encourages a <strong><span class="highlight-cyan">common set of terms</span></strong> for the system.
+  </li>
+  <li><strong><span class="highlight-cyan">Simple Design</span></strong> – We should do <strong><span class="highlight-cyan">as little as needed</span></strong>. This makes it easier to <strong><span class="highlight-cyan">understand</span></strong> what is happening and helps keep programmers <strong><span class="highlight-cyan">on-track</span></strong>.
+  </li>
+  <li><strong><span class="highlight-cyan">Testing</span></strong> – <strong><span class="highlight-cyan">Unit testing</span></strong> is used and a <strong><span class="highlight-cyan">Test-first</span></strong> design is adopted, meaning testing is planned out first. All <strong><span class="highlight-cyan">regression testing</span></strong> is automated.
+  </li>
+  <li><strong><span class="highlight-cyan">Refactoring</span></strong> – This is the process of <strong><span class="highlight-cyan">changing how</span></strong> the system does something but <strong><span class="highlight-cyan">not what</span></strong> is done. It improves the <strong><span class="highlight-cyan">quality</span></strong> of the system in some way and increases <strong><span class="highlight-cyan">developer knowledge</span></strong> of the system
+  </li>
+  <li><strong><span class="highlight-cyan">Pair Programming</span></strong> – <strong><span class="highlight-cyan">Two developers</span></strong> work on one monitor, with one keyboard. One actually codes while the other thinks and they switch roles as needed. Two people are more likely to answer the following questions:
+  </li>
+</ol>
+
+<ol class="note-list" style="list-style-type: none;">
+  <li><span class="word-number">i)</span> Is this whole approach going to work?
+  </li>
+  <li><span class="word-number">ii)</span> What are some test cases that may not work yet?
+  </li>
+  <li><span class="word-number">iii)</span> Is there a way to simplify this?
+  </li>
+</ol>
+
+<ol class="note-list" style="list-style-type: decimal;" start="8">
+  <li><strong><span class="highlight-cyan">Collective Ownership</span></strong> – This is the idea that all developers own all of the code and thus understand it. It enables the refactoring practice and helps <strong><span class="highlight-cyan">mitigate the loss</span></strong> of a team member leaving. It promotes developers to take <strong><span class="highlight-cyan">responsibility</span></strong> for the system as a whole rather than parts of the system.
+  </li>
+  <li><strong><span class="highlight-cyan">Continuous Integration</span></strong> - New features and changes are worked into the system <strong><span class="highlight-cyan">immediately</span></strong>. Code is not worked on without being integrated for more than a day.
+  </li>
+  <li><strong><span class="highlight-cyan">40-Hour Workweek</span></strong> - The work week should be limited to <strong><span class="highlight-cyan">40 hours</span></strong>. Regular overtime is a symptom of a problem and not a long-term solution. Most developers <strong><span class="highlight-cyan">lose effectiveness</span></strong> past 40-Hours. Thus, value is placed on the developers’ <strong><span class="highlight-cyan">well-being</span></strong>, and management is forced to find <strong><span class="highlight-cyan">real solutions</span></strong>.
+  </li>
+  <li><strong><span class="highlight-cyan">On-site Customer</span></strong> – This allows for quick and continuous <strong><span class="highlight-cyan">feedback</span></strong> to the development team. The customer can give <strong><span class="highlight-cyan">quick and knowledgeable answers</span></strong> to real development questions and make sure that what is developed is what is needed. <strong><span class="highlight-cyan">Functionality</span></strong> is prioritized correctly
+  </li>
+  <li><strong><span class="highlight-cyan">Coding Standards</span></strong> - All code should look the <strong><span class="highlight-cyan">same</span></strong>. It should not be possible to determine who coded what based on the code itself. This reduces the amount of <strong><span class="highlight-cyan">time</span></strong> developers spend reformatting other peoples’ code.
+  </li>
+</ol>
+<p><br></p>
+
+<h2 id="lean" class="note-heading">Lean <a href="#lean" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Lean was originally developed by Toyota to improve their manufacturing process by eliminating waste, improving processes and boosting innovation. It was later adopted by other fields as well. Software development is a natural application of Lean methodology because, much like manufacturing, it generally follows a defined process, has some <strong><span class="highlight-cyan">defined conditions of acceptance,</span></strong> and results in the delivery of <strong><span class="highlight-cyan">tangible value</span></strong>.</p>
+<p>The key concepts that guide all practice of Lean methodology, which are called the <strong><span class="highlight-cyan">Pillars of Lean</span></strong>, are:</p>
+
+<ul class="note-list">
+  <li>Continuous improvement
+  </li>
+  <li>Respect for people
+  </li>
+  <li>Lightweight Leadership
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="kanban" class="note-heading">Kanban <a href="#kanban" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Kanban is a highly visual workflow management method. It is based on 3 basic principles:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Visualize</span></strong> what you’ll do today (workflow) - Seeing all the items within the context of each other can be very informative.
+  </li>
+  <li><strong><span class="highlight-cyan">Limit</span></strong> the amount of work in progress (WIP) - This helps balance the flow-based approach so teams don’t start and commit to too much work at once.
+  </li>
+  <li><strong><span class="highlight-cyan">Enhance</span></strong> flow - When something is finished, the next highest priority item from the backlog is pulled into play.
+  </li>
+</ol>
+<p><br></p>
+
+<h2 id="feature-driven-development" class="note-heading">Feature-Driven Development <a href="#feature-driven-development" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Feature-Driven Development (<strong><span class="highlight-cyan">FDD</span></strong>) is an iterative and incremental software development process and is an <strong><span class="highlight-cyan">agile method</span></strong> for developing software. It allows teams to <strong><span class="highlight-cyan">update</span></strong> the project regularly and <strong><span class="highlight-cyan">identify errors</span></strong> quickly. Its practices are driven from a <strong><span class="highlight-cyan">client-valued</span></strong> functionality (<strong><span class="highlight-cyan">feature</span></strong>) perspective. The main purpose is to deliver tangible, working software repeatedly in a timely manner.</p>
+<p>It consists of <strong><span class="highlight-cyan">five basic activities</span></strong>:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Development</span></strong> of an overall model
+  </li>
+  <li><strong><span class="highlight-cyan">Building</span></strong> of a feature list
+  </li>
+  <li><strong><span class="highlight-cyan">Planning</span></strong> by feature, meaning high-priority features go first
+  </li>
+  <li><strong><span class="highlight-cyan">Designing</span></strong> by feature
+  </li>
+  <li><strong><span class="highlight-cyan">Building</span></strong> by feature
+  </li>
+</ol>
+<p><br></p>
+
+<h2 id="dynamic-system-development-method" class="note-heading">Dynamic System Development Method <a href="#dynamic-system-development-method" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The Dynamic System Development Method (DSDM) is a framework that is made up of <strong><span class="highlight-cyan">eight principles</span></strong> and <strong><span class="highlight-cyan">several best practice techniques</span></strong>.&#160;It prioritizes <strong><span class="highlight-cyan">schedule</span></strong> and <strong><span class="highlight-cyan">quality</span></strong> over functionality, which fixes cost, quality and time at the start and uses the <strong><span class="highlight-cyan">MoSCoW</span></strong> method of prioritization, which breaks a project down into four different types of requirements:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Must have (Mo)
+  </li>
+  <li>Should have (S)
+  </li>
+  <li>Could have (Co)
+  </li>
+  <li>Won’t have (W)
+  </li>
+</ol>
+<p>The <strong><span class="highlight-cyan">e</span><span class="highlight-cyan">ight principles</span></strong> of DSDM direct the team in the attitude they must take and the mindset they must adopt to deliver consistently.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Focus on the business need
+  </li>
+  <li>Deliver on time
+  </li>
+  <li>Collaborate
+  </li>
+  <li>Never compromise quality
+  </li>
+  <li>Build incrementally from firm foundations
+  </li>
+  <li>Develop iteratively
+  </li>
+  <li>Communicate continuously and clearly
+  </li>
+  <li>Demonstrate control
+  </li>
+</ol>
+<p><br></p>
+
+<h2 id="crystal" class="note-heading">Crystal <a href="#crystal" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Crystal methods are focused on:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>People
+  </li>
+  <li>Interaction
+  </li>
+  <li>Community
+  </li>
+  <li>Skills
+  </li>
+  <li>Talents
+  </li>
+  <li>Communications
+  </li>
+</ol>
+<p><br></p>
+
+<h2 id="selecting-the-right-sdlc" class="note-heading">Selecting the Right SDLC <a href="#selecting-the-right-sdlc" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Selecting the right SDLC model involves several steps:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Learn SDLC</span></strong> – We need to have knowledge about the different SDLC models available to us.
+  </li>
+  <li><strong><span class="highlight-cyan">Stakeholder Needs</span></strong> – We need to consider the business domain, stakeholder concerns and requirements and business priorities.
+  </li>
+  <li><strong><span class="highlight-cyan">Define Criteria</span></strong> – We need to check a whole host of things about the team and the project. Is the SDLC model suitable for the team size and their skills? Is the technology appropriate? Is the size and complexity of the software appropriate?
+  </li>
+  <li><strong><span class="highlight-cyan">Decide</span></strong> – Taking all of the above into consideration, we need to pick an SDLC model. This could involve assigning weights and scores to each criterion.
+  </li>
+  <li><strong><span class="highlight-cyan">Optimize</span></strong> – Every SDLC model can be improved upon. We need to optimize the model based on our needs. We could even end up creating our own SDLC model.
+  </li>
+</ol>
+<p>Doing all this work is hard, but it has its benefits. Picking the right SDLC model can:</p>
+
+<ul class="note-list">
+  <li>Increase <strong><span class="highlight-cyan">d</span><span class="highlight-cyan">evelopment speed</span></strong> and decrease time to market
+  </li>
+  <li>Improve <strong><span class="highlight-cyan">p</span><span class="highlight-cyan">roduct quality</span></strong>
+  </li>
+  <li>Increase <strong><span class="highlight-cyan">p</span><span class="highlight-cyan">roject visibility</span></strong>, making the project easier to understand for everyone involved
+  </li>
+  <li>Decrease <strong><span class="highlight-cyan">a</span><span class="highlight-cyan">dministrative overhead</span></strong>
+  </li>
+  <li>Make <strong><span class="highlight-cyan">risks</span></strong> obvious
+  </li>
+  <li>Improve <strong><span class="highlight-cyan">c</span><span class="highlight-cyan">ustomer relations</span></strong>
+  </li>
+</ul>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-03-software-size-estimation.html" class="prev">&larr; 03. Software Size Estimation</a>
+  <a href="note-05-scrum.html" class="next">05. Scrum &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

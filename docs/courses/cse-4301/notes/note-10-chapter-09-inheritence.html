@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10. Chapter 9: Inheritance - CSE 4301 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4301</a><span>/</span><span class="current">10. Chapter 9: Inheritance</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4301: Object-Oriented Programming</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction-to-object-oriented-programming.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Object-Oriented Programming</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 2</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 3</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 5</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-objects-and-classes.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-arrays-and-strings.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-07-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 7</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-08-operator-overloading.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 8</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-09-inheritence.html" class="nav-link active">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 9: Inheritance</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-10-pointers.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 10: Pointers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-11-virtual-functions.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 11: Virtual Functions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-chapter-12-streams-and-files.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Chapter 12: Stream and Files</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-chapter-13-multifile-programs.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Chapter 13: Multifile Programs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-chapter-14-templates-and-exceptions.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Chapter 14: Templates and Exceptions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-chapter-15-the-standard-template-library.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Chapter 15: The Standard Template Library</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 10</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4301</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204301%20%28Object-Oriented%20Programming%29/Notes/Chapter%2009%20-%20Inheritence.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 9: Inheritance</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (5 sections)</summary>
+  <ul>
+    <li ><a href="#access-modifiers">Access Modifiers</a></li>
+<li ><a href="#overriding">Overriding</a></li>
+<li ><a href="#multilevel-inheritance">Multilevel Inheritance</a></li>
+<li ><a href="#multiple-inheritance">Multiple Inheritance</a></li>
+<li ><a href="#aggregation">Aggregation</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>We have previously touched upon the theory of inheritance in the introductory lecture. Essentially, we can create a class that inherits attributes and functions from another class. The new class is called the child, derived or sub class, while the class it inherits from is called the parent or super class. If a class has no parents, it can also be called the base class.</p>
+<p>For example, consider the <code><span style="color:#2ACA7C;">Counter</span></code> class below:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class Counter
+{
+protected:
+    int count;
+public:
+    Counter(): count(0){}
+    Counter(int i): count(i){}
+    void incCount(){count++}
+    int getCount(){return count;}
+};</code></pre>
+</div>
+<p>We can create another class that inherits from the <code><span style="color:#2ACA7C;">Counter</span></code> class like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class CounterChild : public Counter
+{
+public:
+    void decCount(){count--;}
+};</code></pre>
+</div>
+<p><br></p>
+<p>There are a few things to unpack here, but first, let us look at the basics of inheritance. Say we call these classes from the <code>main</code> function like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">int main()
+{
+    CounterChild c1;
+    c1.incCount();
+    c1.decCount();
+    cout&lt;&lt;c1.getCount();
+}</code></pre>
+</div>
+<p>This code will work. Here, we used the <code>getCount</code> function, which was part of the <code><span style="color:#2ACA7C;">Counter</span></code> class, not the <code><span style="color:#2ACA7C;">CounterChild</span></code> class, but the function can still be called. This is due to inheritance. We also used the <code>decCount</code> function, which was part of the <code><span style="color:#2ACA7C;">CounterChild</span></code> class, but that function decrements the integer <code><span style="color:#AE81FF;">count</span></code> which is again, part of the <code><span style="color:#2ACA7C;">Counter</span></code> superclass.</p>
+<p><br></p>
+
+<h2 id="access-modifiers" class="note-heading">Access Modifiers <a href="#access-modifiers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Notice that we used a new keyword, <code><span class="highlight-magenta">protected</span></code>, and placed the integer <code><span style="color:#AE81FF;">count</span></code> under it. This is very important. <code><span class="highlight-magenta">protected</span></code> is another access modifier, like <code><span class="highlight-magenta">private</span></code> and <code><span class="highlight-magenta">public</span></code>. Items that are declared <code><span class="highlight-magenta">public</span></code> are accessible from anywhere in the program, including from the class, any of its subclasses, or completely separate functions. <code><span class="highlight-magenta">private</span></code> items are only accessible from within the class, not even from its subclasses let alone any other functions. <code><span class="highlight-magenta">protected</span></code> items are accessible from within the class and from any subclasses, but not from any other functions. We had to declare the integer <code><span style="color:#AE81FF;">count</span></code> as <code><span class="highlight-magenta">protected</span></code> since we used it in the <code>decCount</code> function in the <code><span style="color:#2ACA7C;">CounterChild</span></code> subclass. Had we declared it as <code><span class="highlight-magenta">private</span></code> like we normally do, we would be unable to do this.</p>
+<p>Another thing to notice is how we declared the subclass:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class CounterChild: public Counter</code></pre>
+</div>
+<p>We are creating a new class called <code><span style="color:#2ACA7C;">CounterChild</span></code>, and telling it to inherit from the existing <code><span style="color:#2ACA7C;">Counter</span></code> class. Obviously, we need to have created the <code><span style="color:#2ACA7C;">Counter</span></code> class before doing this. We are also using the keyword <code><span class="highlight-magenta">public</span></code>. This keyword is the type of inheritance, which defines how the attributes and functions we inherit will behave within the <code><span style="color:#2ACA7C;">CounterChild</span></code> class.</p>
+<p>Since we declared it to be <code><span class="highlight-magenta">public</span></code>, the functions and data we inherit will be available for use from outside the class. For example, we called <code>incCount</code> on an object of the <code><span style="color:#2ACA7C;">CounterChild</span></code> class in the <code>main</code> function. Note that this cannot force things with a higher level of security, like <code><span class="highlight-magenta">protected</span></code> and <code><span class="highlight-magenta">private</span> </code>to become <code><span class="highlight-magenta">public</span></code>. The <code><span class="highlight-magenta">protected</span> </code>integer <code><span style="color:#AE81FF;">count</span></code> is not going to become accessible from the <code>main </code>function. We do not even need to consider <code><span class="highlight-magenta">private</span> </code>things, because <code><span style="color:#2ACA7C;">CounterChild</span> </code>cannot access them in the first place.</p>
+<p>If we had declared it <code><span class="highlight-magenta">protected</span></code>, everything we inherit would remain inside the <code><span style="color:#2ACA7C;">CounterChild</span></code> class and any further subclasses only. We would be unable to call the <code>incCount </code>or <code>getCount </code>functions as we did from the <code>main</code> function, but we would still be able to use the <code>decCount</code> function since that is declared as <code><span class="highlight-magenta">public</span></code> in the <code><span style="color:#2ACA7C;">CounterChild</span></code> class.</p>
+<p>If we had declared them as <code><span class="highlight-magenta">private</span></code>, the same thing would happen, but any further subclasses of the <code><span style="color:#2ACA7C;">CounterChild</span> </code>class would be unable to access those attributes.</p>
+<p>Note that regardless of the type of inheritance, the superclass is unaffected. Even if we inherit from the <code><span style="color:#2ACA7C;">Count</span><span style="color:#2ACA7C;">er</span></code> class privately, if we created an object of the <code><span style="color:#2ACA7C;">Counter</span></code> class, we would still be able to use all its functions through that object.</p>
+<p><br></p>
+
+<h2 id="overriding" class="note-heading">Overriding <a href="#overriding" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Overriding is another part of polymorphism. Essentially, this means that when a function is defined in both the superclass and the subclass, objects of the subclass will use the function defined in the subclass. For example, say we have a superclass <code><span style="color:#2ACA7C;">Teacher</span></code> and a subclass <code><span style="color:#2ACA7C;">Professor</span></code>, and we have a <code>getName</code> function in each of them. The <code>getName</code> function from the <code><span style="color:#2ACA7C;">Teacher</span></code> class just returns the name but the <code>getName</code> function from the <code><span style="color:#2ACA7C;">Professor</span></code> class attaches the word ‘Professor’ to the name before returning it. Objects of the <code><span style="color:#2ACA7C;">Professor</span></code> class would return things like ‘Professor কুদ্দুস মিয়া’, but objects of the <code><span style="color:#2ACA7C;">Teacher</span></code> class would return things like ‘শুধু মিয়া’. Similarly, if we had another subclass <code><span style="color:#2ACA7C;">Lecturer</span></code> that does not have a <code>getName</code> function defined within it, it will use the function from the <code><span style="color:#2ACA7C;">Teacher</span></code> class.</p>
+<p>There is a specific way we could do this. Inside the <code><span style="color:#2ACA7C;">Professor</span></code> class, we could have a function like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">string getName()
+{
+    return &quot;Professor&quot; + Teacher::getName();
+}</code></pre>
+</div>
+<p>The scope resolution operator is used to call the <code>getName</code> function of the <code><span style="color:#2ACA7C;">Teacher</span></code> class, the result is concatenated with &quot;Professor&quot;, and then returned by the function. In this way, we can access functions of parent classes that have the same name inside the derived class.</p>
+<p><br></p>
+<p>Constructor functions are interesting though. By default, if we have a constructor function in the parent class but not in the derived class, the compiler will use the constructor function in the parent class for objects of the derived class. If we have constructor functions in both classes, both would run. We can also force this behaviour by defining a constructor function in the derived class like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">CounterChild() : Counter() {}</code></pre>
+</div>
+<p>This calls the constructor function for <code><span style="color:#2ACA7C;">CounterChild</span></code>, which in turn uses the initializer list to call the constructor function for <code><span style="color:#2ACA7C;">Counter</span></code>. Note that we could not have called the constructor function of <code><span style="color:#2ACA7C;">Counter</span> </code>inside the braces. It would cause a compilation error. We could have added more code to run inside the braces, which would run after the constructor function of <code><span style="color:#2ACA7C;">Counter</span></code>. This makes sense. When we create an object of the <code><span style="color:#2ACA7C;">CounterChild</span></code> class, we want things in that class and its parent class to be initialized before we begin our work. Again, if we had a one argument constructor function in the parent class that we wanted to call from the child class, we would create a constructor function like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">CounterChild (int c) : Counter(c) {}</code></pre>
+</div>
+<p>If we do not have a zero-argument constructor function in the parent class, then we would be forced to do this. Alternatively, we could pass a default value to the parent class constructor and make the derived class constructor a zero-argument constructor.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">CounterChild () : Counter(0) {}</code></pre>
+</div>
+<p>From the <code>main</code> function, when we create an object of the <code><span style="color:#2ACA7C;">CounterChild</span></code> class, we need only be concerned with how the constructor function of the <code><span style="color:#2ACA7C;">CounterChild</span></code><span style="color:#2ACA7C;"> </span>class will work. That constructor will handle the constructor function of the <code><span style="color:#2ACA7C;">Counter</span></code> class. We do not need to think about that in the <code>main</code> function.</p>
+<p><br></p>
+
+<h2 id="multilevel-inheritance" class="note-heading">Multilevel Inheritance <a href="#multilevel-inheritance" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We can create a class that inherits from a derived class in the same manner. This third class will also contain the properties of the original base class. This is called multilevel inheritance. We could have something like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class Iutian
+{
+    int ID;
+    string name;
+}
+
+class UG_Iutian : public Iutian
+{
+    int semester;
+}
+
+class CSE_UG_Iutian : public UG_Iutian
+{}</code></pre>
+</div>
+<p>Notice that the <code><span style="color:#2ACA7C;">CSE_UG_Iutian</span></code> class does not have anything new in it. It is essentially the same as the <code><span style="color:#2ACA7C;">UG_Iutian</span></code> class. The difference is in the concept. Say we have some idea that we could have new data soon that applies specifically to the CSE department. We could easily place this data inside the <code><span style="color:#2ACA7C;">CSE_UG_Iutian</span></code> class. If we had done this in the <code><span style="color:#2ACA7C;">UG_Iutian</span></code> class directly, we would have had to edit data for all objects of the class, which also included objects outside the CSE department. Similarly, if we had some new data that applied to all Iutians, we would add it to just the <code><span style="color:#2ACA7C;">Iutian</span></code> class to see its effect on all objects of derived classes as well.</p>
+<p>Sometimes, there will be situations where the actual base class will have no objects of its own. Its sole purpose will be to provide a base from which other classes are derived. Such a class is called an abstract class.</p>
+<p>In the last lecture we talked about how the constructor functions of super classes and subclasses worked. In multilevel inheritance, things work the same way, but the third level class is not concerned with the first level class. For example, the constructor function of the <code><span style="color:#2ACA7C;">CSE_UG_Iutian</span></code> class could look like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">CSE_UG_Iutian : UG_Iutian()
+{
+
+}</code></pre>
+</div>
+<p>We do not call the constructor function of the <code><span style="color:#2ACA7C;">Iutian</span></code> class here. That is being dealt with by the constructor function of the <code><span style="color:#2ACA7C;">UG_Iutian</span></code> class.</p>
+<p><strong><br></strong></p>
+
+<h2 id="multiple-inheritance" class="note-heading">Multiple Inheritance <a href="#multiple-inheritance" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We can inherit from multiple classes like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class Iutian
+{
+    int id;
+}
+
+class Cadet
+{
+    int id;
+}
+
+class IutianCadet : public Iutian, public Cadet
+{}</code></pre>
+</div>
+<p>Notice that both the <code><span style="color:#2ACA7C;">Iutian</span></code> class and the <code><span style="color:#2ACA7C;">Cadet</span></code> class have a variable named <code><span style="color:#AE81FF;">id</span></code>. If we want to write a function in the <code><span style="color:#2ACA7C;">IutianCadet</span></code> class that accesses the element <code><span style="color:#AE81FF;">id</span></code> of the <code><span style="color:#2ACA7C;">Iutian</span></code> class, we could do it using the scope resolution operator like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Iutian :: id = 1;</code></pre>
+</div>
+<p>Given that things are public, we could do the same using an object of the <code><span style="color:#2ACA7C;">IutianCadet</span></code> class in the <code>main</code> function like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">IutianCadet someone;
+someone.Iutian :: id = 1;</code></pre>
+</div>
+<p>Normally though, we just use different names for objects to avoid this mess.</p>
+<p>There is a potential problem to multiple inheritance. Say we have two classes <code><span style="color:#2ACA7C;">B</span></code> and <code><span style="color:#2ACA7C;">C</span></code>, that inherit from class <code><span style="color:#2ACA7C;">A</span></code>. Class <code><span style="color:#2ACA7C;">B</span></code><strong> </strong>would have one copy of the data from class <code><span style="color:#2ACA7C;">A</span></code>, and class <code><span style="color:#2ACA7C;">C</span></code> would have the same copy of data from class <code><span style="color:#2ACA7C;">A</span></code>. If we create a new class <code><span style="color:#2ACA7C;">D</span></code> that inherits from class <code><span style="color:#2ACA7C;">B</span></code> and class <code><span style="color:#2ACA7C;">C</span></code>, it would attempt to inherit two copies of the same data that belonged to class <code><span style="color:#2ACA7C;">A</span></code>. This is called diamond shaped inheritance and will cause a compilation error if we tried to use data from the class <code><span style="color:#2ACA7C;">A</span></code>.</p>
+<p><br></p>
+
+<h2 id="aggregation" class="note-heading">Aggregation <a href="#aggregation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Normally, a class inherits from another. This is called an ‘is a’ relationship, as in, <code><span style="color:#2ACA7C;">UG_Iutian</span></code> is a(n) <code><span style="color:#2ACA7C;">Iutian</span></code>. We have another property related to inheritance, aggregation, that is called the ‘has a’ relation, as in, <code><span style="color:#2ACA7C;">University</span></code> has a <code><span style="color:#2ACA7C;">Student</span></code>. Here, a class contains objects from another class. This is similar to nested structures in that we have objects of one class inside objects of another class.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class University
+{
+    Student s[10];
+    Teacher t[2];
+    Staff f[5];
+}</code></pre>
+</div>
+<p>In the <code>main</code> function, we could have something like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">University IUT;
+IUT.s[0].setName = &quot;Moody Boy&quot;;</code></pre>
+</div>
+<p>We created an object, and then accessed a function for another object from a different class inside that object.</p>
+<p>Composition is similar to aggregation, but is also limited to lifetimes. An object of the <code><span style="color:#2ACA7C;">Door</span></code> class lives and dies with an object of the <code><span style="color:#2ACA7C;">Car</span></code> class. This is more of a theoretical difference than a programming one.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-09-chapter-08-operator-overloading.html" class="prev">&larr; 09. Chapter 8</a>
+  <a href="note-11-chapter-10-pointers.html" class="next">11. Chapter 10: Pointers &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

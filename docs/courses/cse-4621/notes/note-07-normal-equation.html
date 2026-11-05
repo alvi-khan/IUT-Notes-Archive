@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07. Normal Equation - CSE 4621 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4621</a><span>/</span><span class="current">07. Normal Equation</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4621: Machine Learning</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-simple-linear-regression.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Simple Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-gradient-descent.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Gradient Descent</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-convexity.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Convexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multivariate-linear-regression.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multivariate Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-polynomial-regression.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Polynomial Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-normal-equation.html" class="nav-link active">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Normal Equation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-logistic-regression.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Logistic Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-multiclass-classification.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Multiclass Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-regularization.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Regularization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-neural-networks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-evaluating-a-learning-algorithm.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Evaluating a Learning Algorithm</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-convolutional-neural-networks.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Convolutional Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-na-ve-bayes-classifier.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Na&#239;ve Bayes Classifier</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-decision-trees.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Decision Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-unsupervised-learning.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Unsupervised Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-cluster-analysis.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Cluster Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-support-vector-machines.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Support Vector Machines</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 07</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4621</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204621%20%28Machine%20Learning%29/Notes/07.%20Normal%20Equation.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Normal Equation</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>Consider that we take all the features and create a <strong><span class="highlight-cyan">feature vector</span></strong> from it and take all the weights and create a <strong><span class="highlight-cyan">weight vector</span></strong> from it.</p>
+<p><span class="math-inline"><span class="math-run math-style-p">X=</span>[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub></span></span></span>]</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">θ=</span>[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub></span></span></span>]</span></p>
+<p>We can re-create the <strong><span class="highlight-cyan">hypothesis</span></strong> like this:</p>
+<div class="math-block"><span class="math-inline">[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub></span></span></span>][<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub></span></span></span>]</span></div>
+<p>If we take all the samples into account,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub><span class="math-run math-style-p">=</span>[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">1</span></sub><sup>(<span class="math-run math-style-p">1</span>)</sup></span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">1</span></sub><sup>(<span class="math-run math-style-p">2</span>)</sup></span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span></span></span>][<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub></span></span></span>]</span></div>
+<p>We can easily extend this to fit more features.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub><span class="math-run math-style-p">=</span>[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">1</span></sub><sup>(<span class="math-run math-style-p">1</span>)</sup></span></span><span class="math-matrix-cell"><span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">2</span></sub><sup>(<span class="math-run math-style-p">1</span>)</sup></span></span><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">1</span></sub><sup>(<span class="math-run math-style-p">2</span>)</sup></span></span><span class="math-matrix-cell"><span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">2</span></sub><sup>(<span class="math-run math-style-p">2</span>)</sup></span></span><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span></span></span>][<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">2</span></sub></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span></span></span>]</span></div>
+<p>This results in a vector of results, <span class="math-inline"><span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body"><span class="math-run math-style-p">y</span></span></span></span>. Thus,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2m</span></span></span>||<span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body"><span class="math-run math-style-p">y</span></span></span><span class="math-run math-style-p">-y</span>||<sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2m</span></span></span>||<span class="math-run math-style-p">Xθ-y</span>||<sup><span class="math-run math-style-p">2</span></sup></span></div>
+<p><br></p>
+<p>From here, we can get to the <strong><span class="highlight-cyan">Normal Equation</span></strong>. We simply try to minimize the value of <span class="math-inline"><span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span>)</span> using its derivative.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">∇</span><sub><span class="math-run math-style-p">θ</span></sub><span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span>)<span class="math-run math-style-p">=0</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span><sup><span class="math-run math-style-p">T</span></sup>(<span class="math-run math-style-p">Xθ-y</span>)<span class="math-run math-style-p">=0</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">Xθ-</span><span class="math-run math-style-p">X</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">y=0</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">Xθ=</span><span class="math-run math-style-p">X</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">y</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">θ=</span>(<span class="math-run math-style-p">X</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">X</span>)<sup><span class="math-run math-style-p">-1</span></sup><span class="math-run math-style-p">X</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">y</span></span></div>
+<p>The above equation is called the <strong><span class="highlight-cyan">Normal Equation</span></strong>. This will give us the <strong><span class="highlight-cyan">global minima</span></strong>. It gives us three benefits over using Gradient Descent:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>We do not need to choose the value of <span class="math-inline"><span class="math-run math-style-p">α</span></span>.
+  </li>
+  <li>We do not have any iterations.
+  </li>
+  <li>We never have to perform feature scaling.
+  </li>
+</ol>
+<p>However, due to the presence of <span class="math-inline"><span class="math-run math-style-p">X</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">X</span></span>, the Normal Equation has a <strong><span class="highlight-cyan">time complexity</span></strong> of <span class="math-inline"><span class="math-run math-style-p">O</span>(<span class="math-run math-style-p">n</span><sup><span class="math-run math-style-p">3</span></sup>)</span>, compared to the <span class="math-inline"><span class="math-run math-style-p">O</span>(<span class="math-run math-style-p">k</span><span class="math-run math-style-p">n</span><sup><span class="math-run math-style-p">2</span></sup>)</span> time complexity of Gradient descent. Due to this, for large values of <span class="math-inline"><span class="math-run math-style-p">n</span></span>, the Normal Equation is <strong><span class="highlight-cyan">slow</span></strong>. In practice, the large value of <span class="math-inline"><span class="math-run math-style-p">n</span></span> refers to roughly <span class="math-inline"><span class="math-run math-style-p">10,000</span></span>.</p>
+<p><br></p>
+<p>If <span class="math-inline"><span class="math-run math-style-p">X</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">X</span></span> is not invertible, we need to use a <strong><span class="highlight-cyan">pseudo-inverse</span></strong>. Common causes for non-invertibility are:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Redundant features</span></strong>, such as sizes in both feet and meters being given, which can be solved by removing the redundant features.
+  </li>
+  <li><strong><span class="highlight-cyan">Too many features</span></strong> in comparison to the number of samples, which can be solved by deleting features or using <strong><span class="highlight-cyan">regularization</span></strong>, which will be studied later on.
+  </li>
+</ul>
+<p>Unfortunately, we cannot always use the Normal Equation. As we will see when we study <strong><span class="highlight-cyan">Logistic Regression</span></strong>, the cost function might not always be convex (even though they are guaranteed to be in the case of Linear Regression). In those cases, the Normal Equation cannot be used. We simply have to use Gradient Descent repeatedly with different starting points. This still might not give us the global minima but this is the best we can do.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-06-polynomial-regression.html" class="prev">&larr; 06. Polynomial Regression</a>
+  <a href="note-08-logistic-regression.html" class="next">08. Logistic Regression &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

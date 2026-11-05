@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10. Programmable Interrupt Controller - CSE 4619 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4619</a><span>/</span><span class="current">10. Programmable Interrupt Controller</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4619: Peripherals and Interfacing</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-peripherals-interfacing-and-embedded-systems.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Peripherals, Interfacing and Embedded Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-basic-io-system-design.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Basic I/O System Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-microcontrollers.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Microcontrollers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-analogue-to-digital-and-digital-to-analogue-converters-and-circuits.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Analogue to Digital and Digital to Analogue Converters and Circuits</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-interfacing-data-transfer-models.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Interfacing Data Transfer Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-programmable-peripheral-interface.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Programmable Peripheral Interface</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-revolutions-towards-embedded-systems.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Revolutions towards Embedded Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-controlled-area-network-bus.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Controlled Area Network Bus</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-i2c-bus.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">I2C Bus</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-programmable-interrupt-controller.html" class="nav-link active">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Programmable Interrupt Controller</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-programmable-dma-controller.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Programmable DMA Controller</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-lorawan.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">LoRaWAN</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-serial-and-network-interfaces.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Serial and Network Interfaces</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 10</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4619</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204619%20%28Peripherals%20and%20Interfacing%29/Notes/10.%20Programmable%20Interrupt%20Controller.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Programmable Interrupt Controller</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (8 sections)</summary>
+  <ul>
+    <li ><a href="#maintaining-priority-without-interrupts">Maintaining Priority without Interrupts</a></li>
+<li style="padding-left: 1rem;"><a href="#priority-arbiters">Priority Arbiters</a></li>
+<li style="padding-left: 1rem;"><a href="#daisy-chain-arbitration">Daisy Chain Arbitration</a></li>
+<li style="padding-left: 1rem;"><a href="#multi-level-bus-architecture">Multi-Level Bus Architecture</a></li>
+<li ><a href="#interrupts">Interrupts</a></li>
+<li ><a href="#8259-pic">8259 PIC</a></li>
+<li ><a href="#block-diagram">Block Diagram</a></li>
+<li ><a href="#programming">Programming</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p> We know that peripheral devices are connected to microprocessors using interfaces. The <strong><span class="highlight-cyan">programmable interrupt controller</span></strong> (PIC) is one such interface that deals with <strong><span class="highlight-cyan">interrupts</span></strong>.</p>
+
+<h2 id="maintaining-priority-without-interrupts" class="note-heading">Maintaining Priority without Interrupts <a href="#maintaining-priority-without-interrupts" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Before the invention of interrupts, requests from multiple devices were handled in several different ways.</p>
+
+<h3 id="priority-arbiters" class="note-heading">Priority Arbiters <a href="#priority-arbiters" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-10/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="477" height="168" style="width: min(100%, 477px); aspect-ratio: 477 / 168;" /></figure>
+<p>The <strong><span class="highlight-cyan">priority arbiter</span></strong> has multiple devices connected to it. If several devices requested servicing, the priority arbiter gave priority to the device with the lowest ID and informed the microprocessor about just that device.</p>
+<p>This is a bad solution since the actual <strong><span class="highlight-cyan">request</span></strong> should define the priority, not the device. We can have a situation where a high priority device is giving a less important request than a low priority device. This can also lead to <strong><span class="highlight-cyan">starvation</span></strong>.</p>
+
+<h3 id="daisy-chain-arbitration" class="note-heading">Daisy Chain Arbitration <a href="#daisy-chain-arbitration" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In <strong><span class="highlight-cyan">daisy chain arbitration</span></strong>, several devices are connected one after the other. Requests from further devices must go through the nearer devices to reach the microprocessor.</p>
+<figure class="note-figure"><img src="../images/note-10/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="475" height="174" style="width: min(100%, 475px); aspect-ratio: 475 / 174;" /></figure>
+<p>In this case, the closest device always wins. This is still not allowing us to prioritize requests, but rather devices. Additionally, there is a <strong><span class="highlight-cyan">single point of failure</span></strong>, since if one connection goes down, we lose all the devices from that point forwards.</p>
+
+<h3 id="multi-level-bus-architecture" class="note-heading">Multi-Level Bus Architecture <a href="#multi-level-bus-architecture" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Peripheral devices are very slow. Having a bunch of peripheral devices on the bus slows down all the important devices. The <strong><span class="highlight-cyan">multi-level bus architecture</span></strong> places peripheral devices on a separate line and places a <strong><span class="highlight-cyan">bridge</span></strong> in between to control which device communicates with the main bus.</p>
+<figure class="note-figure"><img src="../images/note-10/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="330" height="203" style="width: min(100%, 330px); aspect-ratio: 330 / 203;" /></figure>
+<p>In this case as well, we have a <strong><span class="highlight-cyan">single point of failure</span></strong>.</p>
+
+<h2 id="interrupts" class="note-heading">Interrupts <a href="#interrupts" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>As a reminder, interrupts halt the current program flow and execute an <strong><span class="highlight-cyan">Interrupt Service Routine</span></strong> (ISR). When the ISR completes, the previous program flow resumes. This process allows us to efficiently handle unanticipated events.</p>
+<p>When an interrupt occurs, the current instruction is finished, the flag register, IP and CS register values are pushed onto the stack, the address of the required ISR is read and the ISR is executed. Upon completion of the ISR, the flag register, IP and CS register values are popped and the previous program resumes. The ISR address is found at <span class="math-inline">4n</span>, where <span class="math-inline">n</span> is the <strong><span class="highlight-cyan">interrupt number</span></strong>.</p>
+
+<h2 id="8259-pic" class="note-heading">8259 PIC <a href="#8259-pic" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">8259 PIC</span></strong> is a <strong><span class="highlight-cyan">separate IC</span></strong> which has <strong><span class="highlight-cyan">8 pins</span></strong> to connect devices to. The IC in turn connects to the INTR, INTA and data bus of the MPU. The PIC can be programmed in various ways to ensure different priority configurations.</p>
+<figure class="note-figure"><img src="../images/note-10/image4.png" alt="Picture 4" loading="lazy" class="note-img" width="450" height="240" style="width: min(100%, 450px); aspect-ratio: 450 / 240;" /></figure>
+<p>Instead of connecting 8 devices to the 8 pins, we can connected <strong><span class="highlight-cyan">8 8259 PICs</span></strong>. This allows us to expand the total number of devices to 64.</p>
+<figure class="note-figure"><img src="../images/note-10/image5.png" alt="Picture 5" loading="lazy" class="note-img" width="453" height="213" style="width: min(100%, 453px); aspect-ratio: 453 / 213;" /></figure>
+
+<h2 id="block-diagram" class="note-heading">Block Diagram <a href="#block-diagram" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-10/image6.png" alt="Picture 6" loading="lazy" class="note-img" width="399" height="252" style="width: min(100%, 399px); aspect-ratio: 399 / 252;" /></figure>
+<p>The <strong><span class="highlight-cyan">Control Logic</span></strong> block is where the logic for the priority levels is stored.</p>
+<p>The <strong><span class="highlight-cyan">Interrupt Request Register</span></strong> accepts all interrupt requests. Based on the control logic, the <strong><span class="highlight-cyan">Priority Resolver</span></strong> figured out which interrupt has the highest priority. Finally, the <strong><span class="highlight-cyan">Interrupt Service Register</span></strong> passes on the interrupt which was chosen.</p>
+<p>Interrupt types that just got serviced are masked by the <strong><span class="highlight-cyan">Interrupt Mask Register</span></strong>. This ensures that they have the lowest priority.</p>
+<p>The above diagram is a <strong><span class="highlight-cyan">simplified version</span></strong>. The actual diagram is given below:</p>
+<figure class="note-figure"><img src="../images/note-10/image7.png" alt="Picture 7" loading="lazy" class="note-img" width="602" height="369" style="width: min(100%, 560px); aspect-ratio: 602 / 369;" /></figure>
+
+<h2 id="programming" class="note-heading">Programming <a href="#programming" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The 8259 PIC has two modes, the initialization mode and the operation mode.</p>
+<p>In the <strong><span class="highlight-cyan">initialization mode</span></strong>, a series of <strong><span class="highlight-cyan">9 bit</span><span class="highlight-cyan"> values</span></strong> is sent to the PIC. These values are called <strong><span class="highlight-cyan">Initialization Command Words</span></strong> (ICWs). The MSB is sent via bit 0 of the address bus, while the other 8 bits are sent via the data bus.</p>
+<p>After the ICWs are programmed into the 8259 PIC, the chip is ready to accept interrupt requests at its input lines. The 8259 can be operated in various modes by providing 9 bit commands. We can even read a <strong><span class="highlight-cyan">return byte</span></strong> if required.</p>
+<p>The possible operation modes are:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Fully Nested Mode</span></strong> – This is for when there is another interrupt nested inside an ISR.
+  </li>
+  <li><strong><span class="highlight-cyan">Rotating Priority Mode</span></strong> – All interrupt types have the same priority. The interrupts are given priority in a round robin fashion. This is not always the best policy.
+  </li>
+  <li><strong><span class="highlight-cyan">Polled Mode</span></strong> – In the rotating priority mode, the interrupt accesses the MPU. In the polled mode, the MPU checks on the interrupt instead.
+  </li>
+  <li><strong><span class="highlight-cyan">Special Mask Mode</span></strong> – This mode is used to deal with NMIs, which are high-priority interrupts which cannot be rejected.
+  </li>
+</ul>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-09-i2c-bus.html" class="prev">&larr; 09. I2C Bus</a>
+  <a href="note-11-programmable-dma-controller.html" class="next">11. Programmable DMA Controller &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

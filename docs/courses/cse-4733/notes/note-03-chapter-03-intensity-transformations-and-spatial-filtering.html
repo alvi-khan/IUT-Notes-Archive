@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Chapter 03 - Intensity Transformations and Spatial Filtering - CSE 4733 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4733</a><span>/</span><span class="current">03. Chapter 03 - Intensity Transformations and Spatial Filtering</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4733: Digital Image Processing</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-digital-image-fundamentals.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 02 – Digital Image Fundamentals</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-intensity-transformations-and-spatial-filtering.html" class="nav-link active">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 03 - Intensity Transformations and Spatial Filtering</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-06-colour-image-processing.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 06: Colour Image Processing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-09-image-morphology.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 09: Image Morphology</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-04-image-enhancement-in-the-frequency-domain.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 04: Image Enhancement in the Frequency Domain</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-10-image-segmentation.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 10: Image Segmentation</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 03</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4733</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204733%20%28Digital%20Image%20Processing%29/Notes/03.%20Chapter%2003%20-%20Intensity%20Transformations%20and%20Spatial%20Filtering.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 03 - Intensity Transformations and Spatial Filtering</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (26 sections)</summary>
+  <ul>
+    <li ><a href="#enhancement-techniques">Enhancement Techniques</a></li>
+<li ><a href="#image-enhancement-in-the-spatial-domain">Image Enhancement in the Spatial Domain</a></li>
+<li ><a href="#contrast-stretching-and-thresholding">Contrast Stretching and Thresholding</a></li>
+<li ><a href="#basic-transformation-functions">Basic Transformation Functions</a></li>
+<li style="padding-left: 1rem;"><a href="#identity-function">Identity Function</a></li>
+<li style="padding-left: 1rem;"><a href="#negative-function">Negative Function</a></li>
+<li style="padding-left: 1rem;"><a href="#log-transformations">Log Transformations</a></li>
+<li style="padding-left: 1rem;"><a href="#power-law-transformations">Power Law Transformations</a></li>
+<li ><a href="#piece-wise-linear-transformation-functions">Piece-Wise Linear Transformation Functions</a></li>
+<li style="padding-left: 1rem;"><a href="#gray-level-slicing">Gray-Level Slicing</a></li>
+<li style="padding-left: 1rem;"><a href="#bit-plane-slicing">Bit-Plane Slicing</a></li>
+<li ><a href="#histogram-processing">Histogram Processing</a></li>
+<li style="padding-left: 1rem;"><a href="#transformation-functions">Transformation Functions</a></li>
+<li style="padding-left: 1rem;"><a href="#probability-density-functions">Probability Density Functions</a></li>
+<li style="padding-left: 1rem;"><a href="#histogram-equalization">Histogram Equalization</a></li>
+<li ><a href="#spatial-filters">Spatial Filters</a></li>
+<li ><a href="#histogram-specification">Histogram Specification</a></li>
+<li ><a href="#local-histogram-equalization">Local Histogram Equalization</a></li>
+<li ><a href="#arithmetic-and-logical-operations">Arithmetic and Logical Operations</a></li>
+<li ><a href="#temporal-averaging">Temporal Averaging</a></li>
+<li ><a href="#spatial-filtering">Spatial Filtering</a></li>
+<li ><a href="#image-smoothing">Image Smoothing</a></li>
+<li ><a href="#median-filter">Median Filter</a></li>
+<li ><a href="#sharpening-filters">Sharpening Filters</a></li>
+<li ><a href="#unsharp-masking">Unsharp Masking</a></li>
+<li ><a href="#gradient-masks">Gradient Masks</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="enhancement-techniques" class="note-heading">Enhancement Techniques <a href="#enhancement-techniques" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The objective of <strong><span style="color:#79B8FF;">enhancing</span></strong> an image is to process the image so that it is more suitable for a specific application. What suitable means depends on the application. An enhancement method which is very useful for one application may not be that good for another.</p>
+<p>How good an image is depends on the situation. If we are considering the quality from the perspective of a machine, the evaluation task is easier since there are quantitative metrics. From the human perspective, the evaluation becomes subjective and harder to standardize. Generally, there is at least some trial and error before an enhancement approach is selected.</p>
+
+<h2 id="image-enhancement-in-the-spatial-domain" class="note-heading">Image Enhancement in the Spatial Domain <a href="#image-enhancement-in-the-spatial-domain" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>If the enhancement techniques are based on direct manipulation of pixels of an image, they are said to work on the <strong><span style="color:#79B8FF;">spatial domain</span></strong>. If they are based on modifying the <strong><span style="color:#79B8FF;">Fourier transform</span></strong> of an image, they are said to work on the <strong><span style="color:#79B8FF;">frequency domain</span></strong>.</p>
+<p>In the spatial domain, for an input image <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x,y</span>)</span>, the processed image <span class="math-inline"><span class="math-run math-style-p">g</span>(<span class="math-run math-style-p">x,y</span>)</span> is given by</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">g</span>(<span class="math-run math-style-p">x,y</span>)<span class="math-run math-style-p">=T</span>[<span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x,y</span>)]</span></div>
+<p>where <span class="math-inline"><span class="math-run math-style-p">T</span></span> is an operator.</p>
+<p>The operator <span class="math-inline"><span class="math-run math-style-p">T</span></span> might operate over a region centered at <span class="math-inline">(<span class="math-run math-style-p">x,y</span>)</span>, in which case it is called <strong><span style="color:#79B8FF;">area processing</span></strong>, or on the specific pixel at <span class="math-inline">(<span class="math-run math-style-p">x,y</span>)</span>, in which case it is called <strong><span style="color:#79B8FF;">point processing</span></strong>.</p>
+<p>The equation can also be written as <span class="math-inline"><span class="math-run math-style-p">s=T</span>(<span class="math-run math-style-p">r</span>)</span>, where <span class="math-inline"><span class="math-run math-style-p">s=g</span>(<span class="math-run math-style-p">x,y</span>)</span> and <span class="math-inline"><span class="math-run math-style-p">r=f</span>(<span class="math-run math-style-p">x,y</span>)</span>.</p>
+
+<h2 id="contrast-stretching-and-thresholding" class="note-heading">Contrast Stretching and Thresholding <a href="#contrast-stretching-and-thresholding" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In <strong><span style="color:#79B8FF;">thresholding</span></strong>, our objective is to turn a grayscale image into a binary one. We pick some intensity value <span class="math-inline"><span class="math-run math-style-p">m</span></span> and map all the pixels below this intensity value to <span class="math-inline"><span class="math-run math-style-p">0</span></span> and all the pixels above this intensity value to <span class="math-inline"><span class="math-run math-style-p">255</span></span>. We are using <span class="math-inline"><span class="math-run math-style-p">255</span></span> instead of <span class="math-inline"><span class="math-run math-style-p">1</span></span> here to make the visualization easier. In reality, a black and white image only has <span class="math-inline"><span class="math-run math-style-p">0</span></span>s and <span class="math-inline"><span class="math-run math-style-p">1</span></span>s.</p>
+<figure class="note-figure"><img src="../images/note-03/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="221" height="236" style="width: min(100%, 221px); aspect-ratio: 221 / 236;" /></figure>
+<p>Thresholding is easier to understand, but in reality, it is an extreme form of a different technique called <strong><span style="color:#79B8FF;">contrast stretching</span></strong>. Consider the graph below:</p>
+<figure class="note-figure"><img src="../images/note-03/image4.svg" alt="Picture 3" loading="lazy" class="note-img" width="245" height="223" style="width: min(100%, 245px); aspect-ratio: 245 / 223;" /></figure>
+<p>We have taken all of the pixels with intensity values up to some point <span class="math-inline"><span class="math-frac"><span class="math-num">L</span><span class="math-den">4</span></span></span> and mapped them to a point slightly below <span class="math-inline"><span class="math-frac"><span class="math-num">L</span><span class="math-den">4</span></span></span>. We have also taken all of the pixels with intensity values above some point <span class="math-inline"><span class="math-frac"><span class="math-num">3L</span><span class="math-den">4</span></span></span> and mapped them to a point slightly above <span class="math-inline"><span class="math-frac"><span class="math-num">3L</span><span class="math-den">4</span></span></span>. In between these two points, the values get stretched out. Thus, for those pixels the contrast goes from being between <span class="math-inline"><span class="math-frac"><span class="math-num">L</span><span class="math-den">4</span></span></span> and <span class="math-inline"><span class="math-frac"><span class="math-num">3L</span><span class="math-den">4</span></span></span> to being between <span class="math-inline">&lt;<span class="math-frac"><span class="math-num">L</span><span class="math-den">4</span></span></span> and <span class="math-inline">&gt;<span class="math-frac"><span class="math-num">3L</span><span class="math-den">4</span></span></span>. This is why the technique is called <strong><span style="color:#79B8FF;">contrast stretching</span></strong>.</p>
+<p>Since we are increasing the contrast for these specific pixels, we will be able to see them better. However, there is a catch. In order to do this, we are compressing another set of pixels. The pixels with intensity values between <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-frac"><span class="math-num">L</span><span class="math-den">4</span></span></span> and between <span class="math-inline"><span class="math-frac"><span class="math-num">3L</span><span class="math-den">4</span></span></span> and <span class="math-inline">L</span>, are said to undergo <strong><span style="color:#79B8FF;">contrast compression</span></strong>. This makes the contrast for those pixels worse, thus making them harder to visualize.</p>
+<p><br></p>
+
+<h2 id="basic-transformation-functions" class="note-heading">Basic Transformation Functions <a href="#basic-transformation-functions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The concept of contrast stretching can be expanded to include several types of functions. Which range of intensity values get stretched depends not only on the values of <span class="math-inline"><span class="math-run math-style-p">a</span></span> and <span class="math-inline"><span class="math-run math-style-p">b</span></span> that we choose, but also on the <strong><span style="color:#79B8FF;">function</span></strong> we choose. The graph below shows a few possibilities.</p>
+<figure class="note-figure"><img src="../images/note-03/image5.png" alt="Picture 4" loading="lazy" class="note-img" width="329" height="306" style="width: min(100%, 329px); aspect-ratio: 329 / 306;" /></figure>
+
+<h3 id="identity-function" class="note-heading">Identity Function <a href="#identity-function" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span style="color:#79B8FF;">Identity Function</span></strong> is not really a transformation but is included as a reference point. It shows the change in intensity values when we apply the identity function, which is no change at all.</p>
+
+<h3 id="negative-function" class="note-heading">Negative Function <a href="#negative-function" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span style="color:#79B8FF;">Negative Function</span></strong> is the result of applying <span class="math-inline"><span class="math-run math-style-p">s=255-r</span></span>. It creates a negative image. Negative images improve visualization in cases where there is a small amount of white or grey detail in a large amount of black.</p>
+<figure class="note-figure"><img src="../images/note-03/image6.png" alt="Picture 6" loading="lazy" class="note-img" width="375" height="224" style="width: min(100%, 375px); aspect-ratio: 375 / 224;" /></figure>
+
+<h3 id="log-transformations" class="note-heading">Log Transformations <a href="#log-transformations" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>This is where things start to get interesting. The graph shows that applying a <strong><span style="color:#79B8FF;">logarithmic function</span></strong> results in the intensity values everywhere increasing, but the degree of increase varies. The <strong><span style="color:#79B8FF;">lower intensity</span></strong> values are <strong><span style="color:#79B8FF;">stretched</span></strong> while the <strong><span style="color:#79B8FF;">higher intensity</span></strong> values get <strong><span style="color:#79B8FF;">compressed</span></strong>. This means that the contrast will improve for darker regions of an image and make it easier to see them while the contrast worsens for brighter portions.</p>
+<figure class="note-figure"><img src="../images/note-03/image7.png" alt="Picture 5" loading="lazy" class="note-img" width="439" height="220" style="width: min(100%, 439px); aspect-ratio: 439 / 220;" /></figure>
+<p>Log transformation is achieved by using the following formula:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">s=c</span><span class="math-func"><span class="math-run math-style-p">log</span></span> (<span class="math-run math-style-p">l+r</span>)</span></div>
+<p>We have two variables here, <span class="math-inline"><span class="math-run math-style-p">c</span></span> and <span class="math-inline"><span class="math-run math-style-p">l</span></span>. <span class="math-inline"><span class="math-run math-style-p">l</span></span> is a small value that is used to avoid the <strong><span style="color:#79B8FF;">negative infinity</span></strong> that the logarithm function will give us in cases where <span class="math-inline"><span class="math-run math-style-p">r=0</span></span>. <span class="math-inline"><span class="math-run math-style-p">c</span></span> is used for <strong><span style="color:#79B8FF;">scaling</span></strong> purposes. The logarithm function itself will not give us values in the range of <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">255</span></span>. To bring the values to this range, we perform scaling. As a reminder, scaling is achieved using the following function:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">c=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">s-</span><span class="math-run math-style-p">s</span><sub><span class="math-run math-style-p">min</span></sub></span><span class="math-den"><span class="math-run math-style-p">s</span><sub><span class="math-run math-style-p">max</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">s</span><sub><span class="math-run math-style-p">min</span></sub></span></span><span class="math-run math-style-p">&#215;255</span></span></div>
+<p>The direct opposite of this can be achieved using an <strong><span style="color:#79B8FF;">inverse log transformation</span></strong>. This results in the <strong><span style="color:#79B8FF;">higher intensity</span></strong> values getting stretched while the <strong><span style="color:#79B8FF;">lower intensity values</span></strong> are compressed. As a result, we are able to see the brighter parts of an image better.</p>
+
+<h3 id="power-law-transformations" class="note-heading">Power Law Transformations <a href="#power-law-transformations" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In the graph, the <strong><span style="color:#79B8FF;">power law transformations</span></strong> are labelled as <span class="math-inline"><span class="math-run math-style-p">n</span></span>th power and <span class="math-inline"><span class="math-run math-style-p">n</span></span>th root. This is just a generalization of the logarithmic and inverse logarithmic functions. Instead of restricting ourselves to powers and roots of <span class="math-inline"><span class="math-run math-style-p">10</span></span> or <span class="math-inline"><span class="math-run math-style-p">e</span></span>, we can use any value. The only difference this will give us is the degree to which one region is compressed and another is stretched.</p>
+<p>The power law transformation can be achieved using:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">s=c</span><span class="math-run math-style-p">r</span><sup><span class="math-run math-style-p">γ</span></sup></span></div>
+<p>If the value of <span class="math-inline"><span class="math-run math-style-p">γ</span></span> is larger than <span class="math-inline"><span class="math-run math-style-p">1</span></span>, we get an effect like that of the inverse log transformation. If the value of <span class="math-inline"><span class="math-run math-style-p">γ</span></span> is smaller than <span class="math-inline"><span class="math-run math-style-p">1</span></span> (but always positive), we get an effect like that of the log transformation.</p>
+<figure class="note-figure"><img src="../images/note-03/image8.png" alt="Picture 7" loading="lazy" class="note-img" width="354" height="329" style="width: min(100%, 354px); aspect-ratio: 354 / 329;" /></figure>
+<p>Generally, the power law transformation is called <strong><span style="color:#79B8FF;">gamma correction</span></strong>. Monitors sometimes fail to show the true image due to hardware limitations. For example, the true image could be shown with lower overall intensities. This is as though the monitor is applying the power law transformation with <span class="math-inline"><span class="math-run math-style-p">γ&gt;1</span></span>. To combat this, we can apply the power law transformation with <span class="math-inline"><span class="math-run math-style-p">γ&lt;1</span></span> before sending the image to the monitor. If we determine that the monitor uses <span class="math-inline"><span class="math-run math-style-p">γ=4</span></span>, we can use <span class="math-inline"><span class="math-run math-style-p">γ=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">4</span></span></span></span> to cancel out the effect.</p>
+
+<h2 id="piece-wise-linear-transformation-functions" class="note-heading">Piece-Wise Linear Transformation Functions <a href="#piece-wise-linear-transformation-functions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We have already seen one example of a <strong><span style="color:#79B8FF;">Piece-Wise Linear Transformation Function</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-03/image4.svg" alt="Picture 3" loading="lazy" class="note-img" width="245" height="223" style="width: min(100%, 245px); aspect-ratio: 245 / 223;" /></figure>
+<p>Such functions can be applied in a variety of places.</p>
+
+<h3 id="gray-level-slicing" class="note-heading">Gray-Level Slicing <a href="#gray-level-slicing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Suppose we have an image in which we want to highlight an object shown in one position. We somehow figured out that the intensity values for that object are between <span class="math-inline"><span class="math-run math-style-p">A</span></span> and <span class="math-inline"><span class="math-run math-style-p">B</span></span>.  To highlight this object, can just make everything else black while increasing the intensity between <span class="math-inline"><span class="math-run math-style-p">A</span></span> and <span class="math-inline"><span class="math-run math-style-p">B</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-03/image9.png" alt="Picture 9" loading="lazy" class="note-img" width="257" height="234" style="width: min(100%, 257px); aspect-ratio: 257 / 234;" /></figure>
+<p>However, by doing this, we are losing the information everywhere else in the image. If we want to preserve that while still highlighting the main object, we can use the <strong><span style="color:#79B8FF;">identity function</span></strong> everywhere except between <span class="math-inline"><span class="math-run math-style-p">A</span></span> and <span class="math-inline"><span class="math-run math-style-p">B</span></span>, and increase the intensity between <span class="math-inline"><span class="math-run math-style-p">A</span></span> and <span class="math-inline"><span class="math-run math-style-p">B</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-03/image10.png" alt="Picture 10" loading="lazy" class="note-img" width="240" height="217" style="width: min(100%, 240px); aspect-ratio: 240 / 217;" /></figure>
+<p>This entire process is called <strong><span style="color:#79B8FF;">gray level slicing</span></strong>.</p>
+
+<h3 id="bit-plane-slicing" class="note-heading">Bit-Plane Slicing <a href="#bit-plane-slicing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span style="color:#79B8FF;">Bit-Plane Slicing</span></strong> involves taking each of the bits from a pixel and transferring them onto its own plane. For 8-bits per pixel, we end up with 8 different planes, each of which show a binary image. This leads to an interesting observation. The diagram below shows an image along with each of the 8 planes created from that image, starting from the least significant bit (LSB) and going to the most significant bit (MSB).</p>
+<figure class="note-figure"><img src="../images/note-03/image11.png" alt="Picture 11" loading="lazy" class="note-img" width="602" height="268" style="width: min(100%, 560px); aspect-ratio: 602 / 268;" /></figure>
+<p>Clearly, the first 3 planes are noise. This happens because the <strong><span style="color:#79B8FF;">lower bits</span></strong> describe much more <strong><span style="color:#79B8FF;">granular information</span></strong> than the higher bits. For example, if the MSB changes from 1 to 0, that is a change of 127 in intensity for an 8-bit image. For the same image, the LSB changing from 1 to 0 is just a change of 1 in intensity. Thus, the higher bits are far more important than the lower ones.</p>
+<p>This observation can give us a simple form of <strong><span style="color:#79B8FF;">image compression</span></strong>, where we simple drop the last few bits when compressing the image, and replace them with 0s when decompressing the image. This compression will be <strong><span style="color:#79B8FF;">lossy</span></strong>, since we are losing some information, no matter how minute.</p>
+<p>The following figure shows the effect of dropping 6, 5 and 4 of the lower bits respectively. Depending on the use case, all of these images are practically indistinguishable from the original.</p>
+<figure class="note-figure"><img src="../images/note-03/image12.png" alt="Picture 2" loading="lazy" class="note-img" width="602" height="89" style="width: min(100%, 560px); aspect-ratio: 602 / 89;" /></figure>
+
+<h2 id="histogram-processing" class="note-heading">Histogram Processing <a href="#histogram-processing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">histogram</span></strong> of a digital image shows the frequency of pixels at each of the possible intensity levels, from <span class="math-inline"><span class="math-run math-style-p">0</span></span> to <span class="math-inline"><span class="math-run math-style-p">L-1</span></span>. It is denoted as <span class="math-inline"><span class="math-run math-style-p">h</span>(<span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">k</span></sub>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">k</span></sub></span>, where <span class="math-inline"><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">k</span></sub></span> is the <span class="math-inline"><span class="math-run math-style-p">k</span></span>th intensity level and <span class="math-inline"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">k</span></sub></span> is the number of pixels in the image with that intensity.</p>
+<p>Commonly, histograms are <strong><span style="color:#79B8FF;">normalized</span></strong> by dividing each of the values of <span class="math-inline"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">k</span></sub></span> by <span class="math-inline"><span class="math-run math-style-p">n</span></span>, the total number of pixels in the image.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">k</span></sub>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">k</span></sub></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span></div>
+<p>This gives us approximately the <strong><span style="color:#79B8FF;">probability</span></strong> of the occurrence of the intensity value <span class="math-inline"><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">k</span></sub></span> in the image.</p>
+<p>Manipulating histograms can help us achieve <strong><span style="color:#79B8FF;">image enhancement</span></strong>. For example, consider the images below, which show the effects of different histogram distributions. A histogram which has pixel counts concentrated on the lower, upper or middle range gives images with poor contrast. A histogram which is distributed somewhat evenly over the entire dynamic range has much better contrast.</p>
+<figure class="note-figure"><img src="../images/note-03/image13.png" alt="Picture 12" loading="lazy" class="note-img" width="300" height="129" style="width: min(100%, 300px); aspect-ratio: 300 / 129;" /></figure><figure class="note-figure"><img src="../images/note-03/image14.png" alt="Picture 13" loading="lazy" class="note-img" width="300" height="129" style="width: min(100%, 300px); aspect-ratio: 300 / 129;" /></figure>
+<figure class="note-figure"><img src="../images/note-03/image15.png" alt="Picture 14" loading="lazy" class="note-img" width="304" height="129" style="width: min(100%, 304px); aspect-ratio: 304 / 129;" /></figure><figure class="note-figure"><img src="../images/note-03/image16.png" alt="Picture 15" loading="lazy" class="note-img" width="295" height="129" style="width: min(100%, 295px); aspect-ratio: 295 / 129;" /></figure>
+
+<h3 id="transformation-functions" class="note-heading">Transformation Functions <a href="#transformation-functions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Let <span class="math-inline"><span class="math-run math-style-p">r</span></span> be the range of intensity values from <span class="math-inline"><span class="math-run math-style-p">0</span></span> to <span class="math-inline"><span class="math-run math-style-p">L-1</span></span>. For <span class="math-inline"><span class="math-run math-style-p">r</span></span>, let us define a <strong><span style="color:#79B8FF;">transformation function</span></strong>, <span class="math-inline"><span class="math-run math-style-p">s=T</span>(<span class="math-run math-style-p">r</span>)</span>. In order to make sure that we can produce an output intensity level <span class="math-inline"><span class="math-run math-style-p">s</span></span> for every pixel in the input image with intensity <span class="math-inline"><span class="math-run math-style-p">r</span></span>, we have to make sure that:</p>
+
+<ul class="note-list">
+  <li><span class="math-inline"><span class="math-run math-style-p">T</span>(<span class="math-run math-style-p">r</span>)</span> is <strong><span style="color:#79B8FF;">monotonically increasing</span></strong>, which means <span class="math-inline"><span class="math-run math-style-p">T</span>(<span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">2</span></sub>)<span class="math-run math-style-p">≥T</span>(<span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">1</span></sub>)</span> for <span class="math-inline"><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">&gt;</span><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">1</span></sub></span>.
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">0≤T</span>(<span class="math-run math-style-p">r</span>)<span class="math-run math-style-p">≤L-1</span></span>
+  </li>
+</ul>
+<p>Sometimes, we will need to use the inverse, <span class="math-inline"><span class="math-run math-style-p">r=</span><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">-1</span></sup>(<span class="math-run math-style-p">s</span>)</span>, in which case <span class="math-inline"><span class="math-run math-style-p">T</span>(<span class="math-run math-style-p">r</span>)</span> will need to be <strong><span style="color:#79B8FF;">strictly monotonically increasing</span></strong>, meaning <span class="math-inline"><span class="math-run math-style-p">T</span>(<span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">2</span></sub>)<span class="math-run math-style-p">&gt;T</span>(<span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">1</span></sub>)</span> for <span class="math-inline"><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">&gt;</span><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">1</span></sub></span>. The difference between the two terms graphically is shown below. Basically, a simple monotonic function will not allow us to identify a unique value of <span class="math-inline"><span class="math-run math-style-p">r</span></span> for every value of <span class="math-inline"><span class="math-run math-style-p">s</span></span>, but a strictly monotonic one will.</p>
+<figure class="note-figure"><img src="../images/note-03/image17.png" alt="Picture 16" loading="lazy" class="note-img" width="494" height="267" style="width: min(100%, 494px); aspect-ratio: 494 / 267;" /></figure>
+
+<h3 id="probability-density-functions" class="note-heading">Probability Density Functions <a href="#probability-density-functions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can view the different intensity values for different pixels in an image as random variables. Viewing them as random variables allows us to use the definition of <strong><span style="color:#79B8FF;">Probability Density Functions</span></strong> (PDFs). We can use this to define one of the fundamental transformation functions in image processing.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">s=T</span>(<span class="math-run math-style-p">r</span>)<span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">L-1</span>)<span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">r</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">p</span><sub><span class="math-run math-style-p">r</span></sub>(<span class="math-run math-style-p">w</span>)<span class="math-run math-style-p">dw</span></span></span></span></div>
+<p>where <span class="math-inline"><span class="math-run math-style-p">p</span><sub><span class="math-run math-style-p">r</span></sub>(<span class="math-run math-style-p">w</span>)</span> is the PDF of <span class="math-inline"><span class="math-run math-style-p">r</span></span> for some value <span class="math-inline"><span class="math-run math-style-p">w</span></span> in the range of <span class="math-inline"><span class="math-run math-style-p">0</span></span> to <span class="math-inline"><span class="math-run math-style-p">r</span></span>. The right side of this equation is just the <strong><span style="color:#79B8FF;">Cumulative Distribution Function</span></strong> (CDF) of <span class="math-inline"><span class="math-run math-style-p">r</span></span>. PDFs are monotonically increasing and fall into the range of <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">L-1</span></span>, so they satisfy both conditions of being transformation functions. Additionally, they are basically the same thing as a <strong><span style="color:#79B8FF;">normalized histogram</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-03/image18.png" alt="Picture 17" loading="lazy" class="note-img" width="567" height="201" style="width: min(100%, 560px); aspect-ratio: 567 / 201;" /></figure>
+
+<h3 id="histogram-equalization" class="note-heading">Histogram Equalization <a href="#histogram-equalization" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When dealing with discrete values (as in pictures), the probability of occurrence of the intensity level <span class="math-inline"><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">k</span></sub></span> is approximated by</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">p</span><sub><span class="math-run math-style-p">r</span></sub>(<span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">k</span></sub>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">k</span></sub></span><span class="math-den"><span class="math-run math-style-p">MN</span></span></span></span></div>
+<p>The discrete form of the transformation function is given by</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">s</span><sub><span class="math-run math-style-p">k</span></sub><span class="math-run math-style-p">=T</span>(<span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">k</span></sub>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">L-1</span>)<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">j=0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">k</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">p</span><sub><span class="math-run math-style-p">r</span></sub>(<span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">j</span></sub>)</span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num">(<span class="math-run math-style-p">L-1</span>)</span><span class="math-den"><span class="math-run math-style-p">MN</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">j=0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">k</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">j</span></sub></span></span></span></div>
+<p>Applying this transformation to a histogram is called <strong><span style="color:#79B8FF;">histogram equalization</span></strong>. By doing this, we can spread out a low-contrast image’s histogram to distribute it over a wider range, thus improving quality.</p>
+<p>Example</p>
+<figure class="note-figure"><img src="../images/note-03/legacy-afa474c52df1e5172818a05acec4313bbef7114e5f681e90e45847a97cd83efb.png" alt="Lecture diagram" loading="lazy" class="note-img" width="396" height="243" style="width: min(100%, 346px); aspect-ratio: 396 / 243;" /></figure>
+<figure class="note-figure"><img src="../images/note-03/legacy-7bea0a1500dbba626aa93dc10937ad56c3474fd0b06c6017bb1ae1f8bcb6a376.png" alt="Lecture diagram" loading="lazy" class="note-img" width="425" height="258" style="width: min(100%, 371px); aspect-ratio: 425 / 258;" /></figure>
+<figure class="note-figure"><img src="../images/note-03/legacy-59fcb33c5679725317fe6e4dfe62297f8b49fb5d9af9018a657fc24ab0e20f2c.png" alt="Lecture diagram" loading="lazy" class="note-img" width="445" height="260" style="width: min(100%, 388px); aspect-ratio: 445 / 260;" /></figure>
+
+<h2 id="spatial-filters" class="note-heading">Spatial Filters <a href="#spatial-filters" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>So far, we have concentrated on applying filters to images to transform them. If we centre the filter on the point <span class="math-inline">(x,y)</span> and take a neighbourhood of size <span class="math-inline">m&#215;n</span>, we are performing <strong><span style="color:#79B8FF;">area processing</span></strong>. Using this, we can do things like computing the average of the values in the area to do something.</p>
+<p>In the above case, we are working in the <strong><span style="color:#79B8FF;">space domain</span></strong>. We can also work in the <strong><span style="color:#79B8FF;">temporal domain</span></strong>. Suppose we capture <span class="math-inline">n</span> images at the same position, each of size <span class="math-inline">m&#215;n</span>, and compute the average value of the point <span class="math-inline">(x,y)</span> over those <span class="math-inline">n</span> images. This will give us <strong><span style="color:#79B8FF;">temporal averaging</span></strong>.</p>
+<p>For spatial filters, if we replace the values of pixels based on the average value in their surrounding neighbourhood, we will end up with an image which has <strong><span style="color:#79B8FF;">smoother</span></strong> edges. This is because areas that are already smooth, i.e., ones without edges, will not have a significant change if we replace their values with the average of their neighbourhood. Only the edges will show a change. The larger the filter, the higher the degree of smoothing.</p>
+<p>This also brings us to an interesting point. If we smooth an image and compute the difference between the original image and the smoothed image, we will find that the only places that show a difference are the edges. This provides us with a very rudimentary form of edge detection.</p>
+<p>Suppose we have the following array of pixels in one dimension:</p>
+<div class="math-block"><span class="math-inline">[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">…</span><span class="math-matrix-cell">10</span><span class="math-matrix-cell">10</span><span class="math-matrix-cell">10</span><span class="math-matrix-cell">12</span><span class="math-matrix-cell">14</span><span class="math-matrix-cell">16</span><span class="math-matrix-cell">16</span><span class="math-matrix-cell">16</span><span class="math-matrix-cell">…</span></span></span>]</span></div>
+<p>If we apply the filter <span class="math-inline">[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">-1</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">1</span></span></span>]</span> to each position, we can find the <strong><span style="color:#79B8FF;">gradient</span></strong> at each position, the cell with the <span class="math-inline">0</span> being the centre. This gives us the edge information.</p>
+<div class="math-block"><span class="math-inline">[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">…</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">2</span><span class="math-matrix-cell">2</span><span class="math-matrix-cell">2</span><span class="math-matrix-cell">2</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">…</span></span></span>]</span></div>
+<p>For a 2D image, instead of having a single value per cell, we will have a vector <span class="math-inline">[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">G<sub>x</sub></span></span><span class="math-matrix-row"><span class="math-matrix-cell">G<sub>y</sub></span></span></span>]</span> at each cell, because we need gradients in two directions.</p>
+
+<h2 id="histogram-specification" class="note-heading">Histogram Specification <a href="#histogram-specification" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Histogram equalization does not always produce a good result.</p>
+<figure class="note-figure"><img src="../images/note-03/image22.png" alt="Picture 18" loading="lazy" class="note-img" width="407" height="242" style="width: min(100%, 407px); aspect-ratio: 407 / 242;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<figure class="note-figure"><img src="../images/note-03/image23.png" alt="Picture 19" loading="lazy" class="note-img" width="348" height="315" style="width: min(100%, 348px); aspect-ratio: 348 / 315;" /></figure>
+<p>In these cases, we might be able to obtain a better result if we use <strong><span style="color:#79B8FF;">histogram specification</span></strong>. This is when we specify the shape of the desired histogram manually and map the original histogram to the specified one. This requires some trial and error.</p>
+
+<h2 id="local-histogram-equalization" class="note-heading">Local Histogram Equalization <a href="#local-histogram-equalization" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Instead of applying histogram equalization to the entire image at once, known as <strong><span style="color:#79B8FF;">global histogram equalization</span></strong>, we can also use <strong><span style="color:#79B8FF;">local histogram equalization</span></strong>. In this case, we divided the image into small patches and apply histogram equalization to each of those patches in turn. This results in smaller structures being enhanced, something which was not achievable using global histogram equalization due to the negligible impact of those small structures on the overall image.</p>
+<p>The three images below show an original image, the effect of global histogram equalization and the effect of local histogram equalization respectively. Notice that only local histogram equalization is able to highlight the structure in the background to a large degree.</p>
+<figure class="note-figure"><img src="../images/note-03/image24.png" alt="Picture 20" loading="lazy" class="note-img" width="547" height="216" style="width: min(100%, 547px); aspect-ratio: 547 / 216;" /></figure>
+<p>However, local histogram equalization also enhances <strong><span style="color:#79B8FF;">noise</span></strong>. Notice that the third image is noisier around the edges of the main structure. This can sometimes lead to what is called the <strong><span style="color:#79B8FF;">blocking effect</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-03/image25.jpg" alt="Picture 21" loading="lazy" class="note-img" width="410" height="192" style="width: min(100%, 410px); aspect-ratio: 410 / 192;" /></figure>
+<p>The blocking effect only occurs when we place the filter on non-overlapping blocks, i.e., for a filter of size <span class="math-inline"><span class="math-run math-style-p">n&#215;n</span></span>, we shift <span class="math-inline"><span class="math-run math-style-p">n</span></span> pixels to the right each time. If instead we shift the filter <span class="math-inline"><span class="math-run math-style-p">1</span></span> pixel to the right each time, using <strong><span style="color:#79B8FF;">overlapping blocks</span></strong>, this issue will not appear.</p>
+
+<h2 id="arithmetic-and-logical-operations" class="note-heading">Arithmetic and Logical Operations <a href="#arithmetic-and-logical-operations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Arithmetic or logical operations</span></strong> can be performed pixel by pixel on two or more images. One exception is the <strong><span style="color:#79B8FF;">NOT</span></strong> operation, which uses just one image. Logical operations work on <strong><span style="color:#79B8FF;">binary</span></strong> images.</p>
+<figure class="note-figure"><img src="../images/note-03/image26.png" alt="Picture 22" loading="lazy" class="note-img" width="510" height="332" style="width: min(100%, 510px); aspect-ratio: 510 / 332;" /></figure>
+<figure class="note-figure"><img src="../images/note-03/image27.png" alt="Picture 23" loading="lazy" class="note-img" width="533" height="441" style="width: min(100%, 533px); aspect-ratio: 533 / 441;" /></figure>
+
+<h2 id="temporal-averaging" class="note-heading">Temporal Averaging <a href="#temporal-averaging" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Another technique we can use to reduce noise is to average the images in the <strong><span style="color:#79B8FF;">temporal direction</span></strong>. We take <span class="math-inline"><span class="math-run math-style-p">k</span></span> images of the same spot and take the average of them as the final image. This can reduce <strong><span style="color:#79B8FF;">gaussian noise</span></strong>, which is noise with a <span class="math-inline"><span class="math-run math-style-p">0</span></span> mean.</p>
+
+<h2 id="spatial-filtering" class="note-heading">Spatial Filtering <a href="#spatial-filtering" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The process of <strong><span style="color:#79B8FF;">Spatial Filtering</span></strong> is similar to the convolution process used in Convolutional Neural Networks, where we place a filter on top of the image to calculate the output for a single cell.</p>
+<figure class="note-figure"><img src="../images/note-03/image28.png" alt="Picture 24" loading="lazy" class="note-img" width="508" height="221" style="width: min(100%, 508px); aspect-ratio: 508 / 221;" /></figure>
+<p>Remember that technically, the thing we are doing here is <strong><span style="color:#79B8FF;">correlation</span></strong>. Convolution would require us to flip the filter by <span class="math-inline">180&#176;</span> before applying it. Imagine a 1D filter, <span class="math-inline">[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">3</span><span class="math-matrix-cell">7</span><span class="math-matrix-cell">4</span></span></span>]</span>, being applied to a 1D image, <span class="math-inline">[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">…</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">1</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">…</span></span></span>]</span>. The result is <span class="math-inline">[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">…</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">4</span><span class="math-matrix-cell">7</span><span class="math-matrix-cell">3</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">…</span></span></span>]</span>. Notice that the result flips the filter. This happens if we perform correlation. If we perform true convolution, which flips the filter before applying it, the result will be the original filter. The same scenario occurs for 2D filters.</p>
+<p>Unlike CNN, in which the values in the filter are learnt by the model, our filters will have the parameters predefined by us. Other than this, the concepts are the same. We will also be using <strong><span style="color:#79B8FF;">zero-padding</span></strong> to make sure the input and output images are of the same size.</p>
+
+<h2 id="image-smoothing" class="note-heading">Image Smoothing <a href="#image-smoothing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Image Smoothing</span></strong> is applied to blur the edges of an image and reduce noise. The output of applying a smoothing filter to a subsection of an image is the average of the pixels in that section. Thus, if one of the pixels contains noise, it gets smoothed out.</p>
+<p>A similar effect occurs at the edges, where there is a large difference in pixel intensity values. The differences get spread out over the neighbors. For example, if the original image section has the values <span class="math-inline">[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">…</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">90</span><span class="math-matrix-cell">90</span><span class="math-matrix-cell">90</span><span class="math-matrix-cell">…</span></span></span>]</span>, the result of applying the filter <span class="math-inline">[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-frac"><span class="math-num">1</span><span class="math-den">3</span></span></span><span class="math-matrix-cell"><span class="math-frac"><span class="math-num">1</span><span class="math-den">3</span></span></span><span class="math-matrix-cell"><span class="math-frac"><span class="math-num">1</span><span class="math-den">3</span></span></span></span></span>]</span> is <span class="math-inline">[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">…</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">0</span><span class="math-matrix-cell">30</span><span class="math-matrix-cell">60</span><span class="math-matrix-cell">90</span><span class="math-matrix-cell">90</span><span class="math-matrix-cell">…</span></span></span>]</span>.</p>
+<p>The filter we applied above is called a <strong><span style="color:#79B8FF;">box filter</span></strong>, which has the following fixed configuration for the 2D case.</p>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num">1</span><span class="math-den">9</span></span>&#215;[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">1</span><span class="math-matrix-cell">1</span><span class="math-matrix-cell">1</span></span><span class="math-matrix-row"><span class="math-matrix-cell">1</span><span class="math-matrix-cell">1</span><span class="math-matrix-cell">1</span></span><span class="math-matrix-row"><span class="math-matrix-cell">1</span><span class="math-matrix-cell">1</span><span class="math-matrix-cell">1</span></span></span>]</span></div>
+<p>Essentially, it is a filter of 1s divided by the number of cells in the filter. The larger the filter, the stronger the smoothing effect.</p>
+<figure class="note-figure"><img src="../images/note-03/image29.png" alt="Picture 25" loading="lazy" class="note-img" width="245" height="367" style="width: min(100%, 245px); aspect-ratio: 245 / 367;" /></figure>
+<p>Notice that the borders are also becoming darker for the stronger filters. This is because <strong><span style="color:#79B8FF;">zero padding</span></strong> has been applied and the larger filters show the effect of the zero neighbours on the edges more strongly.</p>
+<p>The effect of using a <span class="math-inline">3&#215;3</span> filter twice on an image is nearly the same as the effect of using a <span class="math-inline">5&#215;5</span> filter once.</p>
+<p>Instead of using a box filter, we can also use a <strong><span style="color:#79B8FF;">weighted average filter</span></strong>, also called a Gaussian filter. This filter gives the highest weight to the centre, since that is the most important pixel in the section. It also gives higher weights to the 4 pixels on the top, bottom, left and right, since those are determined to be of the most importance to the central pixel. The sum of the weights must still add up to 1.</p>
+<figure class="note-figure"><img src="../images/note-03/image30.png" alt="Picture 26" loading="lazy" class="note-img" width="239" height="196" style="width: min(100%, 239px); aspect-ratio: 239 / 196;" /></figure>
+<p>Using a weighted average filter makes the smoothing process less intense. The effect of using a <span class="math-inline">3&#215;3</span> box filter twice on an image is exactly the same as the effect of using a <span class="math-inline">5&#215;5</span> weighted average filter once.</p>
+
+<h2 id="median-filter" class="note-heading">Median Filter <a href="#median-filter" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">median filter</span></strong> simply goes over the original image section by section and assigns the median value for a section to the central pixel of the section. It is a <strong><span style="color:#79B8FF;">non-linear filter</span></strong>. Other non-linear filters include the max filter and the min filter.</p>
+<p>Median filters work really well with certain types of noise, such as <strong><span style="color:#79B8FF;">impulse noise</span></strong>, also called salt and pepper noise, due to the random pixels with 0 or 255 intensities that appear due to the noise. The median filter detects that these values are different from its neighbours (by calculating the median value), and assign the median value to them, thus removing the noise. A median filter is able to remove such noise without causing the edges of the image to become blurry, since the median value at the edges are the same. The edges do, however, tend to become larger.</p>
+<p>If the amount of noise becomes too large (i.e., there are enough noisy pixels in a section for the noise to be the median in that section), the median filter will fail to remove all of the noise. In such a case, a larger filter can be used (since it becomes less likely that 50% of the pixels in a larger area will be noisy pixels). The failure due to a large amount of noise might also not occur in the case when the noise is salt and pepper noise, since a lot of the noise will cancel each other out when calculating the median.</p>
+<figure class="note-figure"><img src="../images/note-03/image31.png" alt="Picture 27" loading="lazy" class="note-img" width="602" height="270" style="width: min(100%, 560px); aspect-ratio: 602 / 270;" /></figure>
+<p>Despite not reducing contrast, a median filter is still technically a <strong><span style="color:#79B8FF;">smoothing filter</span></strong>, since it is redistributing values (which is how it is reducing noise).</p>
+
+<h2 id="sharpening-filters" class="note-heading">Sharpening Filters <a href="#sharpening-filters" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>To sharpen the edges of an image, we must <strong><span style="color:#79B8FF;">increase the contrast</span></strong> at the edges. We do this by increasing or decreasing the values just around the edges. However, to do that, we must first detect the edges. This is done using a <strong><span style="color:#79B8FF;">Laplacian filter</span></strong>.</p>
+<p>The <strong><span style="color:#79B8FF;">gradient</span></strong> of pixel values is a good way to detect whether we are in a smooth region (where the gradient is constant) or at an edge (where the gradient changes). The gradient does not suddenly start changing, but rather changes slowly over several pixels. Thus, there is a ‘start’ and an ‘end’ to the edges. We can detect the points where the gradient starts and stops changing (thus the start and end of the edges) using the second order derivative. This is also called the <strong><span style="color:#79B8FF;">Laplacian</span></strong>.</p>
+<p>Suppose we have an image with intensity values as shown below:</p>
+<figure class="note-figure"><img src="../images/note-03/image32.png" alt="Picture 28" loading="lazy" class="note-img" width="252" height="107" style="width: min(100%, 252px); aspect-ratio: 252 / 107;" /></figure>
+<p>This image depicts an edge. It starts at the brighter end and goes to the darker end. The gradient response in this image is shown below:</p>
+<figure class="note-figure"><img src="../images/note-03/image33.png" alt="Picture 29" loading="lazy" class="note-img" width="238" height="73" style="width: min(100%, 238px); aspect-ratio: 238 / 73;" /></figure>
+<p>As can be seen, there is a negative, non-zero gradient at the ‘ramp’. The second order derivative, the Laplacian, is visualized as:</p>
+<figure class="note-figure"><img src="../images/note-03/image34.png" alt="Picture 30" loading="lazy" class="note-img" width="280" height="98" style="width: min(100%, 280px); aspect-ratio: 280 / 98;" /></figure>
+<p>Thus, we get a strong negative response at the brighter end of the edge and a strong positive response at the darker end of the edge.</p>
+<p>The Laplacian for the discrete case can be calculated as:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">∇</span><sup><span class="math-run math-style-p">2</span></sup>f=f(x+1,y)+f(x-1,y)+f(x,y+1)+f(x,y-1)-4f(x,y)</span></div>
+<p>This equation can be viewed as a filter:</p>
+<figure class="note-figure"><img src="../images/note-03/image35.png" alt="Picture 31" loading="lazy" class="note-img" width="139" height="140" style="width: min(100%, 139px); aspect-ratio: 139 / 140;" /></figure>
+<p>An alternative form that is also used is this:</p>
+<figure class="note-figure"><img src="../images/note-03/image36.png" alt="Picture 32" loading="lazy" class="note-img" width="130" height="131" style="width: min(100%, 130px); aspect-ratio: 130 / 131;" /></figure>
+<p>These filters are known as <strong><span style="color:#79B8FF;">isotropic filters</span></strong>, which means there is no effect of rotation.</p>
+<p>Applying these filters to an image will give us the <strong><span style="color:#79B8FF;">Laplacian response</span></strong>, which is the edge information. From the graphs shown earlier, we know that the response will be negative at the brighter end and positive and the darker end. Thus, if we <strong><span style="color:#79B8FF;">subtract</span></strong> the Laplacian response from the image, the value at the darker end will decrease a little and the value at the brighter end will increase a little. This change will happen just in the area immediately around the edge and will trick our eyes into thinking there is an increased contrast.</p>
+<p>An alternative form of the filter can also be used so that we can <strong><span style="color:#79B8FF;">add</span></strong> the response to the image instead of subtracting it.</p>
+<figure class="note-figure"><img src="../images/note-03/image37.png" alt="Picture 33" loading="lazy" class="note-img" width="81" height="83" style="width: min(100%, 81px); aspect-ratio: 81 / 83;" /></figure>
+<p>To simplify the operations of applying the filter and then adding the response to the image, we can also use this filter to do both operations at once:</p>
+<figure class="note-figure"><img src="../images/note-03/image38.png" alt="Picture 34" loading="lazy" class="note-img" width="133" height="98" style="width: min(100%, 133px); aspect-ratio: 133 / 98;" /></figure>
+<figure class="note-figure"><img src="../images/note-03/image39.png" alt="Picture 35" loading="lazy" class="note-img" width="548" height="521" style="width: min(100%, 548px); aspect-ratio: 548 / 521;" /></figure>
+
+<h2 id="unsharp-masking" class="note-heading">Unsharp Masking <a href="#unsharp-masking" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Another mechanism for edge detection that is popular in the print industry is called <strong><span style="color:#79B8FF;">unsharp masking</span></strong>. In this technique, we create a blurred version of the original image and subtract the blurred version from the original. Since only edges are blurred, we end up getting non-zero values only at the edges. This edge information can then be added to the original image, thus giving a sharper image.</p>
+<div class="math-block"><span class="math-inline">g<sub>mask</sub>(x,y)=f(x,y)-<span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body">f</span></span>(x,y)</span></div>
+<div class="math-block"><span class="math-inline">g(x,y)=f(x,y)+g<sub>mask</sub>(x,y)</span></div>
+<p>An alternative form of this is called <strong><span style="color:#79B8FF;">high-boost filtering</span></strong>, where we essentially add a multiple of the mask to the original image, giving increased sharpening.</p>
+<div class="math-block"><span class="math-inline">g(x,y)=f(x,y)+k&#215;g<sub>mask</sub>(x,y)</span></div>
+
+<h2 id="gradient-masks" class="note-heading">Gradient Masks <a href="#gradient-masks" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">magnitude</span></strong> of a gradient is given by:</p>
+<div class="math-block"><span class="math-inline">mag(<span class="math-run math-style-p">∇</span>f)=[G<span class="math-scripts"><sub>x</sub><sup>2</sup></span>+G<span class="math-scripts"><sub>y</sub><sup>2</sup></span>]<sup><span class="math-frac"><span class="math-num">1</span><span class="math-den">2</span></span></sup>≈|G<sub>x</sub>|+|G<sub>y</sub>|</span></div>
+<p>The gradient itself is linear, whereas the magnitude of the gradient is not. The gradient is not isotropic, whereas the magnitude of the gradient is.</p>
+<p>Based on these values, there are several masks, all of which use the configuration as shown below:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">z<sub>1</sub></span></div></th><th><div class="math-block"><span class="math-inline">z<sub>2</sub></span></div></th><th><div class="math-block"><span class="math-inline">z<sub>3</sub></span></div></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline">z<sub>4</sub></span></div></td><td><div class="math-block"><span class="math-inline">z<sub>5</sub></span></div></td><td><div class="math-block"><span class="math-inline">z<sub>6</sub></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline">z<sub>7</sub></span></div></td><td><div class="math-block"><span class="math-inline">z<sub>8</sub></span></div></td><td><div class="math-block"><span class="math-inline">z<sub>9</sub></span></div></td></tr></tbody></table></div><p>The simplest approximation we can have based on the gradient magnitude is:</p>
+<div class="math-block"><span class="math-inline">G<sub>x</sub>=(z<sub>8</sub>-z<sub>5</sub>)</span></div>
+<div class="math-block"><span class="math-inline">G<sub>y</sub>=(z<sub>6</sub>-z<sub>5</sub>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">∇</span>f=[(z<sub>8</sub>-z<sub>5</sub>)<sup>2</sup>+(z<sub>6</sub>-z<sub>5</sub>)<sup>2</sup>]<sup><span class="math-frac"><span class="math-num">1</span><span class="math-den">2</span></span></sup></span></div>
+<div class="math-block"><span class="math-inline">≈|z<sub>8</sub>-z<sub>5</sub>|+|z<sub>6</sub>-z<sub>5</sub>|</span></div>
+<p>Similar to this, we also have the <strong><span style="color:#79B8FF;">Robert’s Cross-Gradient</span></strong> mask:</p>
+<div class="math-block"><span class="math-inline">G<sub>x</sub>=(z<sub>9</sub>-z<sub>5</sub>)</span></div>
+<div class="math-block"><span class="math-inline">G<sub>y</sub>=(z<sub>8</sub>-z<sub>6</sub>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">∇</span>f=[(z<sub>9</sub>-z<sub>5</sub>)<sup>2</sup>+(z<sub>8</sub>-z<sub>6</sub>)<sup>2</sup>]<sup><span class="math-frac"><span class="math-num">1</span><span class="math-den">2</span></span></sup></span></div>
+<div class="math-block"><span class="math-inline">≈|z<sub>9</sub>-z<sub>5</sub>|+|z<sub>8</sub>-z<sub>6</sub>|</span></div>
+<p>As a mask, the two parts of the above equation can be seen as:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>-1</p></th><th><p>0</p></th></tr></thead><tbody><tr><td><p>0</p></td><td><p>1</p></td></tr></tbody></table></div><div class="table-wrapper"><table class="note-table"><thead><tr><th><p>0</p></th><th><p>-1</p></th></tr></thead><tbody><tr><td><p>1</p></td><td><p>0</p></td></tr></tbody></table></div><p>Finally, we have the <strong><span style="color:#79B8FF;">Sobel</span></strong> mask:</p>
+<div class="math-block"><span class="math-inline">G<sub>x</sub>=(z<sub>7</sub>+2z<sub>8</sub>+z<sub>9</sub>)-(z<sub>1</sub>+2z<sub>2</sub>+z<sub>3</sub>)</span></div>
+<div class="math-block"><span class="math-inline">G<sub>y</sub>=(z<sub>3</sub>+2z<sub>6</sub>+z<sub>9</sub>)-(z<sub>1</sub>+2z<sub>4</sub>+z<sub>7</sub>)</span></div>
+<p>The mask can be visualized as:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>-1</p></th><th><p>-2</p></th><th><p>-1</p></th></tr></thead><tbody><tr><td><p>0</p></td><td><p>0</p></td><td><p>0</p></td></tr><tr><td><p>1</p></td><td><p>2</p></td><td><p>1</p></td></tr></tbody></table></div><div class="table-wrapper"><table class="note-table"><thead><tr><th><p>-1</p></th><th><p>0</p></th><th><p>1</p></th></tr></thead><tbody><tr><td><p>-2</p></td><td><p>0</p></td><td><p>2</p></td></tr><tr><td><p>-1</p></td><td><p>0</p></td><td><p>1</p></td></tr></tbody></table></div><p>Here, a higher weight is given to the central axes to achieve smoothing.</p>
+<p>Notice that all of the masks above sum to 0, which means they will give a 0 response in smooth regions.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-02-chapter-02-digital-image-fundamentals.html" class="prev">&larr; 02. Chapter 02 – Digital Image Fundamentals</a>
+  <a href="note-04-chapter-06-colour-image-processing.html" class="next">04. Chapter 06: Colour Image Processing &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

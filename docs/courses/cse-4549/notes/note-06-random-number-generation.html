@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Chapter 07: Random Number Generation - CSE 4549 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4549</a><span>/</span><span class="current">06. Chapter 07: Random Number Generation</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4549: Simulation and Modelling</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-basic-simulation-modeling.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 01: Basic Simulation Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-single-server-queuing-system.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Single Server Queuing System</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-inventory-system-analysis.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Inventory System Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-analytical-modelling.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Analytical Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multiple-server-queueing-systems.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multiple Server Queuing Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-random-number-generation.html" class="nav-link active">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 07: Random Number Generation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-generating-random-variates.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 08: Generating Random Variates</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-input-data-modelling.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Input Data Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-output-data-analysis.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Output Data Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-modelling-complex-systems.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 02: Modelling Complex Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-variance-reduction-techniques.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Variance-Reduction Techniques</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-experimental-design-and-optimization.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Experimental Design and Optimization</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 06</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4549</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204549%20%28Simulation%20and%20Modelling%29/Notes/06.%20Random%20Number%20Generation.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 07: Random Number Generation</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (12 sections)</summary>
+  <ul>
+    <li ><a href="#random-numbers">Random Numbers</a></li>
+<li ><a href="#pseudorandom-values">Pseudorandom Values</a></li>
+<li style="padding-left: 1rem;"><a href="#considerations">Considerations</a></li>
+<li ><a href="#midsquare-method">Midsquare Method</a></li>
+<li ><a href="#linear-congruential-generators">Linear Congruential Generators</a></li>
+<li ><a href="#full-cycle-generators">Full Cycle Generators</a></li>
+<li style="padding-left: 1rem;"><a href="#choosing-parameters">Choosing Parameters</a></li>
+<li ><a href="#multiplicative-generators">Multiplicative Generators</a></li>
+<li ><a href="#prime-modulus-multiplicative-lcg">Prime Modulus Multiplicative LCG</a></li>
+<li ><a href="#more-general-congruence">More General Congruence</a></li>
+<li style="padding-left: 1rem;"><a href="#quadratic-congruential-generator">Quadratic Congruential Generator</a></li>
+<li style="padding-left: 1rem;"><a href="#multiple-recursive-generator">Multiple Recursive Generator</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>In simulation programs, when providing input data, we frequently need to generate <strong><span class="highlight-cyan">random values</span></strong>. There are actually two categories of random values:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Random Numbers
+  </li>
+  <li>Random Variates
+  </li>
+</ol>
+<p>A <strong><span class="highlight-cyan">random number</span></strong> is a number in between <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">1</span></span>, distributed <strong><span class="highlight-cyan">uniformly</span></strong>.</p>
+<p>A <strong><span class="highlight-cyan">random variate</span></strong> is a randomly generated value that is <strong><span class="highlight-cyan">not a random number</span></strong>. Thus, if we generate a random value from a distribution that is not uniformly distributed between <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">1</span></span>, the generated value is a random variate. We have already seen one of these, the randomly generated values from exponential distributions.</p>
+<p>For now, we will assume that a random variate is magically found, but we will be looking into exactly how it works later on.</p>
+<p><br></p>
+
+<h2 id="random-numbers" class="note-heading">Random Numbers <a href="#random-numbers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A sequence of numbers, <span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">2</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">…</span></span> are called <strong><span class="highlight-cyan">random numbers</span></strong> when they possess two statistical properties:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Uniformity
+  </li>
+  <li>Independence
+  </li>
+</ol>
+<p><strong><span class="highlight-cyan">Uniformity</span></strong> means that the numbers are uniformly distributed between <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">1</span></span>.</p>
+<p><strong><span class="highlight-cyan">Independence</span></strong> means that the generation of one random number does not affect the probability of the generation of any of the random numbers.</p>
+<p>Thus, each of the random numbers is an <strong><span class="highlight-cyan">independent sample</span></strong> drawn from the <strong><span class="highlight-cyan">uniform distribution</span></strong> <span class="math-inline">[<span class="math-run math-style-p">0, 1</span>]</span>.</p>
+<p>The <strong><span class="highlight-cyan">PDF</span></strong> is:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">f</span><sub><span class="math-run math-style-p">U</span></sub>(<span class="math-run math-style-p">u</span>)<span class="math-run math-style-p">=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">0≤u≤1</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">otherwise</span></span></span></span></span></div>
+<p>The <strong><span class="highlight-cyan">expected value</span></strong> of the random numbers is:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">E</span>[<span class="math-run math-style-p">U</span>]<span class="math-run math-style-p">=</span><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">1</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">u⋅</span><span class="math-run math-style-p">f</span><sub><span class="math-run math-style-p">U</span></sub>(<span class="math-run math-style-p">u</span>)<span class="math-run math-style-p">du</span></span></span><span class="math-run math-style-p">=</span>[<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">u</span><sup><span class="math-run math-style-p">2</span></sup></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span>]<span class="math-scripts"><sub><span class="math-run math-style-p">0</span></sub><sup><span class="math-run math-style-p">1</span></sup></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></span></div>
+<p>The <strong><span class="highlight-cyan">variance</span></strong> of the random numbers is:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Var</span>[<span class="math-run math-style-p">U</span>]<span class="math-run math-style-p">=</span><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">1</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">u</span><sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">⋅</span><span class="math-run math-style-p">f</span><sub><span class="math-run math-style-p">U</span></sub>(<span class="math-run math-style-p">u</span>)<span class="math-run math-style-p">du</span></span></span><span class="math-run math-style-p">-</span>[<span class="math-run math-style-p">E</span>(<span class="math-run math-style-p">U</span>)]<sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">3</span></span></span><span class="math-run math-style-p">-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">4</span></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">12</span></span></span></span></div>
+<p>Logically though, how do we ensure uniformity and independence? Say we divide the interval <span class="math-inline">[<span class="math-run math-style-p">0, 1</span>]</span> into <span class="math-inline"><span class="math-run math-style-p">n</span></span> classes of equal length. Uniformity and independence ensure that, if there are <span class="math-inline"><span class="math-run math-style-p">N</span></span> observations,</p>
+
+<ul class="note-list">
+  <li>The <strong><span class="highlight-cyan">expected number</span></strong> of observations in each class is <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span>
+  </li>
+  <li>The <strong><span class="highlight-cyan">probability</span></strong> of observing a value in a particular class is independent of the previous observations
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="pseudorandom-values" class="note-heading">Pseudorandom Values <a href="#pseudorandom-values" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The random values we will be generating are not <strong><span class="highlight-cyan">truly random</span></strong>. They are said to be <strong><span class="highlight-cyan">pseudorandom</span></strong>. Essentially, this is because we generate them using mathematics, which inherently means they can be replicated, i.e. they are not truly random. In fact, it is not really possible to generate ‘truly’ random values.</p>
+<p>Although this seems like a problem, using pseudorandom values in simulations can actually be beneficial. In simulations, we frequently want to <strong><span class="highlight-cyan">compare</span></strong> performance between different systems. If we use truly random values, every system would get a different set of values, which means the comparisons would not be fair. Using pseudorandom values allows us to use the same set of randomly generated values for different systems and perform a fair comparison.</p>
+<p>The negative bits of pseudo random values are:</p>
+
+<ul class="note-list">
+  <li>They may not be <strong><span class="highlight-cyan">uniformly distributed</span></strong>
+  </li>
+  <li>They may be <strong><span class="highlight-cyan">discrete valued</span></strong> instead of continuous
+  </li>
+  <li>The <strong><span class="highlight-cyan">mean</span></strong> and <strong><span class="highlight-cyan">variance</span></strong> may be too high or too low
+  </li>
+  <li>There may be <strong><span class="highlight-cyan">dependence</span></strong> between the numbers in the form of:
+  <ul class="note-list" style="list-style-type: circle;">
+    <li><strong><span class="highlight-cyan">Autocorrelation</span></strong>, where two subsets of the values from the same set of values are related to one another
+    </li>
+    <li>Numbers getting successively <strong><span class="highlight-cyan">higher/lower</span></strong>
+    </li>
+    <li>Several numbers <strong><span class="highlight-cyan">above the mean</span></strong> followed by several numbers <strong><span class="highlight-cyan">below the mean</span></strong> or vice versa
+    </li>
+  </ul>
+  </li>
+</ul>
+
+<h3 id="considerations" class="note-heading">Considerations <a href="#considerations" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are a few considerations we need to make when generating pseudorandom numbers:</p>
+
+<ul class="note-list">
+  <li>The process needs to be <strong><span class="highlight-cyan">fast</span></strong> and <strong><span class="highlight-cyan">memory</span><span class="highlight-cyan"> efficient</span></strong>, since we will be generating a huge set of numbers.
+  </li>
+  <li>The process needs to be <strong><span class="highlight-cyan">portable</span></strong> to different computers and even programming languages.
+  </li>
+  <li>Since these are pseudorandom numbers, values will repeat. The set of values that are being repeated is called the <strong><span class="highlight-cyan">cycle</span></strong>. We need to ensure that the cycle is <strong><span class="highlight-cyan">sufficiently large</span></strong>, before the numbers begin to repeat.
+  </li>
+  <li>We should be able to <strong><span class="highlight-cyan">replicate</span></strong> the random numbers if we wish to.
+  </li>
+  <li>We should be able to generate <strong><span class="highlight-cyan">separate streams</span></strong>, essentially meaning that we should be able to parallelly generate multiple sets of values, each with their own set of criteria. This is done to minimize dependency between the streams.
+  </li>
+  <li>We need to be able to approximate the <strong><span class="highlight-cyan">statistical properties</span></strong> of random numbers, i.e. uniformity, independence, maximum density (size of discrete set of values being used should be maximized to replicate continuity).
+  </li>
+</ul>
+
+<h2 id="midsquare-method" class="note-heading">Midsquare Method <a href="#midsquare-method" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The steps of generating a random number using the <strong><span class="highlight-cyan">Midsquare Method</span></strong> are:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Start with a <span class="math-inline"><span class="math-run math-style-p">4</span></span>-digit positive integer, <span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">0</span></sub></span>. This is the <strong><span class="highlight-cyan">seed</span></strong> value.
+  </li>
+  <li>Square <span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">0</span></sub></span> to obtain an <span class="math-inline"><span class="math-run math-style-p">8</span></span>-digit number. Append <span class="math-inline"><span class="math-run math-style-p">0</span></span>s to the left if required.
+  </li>
+  <li>Take the middle <span class="math-inline"><span class="math-run math-style-p">4</span></span> digits of <span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">0</span></sub></span> as <span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">1</span></sub></span>.
+  </li>
+  <li>Place the decimal point to the left of <span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">1</span></sub></span> to get the first random number, <span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">1</span></sub></span>.
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">2</span></sub></span> will be the middle <span class="math-inline"><span class="math-run math-style-p">4</span></span> digits of <span class="math-inline"><span class="math-run math-style-p">Z</span><span class="math-scripts"><sub><span class="math-run math-style-p">1</span></sub><sup><span class="math-run math-style-p">2</span></sup></span></span>, and <span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">2</span></sub></span> will be <span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">2</span></sub></span> with a decimal point to the left.
+  </li>
+  <li>Continue in this pattern.
+  </li>
+</ol>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">i</span></div></th><th><div class="math-block"><span class="math-inline">Z<sub>i</sub></span></div></th><th><div class="math-block"><span class="math-inline">u<sub>i</sub></span></div></th><th><div class="math-block"><span class="math-inline">Z<span class="math-scripts"><sub>i</sub><sup>2</sup></span></span></div></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline">0</span></div></td><td><div class="math-block"><span class="math-inline">7182</span></div></td><td><div class="math-block"><span class="math-inline">-</span></div></td><td><div class="math-block"><span class="math-inline">51581124</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline">1</span></div></td><td><div class="math-block"><span class="math-inline">5811</span></div></td><td><div class="math-block"><span class="math-inline">0.5811</span></div></td><td><div class="math-block"><span class="math-inline">33767721</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline">2</span></div></td><td><div class="math-block"><span class="math-inline">7677</span></div></td><td><div class="math-block"><span class="math-inline">0.7677</span></div></td><td><div class="math-block"><span class="math-inline">58936329</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline">3</span></div></td><td><div class="math-block"><span class="math-inline">9363</span></div></td><td><div class="math-block"><span class="math-inline">0.9363</span></div></td><td><div class="math-block"><span class="math-inline">87665769</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline">4</span></div></td><td><div class="math-block"><span class="math-inline">6657</span></div></td><td><div class="math-block"><span class="math-inline">0.6657</span></div></td><td><div class="math-block"><span class="math-inline">44315649</span></div></td></tr></tbody></table></div><p>The problems with this method are:</p>
+
+<ul class="note-list">
+  <li>The method has a strong tendency to <strong><span class="highlight-cyan">degenerate to </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">0</span></span></span>. If <span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">0</span></sub></span> is <span class="math-inline"><span class="math-run math-style-p">1009</span></span>, we will only need to generate a few numbers to reach <span class="math-inline"><span class="math-run math-style-p">0</span></span>.
+  </li>
+  <li>It is <strong><span class="highlight-cyan">not random</span></strong>. The next number can be easily generated from the current one. However, this issue exists in all arithmetic generators.
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="linear-congruential-generators" class="note-heading">Linear Congruential Generators <a href="#linear-congruential-generators" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In <strong><span class="highlight-cyan">Linear Congruential Generators</span></strong> (LCG), a random number <span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i</span></sub></span>, is found using the following formula:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">a</span><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i-1</span></sub><span class="math-run math-style-p">+c</span>)(<span class="math-run math-style-p">mod m</span>)</span></div>
+<p><span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">0</span></sub></span>, the <strong><span class="highlight-cyan">seed</span></strong> value, must be provided. Here, <span class="math-inline"><span class="math-run math-style-p">m</span></span> is the <strong><span class="highlight-cyan">maximum</span></strong> possible value that will be achievable. No <span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i</span></sub></span> can be greater than <span class="math-inline"><span class="math-run math-style-p">m</span></span>.</p>
+<p>Thus, the formula can be re-written as:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">a</span><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i-1</span></sub><span class="math-run math-style-p">+c</span>)<span class="math-run math-style-p">-</span>⌊<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">a</span><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i-1</span></sub><span class="math-run math-style-p">+c</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span>⌋<span class="math-run math-style-p">&#215;m</span></span></div>
+<p>Using this formula, we can show that</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span>[<span class="math-run math-style-p">a</span><sup><span class="math-run math-style-p">i</span></sup><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">c</span>(<span class="math-run math-style-p">a</span><sup><span class="math-run math-style-p">i</span></sup><span class="math-run math-style-p">-1</span>)</span><span class="math-den"><span class="math-run math-style-p">a-1</span></span></span>](<span class="math-run math-style-p">mod m</span>)</span></div>
+<p>Thus, we can calculate the <span class="math-inline"><span class="math-run math-style-p">n</span></span>th random number directly instead of going iteratively.</p>
+<p>The actual <strong><span class="highlight-cyan">random number</span></strong> is calculated as:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i</span></sub></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span></span></div>
+<p>Thus, <span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">i</span></sub></span> can only be rational values in the set <span class="math-inline">{<span class="math-run math-style-p">0,</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span><span class="math-run math-style-p">,</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">2</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span><span class="math-run math-style-p">,…,</span><span class="math-frac"><span class="math-num">(<span class="math-run math-style-p">m-1</span>)</span><span class="math-den"><span class="math-run math-style-p">m</span></span></span>}</span>. <span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">i</span></sub></span> depends on the choice of <span class="math-inline"><span class="math-run math-style-p">a</span></span>, <span class="math-inline"><span class="math-run math-style-p">c</span></span>, <span class="math-inline"><span class="math-run math-style-p">m</span></span> and <span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">0</span></sub></span>.</p>
+<p>LCG generators that use the formula above are called <strong><span class="highlight-cyan">mixed LCG</span></strong>.</p>
+
+<h2 id="full-cycle-generators" class="note-heading">Full Cycle Generators <a href="#full-cycle-generators" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In an LCG, consider that <span class="math-inline"><span class="math-run math-style-p">m=16</span></span>, <span class="math-inline"><span class="math-run math-style-p">a=5</span></span>, <span class="math-inline"><span class="math-run math-style-p">c=3</span></span> and <span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">=7</span></span>.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">i</span></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">Z</span><sub><span class="math-run math-style-bi">i</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">u</span><sub><span class="math-run math-style-bi">i</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">i</span></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">Z</span><sub><span class="math-run math-style-bi">i</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">u</span><sub><span class="math-run math-style-bi">i</span></sub></span></div></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline">0</span></div></td><td><div class="math-block"><span class="math-inline">7</span></div></td><td><div class="math-block"><span class="math-inline">-</span></div></td><td><div class="math-block"><span class="math-inline">10</span></div></td><td><div class="math-block"><span class="math-inline">9</span></div></td><td><div class="math-block"><span class="math-inline">0.563</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline">1</span></div></td><td><div class="math-block"><span class="math-inline">6</span></div></td><td><div class="math-block"><span class="math-inline">0.375</span></div></td><td><div class="math-block"><span class="math-inline">11</span></div></td><td><div class="math-block"><span class="math-inline">0</span></div></td><td><div class="math-block"><span class="math-inline">0.000</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline">2</span></div></td><td><div class="math-block"><span class="math-inline">1</span></div></td><td><div class="math-block"><span class="math-inline">0.063</span></div></td><td><div class="math-block"><span class="math-inline">12</span></div></td><td><div class="math-block"><span class="math-inline">3</span></div></td><td><div class="math-block"><span class="math-inline">0.188</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline">3</span></div></td><td><div class="math-block"><span class="math-inline">8</span></div></td><td><div class="math-block"><span class="math-inline">0.500</span></div></td><td><div class="math-block"><span class="math-inline">13</span></div></td><td><div class="math-block"><span class="math-inline">2</span></div></td><td><div class="math-block"><span class="math-inline">0.125</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline">4</span></div></td><td><div class="math-block"><span class="math-inline">11</span></div></td><td><div class="math-block"><span class="math-inline">0.688</span></div></td><td><div class="math-block"><span class="math-inline">14</span></div></td><td><div class="math-block"><span class="math-inline">13</span></div></td><td><div class="math-block"><span class="math-inline">0.813</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline">5</span></div></td><td><div class="math-block"><span class="math-inline">10</span></div></td><td><div class="math-block"><span class="math-inline">0.625</span></div></td><td><div class="math-block"><span class="math-inline">15</span></div></td><td><div class="math-block"><span class="math-inline">4</span></div></td><td><div class="math-block"><span class="math-inline">0.250</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline">6</span></div></td><td><div class="math-block"><span class="math-inline">5</span></div></td><td><div class="math-block"><span class="math-inline">0.313</span></div></td><td><div class="math-block"><span class="math-inline">16</span></div></td><td><div class="math-block"><span class="math-inline">7</span></div></td><td><div class="math-block"><span class="math-inline">0.438</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline">7</span></div></td><td><div class="math-block"><span class="math-inline">12</span></div></td><td><div class="math-block"><span class="math-inline">0.750</span></div></td><td><div class="math-block"><span class="math-inline">17</span></div></td><td><div class="math-block"><span class="math-inline">6</span></div></td><td><div class="math-block"><span class="math-inline">0.375</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline">8</span></div></td><td><div class="math-block"><span class="math-inline">15</span></div></td><td><div class="math-block"><span class="math-inline">0.938</span></div></td><td><div class="math-block"><span class="math-inline">18</span></div></td><td><div class="math-block"><span class="math-inline">1</span></div></td><td><div class="math-block"><span class="math-inline">0.063</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline">9</span></div></td><td><div class="math-block"><span class="math-inline">14</span></div></td><td><div class="math-block"><span class="math-inline">0.875</span></div></td><td><div class="math-block"><span class="math-inline">19</span></div></td><td><div class="math-block"><span class="math-inline">8</span></div></td><td><div class="math-block"><span class="math-inline">0.500</span></div></td></tr></tbody></table></div><p>Notice that, on the <span class="math-inline"><span class="math-run math-style-p">16</span></span><sup>th</sup> attempt, the value of <span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">16</span></sub></span> is <span class="math-inline"><span class="math-run math-style-p">7</span></span>, the seed value. Thus, we got a <strong><span class="highlight-cyan">cycle</span></strong> of length <span class="math-inline"><span class="math-run math-style-p">16</span></span>. This happened because we chose <span class="math-inline"><span class="math-run math-style-p">m</span></span> to be <span class="math-inline"><span class="math-run math-style-p">16</span></span>. Every number between <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">16</span></span> is present in the cycle.</p>
+<p>A random number generator that works like this, that has a fixed cycle length depending on its parameters, is called a <strong><span class="highlight-cyan">full cycle generator</span></strong>.</p>
+<p>However, not all LCG generators are full cycle generators. Whether or not we get a full cycle generator depends on our choices of <strong><span class="highlight-cyan">parameters</span></strong>. We need to choose the parameters carefully so as to ensure we do get a full cycle generator.</p>
+<p>A full cycle generator uses every integer between <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">m-1</span></span>. This ensures that the numbers we get are <strong><span class="highlight-cyan">uniformly distributed</span></strong>, even though a part of the entire cycle might not be. Another issue is that we might sometimes get a <strong><span class="highlight-cyan">huge gap</span></strong> between one number and the next</p>
+<p>An LCG generator is a full cycle generator if and only if:</p>
+
+<ul class="note-list">
+  <li><span class="math-inline"><span class="math-run math-style-p">c</span></span> is relatively prime to <span class="math-inline"><span class="math-run math-style-p">m</span></span>, meaning the only <strong><span class="highlight-cyan">positive integer</span></strong> that <strong><span class="highlight-cyan">divides</span></strong> both <span class="math-inline"><span class="math-run math-style-p">c</span></span> and <span class="math-inline"><span class="math-run math-style-p">m</span></span> is <span class="math-inline"><span class="math-run math-style-p">1</span></span> (the GCD).
+  </li>
+  <li>If <span class="math-inline"><span class="math-run math-style-p">q</span></span> is a prime number that divides <span class="math-inline"><span class="math-run math-style-p">m</span></span>, then <span class="math-inline"><span class="math-run math-style-p">q</span></span> must also divide <span class="math-inline"><span class="math-run math-style-p">a-1</span></span>.
+  </li>
+  <li>The equation <span class="math-inline"><span class="math-run math-style-p">a=4k+1</span></span> must hold for all integer values of <span class="math-inline"><span class="math-run math-style-p">k</span></span>. Thus, if <span class="math-inline"><span class="math-run math-style-p">4</span></span> divides <span class="math-inline"><span class="math-run math-style-p">m</span></span>, then <span class="math-inline"><span class="math-run math-style-p">4</span></span> must also divide <span class="math-inline"><span class="math-run math-style-p">a-1</span></span>.
+  </li>
+</ul>
+
+<h3 id="choosing-parameters" class="note-heading">Choosing Parameters <a href="#choosing-parameters" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">large</span></strong> value for <span class="math-inline"><span class="math-run math-style-p">m</span></span> ensures we get a <strong><span class="highlight-cyan">long cycle</span></strong> with <strong><span class="highlight-cyan">high density</span></strong>. A reasonable choice is <span class="math-inline"><span class="math-run math-style-p">m=</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">b-1</span></sup></span>, where <span class="math-inline"><span class="math-run math-style-p">b</span></span> is the word-length of the computer. For a 32-bit word, <span class="math-inline"><span class="math-run math-style-p">m=</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">31</span></sup></span>, since the leftmost bit is the sign bit.</p>
+<p>Choosing <span class="math-inline"><span class="math-run math-style-p">m=</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">b</span></sup></span> avoids <strong><span class="highlight-cyan">explicit division</span></strong>. Say we have <span class="math-inline"><span class="math-run math-style-p">m=</span><span class="math-run math-style-p">10</span><sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">=100</span></span>, <span class="math-inline"><span class="math-run math-style-p">a=19</span></span>, <span class="math-inline"><span class="math-run math-style-p">c=49</span></span> and <span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">=63</span></span>. Using this,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=1246 mod 100=46</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=923 mod 100=23</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">=486 mod 100=86</span></span></div>
+<p>Since the mod is <span class="math-inline"><span class="math-run math-style-p">100</span></span>, we do not actually need to divide. We can just take the right-most 2 bits. This example is for decimal numbers, but a similar thing happens in binary if we take <span class="math-inline"><span class="math-run math-style-p">m=</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">b</span></sup></span>. Since we do not actually divide and just take the rightmost <span class="math-inline"><span class="math-run math-style-p">b</span></span> digits, the process is fast and <strong><span class="highlight-cyan">efficient</span></strong>.</p>
+<p>If <span class="math-inline"><span class="math-run math-style-p">m=</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">b</span></sup></span>, <span class="math-inline"><span class="math-run math-style-p">m</span></span> is <strong><span class="highlight-cyan">even</span></strong>. Thus, <span class="math-inline"><span class="math-run math-style-p">c</span></span> can be any <strong><span class="highlight-cyan">odd</span></strong> number and it will be relatively prime to <span class="math-inline"><span class="math-run math-style-p">m</span></span>.</p>
+<p><span class="math-inline"><span class="math-run math-style-p">a</span><span class="math-run math-style-p">-1</span></span> should be <strong><span class="highlight-cyan">divisible by </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">4</span></span></span>.</p>
+<p><br></p>
+
+<h2 id="multiplicative-generators" class="note-heading">Multiplicative Generators <a href="#multiplicative-generators" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In an LCG, consider that <span class="math-inline"><span class="math-run math-style-p">c=0</span></span>. Such a generator is called a <strong><span class="highlight-cyan">Multiplicative Generator</span></strong>.</p>
+<p>Since <span class="math-inline"><span class="math-run math-style-p">c=0</span></span>, the equation becomes simpler:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=a</span><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i-1</span></sub><span class="math-run math-style-p">mod m</span></span></div>
+<p>The challenges however, are:</p>
+
+<ul class="note-list">
+  <li>A multiplicative generator cannot be a <strong><span class="highlight-cyan">full cycle generator</span></strong>. However, we can have a cycle of size <span class="math-inline"><span class="math-run math-style-p">m-1</span></span>.
+  </li>
+  <li>If <span class="math-inline"><span class="math-run math-style-p">m=</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">b</span></sup></span>, the <strong><span class="highlight-cyan">cycle length</span></strong> is at most <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">m</span></span><span class="math-den"><span class="math-run math-style-p">4</span></span></span></span>, given that <span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">0</span></sub></span> is odd and <span class="math-inline"><span class="math-run math-style-p">a=8k+3</span></span> or <span class="math-inline"><span class="math-run math-style-p">a=8k+5</span></span>.
+  </li>
+  <li>From the above points, we do not know where the <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">m</span></span><span class="math-den"><span class="math-run math-style-p">4</span></span></span></span> integers generated will fall. We might get <strong><span class="highlight-cyan">large gaps</span></strong> and <strong><span class="highlight-cyan">non-uniformity</span></strong>.
+  </li>
+</ul>
+<p>For <span class="math-inline">a=13</span>, <span class="math-inline">m=2<sup>b</sup>=64</span> and <span class="math-inline">Z<sub>0</sub>=1, 2, 3, 4</span>:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">i</span></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">Z</span><sub><span class="math-run math-style-bi">i</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">Z</span><sub><span class="math-run math-style-bi">i</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">Z</span><sub><span class="math-run math-style-bi">i</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">Z</span><sub><span class="math-run math-style-bi">i</span></sub></span></div></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">0</span></span></div></td><td><div class="math-block"><span class="math-inline">1</span></div></td><td><div class="math-block"><span class="math-inline">2</span></div></td><td><div class="math-block"><span class="math-inline">3</span></div></td><td><div class="math-block"><span class="math-inline">4</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">1</span></span></div></td><td><div class="math-block"><span class="math-inline">13</span></div></td><td><div class="math-block"><span class="math-inline">26</span></div></td><td><div class="math-block"><span class="math-inline">39</span></div></td><td><div class="math-block"><span class="math-inline">52</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">2</span></span></div></td><td><div class="math-block"><span class="math-inline">41</span></div></td><td><div class="math-block"><span class="math-inline">18</span></div></td><td><div class="math-block"><span class="math-inline">59</span></div></td><td><div class="math-block"><span class="math-inline">36</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">3</span></span></div></td><td><div class="math-block"><span class="math-inline">21</span></div></td><td><div class="math-block"><span class="math-inline">42</span></div></td><td><div class="math-block"><span class="math-inline">63</span></div></td><td><div class="math-block"><span class="math-inline">20</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">4</span></span></div></td><td><div class="math-block"><span class="math-inline">17</span></div></td><td><div class="math-block"><span class="math-inline">34</span></div></td><td><div class="math-block"><span class="math-inline">51</span></div></td><td><div class="math-block"><span class="math-inline">4</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">5</span></span></div></td><td><div class="math-block"><span class="math-inline">29</span></div></td><td><div class="math-block"><span class="math-inline">58</span></div></td><td><div class="math-block"><span class="math-inline">23</span></div></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">6</span></span></div></td><td><div class="math-block"><span class="math-inline">57</span></div></td><td><div class="math-block"><span class="math-inline">50</span></div></td><td><div class="math-block"><span class="math-inline">43</span></div></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">7</span></span></div></td><td><div class="math-block"><span class="math-inline">37</span></div></td><td><div class="math-block"><span class="math-inline">10</span></div></td><td><div class="math-block"><span class="math-inline">47</span></div></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">8</span></span></div></td><td><div class="math-block"><span class="math-inline">33</span></div></td><td><div class="math-block"><span class="math-inline">2</span></div></td><td><div class="math-block"><span class="math-inline">35</span></div></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">9</span></span></div></td><td><div class="math-block"><span class="math-inline">45</span></div></td><td></td><td><div class="math-block"><span class="math-inline">7</span></div></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">10</span></span></div></td><td><div class="math-block"><span class="math-inline">9</span></div></td><td></td><td><div class="math-block"><span class="math-inline">27</span></div></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">11</span></span></div></td><td><div class="math-block"><span class="math-inline">53</span></div></td><td></td><td><div class="math-block"><span class="math-inline">31</span></div></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">12</span></span></div></td><td><div class="math-block"><span class="math-inline">49</span></div></td><td></td><td><div class="math-block"><span class="math-inline">19</span></div></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">13</span></span></div></td><td><div class="math-block"><span class="math-inline">61</span></div></td><td></td><td><div class="math-block"><span class="math-inline">55</span></div></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">14</span></span></div></td><td><div class="math-block"><span class="math-inline">25</span></div></td><td></td><td><div class="math-block"><span class="math-inline">11</span></div></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">15</span></span></div></td><td><div class="math-block"><span class="math-inline">5</span></div></td><td></td><td><div class="math-block"><span class="math-inline">15</span></div></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-bi">16</span></span></div></td><td><div class="math-block"><span class="math-inline">1</span></div></td><td></td><td><div class="math-block"><span class="math-inline">3</span></div></td><td></td></tr></tbody></table></div><p><br></p>
+
+<h2 id="prime-modulus-multiplicative-lcg" class="note-heading">Prime Modulus Multiplicative LCG <a href="#prime-modulus-multiplicative-lcg" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Instead of using <span class="math-inline"><span class="math-run math-style-p">m=</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">b</span></sup></span> in a <strong><span class="highlight-cyan">multiplicative generator</span></strong>, if <span class="math-inline"><span class="math-run math-style-p">m</span></span> is a <strong><span class="highlight-cyan">prime number</span></strong> less than <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">b</span></sup></span> then we have a few benefits.</p>
+<p>For example, say <span class="math-inline"><span class="math-run math-style-p">m=</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">31</span></sup><span class="math-run math-style-p">-1</span></span>. This will give us a <strong><span class="highlight-cyan">cycle</span></strong> of length <span class="math-inline"><span class="math-run math-style-p">m-1</span></span>, given that <span class="math-inline"><span class="math-run math-style-p">a</span></span> is a <strong><span class="highlight-cyan">primitive element module</span></strong> of <span class="math-inline"><span class="math-run math-style-p">m</span></span>, meaning the smaller integer, <span class="math-inline"><span class="math-run math-style-p">l</span></span>, for which <span class="math-inline"><span class="math-run math-style-p">a</span><sup><span class="math-run math-style-p">l</span></sup><span class="math-run math-style-p">-1</span></span> is divisible by <span class="math-inline"><span class="math-run math-style-p">m</span></span> is <span class="math-inline"><span class="math-run math-style-p">l=m-1</span></span>. This is called a <strong><span class="highlight-cyan">prime modulus multiplicative LCG</span></strong> (PMMLCG).</p>
+<p><br></p>
+
+<h2 id="more-general-congruence" class="note-heading">More General Congruence <a href="#more-general-congruence" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Instead of defining just <strong><span class="highlight-cyan">one seed</span></strong> value, we can define <strong><span class="highlight-cyan">multiple</span></strong>. Thus,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=g</span>(<span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i-1</span></sub><span class="math-run math-style-p">,</span><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i-2</span></sub><span class="math-run math-style-p">,…</span>)(<span class="math-run math-style-p">mod m</span>)</span></div>
+<p>Here, <span class="math-inline"><span class="math-run math-style-p">g</span>(<span class="math-run math-style-p">⋅</span>)</span> is a deterministic function of previous values of <span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i</span></sub></span>. For LCG, <span class="math-inline"><span class="math-run math-style-p">g</span>(<span class="math-run math-style-p">⋅</span>)<span class="math-run math-style-p">=a</span><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i-1</span></sub><span class="math-run math-style-p">+c</span></span>.</p>
+<p>The values will still be between <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">m-1</span></span>.</p>
+
+<h3 id="quadratic-congruential-generator" class="note-heading">Quadratic Congruential Generator <a href="#quadratic-congruential-generator" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">Quadratic Congruential Generator</span></strong> is when <span class="math-inline"><span class="math-run math-style-p">g</span>(<span class="math-run math-style-p">⋅</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">a</span><sup><span class="math-run math-style-p">&#39;</span></sup><span class="math-run math-style-p">Z</span><span class="math-scripts"><sub><span class="math-run math-style-p">i-1</span></sub><sup><span class="math-run math-style-p">2</span></sup></span><span class="math-run math-style-p">+a</span><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i-1</span></sub><span class="math-run math-style-p">+c</span></span>.</p>
+
+<h3 id="multiple-recursive-generator" class="note-heading">Multiple Recursive Generator <a href="#multiple-recursive-generator" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">Multiple Recursive Generator</span></strong> is when <span class="math-inline"><span class="math-run math-style-p">g</span>(<span class="math-run math-style-p">⋅</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i-1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i-2</span></sub><span class="math-run math-style-p">+…+</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">q</span></sub><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i-q</span></sub></span>. The <strong><span class="highlight-cyan">cycle</span></strong> resulting from this will be as large as <span class="math-inline"><span class="math-run math-style-p">m</span><sup><span class="math-run math-style-p">q</span></sup><span class="math-run math-style-p">-1</span></span>.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-05-multiple-server-queueing-systems.html" class="prev">&larr; 05. Multiple Server Queuing Systems</a>
+  <a href="note-07-generating-random-variates.html" class="next">07. Chapter 08: Generating Random Variates &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

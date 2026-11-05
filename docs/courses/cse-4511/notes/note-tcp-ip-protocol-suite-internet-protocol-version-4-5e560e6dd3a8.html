@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07. Chapter 07: Internet Protocol Version 4 - CSE 4511 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4511</a><span>/</span><span class="current">07. Chapter 07: Internet Protocol Version 4</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4511: Computer Networks</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-data-communications-and-networking-multiple-access-412d4797bce1.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 12: Multiple Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-wired-lans-ethernet-ab62eb68a1a9.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 13: Wired LANs – Ethernet</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-wireless-lans-c29d899abded.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 14: Wireless LANs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-connecting-lans-backbone-networks-and-virtual-lans-b8d7c0fb0f33.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 15: Connecting LANs, Backbone Networks and Virtual LANs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-network-layer-3f61895a14c2.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 04: Introduction to Network Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv4-addressing-f0a90b4a071e.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 05: IPv4 Addressing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-delivery-and-forwarding-of-ip-packets-ed4e7afa6f1e.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 06: Delivery and Forwarding of IP Packets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-internet-protocol-version-4-5e560e6dd3a8.html" class="nav-link active">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 07: Internet Protocol Version 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-address-resolution-protocol-1cf9ece8f997.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 08: Address Resolution Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-internet-control-message-protocol-version-4-aed2452c5416.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 09: Internet Control Message Protocol Version 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-unicast-routing-protocols-50b1750a9f91.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 11: Unicast Routing Protocols</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-the-transport-layer-9174f8f2422f.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 13: Introduction to the Transport Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-transmission-control-protocol-28d483a22010.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 15: Transmission Control Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-stream-control-transmission-protocol-06f443a8a8fd.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 16: Stream Control Transmission Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv6-addressing-ef5030667dc7.html" class="nav-link ">
+    <span class="nav-num">26.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 26: IPv6 Addressing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv6-protocol-19ffa06b7a1b.html" class="nav-link ">
+    <span class="nav-num">27.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 27: IPv6 Protocol</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 07</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4511</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204511%20%28Computer%20Networks%29/Notes/TCP%20IP%20Protocol%20Suite/07.%20Internet%20Protocol%20Version%204.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 07: Internet Protocol Version 4</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (9 sections)</summary>
+  <ul>
+    <li ><a href="#2-datagrams">7.2 Datagrams</a></li>
+<li style="padding-left: 1rem;"><a href="#header">Header</a></li>
+<li style="padding-left: 1rem;"><a href="#service-type">Service Type</a></li>
+<li ><a href="#3-fragmentation">7.3 Fragmentation</a></li>
+<li ><a href="#4-options">7.4 Options</a></li>
+<li style="padding-left: 1rem;"><a href="#record-route">Record Route</a></li>
+<li style="padding-left: 1rem;"><a href="#source-route">Source Route</a></li>
+<li style="padding-left: 1rem;"><a href="#timestamp">Timestamp</a></li>
+<li ><a href="#8-ip-package">7.8 IP Package</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>The <strong><span class="highlight-cyan">Internet Protocol</span></strong> (IP) is the transmission mechanism used by the TCP/IP protocols in the <strong><span class="highlight-cyan">network layer</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image2.svg" alt="Picture 13" loading="lazy" class="note-img" width="418" height="200" style="width: min(100%, 418px); aspect-ratio: 418 / 200;" /></figure>
+<p><br></p>
+
+<h2 id="2-datagrams" class="note-heading">7.2 Datagrams <a href="#2-datagrams" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Packets in the network layer are called <strong><span class="highlight-cyan">datagrams</span></strong> or <strong><span class="highlight-cyan">IP packets</span></strong>. It is a <strong><span class="highlight-cyan">variable-length</span></strong> packet consisting of a <strong><span class="highlight-cyan">header</span></strong> and <strong><span class="highlight-cyan">data</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image4.svg" alt="Picture 10" loading="lazy" class="note-img" width="327" height="83" style="width: min(100%, 327px); aspect-ratio: 327 / 83;" /></figure>
+<p>The <strong><span class="highlight-cyan">header</span></strong> is <strong><span class="highlight-cyan">20 to 60 bytes</span></strong> long and contains information essential to <strong><span class="highlight-cyan">routing</span></strong> and <strong><span class="highlight-cyan">delivery</span></strong>. The complete datagram is <strong><span class="highlight-cyan">20 to 65,535 bytes</span></strong> long.</p>
+<p>Notice that the maximum possible size is significantly <strong><span class="highlight-cyan">larger</span></strong> than the maximum allowable size of a frame in the data link layer. Datagrams that are too large are broken down into <strong><span class="highlight-cyan">fragments</span></strong> and sent in parts.</p>
+
+<h3 id="header" class="note-heading">Header <a href="#header" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We will now look into the contents of the <strong><span class="highlight-cyan">header</span></strong>. In TCP/IP, it is customary to show the header as <strong><span class="highlight-cyan">4-byte sections</span></strong>. Because of this, the header shown below is divided into rows of 4-bytes each.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image6.svg" alt="Picture 11" loading="lazy" class="note-img" width="516" height="210" style="width: min(100%, 516px); aspect-ratio: 516 / 210;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">VER</span></strong> – The first 4 bits are used to identify the <strong><span class="highlight-cyan">version</span></strong>, either IPv4 or IPv6. Since there are 4 bits, there can be <span class="math-inline">2<sup>4</sup>=16</span> versions, but only two are currently used.
+  </li>
+  <li><strong><span class="highlight-cyan">HLEN</span></strong> – The next 4 bits are used to provide the <strong><span class="highlight-cyan">header length</span></strong>. In reality, the values can be from <span class="math-inline">0</span> to <span class="math-inline">15</span>. This value is multiplied by <span class="math-inline">4</span> to get the actual header length in bytes.
+  </li>
+</ul>
+<p>For example, if we get a packet starting with <span class="math-inline">0100 0010</span>, we can use the first four bits to identify that this is an IPv4 packet and the second four bits to find the length. However, the header cannot be of <span class="math-inline">2&#215;4=8</span> bytes length, which tells us this packet must be corrupted. Similarly, if we get a packet starting with <span class="math-inline">1000 0110</span>, the header length is <span class="math-inline">10&#215;4=40</span> bytes, which is valid, but the VER field seems to be <span class="math-inline">8</span>, which does not exist. Again, this packet is corrupted.</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Service Type</span></strong> – This refers to how the IP packet will be dealt with. For example, priority can be defined, which helps the receiver decide which packet to discard first (if it must discard some packets). This is discussed in depth below.
+  </li>
+  <li><strong><span class="highlight-cyan">Total Length</span></strong> – The last 16 bits of the first row is used to provide the total length of the datagram.
+  </li>
+  <li><strong><span class="highlight-cyan">Identification</span></strong> – This is a unique 16-bit <strong><span class="highlight-cyan">packet ID</span></strong>. No two packets can have the same ID. However, ever <strong><span class="highlight-cyan">fragment</span></strong> from a single packet has the same ID.
+  </li>
+  <li><strong><span class="highlight-cyan">Flags</span></strong> – There are <strong><span class="highlight-cyan">three bits</span></strong> used as flags. The first bit is unused.
+  <ul class="note-list" style="list-style-type: circle;">
+    <li><strong><span class="highlight-cyan">Don’t Fragment</span></strong> – The second bit is <span class="math-inline"><span class="math-run math-style-p">D</span></span>, for Don’t Fragment. If this flag is set to <span class="math-inline">1</span> by the source, intermediary routers are not allowed to fragment the packet. If the packet is too large for a router but the <span class="math-inline"><span class="math-run math-style-p">D</span></span> flag is set, then the router gives an error and drops the packet.
+    </li>
+    <li><strong><span class="highlight-cyan">More Fragments</span></strong> – The third bit is <span class="math-inline"><span class="math-run math-style-p">M</span></span>, for More Fragments. This is set to <span class="math-inline">1</span> if there are more fragments for this packet, i.e. this is not the last fragment.
+    </li>
+  </ul>
+  </li>
+  <li><strong><span class="highlight-cyan">Fragmentation Offset</span></strong> – These 13 bits are used to identify the position of a fragment of a datagram. Thus, it helps with <strong><span class="highlight-cyan">reassembly</span></strong>.
+  </li>
+  <li><strong><span class="highlight-cyan">Time to Live</span></strong> – The first 8 bits of the third row is commonly called <strong><span class="highlight-cyan">TTL</span></strong>. This essentially refers to how many <strong><span class="highlight-cyan">hops</span></strong> a packet can still travel before it must be dropped.
+  </li>
+</ul>
+<p>The TTL field is <strong><span class="highlight-cyan">mutable</span></strong>, meaning it can be changed in the middle of the path. It is initially set by the source, and every router in the path <strong><span class="highlight-cyan">decrements</span></strong> it. A packet can be delivered anywhere in the world within <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-bi">8</span></span></span><strong><span class="highlight-cyan"> hops</span></strong>, so the initial value is normally set to <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-bi">16</span></span></span> so that a packet can reach its destination and even come back if required. If a packet is not delivered within this limit, then there is something wrong with the packet. It may have entered a loop, in which case it will keep increasing the network load if it is not removed. Another use could be, if we set it to <span class="math-inline">1</span>, then the packet is restricted to the local network.</p>
+<p>This field used to rely on timestamps, but that required everything to be synchronized (and thus using the same clock) so it was changed.</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Protocol</span></strong> – This defines the protocol on the receiver’s end, either TCP, or UDP or any other protocols. Each protocol has a number used to identify it.
+  </li>
+  <li><strong><span class="highlight-cyan">Checksum</span></strong> – The checksum is used to detect errors in the header.
+  </li>
+  <li><strong><span class="highlight-cyan">Source IP Address</span></strong> – The source IP address takes up the 4<sup>th</sup> row.
+  </li>
+  <li><strong><span class="highlight-cyan">Destination IP Address</span></strong> – The destination IP address takes up the 5<sup>th</sup> row.
+  </li>
+  <li><strong><span class="highlight-cyan">Options and Padding</span></strong> – This is optional data used for management issues such as troubleshooting. It is discussed in depth below.
+  </li>
+</ul>
+
+<h3 id="service-type" class="note-heading">Service Type <a href="#service-type" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Service Type</span></strong> is an <strong><span class="highlight-cyan">8-bit</span></strong> field that is used to maintain a certain <strong><span class="highlight-cyan">Quality of Service</span></strong>, which defines how a particular packet will be treated in the network path. For example, certain packets could have a higher priority than others, and this priority would be defined in the Service Type field.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image8.svg" alt="Picture 1" loading="lazy" class="note-img" width="308" height="96" style="width: min(100%, 308px); aspect-ratio: 308 / 96;" /></figure>
+<p>The first <strong><span class="highlight-cyan">3 bits</span></strong> define the <strong><span class="highlight-cyan">precedence</span></strong>, which is the priority. Thus, we can have a value between <span class="math-inline">0</span> to <span class="math-inline">7</span>. There could be some unforeseen circumstances under which a router is forced to drop some packets for example. In those situations, the router will decide which packets to drop based on the precedence values.</p>
+<p>The next <strong><span class="highlight-cyan">4 bits</span></strong> are the <strong><span class="highlight-cyan">Type of Service</span></strong> (TOS) bits. The TOS bits actually have four values (in order)</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Delay</span></strong> (D) – The delay should be minimized.
+  </li>
+  <li><strong><span class="highlight-cyan">Throughput</span></strong> (T) – The throughput should be maximized.
+  </li>
+  <li><strong><span class="highlight-cyan">Reliability</span></strong> (R) – The reliability should be maximized.
+  </li>
+  <li><strong><span class="highlight-cyan">Cost</span></strong> (C) – The cost should be minimized.
+  </li>
+</ul>
+<p>Initially, there was a restriction that a single packet could set only one of these bits to <span class="math-inline">1</span>.</p>
+<p>The <strong><span class="highlight-cyan">8</span></strong><sup><strong><span class="highlight-cyan">th</span></strong></sup><strong><span class="highlight-cyan"> bit</span></strong> is <strong><span class="highlight-cyan">unused</span></strong>.</p>
+<p>The information above is actually an older interpretation of the Service Type field. In the new interpretation, the Service Type field is called the <strong><span class="highlight-cyan">Differentiated Service Type</span></strong> field.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image10.svg" alt="Picture 10" loading="lazy" class="note-img" width="231" height="59" style="width: min(100%, 231px); aspect-ratio: 231 / 59;" /></figure>
+<p>In the new interpretation, the first <strong><span class="highlight-cyan">6 bits</span></strong> makes up the <strong><span class="highlight-cyan">codepoint</span></strong>. There are thus <span class="math-inline">2<sup>6</sup>=64</span> possible values. Each value indicates a specific type of service.</p>
+<p>The last <strong><span class="highlight-cyan">2 bits</span></strong> are <strong><span class="highlight-cyan">unused</span></strong>. Unused bits are kept in case they can be put to some use in the future. The old interpretation had only 1 bit unused, which was a bit of a problem, so the new interpretation improved upon this.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image12.svg" alt="Picture 3" loading="lazy" class="note-img" width="297" height="131" style="width: min(100%, 297px); aspect-ratio: 297 / 131;" /></figure>
+<p>For the codepoint section, if the <strong><span class="highlight-cyan">rightmost 3 bits</span></strong> are set to <span class="math-inline">0</span>, then the <strong><span class="highlight-cyan">leftmost 3 bits</span></strong> are interpreted as a <strong><span class="highlight-cyan">precedence</span></strong> value. However, note that the values are interpreted using <strong><span class="highlight-cyan">all 6 bits</span></strong>, which means the values can be <span class="math-inline">0</span>, <span class="math-inline">8</span>, <span class="math-inline">16</span>, <span class="math-inline">24</span> and so on.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image14.svg" alt="Picture 4" loading="lazy" class="note-img" width="285" height="204" style="width: min(100%, 285px); aspect-ratio: 285 / 204;" /></figure>
+<p>For the new interpretation, the codepoints are distributed into <strong><span class="highlight-cyan">3 categories</span></strong>:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Category 1</span></strong> has the rightmost bit set to <span class="math-inline">0</span>. This category of services is provided by a <strong><span class="highlight-cyan">global authority</span></strong>.
+  </li>
+  <li><strong><span class="highlight-cyan">Category 2</span></strong> has the rightmost 2 bits set to <span class="math-inline">11</span>. This category of services is provided by a <strong><span class="highlight-cyan">local authority</span></strong>.
+  </li>
+  <li><strong><span class="highlight-cyan">Category 3</span></strong> has the rightmost 2 bits set to <span class="math-inline">01</span>. This category of services is used for <strong><span class="highlight-cyan">experimental purposes</span></strong>.
+  </li>
+</ul>
+<p>As can be seen, a complex approach is taken to dividing the range instead of dividing it into three parts. The ranges are <strong><span class="highlight-cyan">not contiguous</span></strong>.</p>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="3-fragmentation" class="note-heading">7.3 Fragmentation <a href="#3-fragmentation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For <strong><span class="highlight-cyan">fragmentation</span></strong>, we only need to concern ourselves with the second row of the IP packet header, which contains the <strong><span class="highlight-cyan">Identification</span></strong>, the <strong><span class="highlight-cyan">Flags</span></strong> and the <strong><span class="highlight-cyan">Fragmentation Offset</span></strong>.</p>
+<p>Fragmentation is necessary because the <strong><span class="highlight-cyan">physical networks</span></strong> have limitations. They can only handle a <strong><span class="highlight-cyan">maximum frame size</span></strong>, as defined in the <strong><span class="highlight-cyan">MTU table</span></strong> at the source machine. The IP packet does not need to meet this limitation, but the frame does. Therefore, the IP packet needs to be fragmented. Further fragmentation can also take place at routers, but only IPv4 allows this. For IPv6, fragmentation can only take place at the source machine.</p>
+<p>Note that only <strong><span class="highlight-cyan">data</span></strong> in a datagram is fragmented, not the actual header.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image16.svg" alt="Picture 2" loading="lazy" class="note-img" width="519" height="170" style="width: min(100%, 519px); aspect-ratio: 519 / 170;" /></figure>
+<p>In the above diagram, we have <span class="math-inline">4000</span> bytes of data, which is being divided into three fragments, from <span class="math-inline">0</span> to <span class="math-inline">1399</span>, from <span class="math-inline">1400</span> to <span class="math-inline">2799</span> and from <span class="math-inline">2800</span> to <span class="math-inline">3999</span>. For each fragment, the <strong><span class="highlight-cyan">offset</span></strong> is given as the first byte divided by <span class="math-inline">8</span>, <span class="math-inline">0</span>, <span class="math-inline">175</span> and <span class="math-inline">350</span> respectively.</p>
+<p><br></p>
+<p>The <strong><span class="highlight-cyan">Fragmentation Offset</span></strong> value is of <strong><span class="highlight-cyan">13 bits</span></strong>, and we need to fit the offset value in these 13 bits. In order to do this, we are dividing by <span class="math-inline">8</span>, since the original offset value cannot be fit in 13 bits. The maximum value representable by 13 bits is <span class="math-inline">8192</span>, and <span class="math-inline">8*8192=65536</span>, which is why the IP datagram can be between <span class="math-inline">0</span> and <span class="math-inline">65536</span> bytes. Thus, fragment sizes can only be multiples of <span class="math-inline">8</span>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image18.svg" alt="Picture 5" loading="lazy" class="note-img" width="391" height="340" style="width: min(100%, 391px); aspect-ratio: 391 / 340;" /></figure>
+<p>This diagram should add some more information.</p>
+
+<ul class="note-list">
+  <li>The <strong><span class="highlight-cyan">total length</span></strong> field changes according to the fragment size, with the actual data being <span class="math-inline">1400</span> bytes, <span class="math-inline">1400</span> bytes and <span class="math-inline">1200</span> bytes respectively for each fragment and the headers all being <span class="math-inline">20</span> bytes.
+  </li>
+  <li>The <strong><span class="highlight-cyan">identification</span></strong> number is not a concern at the moment. It is the same for all the fragments, which is how we identify that they are from the same packet.
+  </li>
+  <li>The <strong><span class="highlight-cyan">M flag</span></strong> was set to <span class="math-inline">0</span> in the original packet, which indicates that this is either the last fragment or that there was no fragmentation. For the fragments however, the M flag is set to <span class="math-inline">1</span> for the first two fragments and <span class="math-inline">0</span> for the last.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image20.svg" alt="Picture 6" loading="lazy" class="note-img" width="371" height="323" style="width: min(100%, 371px); aspect-ratio: 371 / 323;" /></figure>
+<p>If we perform another layer of fragmentation on the second fragment (perhaps at an intermediary router), notice that the offset values correspond to the offset value for Fragment 2. Fragment 2.1 starts at <span class="math-inline">175</span>, not <span class="math-inline">0</span>. Since it is of 800 bytes, Fragment 2.2 starts at <span class="math-inline"><span class="math-frac"><span class="math-num">((175&#215;8)+800)</span><span class="math-den">8</span></span>=275</span>.</p>
+<p>Also notice that the M flag is set to <span class="math-inline">1</span> for both fragments 2.1 and 2.2, since fragment 2 had the flag set to <span class="math-inline">1</span>, meaning there are more fragments after fragment 2.2.</p>
+<p>On the receiver’s end, the <strong><span class="highlight-cyan">network layer</span></strong> receives each fragment as though it were an individual IP packet. It then notices that the fragments have the same identification and uses the offset values to reassemble the packet. It ensures that all the fragments have arrived and there are none in between that are missing. Once this is done, it forwards the reassembled packet to the upper layers.</p>
+
+<h2 id="4-options" class="note-heading">7.4 Options <a href="#4-options" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image22.svg" alt="Picture 8" loading="lazy" class="note-img" width="560" height="221" style="width: min(100%, 560px); aspect-ratio: 560 / 221;" /></figure>
+<p>The <strong><span class="highlight-cyan">options</span></strong> field has the format shown above.</p>
+<p>The first <strong><span class="highlight-cyan">8 bits</span></strong> tells us about the <strong><span class="highlight-cyan">type</span></strong>. This is divided into three parts:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The first bit tells us about the <strong><span class="highlight-cyan">copy</span></strong> status. If this is set, the option will be copied to every fragment of the packet. Otherwise, it only applies to the first fragment.
+  </li>
+  <li>Next, two bits define a <strong><span class="highlight-cyan">class</span></strong>, which we will not be discussing in depth. Although 2 bits are used, only 2 of the 4 possible options are in use. The other 2 are reserved. <span class="math-inline">00</span> is the <strong><span class="highlight-cyan">datagram control</span></strong> class and <span class="math-inline">10</span> is the <strong><span class="highlight-cyan">debugging and management</span></strong> class.
+  </li>
+  <li>The last <strong><span class="highlight-cyan">five bits</span></strong> define the <strong><span class="highlight-cyan">number</span></strong>, which tells us what the actual option is. There are 32 possible options, but we are only using <strong><span class="highlight-cyan">6</span></strong> for now.
+  </li>
+</ol>
+<p>Options can be divided into two types:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Single Byte</span></strong> – These can be of two types:
+  <ol class="note-list" style="list-style-type: lower-alpha;">
+    <li><strong><span class="highlight-cyan">No Operation</span></strong>, which is used to align options.
+    </li>
+    <li><strong><span class="highlight-cyan">End of Option</span></strong>, which is used to indicate the end of the options field.
+    </li>
+  </ol>
+  </li>
+  <li><strong><span class="highlight-cyan">Multiple Bytes</span></strong> – These can be of four types:
+  <ol class="note-list" style="list-style-type: lower-alpha;">
+    <li><strong><span class="highlight-cyan">Record Route</span></strong>
+    </li>
+    <li><strong><span class="highlight-cyan">Source Route</span></strong>, which has two subtypes, <strong><span class="highlight-cyan">Strict Source Route</span></strong> and <strong><span class="highlight-cyan">Loose Source Route</span></strong>.
+    </li>
+    <li><strong><span class="highlight-cyan">Timestamp</span></strong>
+    </li>
+  </ol>
+  </li>
+</ol>
+<p>When we say that options are optional, we mean that they may or may not be included in a particular packet by the source machine. However, every machine along the path must be capable of handling all the possible options.</p>
+
+<h3 id="record-route" class="note-heading">Record Route <a href="#record-route" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Record route</span></strong> is used <strong><span class="highlight-cyan">record the path</span></strong> taken by an IP packet.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image24.svg" alt="Picture 10" loading="lazy" class="note-img" width="503" height="153" style="width: min(100%, 503px); aspect-ratio: 503 / 153;" /></figure>
+<p>The maximum size of the options field can be <strong><span class="highlight-cyan">40 bytes</span></strong>. <strong><span class="highlight-cyan">4 bytes</span></strong> is used to give extra information, such as the <strong><span class="highlight-cyan">type</span></strong> of the option, the <strong><span class="highlight-cyan">length</span></strong> of the options and a <strong><span class="highlight-cyan">pointer</span></strong>, which points to the first empty slot. The remaining <strong><span class="highlight-cyan">36 bytes</span></strong> gives us <span class="math-inline"><span class="math-frac"><span class="math-num">36</span><span class="math-den">4</span></span>=<span style="color:#66D9EE;"><span class="math-run math-style-bi">9</span></span></span><strong><span class="highlight-cyan"> IP addresses</span></strong> at most. This is the maximum number of IP addresses that we can store when recording the path. In general, an IP packet travels through <span class="math-inline">8</span> routers at most.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image26.svg" alt="Picture 7" loading="lazy" class="note-img" width="557" height="198" style="width: min(100%, 557px); aspect-ratio: 557 / 198;" /></figure>
+<p>Notice that at each hop, the IP address of the hop is recorded. The <strong><span class="highlight-cyan">outgoing</span></strong> IP address is the one being recorded. The <strong><span class="highlight-cyan">pointer</span></strong> is also updated. It <strong><span class="highlight-cyan">st</span><span class="highlight-cyan">arts at </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-bi">4</span></span></span> because the first <span class="math-inline">4</span> bytes are already occupied when we start.</p>
+<p>The value <span class="math-inline">7</span> (<span class="math-inline">0 00 00111</span>) tells us that only the <strong><span class="highlight-cyan">first fragment</span></strong> should have the option, the option is from the <strong><span class="highlight-cyan">datagram control</span></strong> class and that it is the <strong><span class="highlight-cyan">record route</span></strong> option.</p>
+<p>The <strong><span class="highlight-cyan">length</span></strong>, <span class="math-inline">15</span>, means that the options will take up <span class="math-inline">15</span> bytes <strong><span class="highlight-cyan">at most</span></strong>. Thus, notice that the table is full at the destination and the pointer points to <span class="math-inline">16</span>, which is not accessible. If, at this point, we have still not reached our destination, something has gone wrong.</p>
+
+<h3 id="source-route" class="note-heading">Source Route <a href="#source-route" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Source Route</span></strong> is used when the source machine wishes to <strong><span class="highlight-cyan">dictate the path</span></strong> to be taken by the IP packet, as opposed to allowing the routers at each hop to decide what the next hop should be.</p>
+<p><strong><span class="highlight-cyan">Strict Source Route</span></strong> specifically, forces the IP packet to go through each of the hops defined, without being able to skip any or go anywhere else.</p>
+<p>Strict source route is somewhat similar to record route, except that the IP addresses are provided initially. Again, there can be <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-bi">9</span></span></span><strong><span class="highlight-cyan"> at most</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image28.svg" alt="Picture 10" loading="lazy" class="note-img" width="501" height="166" style="width: min(100%, 501px); aspect-ratio: 501 / 166;" /></figure>
+<p>The <strong><span class="highlight-cyan">type</span></strong> value for strict source route is <span class="math-inline">137</span> (<span class="math-inline">1 00 01001</span>), which means the option must be copied to <strong><span class="highlight-cyan">every fragment</span></strong>, is from the <strong><span class="highlight-cyan">datagram class</span></strong> and is <strong><span class="highlight-cyan">strict source route</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image30.svg" alt="Picture 9" loading="lazy" class="note-img" width="586" height="225" style="width: min(100%, 560px); aspect-ratio: 586 / 225;" /></figure>
+<p>Notice that the <strong><span class="highlight-cyan">destination IP address</span></strong> is being updated at every hop and set to the <strong><span class="highlight-cyan">incoming</span></strong> IP address of the nest hop. The previous destination address takes the place of the next one in the table.</p>
+<p><strong><span class="highlight-cyan">Loose Source Route </span></strong>forces the IP packet to go through each of the hops defined but allows additional hops as well.</p>
+<p>Loose source route has a <strong><span class="highlight-cyan">type</span></strong> value of <span class="math-inline">131</span> (<span class="math-inline">1 00 00011</span>) meaning it is copied to <strong><span class="highlight-cyan">every fragment</span></strong>, is from the <strong><span class="highlight-cyan">datagram</span></strong> class and is loose source route.</p>
+<p>Source routing is an exceptional case which causes the destination IP address to change at each hop. Normally, the destination IP address is fixed.</p>
+
+<h3 id="timestamp" class="note-heading">Timestamp <a href="#timestamp" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image32.svg" alt="Picture 10" loading="lazy" class="note-img" width="492" height="289" style="width: min(100%, 492px); aspect-ratio: 492 / 289;" /></figure>
+<p>For the <strong><span class="highlight-cyan">timestamp</span></strong> option, the <strong><span class="highlight-cyan">type</span></strong> field has a value of <span class="math-inline">68</span> (<span class="math-inline">0 10 00100</span>), which means it is only present in the <strong><span class="highlight-cyan">first fragment</span></strong>, is from the <strong><span class="highlight-cyan">debugging and maintenance class</span></strong> and is the <strong><span class="highlight-cyan">timestamp</span></strong> option.</p>
+<p>The setup is similar, but we now have two new fields, overflow and flags.</p>
+<p>Whenever a packet reaches a router and the router finds that its IP address is not in the list, then it <strong><span class="highlight-cyan">increments</span></strong> the <strong><span class="highlight-cyan">overflow</span></strong> field.</p>
+<p>The <strong><span class="highlight-cyan">flag</span></strong> field dictates how the IP addresses will be stored. A value of <span class="math-inline">0</span> means only the timestamps are recorded, a value of <span class="math-inline">1</span> means both the IP addresses and the timestamps will be recorded and a value of <span class="math-inline">3</span> means the IP address are provided, to be used with strict source routing, and just the timestamps should be recorded.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image34.svg" alt="Picture 10" loading="lazy" class="note-img" width="555" height="153" style="width: min(100%, 555px); aspect-ratio: 555 / 153;" /></figure>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image36.svg" alt="Picture 11" loading="lazy" class="note-img" width="602" height="251" style="width: min(100%, 560px); aspect-ratio: 602 / 251;" /></figure>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="8-ip-package" class="note-heading">7.8 IP Package <a href="#8-ip-package" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The different concepts we saw above can be seen in a single diagram.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image38.svg" alt="Picture 10" loading="lazy" class="note-img" width="482" height="396" style="width: min(100%, 482px); aspect-ratio: 482 / 396;" /></figure>
+<p>Each major action is handled by a <strong><span class="highlight-cyan">module</span></strong>.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The <strong><span class="highlight-cyan">header adding module</span></strong> creates the IP packet.
+  </li>
+</ol>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">IP_Adding_Module (data, destination_address)
+{
+   Encapsulate data in an IP datagram
+   Calculate checksum and insert it in the checksum field
+   Send data to the corresponding queue
+   return
+}</code></pre>
+</div>
+<p><br></p>
+
+<ol class="note-list" style="list-style-type: decimal;" start="2">
+  <li>The <strong><span class="highlight-cyan">processing module</span></strong> processes IP packets to decide what to do with them.
+  </li>
+</ol>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">IP_Processing_Module (datagram)
+{
+   Remove one datagram from one of the input queues
+   if (destination address matches a local address)
+   {
+      Send the datagram to the reassembly module
+      return
+   }
+   if (machine is a router)   decrement TTL
+   if (TTL &lt;= 0)
+   {
+      Discard the datagram
+      Send an ICMP error message
+      return
+   }
+   Send the datagram to the forwarding module
+   return
+}</code></pre>
+</div>
+
+<ol class="note-list" style="list-style-type: decimal;" start="3">
+  <li>Packets that have arrived are sent to the <strong><span class="highlight-cyan">reassembly module</span></strong> in case fragments need to be reassembled.
+  </li>
+</ol>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">IP_Reassembly_Module (datagram)
+{
+   if (offset value == 0 &amp;&amp; M == 0)
+   {
+      Send datagram to the appropriate queue
+      return
+   }
+   Search the assembly table for the entry
+   if (entry not found)   create new entry
+   Insert datagram into the linked list
+&#32;&#32;&#32;
+
+
+
+   if (all fragments have arrived)
+   {
+      Reassemble the fragments
+      Delivery the fragments to the upper-layer protocol
+      return
+   }
+   else
+   {
+      if (time-out expired)
+      {
+         Discard all fragments
+         Send an ICMP error message
+      }
+   }
+   return
+}</code></pre>
+</div>
+<p>The reassembly module has a <strong><span class="highlight-cyan">reassembly table</span></strong> which stores the fragments in a linked list alongside some extra information.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-5e560e6dd3a8/image40.svg" alt="Picture 12" loading="lazy" class="note-img" width="546" height="73" style="width: min(100%, 546px); aspect-ratio: 546 / 73;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;" start="4">
+  <li>Packets that are being sent out are sent to the <strong><span class="highlight-cyan">forwarding module</span></strong>, from where it goes through the <strong><span class="highlight-cyan">fragmentation module</span></strong> in case it needs to be fragmented.
+  </li>
+</ol>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">IP_Fragmentation_Module (datagram)
+{
+   Extract the size of the datagram
+   if (size &gt; MTU of the corresponding network)
+   {
+      if (D bit is set)
+      {
+         Discard datagram
+         Send an ICMP error message
+         return
+      }
+
+
+      else
+      {
+         Calculate maximum size
+         Divide the segment into fragments
+         Added header to each fragment
+         Add required options to each fragment
+         Send fragment
+         return
+      }
+      else   Send the datagram
+      return
+   }
+}</code></pre>
+</div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-tcp-ip-protocol-suite-delivery-and-forwarding-of-ip-packets-ed4e7afa6f1e.html" class="prev">&larr; 06. Chapter 06: Delivery and Forwarding of IP Packets</a>
+  <a href="note-tcp-ip-protocol-suite-address-resolution-protocol-1cf9ece8f997.html" class="next">08. Chapter 08: Address Resolution Protocol &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08. Software Design - CSE 4513 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4513</a><span>/</span><span class="current">08. Software Design</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4513: Software Engineering and Object-Oriented Design</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-software-engineering.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Software Engineering</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-software-development-life-cycle.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Software Development Life Cycle</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-software-size-estimation.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Software Size Estimation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-sdlc-models.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">SDLC Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-scrum.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Scrum</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-requirement-analysis-and-specification.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Requirement Analysis and Specifications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-user-interface-design.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">User Interface Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-software-design.html" class="nav-link active">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Software Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-solid.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">SOLID</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-component-principles.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Component Principles</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-object-oriented-design-with-uml.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Object-Oriented Design with UML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-design-patterns.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-clean-coding.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Clean Coding</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-debugging-and-unit-testing.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Debugging and Unit Testing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-version-control-system.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Version Control System</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-sofware-testing.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Software Testing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-open-source-compliance.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Open-Source Compliance</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-software-release-management.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Software Release Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-software-maintenance.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Software Maintenance</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 08</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4513</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204513%20%28Software%20Engineering%20and%20Object-Oriented%20Design%29/Notes/08.%20Software%20Design.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Software Design</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (12 sections)</summary>
+  <ul>
+    <li ><a href="#software-design-levels">Software Design Levels</a></li>
+<li ><a href="#objectives-of-software-design">Objectives of Software Design</a></li>
+<li ><a href="#software-design-principles">Software Design Principles</a></li>
+<li ><a href="#solid">SOLID</a></li>
+<li style="padding-left: 1rem;"><a href="#why-use-solid">Why Use SOLID?</a></li>
+<li ><a href="#oop-concepts">OOP Concepts</a></li>
+<li style="padding-left: 1rem;"><a href="#classes-and-objects">Classes and Objects</a></li>
+<li style="padding-left: 1rem;"><a href="#encapsulation">Encapsulation</a></li>
+<li style="padding-left: 1rem;"><a href="#message-passing-and-association">Message Passing and Association</a></li>
+<li style="padding-left: 1rem;"><a href="#abstraction">Abstraction</a></li>
+<li style="padding-left: 1rem;"><a href="#class-hierarchies-and-inheritance">Class Hierarchies and Inheritance</a></li>
+<li style="padding-left: 1rem;"><a href="#polymorphism">Polymorphism</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>We initially gathered requirements from our clients and derived the specifications from there. The next step is to design a skeleton of the program to implement those specifications. This is where the <strong><span class="highlight-cyan">software design</span></strong> phase comes in.</p>
+<p>If we create a program which is impossible to modify and mould based on changing requirements, then that program will eventually become useless, even if it initially fits the requirements perfectly. Such a program is, in fact, worse than one that does not work at all but can be easily modified to get it to work.</p>
+<p>To be able to create a program that can be easily modified, we need the design phase. Software design is a mechanism to <strong><span class="highlight-cyan">transform user requirements</span></strong>, as described in the SRS, into a suitable form that helps programmers <strong><span class="highlight-cyan">implement</span></strong> and <strong><span class="highlight-cyan">write code</span></strong> for the software. Thus, we are moving from the <strong><span class="highlight-cyan">problem domain</span></strong> into the <strong><span class="highlight-cyan">solution domain</span></strong>.</p>
+<p>In software design, we consider the system to be a set of components, or <strong><span class="highlight-cyan">modules</span></strong>, each with their own behaviour and boundaries.</p>
+<p><br></p>
+
+<h2 id="software-design-levels" class="note-heading">Software Design Levels <a href="#software-design-levels" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The software design process has two levels:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">External Design</span></strong> – This focuses on deciding which modules are needed, what their specifications are, what the relationships between them are and what the interfaces between them will be. This is also called <strong><span class="highlight-cyan">H</span><span class="highlight-cyan">igh-</span><span class="highlight-cyan">L</span><span class="highlight-cyan">evel </span><span class="highlight-cyan">D</span><span class="highlight-cyan">esign</span></strong> (HLD).
+  </li>
+  <li><strong><span class="highlight-cyan">Internal Design</span></strong> – This focuses on planning and specifying the internal structures and processing the details of each module. It is also called <strong><span class="highlight-cyan">Detail-Level Design</span></strong> (DLD).
+  </li>
+</ol>
+<p><br></p>
+
+<h2 id="objectives-of-software-design" class="note-heading">Objectives of Software Design <a href="#objectives-of-software-design" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Correctness</span></strong> – The software needs to be correct, as per the requirements.
+  </li>
+  <li><strong><span class="highlight-cyan">Completeness</span></strong> – The software must have all the components required, such as data structures, modules, external interfaces, etc.
+  </li>
+  <li><strong><span class="highlight-cyan">Efficiency </span></strong>– The software must use resources efficiently.
+  </li>
+  <li><strong><span class="highlight-cyan">Flexibility </span></strong>– The software must be modifiable to adjust to changing needs.
+  </li>
+  <li><strong><span class="highlight-cyan">Consistency</span></strong> – The software should not have any inconsistencies.
+  </li>
+  <li><strong><span class="highlight-cyan">Maintainability </span></strong>– The software needs to be simple enough that it can be easily maintained by other designers.
+  </li>
+</ol>
+<p><br></p>
+
+<h2 id="software-design-principles" class="note-heading">Software Design Principles <a href="#software-design-principles" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are a few <strong><span class="highlight-cyan">principles</span></strong> to software design that aim to help us handle the complexity of the design process. This will reduce the effort needed to design the software and reduce the risk of introducing errors in the design process.</p>
+<p>The key software design principles we will be studying are:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">DRY</span></strong> – Don’t Repeat Yourself means that each piece of code should occur exactly once in the system. This helps write scalable, maintainable and reusable code.
+  </li>
+  <li><strong><span class="highlight-cyan">KISS</span></strong> – Keep it Simple, Stupid (mean) means that each small part of the software should be as simple as possible. We should avoid unnecessary complexities as much as we can.
+  </li>
+  <li><strong><span class="highlight-cyan">YAGNI</span></strong> – You Ain’t Gonna Need It means that we should only implement something when we actually need it, not before.
+  </li>
+  <li><strong><span class="highlight-cyan">SOLID</span></strong> – We will be looking into this in depth below.
+  </li>
+</ol>
+<p><br></p>
+
+<h2 id="solid" class="note-heading">SOLID <a href="#solid" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In Object-Oriented Programming, <strong><span class="highlight-cyan">SOLID</span></strong> is an acronym for <strong><span class="highlight-cyan">five design principles</span></strong> used to make software understandable, flexible and maintainable. The principles are:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Single Responsibility Principle (SRP)
+  </li>
+  <li>Open Closed Principle (OCP)
+  </li>
+  <li>Liskov Substitution Principle (LSP)
+  </li>
+  <li>Interface Segregation Principle (ISP)
+  </li>
+  <li>Dependency Inversion Principle (DIP)
+  </li>
+</ol>
+<p>We will be looking into each of these principles in depth later.</p>
+
+<h3 id="why-use-solid" class="note-heading">Why Use SOLID? <a href="#why-use-solid" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Every programmer begins their life writing programs in single files. They do not yet know about the complexities that can arise from having all their code in a single file and the benefits of distributing the work.</p>
+<p>Following SOLID can take a programmer from there to dividing everything into small parts and connecting everything up properly so that the program still works perfectly but is far easier to understand, debug and maintain.</p>
+<p><br></p>
+
+<h2 id="oop-concepts" class="note-heading">OOP Concepts <a href="#oop-concepts" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="classes-and-objects" class="note-heading">Classes and Objects <a href="#classes-and-objects" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">class</span></strong> is a template for objects. It defines the <strong><span class="highlight-cyan">properties</span></strong> and <strong><span class="highlight-cyan">behaviours</span></strong> of the objects and specifies valid and default values for properties.</p>
+<p>An <strong><span class="highlight-cyan">object</span></strong> is a member, or <strong><span class="highlight-cyan">instance</span></strong>, of a class. It has a state in which all the properties have values that are explicitly defined or have the default value as specified by the class. Objects are generated by the class.</p>
+<p>An application is designed at the <strong><span class="highlight-cyan">class level</span></strong>. We are not concerned about specific objects. This is important to remember. The objects only become involved in the actual implementation.</p>
+
+<h3 id="encapsulation" class="note-heading">Encapsulation <a href="#encapsulation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Encapsulation</span></strong> is the ability to protect some properties of an object from external entities. Encapsulation is achieved if an object keeps its state <strong><span class="highlight-cyan">private</span></strong> from other entities, i.e. they cannot directly access its properties. Instead, external entities can only call <strong><span class="highlight-cyan">public methods</span></strong> that the class of the object defines. Thus, the object decides if and how external entities can access its properties.</p>
+<p>With regards to accessibility, <strong><span class="highlight-cyan">attributes</span></strong> can be <strong><span class="highlight-cyan">private</span></strong>, meaning only the methods of the same class can access them, or <strong><span class="highlight-cyan">public</span></strong>, meaning methods in any class can access them. <strong><span class="highlight-cyan">Methods</span></strong> can be <strong><span class="highlight-cyan">public</span></strong>, meaning they can be used by objects of any class, <strong><span class="highlight-cyan">private</span></strong>, meaning they can be used only by objects of the same class, or <strong><span class="highlight-cyan">protected</span></strong>, meaning they can be used by objects of the same class or a subclass.</p>
+
+<h3 id="message-passing-and-association" class="note-heading">Message Passing and Association <a href="#message-passing-and-association" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Even though <strong><span class="highlight-cyan">methods</span></strong> are defined by <strong><span class="highlight-cyan">classes</span></strong>, the classes themselves are not the ones using those methods to communicate, it is the <strong><span class="highlight-cyan">objects</span></strong>.</p>
+<p>A <strong><span class="highlight-cyan">static diagram</span></strong>, like a class diagram, shows different classes and the <strong><span class="highlight-cyan">logical associations</span></strong> between those classes. It does not show the movement of <strong><span class="highlight-cyan">messages</span></strong>.</p>
+<p>An <strong><span class="highlight-cyan">association</span></strong> between two classes means those classes <strong><span class="highlight-cyan">are able to communicate</span></strong>. The actual communication, again, is performed by objects.</p>
+
+<h3 id="abstraction" class="note-heading">Abstraction <a href="#abstraction" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Abstraction</span></strong> is an extension of encapsulation. Maintaining a large program’s code that is changing frequently can become very difficult. Abstraction aims to ease this.</p>
+<p>In abstraction, each object exposes only a <strong><span class="highlight-cyan">high-level mechanism</span></strong> for using it. It does not reveal the internal implementation details, only operations that are relevant for other objects. This means that one object can use another object without knowing details about it, thus making maintaining the code easier.</p>
+
+<h3 id="class-hierarchies-and-inheritance" class="note-heading">Class Hierarchies and Inheritance <a href="#class-hierarchies-and-inheritance" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Objects are often similar, sharing common logic, but not exactly the same. To help in this situation, so that we do not end up creating hundreds of classes that are all very similar, we use <strong><span class="highlight-cyan">class hierarchies</span></strong>. In fact, every class, except the <code>Object</code> class, has a parent, or <strong><span class="highlight-cyan">superclass</span></strong>.</p>
+<p>A class could have several ancestors. When defining the class, we also need to define any ancestors. Not doing so makes <code>Object</code> the default ancestor. In turn, every class can also potentially have descendants, or <strong><span class="highlight-cyan">subclasses</span></strong>.</p>
+<p><strong><span class="highlight-cyan">Inheritance</span></strong> is the process of making a class a descendant of another. This allows the subclass to use properties and methods that have been defined in its superclass, of course, given that the superclass allows it to do so. Essentially, we are <strong><span class="highlight-cyan">reusing code</span></strong>.</p>
+<p>Classes that inherit from a parent class are said to be <strong><span class="highlight-cyan">specializations</span></strong> of the parent class, since they take what the parent class has and add on top of it. Classes that are parents in turn, are said to be <strong><span class="highlight-cyan">generalizations</span></strong> of their subclasses.</p>
+
+<h3 id="polymorphism" class="note-heading">Polymorphism <a href="#polymorphism" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Polymorphism</span></strong> refers to the ability of the same method to behave differently when used by different objects. For example, the <code>print</code> function can be called with both strings and with numbers and it will seemingly work the same, but the underlying implementation is actually different depending on the type of object we are printing.</p>
+<p>If we inherit a method from a superclass and change its implementation, we are employing polymorphism. The specific type of polymorphism in this case is called <strong><span class="highlight-cyan">method overriding</span></strong>. In method overriding, the method signature (name, parameters and return type) have to remain the same, but the code inside can change. The overridden method can have a narrower accessibility, but not a wider one, meaning a private method can be overridden and made public, but a public one cannot be made private.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-07-user-interface-design.html" class="prev">&larr; 07. User Interface Design</a>
+  <a href="note-09-solid.html" class="next">09. SOLID &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

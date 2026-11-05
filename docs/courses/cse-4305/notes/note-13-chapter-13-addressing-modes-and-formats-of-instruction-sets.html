@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13. Chapter 13: Instruction Sets – Addressing Modes and Formats - CSE 4305 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4305</a><span>/</span><span class="current">13. Chapter 13: Instruction Sets – Addressing Modes and Formats</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4305: Computer Organization and Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 01</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-performance-issues.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Performance Issues</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-top-level-view-of-computer.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Top-Level View of Computer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-cache-memory.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Cache Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-internal-memory.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Internal Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-external-memory.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6: External Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-input-output.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7: Input/Output</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-operation-system-support.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 8: Operation System Support</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-09-number-systems.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 9: Number Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-10-computer-arithmetic.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 10: Computer Arithmetic</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-11-digital-logic.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Digital Logic</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-12-characteristics-and-functions-of-instruction-sets.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Instruction Sets – Characteristics and Functions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-chapter-13-addressing-modes-and-formats-of-instruction-sets.html" class="nav-link active">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Chapter 13: Instruction Sets – Addressing Modes and Formats</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-chapter-14-processor-structure-and-function.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Chapter 14: Processor Structure and Function</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-chapter-20-control-unit-operation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Chapter 20: Control Unit Operation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-introduction-to-computer-organization-and-architecture.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Introduction to Computer Organization and Architecture</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 13</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4305</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204305%20%28Computer%20Organization%20and%20Architecture%29/Notes/Chapter%2013%20-%20Addressing%20Modes%20and%20Formats%20of%20Instruction%20Sets.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 13: Instruction Sets – Addressing Modes and Formats</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (20 sections)</summary>
+  <ul>
+    <li ><a href="#1-addressing-modes">13.1 Addressing Modes</a></li>
+<li style="padding-left: 1rem;"><a href="#immediate-addressing">Immediate Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#direct-addressing">Direct Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#indirect-addressing">Indirect Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#register-addressing">Register Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#register-indirect-addressing">Register Indirect Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#displacement-addressing">Displacement Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#relative-addressing">Relative Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#base-register-addressing">Base-Register Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#indexing">Indexing</a></li>
+<li style="padding-left: 1rem;"><a href="#stack-addressing">Stack Addressing</a></li>
+<li ><a href="#3-instruction-formats">13.3 Instruction Formats</a></li>
+<li style="padding-left: 1rem;"><a href="#instruction-length">Instruction Length</a></li>
+<li style="padding-left: 1rem;"><a href="#allocation-of-bits">Allocation of Bits</a></li>
+<li style="padding-left: 1rem;"><a href="#pdp-8">PDP-8</a></li>
+<li style="padding-left: 1rem;"><a href="#pdp-10">PDP-10</a></li>
+<li style="padding-left: 1rem;"><a href="#variable-length-instructions">Variable Length Instructions</a></li>
+<li style="padding-left: 1rem;"><a href="#pdp-11">PDP-11</a></li>
+<li style="padding-left: 1rem;"><a href="#vax">VAX</a></li>
+<li ><a href="#5-assembly-language">13.5 Assembly Language</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p><strong><br></strong></p>
+<p>In the previous chapter, we looked at what an instruction does. We looked at the types of operands and operations that may be specified by machine instructions. Here, we will look at how the operands and operations of instructions are specified.</p>
+<p><br></p>
+
+<h2 id="1-addressing-modes" class="note-heading">13.1 Addressing Modes <a href="#1-addressing-modes" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The address field or fields in a typical instruction format are relatively small. We want to reference a large range of locations in main memory, or even virtual memory. To achieve this, a variety of addressing techniques are used. All of the techniques have some trade-off between address range and/or addressing flexibility on one hand, and the number of memory refences in the instruction and/or the complexity of address calculation on the other hand. The most common addressing techniques are:</p>
+
+<ul class="note-list">
+  <li>Immediate
+  </li>
+  <li>Direct
+  </li>
+  <li>Indirect
+  </li>
+  <li>Register
+  </li>
+  <li>Register Indirect
+  </li>
+  <li>Displacement
+  </li>
+  <li>Stack
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-13/image2.svg" alt="Picture 4" loading="lazy" class="note-img" width="382" height="382" style="width: min(100%, 382px); aspect-ratio: 382 / 382;" /></figure>
+<p>In the figures above, <code>A</code> is the contents of an address field in the instruction, <code>R</code> is the contents of an address field in the instruction that refers to a register, <code>EA</code> is the actual (effective) address of the location containing the references operand, and <code>X</code> is the contents of the memory location <code>X</code> or register <code>X</code>.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Mode</strong></p></th><th><p><strong>Algorithm</strong></p></th><th><p><strong>Principle Advantage</strong></p></th><th><p><strong>Principle Disadvantage</strong></p></th></tr></thead><tbody><tr><td><p>Immediate</p></td><td><p>Operand <code>= A</code></p></td><td><p>No memory reference</p></td><td><p>Limited operand magnitude</p></td></tr><tr><td><p>Direct</p></td><td><p><code>EA = A</code></p></td><td><p>Simple</p></td><td><p>Limited address space</p></td></tr><tr><td><p>Indirect</p></td><td><p><code>EA = (A)</code></p></td><td><p>Large address space</p></td><td><p>Multiple memory refences</p></td></tr><tr><td><p>Register</p></td><td><p><code>EA = R</code></p></td><td><p>No memory reference</p></td><td><p>Limited address space</p></td></tr><tr><td><p>Register Indirect</p></td><td><p><code>EA = (R)</code></p></td><td><p>Large address space</p></td><td><p>Extra memory reference</p></td></tr><tr><td><p>Displacement</p></td><td><p><code>EA = A + R</code></p></td><td><p>Flexibility</p></td><td><p>Complexity</p></td></tr><tr><td><p>Stack</p></td><td><p><code>EA =</code> top of stack</p></td><td><p>No memory reference</p></td><td><p>Limited applicability</p></td></tr></tbody></table></div><p>The table above shows the address calculation performed for each addressing mode.</p>
+<p>Before beginning, we need to know two things. First, almost all computers have more than one addressing modes. This means the processor needs to determine which addressing mode is being used in a particular instruction. There are several approaches to this. We could use different op-codes for different addressing modes, or use one or more bits in the instruction format as a mode field to determine which addressing mode to use.</p>
+<p>The second point is about the interpretation of the effective address (EA). In a system without virtual memory, the effective address is a main memory address or a register. In a system with virtual memory, the effective address is a virtual memory address or a register. The actual mapping to a physical address is done by the memory management unit (MMU) and is not visible to the programmer.</p>
+
+<h3 id="immediate-addressing" class="note-heading">Immediate Addressing <a href="#immediate-addressing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Immediate addressing is the simplest form of addressing. The value of the operand is present in the instruction. This mode can be used to define and use constant or set initial values for variables. Typically, the number is stored in twos complement form, with the leftmost bit of the operand field being used as a sign bit. When the operand is loaded into a data register, the sign bit is extended to the full data word size. In some cases, the immediate binary value is interpreted as an unsigned non-negative integer.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Operand=A</span></span></div>
+<p>The advantage of immediate addressing is that no memory reference other than the instruction fetch is needed to retrieve the operand, thus saving one memory or cache cycle in the instruction cycle. The disadvantage is that the size of the number is restricted to the size of the address field, which, in most instruction sets, is small compared to the word length.</p>
+
+<h3 id="direct-addressing" class="note-heading">Direct Addressing <a href="#direct-addressing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Another simple addressing form is direct addressing, in which the address field contains the effective address of the operand. The technique was common in earlier computers, but is not common now. It needs only one memory reference and no other calculations. The obvious limitation is it provides only a limited address space.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">EA=A</span></span></div>
+
+<h3 id="indirect-addressing" class="note-heading">Indirect Addressing <a href="#indirect-addressing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>With direct addressing, the length of the address field is usually less than the word length, thus limiting the address range. One solution is to have the address field refer to the address of a word in memory, which in turn contains a full-length address of the operand. This is called indirect addressing.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">EA=(A)</span></span></div>
+<p>The use of parentheses indicates ‘contents of’.</p>
+<p>The advantage of this approach is that for a word length of <span class="math-inline"><span class="math-run math-style-p">N</span><span class="math-run math-style-p">, an address space of </span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">N</span></sup></span> is now available. The disadvantage is that the instruction execution requires two memory references to get the operand.</p>
+<p>Although the number of words that can be addressed is now <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">N</span></sup><span class="math-run math-style-p">, the number of different effective address that can be referenced is still limited to </span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">K</span></sup><span class="math-run math-style-p">, where </span><span class="math-run math-style-p">K</span><span class="math-run math-style-p"> is the length of the address field. Typically, this is not a burdensome restriction and can indeed be an asset. In a virtual memory environment, all the effect address locations can be confined to page </span><span class="math-run math-style-p">0</span><span class="math-run math-style-p"> of any process. Because the address field of an instruction is small, it will naturally produce low-numbered direct addresses, which would appear on page </span><span class="math-run math-style-p">0</span><span class="math-run math-style-p">. The only restriction is that the page size must be greater than or equal to </span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">K</span></sup><span class="math-run math-style-p">. When a process is active, there will be repeated references to page </span><span class="math-run math-style-p">0</span></span>, causing it to remain in real memory. Thus, an indirect memory reference will involve, at most, one-page fault rather than two.</p>
+<p>A rarely used variant of indirect addressing is multilevel or cascade indirect addressing.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">EA=(…</span>(<span class="math-run math-style-p">A</span>)<span class="math-run math-style-p">…)</span></span></div>
+<p>In this case, one bit of a full-word address is an indirect flag <span class="math-inline"><span class="math-run math-style-p">I</span><span class="math-run math-style-p">. If the </span><span class="math-run math-style-p">I</span><span class="math-run math-style-p"> bit is </span><span class="math-run math-style-p">0</span><span class="math-run math-style-p">, then the word contains the EA. If the </span><span class="math-run math-style-p">I</span><span class="math-run math-style-p"> bit is </span><span class="math-run math-style-p">1</span></span>, then another level of indirection is invoked. There does not seem to be any particular advantage to this approach, and the disadvantage is that there are more memory references.</p>
+
+<h3 id="register-addressing" class="note-heading">Register Addressing <a href="#register-addressing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Register addressing is like direct addressing, except that the address field refers to a register rather than a main memory address.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">EA=R</span></span></div>
+<p>If the content of a register address field is <span class="math-inline"><span class="math-run math-style-p">5</span><span class="math-run math-style-p">, the register </span><span class="math-run math-style-p">R5</span></span> should be checked and the operand value contained there is what we want. Typically, an address field that references registers will have from 3 to 5 bits, so that a total of 8 to 32 general-purpose registers can be referenced.</p>
+<p>The advantage of register addressing is that only a small address field is needed in the instruction and no time-consuming memory references are made. The memory access time for a register internal to the processor is much less than that for a main memory address. The disadvantage is that the address space is very limited.</p>
+<p>If register addressing is heavily used in an instruction set, this means the processor registers will be heavily used. Since there are very few registers (compared to memory locations), their use in this manner only makes sense if they are employed efficiently. If every operand is brough into a register from memory, operated on just once, and then returned to main memory, then we have a wasteful intermediate step. If the operand in a register is used for multiple operations, then a real savings has been achieved.</p>
+<p>The programmer or compiler must decide which values should stay in registers and which should stay in main memory. Most modern processors use multiple general-purpose registers, placing a burden for efficient execution on the assembly language programmer (compiler writer).</p>
+
+<h3 id="register-indirect-addressing" class="note-heading">Register Indirect Addressing <a href="#register-indirect-addressing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Register indirect addressing is like indirect addressing, except that the address field refers to a register instead of a memory location.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">EA=</span>(<span class="math-run math-style-p">R</span>)</span></div>
+<p>The advantages and limitations of register indirect addressing are the same as those for indirect addressing. In both cases, the address space limitation of the address field is overcome by having that field refer to a word length location containing an address. In addition, register indirect addressing uses one less memory reference than indirect addressing.</p>
+
+<h3 id="displacement-addressing" class="note-heading">Displacement Addressing <a href="#displacement-addressing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Displacement addressing is a very powerful mode of addressing that combines the capabilities of direct addressing and register indirect addressing. It has a few other names depending on context, but the basic mechanism is the same.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">EA=A+</span>(<span class="math-run math-style-p">R</span>)</span></div>
+<p>Displacement addressing requires the instruction to have two address fields, at least one of which is explicit. The value contained in one address field is used directly, which the other address field, or implicit reference based on opcode, refers to a register whose contents are added to <span class="math-inline"><span class="math-run math-style-p">A</span></span> to produce the effective address.</p>
+<p>Three of the most common uses of displacement addressing are:</p>
+
+<ul class="note-list">
+  <li>Relative Addressing
+  </li>
+  <li>Base-Register Addressing
+  </li>
+  <li>Indexing
+  </li>
+</ul>
+
+<h4 id="relative-addressing" class="note-heading">Relative Addressing <a href="#relative-addressing" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>For relative addressing, or PC-relative addressing, the implicitly referenced register is the program counter (PC). This means the next instruction address is added to the address field to produce the EA. Typically, the address field is treated as a twos complement number. Thus, the effective address is a displacement relative to the address of the instruction.</p>
+<p>Relative addressing uses the concept of locality. If most memory references are relatively near to the instruction being executed, the use of relative addressing saves address bits in the instruction.</p>
+
+<h4 id="base-register-addressing" class="note-heading">Base-Register Addressing <a href="#base-register-addressing" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>For base-register addressing, the references register contains a main memory address, and the address field contains a displacement (also an address; usually an unsigned integer representation) from that address. The register reference may be explicit or implicit.</p>
+<p>Base-register addressing also exploits the locality of memory references. It is a convenient way to implement segmentation. In some implementations, a single segment-base register is employed and used implicitly. In others, the programmer may choose a register to hold the base address of a segment, and the instruction must reference it explicitly. In the latter case, if the length of the address field is <span class="math-inline"><span class="math-run math-style-p">K</span><span class="math-run math-style-p"> and the number of possible registers is </span><span class="math-run math-style-p">N</span><span class="math-run math-style-p">, then one instruction can reference any of the </span><span class="math-run math-style-p">N</span><span class="math-run math-style-p"> areas of the </span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">K</span></sup></span> words.</p>
+
+<h4 id="indexing" class="note-heading">Indexing <a href="#indexing" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>For indexing, the address field references a main memory address, and the referenced register contains a positive displacement from that address. Notice that this usage is the opposite of the base-register addressing. Because the address field is considered to be a memory address, it generally contains more bits than a comparable base-register instruction. There are also some refinements to indexing that would not be as useful in the base-register context. Even so, the method to calculate the EA is the same as for base-register addressing, and in both cases the register reference may be explicit or implicit.</p>
+<p>An important use of indexing is to provide an efficient mechanism for performing iterative operations. Suppose we want to add <span class="math-inline"><span class="math-run math-style-p">1</span><span class="math-run math-style-p"> to each element on the list. We would need to fetch each element, add </span><span class="math-run math-style-p">1</span><span class="math-run math-style-p"> to it, and store it again. The sequence of effective addressing we need is </span><span class="math-run math-style-p">A</span><span class="math-run math-style-p">, </span><span class="math-run math-style-p">A+1</span><span class="math-run math-style-p">, </span><span class="math-run math-style-p">A+2</span><span class="math-run math-style-p">, </span><span class="math-run math-style-p">…</span><span class="math-run math-style-p"> up to the last location on the list. Indexing makes this easy. The value of </span><span class="math-run math-style-p">A</span><span class="math-run math-style-p"> is stored in the instruction’s address field, and the chosen register, called the index register, is initialized to </span><span class="math-run math-style-p">0</span><span class="math-run math-style-p">. After each operation, the index register is incremented by </span><span class="math-run math-style-p">1</span></span>.</p>
+<p>Because index registers are commonly used for such iterative tasks, and there is a need to increment or decrement the index register after each reference to it. Some systems do this automatically as part of the instruction cycle in a process called autoindexing. If certain registers are devoted exclusively to indexing, then autoindexing can be invoked implicitly or automatically. If general-purpose registers are used, autoindexing needs to be signalled by a bit in the instruction.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">EA=A+</span>(<span class="math-run math-style-p">R</span>)</span></div>
+<div class="math-block"><span class="math-inline">(<span class="math-run math-style-p">R</span>)<span class="math-run math-style-p">←</span>(<span class="math-run math-style-p">R</span>)<span class="math-run math-style-p">+1</span></span></div>
+<p>In some machines, both indirect addressing and indexing are provided and it is possible to employ both in the same instruction. There are two possibilities. Either the indexing is performed before the indirection or after.</p>
+<p>If the indexing is performed after the indirection, it is called post-indexing.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">EA=</span>(<span class="math-run math-style-p">A</span>)<span class="math-run math-style-p">+</span>(<span class="math-run math-style-p">R</span>)</span></div>
+<p>First, the contents of the address field are used to access a memory location with a direct address. This address is then indexed by the register value. This is useful for accessing one or a number of blocks of data of a fixed format. For example, the OS needs to employ a process control block for each process. The operations performed are the same, regardless of which block is being manipulated. Thus, the address of the instructions that references the block could point to a location containing a variable pointer to the start of a process control block. The index register contains the displacement within the block.</p>
+<p>If indexing is performed before the indirection, it is called pre-indexing.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">EA=</span>(<span class="math-run math-style-p">A+</span>(<span class="math-run math-style-p">R</span>))</span></div>
+<p>An address is calculated as in simple indexing. However, in this case, the calculated address does not contain the operand, but the address of the operand. An example of the use of this technique is to construct a multiway branch table. At a particular point in a program, there may be a branch to one of a number of locations, depending on conditions. A table of addresses can be set up stating at a location <span class="math-inline"><span class="math-run math-style-p">A</span></span>. By indexing into this table, the required location can be found.</p>
+<p>Typically, an instruction set will not have both pre-indexing and post-indexing.</p>
+
+<h3 id="stack-addressing" class="note-heading">Stack Addressing <a href="#stack-addressing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A stack is a linear array of locations. It is a reserved block of locations. Items are appended to the top of the stack, so that at any time, the block is partially filled. Associated with the stack is a pointer whose value is the address of the top of the stack. Alternatively, the two top elements of the stack may be in processor registers, in which case the stack pointer references the third element of the stack. The stack pointer is maintained in a register. Thus, references to stack locations in memory are in fact register indirect addresses.</p>
+<p>The stack mode of addressing is a form of implied addressing. The machine instructions need not include a memory references, but implicitly operate on the top of the stack.</p>
+<p><br></p>
+
+<h2 id="3-instruction-formats" class="note-heading">13.3 Instruction Formats <a href="#3-instruction-formats" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>An instruction format defines the layout of the bits of an instruction, in terms of its constituent fields. It must have an opcode and, either implicitly or explicitly, zero or more operands. Each explicit operand is referenced using one of the addressing modes we have discussed, which must also be implicitly or explicitly indicated in the instruction format. For most instruction sets, more than one instruction format is used.</p>
+
+<h3 id="instruction-length" class="note-heading">Instruction Length <a href="#instruction-length" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The most basic design issue is the instruction format length. This decision affects, and is affected by, memory size, memory organization, bus structure, processor complexity and processor speed. It determines the richness and flexibility of the machine as seen by the assembly-language programmer.</p>
+<p>There is a trade-off here between the desire for a powerful instruction arsenal and a need to save space. Having more opcodes, more operands, more addressing modes and larger address ranges makes life easier for programmers, more opcodes and operands means programs written to accomplish a given task will be shorter. More addressing modes means greater flexibility in implementing certain functions, like table manipulation and multiple-way branching. And of course, since main memory size is expanding and virtual memory is being increasingly used, programmers want to address larger memory ranges. However, each of these things require extra bits and make the instruction longer. However, longer instruction can be wasteful. A 64-bit instruction takes up twice the space of a 32-bit instruction, but it unlikely to be twice as useful.</p>
+<p>Beyond this, there are other things to consider. Either the instruction must be equal to the memory-transfer length (or the data-bus length in a bus system), or one must be the multiple of the other. Otherwise, we will not be able to retrieve an integral number of instructions during a fetch cycle. Another consideration is the memory transfer rate, which is not as high as processor speeds. This can cause bottlenecks if the processor can execute instructions faster than they can be fetched. One solution is to use cache memory, while another is to use shorter instructions. Thus, 16-bit instructions can be fetched at twice the rate of 32-bit instructions, but are unlikely to be executed twice as fast.</p>
+<p>Instruction lengths also need to be multiples of character length, which is usually 8 bits., and of the length of fixed-point numbers. This is due to the word length. The word length of memory is the ‘natural’ unit size of organization, and it determines the size of fixed-point numbers, usually being equal. Word size is also typically equal to, or at least related to, the memory transfer size. Because character data is a very common form of data, we would want a word to store an integral number of characters, since otherwise there would be wasted bits.</p>
+
+<h3 id="allocation-of-bits" class="note-heading">Allocation of Bits <a href="#allocation-of-bits" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are complex trade-offs in the decision on how to allocate bits in the chosen instruction format. For a given instruction length, there is a clear trade-off between the number of op-codes and the power of the addressing capability. More op-codes means more bits in the op-code field, leaving less for addressing.</p>
+<p>There is an interesting refinement to this trade-off, which is to use variable-length op-codes. This has a minimum op-code length, but for some op-codes, additional operations may be specified with additional bits in the instruction. For a fixed-length instruction, this leaves fewer bits for addressing. Thus, this feature is used for instructions that need fewer operands and/or less powerful addressing.</p>
+<p>The following factors go into the decision of how to use addressing bits:</p>
+
+<ul class="note-list">
+  <li><strong>Number of Addressing Modes</strong>: Sometimes, an addressing mode can be indicated implicitly.  For example, certain op-codes may always use indexing. In other cases, the addressing mode must be explicit, which uses one or more mode bits.
+  </li>
+  <li><strong>Number of Operands</strong>: We have seen that fewer addresses lead to longer, awkward programs. Typical instruction formats on modern machines have two operands. Each operand address may need its own mode indicator, or the mode indicator could be limited to just one of the address fields.
+  </li>
+  <li><strong>Register Versus Memory</strong>: A machine has to have registers so data can be brought into the processor to be processed. With a single, user-visible register (usually called the accumulator), one operand address is implicit and does not use up an instruction bit. Single-register programming is awkward though, and needs many instructions. Even with multiple registers, only a few bits are needed to specify a register. The more that registers can be used to specify operands, the fewer bits are needed. Many studies have concluded that having 8 to 32 user-visible registers is optimal. Fewer is not enough and more does not provide additional benefits.
+  </li>
+  <li><strong>Number of Register Sets</strong>: Most contemporary machines have one set of general-purpose registers, typically with 32 or more registers. These registers can store data or address for displacement addressing. Some architectures have two or more specialized sets. One advantage to this is that fewer bits are use in the instruction since the function of the register is implicit. For example, with two sets of eight registers, only 3 bits are needed to identify a register since the op-code determines which set of registers is being referenced.
+  </li>
+  <li><strong>Address Range</strong>: For addresses that reference memory, the range of addresses that can be referenced is related to the numbed of address bits. Due to the severe limitation this imposes, direct addressing is rarely used. With displacement addressing, the range is increased to the length of the address register. Even then, it is convenient to allow large displacements from the register address, which needs a large number of address bits.
+  </li>
+  <li><strong>Address Granularity</strong>: For addresses that reference memory instead of registers, address granularity becomes important. In a system with 16- or 32-bit words, an address can reference a word or a byte, at the designer’s choice. Byte addressing is better for character manipulation, but needs more address bits, for a fixed-size memory.
+  </li>
+</ul>
+<p>The designer must deal with all of these factors and balance them. It is unclear how critical each factor is.</p>
+
+<h3 id="pdp-8" class="note-heading">PDP-8 <a href="#pdp-8" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>PDP-8 is one of the simplest instruction designs for a general-purpose computer. It uses 12-bit instructions and operates on 12-bit words. There is a single, general-purpose register, the accumulator.</p>
+<p>Despite the limitations of this design, the addressing is pretty flexible. Each memory reference is for 7 bits plus two 1-bit modifiers. The memory is divided into fixed-length pages of <span class="math-inline"><span class="math-run math-style-p">128</span><span class="math-run math-style-p"> (</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">7</span></sup><span class="math-run math-style-p">) words each. Address calculation is based on references to page </span><span class="math-run math-style-p">0</span><span class="math-run math-style-p"> or the current page, i.e. the one with the current instruction as determined by the page bit. The second modifier bit indicates whether direct or indirect addressing is to be used. These two modes can be used together, so that the indirect address is a 12-bit address contained in a word of page </span><span class="math-run math-style-p">0</span><span class="math-run math-style-p"> or the current page. In addition, 8 dedicated words on page </span><span class="math-run math-style-p">0</span></span> are auto index ‘registers’. When an indirect reference is made to one of these locations, pre-indexing occurs.</p>
+<figure class="note-figure"><img src="../images/note-13/image4.svg" alt="Picture 1" loading="lazy" class="note-img" width="500" height="415" style="width: min(100%, 500px); aspect-ratio: 500 / 415;" /></figure>
+<p>There are 3-bit opcodes and three types of instructions. Op-codes 0 through 5 use a single address memory reference instruction, with a page bit and an indirect bit. Thus, there are only 6 basic operations. To enlarge the group or operations, op-code 7 defines a register reference or microinstruction. In this format, the remaining bits are used to encode additional operations. In general, each bit defines a specific operation (e.g. clear accumulator) and these bits can be combined in a single instruction. Op-code 6 is the I/O operation where 6 bits are used to select one of 64 devices, and 3 bits are used to specify an I/O command.</p>
+<p>The PDP-8 instruction format is very efficient. It supports indirect addressing, displacement addressing and indexing. With the use of op-code extension, approximately 35 instructions are supported. Given the constraints of a 12-bit instruction, the designers did a great job.</p>
+
+<h3 id="pdp-10" class="note-heading">PDP-10 <a href="#pdp-10" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>PDP-10 was designed to be a large-scale, time-shared system, with an emphasis on making the system easy to program, even at the cost of additional hardware. Among the design principles used in designing the instruction set were:</p>
+
+<ul class="note-list">
+  <li><strong>Orthogonality</strong>: Orthogonality is a principle by which two variables are independent of each other. Thus, the elements of an instruction are not determined by the op-code. This means that the address is always calculated in the same way. This is in contrast to many machines, where the addressing mode sometimes depends implicitly on the operator being used.
+  </li>
+  <li><strong>Completeness</strong>: Each arithmetic data type (integer, fixed-point, floating-point) should have a complete and identical set of operations.
+  </li>
+  <li><strong>Direct Addressing</strong>: Base plus displacement addressing, which places a memory organization burden on the programmer, was avoided in favour of direct addressing.
+  </li>
+</ul>
+<p>Each of these principles helps make programming easier.</p>
+<figure class="note-figure"><img src="../images/note-13/image6.svg" alt="Picture 2" loading="lazy" class="note-img" width="511" height="53" style="width: min(100%, 511px); aspect-ratio: 511 / 53;" /></figure>
+<p>PDP-10 uses a 36-bit word length and a 36-bit instruction length. The op-code is of 9 bits, allowing up to 512 operations. 365 different instructions are defined. Most instructions have two addresses, one of which is one of the 16 general purpose registers, which needs 4 bits to be referenced. The other operand reference starts with an 18-bit memory address field. This can be used as an immediate operand, or a memory address. In the latter usage, both indexing and indirect addressing is allowed. The same general-purpose registers are also used as index registers.</p>
+<p>A 36-bit instruction length is extremely convenient, and the 9-bit op-code is more than adequate. Addressing is also straightforward. An 18-bit address field makes direct addressing desirable, while indirection is used for memory sizes greater than <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">18</span></sup></span>. For programming ease, indexing is also provided for table manipulation and iterative programs. The 18-bit operand field also makes immediate addressing attractive. The designers made a conscious choice to make the task of the programmer or compiler easier at the expense of an inefficient utilization of space. This cannot be counted as a fault in the design.</p>
+
+<h3 id="variable-length-instructions" class="note-heading">Variable Length Instructions <a href="#variable-length-instructions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The examples we have seen so far used a single, fixed instruction length. However, the designer may want to provide a variety of instruction formats of different lengths. This makes it easier to provide a large repertoire of op-codes with different op-code lengths. Addressing is also more flexible, with various combinations of register and memory references plus addressing modes. With variable length instructions, these many variations can be provided efficiently and compactly.</p>
+<p>The principle price to pay for variable-length instructions is an increase in the complexity of the processor. Falling hardware prices, microprogramming and a general increase in the understanding of processor design makes this easier to deal with. However, RISC and superscalar machines are able to exploit the use of fixed-length instructions to provide improved performance.</p>
+<p>Instruction lengths still need to be integrally related to word length. Since the processor does not know the length of the next instruction to be fetched, a typical strategy is to fetch a number of bytes or words equal to at least the longest possible instruction. This means that multiple instructions might be fetched. However, as we will see in the next chapter, this is a good strategy in any case.</p>
+
+<h4 id="pdp-11" class="note-heading">PDP-11 <a href="#pdp-11" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The PDP-11 was designed to provide a powerful and flexible instruction set within the constraints of a 16-bit minicomputer. It uses a set of 8 16-bit general-purpose registers. One of these is used as a stack pointer for special-purpose stack operations and another is used as the program counter and contains the address of the next instruction.</p>
+<figure class="note-figure"><img src="../images/note-13/image8.svg" alt="Picture 3" loading="lazy" class="note-img" width="528" height="531" style="width: min(100%, 528px); aspect-ratio: 528 / 531;" /></figure>
+<p>13 different formats are used, ranging over zero-, one- and two-address instructions. The op-code can be between 4 and 16 bits in length. Register references are 6 bits, 3 to identify the register and 3 to identify the addressing modes. One advantage of linking the addressing mode to the operand instead of the op-code is that any addressing mode can be used with any op-code (orthogonality).</p>
+<p>Instructions are usually one word (16 bits) long. One or two memory addresses can be appended for some instructions, leading to 32- and 48-bit instructions. This provides additional flexibility in addressing.</p>
+<p>The instruction set and addressing capabilities of PDP-11 are complex, which leads to higher hardware cost and programming complexity. The advantage is that more efficient and compact programs can be developed.</p>
+
+<h4 id="vax" class="note-heading">VAX <a href="#vax" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Most architectures provide a relatively small number of fixed instruction formats. This can cause two problems. First, the addressing mode and op-code are not orthogonal. For example, for a given operation, one operand must come from the register and another from memory, or both from registers and so on. Second, only a limited number of operands can be accommodated, typically two or three. Since some operations need more operands, different strategies must be used to achieve the result using more instructions in the process.</p>
+<p>To avoid these problems, the VAX instruction format was made following two criteria:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>All instructions should have the ‘natural’ number of operands
+  </li>
+  <li>All operands should have the same generality in specification
+  </li>
+</ol>
+<p>This resulted in a highly variable instruction format. An instruction consists of a 1- or 2-byte op-code and between 0 to 6 operand specifiers, depending on the op-code. Instructions can be from 1 to 37 bytes.</p>
+<figure class="note-figure"><img src="../images/note-13/image10.svg" alt="Picture 9" loading="lazy" class="note-img" width="342" height="414" style="width: min(100%, 342px); aspect-ratio: 342 / 414;" /></figure>
+<p>The instruction begins with a 1-byte opcode, which is sufficient for most VAX instructions. However, since there are more than 300 instructions, 8 bits are not enough. The hex codes <code>FD</code> and <code>FF</code> indicate an extended op-code, with the actual op-code being specified in the second byte.</p>
+<p>The rest of the instruction consists of up to 6 operand specifiers, each of which is at least 1-byte. The leftmost 4 bits specify the address mode. The only exception is the literal mode, which has <code>00</code> in the leftmost 2 bits, leaving 6 bits empty for the literal. Due to this exception, a total of 12 different addressing modes can be specified.</p>
+<p>The rightmost 4 bits of the operand specifier specifies one of the 16 general-purpose registers. The length of the operand specifier can be increased in one of two ways. First, a constant value of one or more bytes may immediately follow the first byte of the operand specifier. An example of this is the displacement mode, where 8-, 16- and 32-bit displacement is used. Second, an index mode of addressing could be used. In this case, the first byte of the operand specifier consists of the 4-bit addressing mode code <code>0100</code> and a 4-bit index register identifier. The remained of the operand specifier consist of the base address specifier, which may itself be one or more bytes.</p>
+<p>It may be surprising that an instruction may need 6 different operands, but VAX has many such instructions. Consider <code>ADDP6 OP1, OP2, OP3, OP4, OP5, OP6</code>. This instruction adds two packed decimal numbers. <code>OP1</code> and <code>OP2</code> specify the length and starting address of one decimal string. While <code>OP3</code> and <code>OP4</code> specify another. The result of the addition is stored in the decimal string with length and location specified by <code>OP5</code> and <code>OP6</code>.</p>
+<p>The VAX instruction set provides a wide variety of operations and addressing modes. This gives the programmer a very powerful and flexible tool for developing programs. In theory, this should give us efficient machine-language compilations of high-level language programs and, in general, effective and efficient use of processor resources. The penalty for the benefits is the increased complexity of the processor resources.</p>
+<p><strong><br></strong></p>
+
+<h2 id="5-assembly-language" class="note-heading">13.5 Assembly Language <a href="#5-assembly-language" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A processor can understand machine instructions, which are stored in binary format. If a programmer wanted to write instructions directly in machine language, it would be necessary to do so in binary format.</p>
+<p>Consider the following statement:</p>
+<p><code>N = I + J + K</code></p>
+<p>Say we want to execute this statement in machine language and also initialize <code>I</code>, <code>J</code>, and <code>K</code> to <code>2</code>, <code>3</code> and <code>4</code> respectively. Say the program starts at location 101 (hexadecimal) and the four variables are stored consecutively starting at 201. The program has 4 instructions:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Load the contents of location 201 into the AC
+  </li>
+  <li>Add the contents of location 202 to the AC
+  </li>
+  <li>Add the contents of location 203 to the AC
+  </li>
+  <li>Store the contents of the AC in location 204
+  </li>
+</ol>
+<p>This process is shown below:</p>
+<figure class="note-figure"><img src="../images/note-13/image12.svg" alt="Picture 10" loading="lazy" class="note-img" width="251" height="143" style="width: min(100%, 251px); aspect-ratio: 251 / 143;" /></figure>
+<p>Clearly, this is tedious and error-prone.  A slight improvement is to write the program in hexadecimal format rather than binary notation. This is shown below:</p>
+<figure class="note-figure"><img src="../images/note-13/image14.svg" alt="Picture 6" loading="lazy" class="note-img" width="101" height="135" style="width: min(100%, 101px); aspect-ratio: 101 / 135;" /></figure>
+<p>Each line contains the address of the memory location and a number indicating the operation. Now we need a program that will accept this as input, translate it into a binary number and run it.</p>
+<p>For even more improvement, we could use a symbolic name or mnemonic for each instruction. This results in a symbolic program, shown below.</p>
+<figure class="note-figure"><img src="../images/note-13/image16.svg" alt="Picture 7" loading="lazy" class="note-img" width="169" height="143" style="width: min(100%, 169px); aspect-ratio: 169 / 143;" /></figure>
+<p>The three-letter symbol is a representation of the op-code for the instruction. The symbol <code>DAT</code> means that the value is to be stored at this location in memory. This type of input needs an even more complex program to convert the code into binary format.</p>
+<p>The symbolic program is convenient, but still awkward. In particular, we need to give an absolute address for each word. This means the program and data can be loaded into only one place in memory, and we must know that place ahead of time. Worse, if we want to insert something in between two pieces of data, the addresses of everything beneath it changes, breaking the program.</p>
+<p>A much better system, and one that is commonly used, is to use symbolic address as shown below.</p>
+<figure class="note-figure"><img src="../images/note-13/image18.svg" alt="Picture 8" loading="lazy" class="note-img" width="185" height="140" style="width: min(100%, 185px); aspect-ratio: 185 / 140;" /></figure>
+<p>Here, we have used a symbol in place of an actual numeric address. Some lines have no address, implying that its address is one more than the line before it.</p>
+<p>This is called an assembly language program. Assembly language programs are translated into machine language by an assembler. The assembler must do the symbolic translation and also assign memory addresses to the symbolic addresses.</p>
+<p>Assembly language programs were the first step to the high-level languages that we use now. Although not many programs use assembly language nowadays, almost all machines provide it. If they are used at all, it is for systems programs like compilers and I/O routines.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-12-chapter-12-characteristics-and-functions-of-instruction-sets.html" class="prev">&larr; 12. Chapter 12: Instruction Sets – Characteristics and Functions</a>
+  <a href="note-14-chapter-14-processor-structure-and-function.html" class="next">14. Chapter 14: Processor Structure and Function &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

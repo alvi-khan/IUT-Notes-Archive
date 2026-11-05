@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Informed Search - CSE 4711 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4711</a><span>/</span><span class="current">03. Informed Search</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4711: Artificial Intelligence</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-uninformed-search.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Uninformed Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-informed-search.html" class="nav-link active">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Informed Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-constraint-satisfaction-problems-i.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Constraint Satisfaction Problems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-constraint-satisfaction-problems-ii.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Constraint Satisfaction Problems II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-adversarial-search.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Adversarial Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-uncertainty-and-utilities.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Uncertainty and Utilities</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-markov-decision-processes-i.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Markov Decision Processes I</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-markov-decision-processes-ii.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Markov Decision Processes II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-reinforcement-learning-i.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Reinforcement Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-reinforcement-learning-ii.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Reinforcement Learning II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-probability.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Probability</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 03</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4711</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204711%20%28Artificial%20Intelligence%29/Notes/03.%20Informed%20Search.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Informed Search</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (19 sections)</summary>
+  <ul>
+    <li ><a href="#pancake-problem">Pancake Problem</a></li>
+<li ><a href="#search-heuristics">Search Heuristics</a></li>
+<li ><a href="#greedy-search">Greedy Search</a></li>
+<li ><a href="#a-search">A* Search</a></li>
+<li style="padding-left: 1rem;"><a href="#termination">Termination</a></li>
+<li style="padding-left: 1rem;"><a href="#optimality">Optimality</a></li>
+<li style="padding-left: 1rem;"><a href="#proving-optimality">Proving Optimality</a></li>
+<li ><a href="#ucs-vs-a">UCS vs A*</a></li>
+<li ><a href="#a-applications">A* Applications</a></li>
+<li ><a href="#comparison-of-algorithms">Comparison of Algorithms</a></li>
+<li ><a href="#creating-admissible-heuristic">Creating Admissible Heuristic</a></li>
+<li style="padding-left: 1rem;"><a href="#semi-lattice-of-heuristics">Semi-Lattice of Heuristics</a></li>
+<li ><a href="#graph-search">Graph Search</a></li>
+<li style="padding-left: 1rem;"><a href="#a-search-1">A* Search</a></li>
+<li style="padding-left: 1rem;"><a href="#consistency">Consistency</a></li>
+<li style="padding-left: 1rem;"><a href="#proof-of-optimality">Proof of Optimality</a></li>
+<li ><a href="#pseudocode">Pseudocode</a></li>
+<li style="padding-left: 1rem;"><a href="#tree-search">Tree Search</a></li>
+<li style="padding-left: 1rem;"><a href="#graph-search-1">Graph Search</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="pancake-problem" class="note-heading">Pancake Problem <a href="#pancake-problem" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Consider that we have a stack of pancakes of different sizes, and we want to flip them so that they are sorted based on size. The diagram below shows a few possible ways to do this.</p>
+<figure class="note-figure"><img src="../images/note-03/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="378" height="230" style="width: min(100%, 378px); aspect-ratio: 378 / 230;" /></figure>
+<p>The stack on the left can be considered our <strong><span style="color:#79B8FF;">current state</span></strong>. From this position, based on the number of pancakes we flip at the same time, we can reach various different states.</p>
+<p>A part of the total state space graph is shown below.</p>
+<figure class="note-figure"><img src="../images/note-03/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="511" height="301" style="width: min(100%, 511px); aspect-ratio: 511 / 301;" /></figure>
+<p>We can solve this problem, as before, using a <strong><span style="color:#79B8FF;">unform cost search</span></strong> algorithm. The steps are:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Initialize the search tree using the initial state of the problem.
+  </li>
+  <li>Loop:
+  <ol class="note-list" style="list-style-type: lower-alpha;">
+    <li>If there are no candidates for expansion, return a <strong><span style="color:#79B8FF;">failure</span></strong>
+    </li>
+    <li>Otherwise, choose a leaf node based on the chosen strategy
+    </li>
+    <li>If the node contains a <strong><span style="color:#79B8FF;">goal state</span></strong>, return the corresponding solution
+    </li>
+    <li>Otherwise, expand the node and add the resulting nodes to the search tree
+    </li>
+  </ol>
+  </li>
+</ol>
+<p>UCS is optimal and complete, but it is a <strong><span style="color:#79B8FF;">slow algorithm</span></strong>. This happens because the algorithm has no clue which direction the final goal state is. We can make it faster using <strong><span style="color:#79B8FF;">heuristics</span></strong>, which essentially nudges UCS in the right direction.</p>
+
+<h2 id="search-heuristics" class="note-heading">Search Heuristics <a href="#search-heuristics" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">heuristic</span></strong> is an estimate of how close a given state is to the goal state. The heuristic used is specific to the problem we are trying to solve. For example, one possible heuristic for Pac-Man is the <strong><span style="color:#79B8FF;">Manhattan</span><span style="color:#79B8FF;"> Distance</span></strong>, which is calculated as <span class="math-inline">(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub>)<span class="math-run math-style-p">+</span>(<span class="math-run math-style-p">y</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sub><span class="math-run math-style-p">1</span></sub>)</span>.</p>
+<figure class="note-figure"><img src="../images/note-03/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="399" height="187" style="width: min(100%, 399px); aspect-ratio: 399 / 187;" /></figure>
+<p>The criterion for a heuristic is that it must be <strong><span style="color:#79B8FF;">easy to calculate</span></strong>. For example, the Manhattan distance heuristic assumes there are no walls, and we can move in a square. We could also have used the Euclidean distance metric, which would be a diagonal line from the current position to the goal. These are easy values to calculate.</p>
+<p>The idea is that we will use the heuristic as an estimation of which direction to move in. The actual search algorithm will find the exact cost, so the heuristic value will not be exact. However, we will decide which direction to move in based on which move gives us a lower heuristic value.</p>
+<p>Not every heuristic makes sense for every problem. The heuristic needs to be able to <strong><span style="color:#79B8FF;">closely estimate</span></strong> the exact cost, since large errors will make the algorithm following the heuristic perform worse. That is why we need to design our heuristic based on the problem. For the above problem, the Manhattan distance heuristic is more accurate than the Euclidean distance heuristic, since Pac-Man cannot move diagonally.</p>
+<p>Coming back to the Pancake problem, one possible heuristic is the number of pancakes in the correct position. This is a bad heuristic. Our main problem concerns minimizing the number of pancakes we have to flip, but the heuristic gives us a value which we should be maximizing. Thus, the heuristic will not be a close estimate of our minimum cost. A better heuristic is the number of pancakes in the incorrect position.</p>
+<p>The best heuristic for this problem is the ‘id’ of the largest pancake still displaced. This is because we will have to flip at least that many pancakes. This value will more accurately estimate the cost, as shown below.</p>
+<figure class="note-figure"><img src="../images/note-03/image4.png" alt="Picture 4" loading="lazy" class="note-img" width="457" height="289" style="width: min(100%, 457px); aspect-ratio: 457 / 289;" /></figure>
+<p>When choosing a heuristic, we also need to consider how expensive the heuristic itself is to calculate.</p>
+
+<h2 id="greedy-search" class="note-heading">Greedy Search <a href="#greedy-search" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The simplest implementation of a heuristic is the <strong><span style="color:#79B8FF;">Greedy Search Algorithm</span></strong>. We choose the next node to expand based on which node gives us the lowest heuristic. However, this algorithm is not always optimal.</p>
+<figure class="note-figure"><img src="../images/note-03/image5.png" alt="Picture 5" loading="lazy" class="note-img" width="602" height="294" style="width: min(100%, 560px); aspect-ratio: 602 / 294;" /></figure>
+<p>In the example above, the path with the lowest cost is actually Arad <span class="math-inline"><span class="math-run math-style-p">→</span></span> Sibiu <span class="math-inline"><span class="math-run math-style-p">→</span></span> Rimnicu Vilcea <span class="math-inline"><span class="math-run math-style-p">→</span></span> Pitesti <span class="math-inline"><span class="math-run math-style-p">→</span></span> Bucharest. Our algorithm follows the heuristic values and thus fails to find this path.</p>
+
+<h2 id="a-search" class="note-heading">A* Search <a href="#a-search" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">A* Search</span></strong> algorithm solves the problem seen with the Greedy Search algorithm. It is a mixture of UCS and the greedy search algorithm. It attempts to not expand as many nodes as UCS (thus achieving a faster runtime) while also ensuring optimality (unlike Greedy Search).</p>
+<p>The actual cost of reaching the current node <span class="math-inline"><span class="math-run math-style-p">n</span></span> from the state node, as used by UCS, is called the <strong><span style="color:#79B8FF;">backwards cost</span></strong>, <span class="math-inline"><span class="math-run math-style-p">g</span>(<span class="math-run math-style-p">n</span>)</span>. The heuristic value at <span class="math-inline"><span class="math-run math-style-p">n</span></span>, as used by Greedy Search, is called the <strong><span style="color:#79B8FF;">forwards cost</span></strong>, <span class="math-inline"><span class="math-run math-style-p">h</span>(<span class="math-run math-style-p">n</span>)</span>. The cost used by A* Search is given by</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">=g</span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">+h</span>(<span class="math-run math-style-p">n</span>)</span></div>
+<figure class="note-figure"><img src="../images/note-03/image6.png" alt="Picture 6" loading="lazy" class="note-img" width="463" height="188" style="width: min(100%, 463px); aspect-ratio: 463 / 188;" /></figure>
+
+<h3 id="termination" class="note-heading">Termination <a href="#termination" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A* Search, like all other search algorithms, should terminate when we <strong><span style="color:#79B8FF;">pop</span></strong> an item and find that it is the goal state. It should not terminate if we find the goal state when exploring the neighbours of a node.</p>
+<figure class="note-figure"><img src="../images/note-03/image7.png" alt="Picture 7" loading="lazy" class="note-img" width="280" height="188" style="width: min(100%, 280px); aspect-ratio: 280 / 188;" /></figure>
+<p>For the graph above, for <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">B</span>)<span class="math-run math-style-p">=2+1=3</span></span> and <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">A</span>)<span class="math-run math-style-p">=2+2=4</span></span>, so we explore <span class="math-inline"><span class="math-run math-style-p">B</span></span> first. From here, we find that <span class="math-inline"><span class="math-run math-style-p">G</span></span> is a neighbour. However, the path through <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">G</span>)<span class="math-run math-style-p">=5+0=5</span></span> from <span class="math-inline"><span class="math-run math-style-p">B</span></span>, while it is <span class="math-inline"><span class="math-run math-style-p">2+2=4</span></span> from <span class="math-inline"><span class="math-run math-style-p">A</span></span>. If we terminate as soon as we find <span class="math-inline"><span class="math-run math-style-p">G</span></span> when expanding <span class="math-inline"><span class="math-run math-style-p">B</span></span>, we will not find the optimal solution. If we wait and expand from <span class="math-inline"><span class="math-run math-style-p">A</span></span> first (since that gives a lower <span class="math-inline"><span class="math-run math-style-p">f(G)</span></span>), we will.</p>
+
+<h3 id="optimality" class="note-heading">Optimality <a href="#optimality" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The A* Search algorithm is <strong><span style="color:#79B8FF;">not always optimal</span></strong>. Consider the graph below.</p>
+<figure class="note-figure"><img src="../images/note-03/image8.png" alt="Picture 8" loading="lazy" class="note-img" width="340" height="167" style="width: min(100%, 340px); aspect-ratio: 340 / 167;" /></figure>
+<p>For this case, the best path is S <span class="math-inline"><span class="math-run math-style-p">→</span></span> A <span class="math-inline"><span class="math-run math-style-p">→</span></span> G, but the A* algorithm will choose S <span class="math-inline"><span class="math-run math-style-p">→</span></span> G. This is because the heuristic values being used are too large. We need the heuristic to be optimistic or <strong><span style="color:#79B8FF;">admissible</span></strong>, meaning that the value will always be less than or equal to the actual cost. Formally,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0≤h</span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">≤</span><span class="math-run math-style-p">h</span><sup><span class="math-run math-style-p">*</span></sup>(<span class="math-run math-style-p">n</span>)</span></div>
+<p>where <span class="math-inline"><span class="math-run math-style-p">h</span><sup><span class="math-run math-style-p">*</span></sup>(<span class="math-run math-style-p">n</span>)</span> is the true optimal cost.</p>
+<p>For Pac-Man, we can have a situation like the one below.</p>
+<figure class="note-figure"><img src="../images/note-03/image9.png" alt="Picture 9" loading="lazy" class="note-img" width="234" height="112" style="width: min(100%, 234px); aspect-ratio: 234 / 112;" /></figure>
+<p>The Manhattan distance metric is admissible since even if there were no walls, the true cost would be equal to this value. There is no way for the cost to be lower than this.</p>
+
+<h3 id="proving-optimality" class="note-heading">Proving Optimality <a href="#proving-optimality" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-03/image10.png" alt="Picture 10" loading="lazy" class="note-img" width="188" height="162" style="width: min(100%, 188px); aspect-ratio: 188 / 162;" /></figure>
+<p>Suppose we have two goal states, an optimal one <span class="math-inline"><span class="math-run math-style-p">A</span></span>, and a suboptimal one <span class="math-inline"><span class="math-run math-style-p">B</span></span>. Additionally, suppose we have an admissible heuristic <span class="math-inline"><span class="math-run math-style-p">h</span></span>. Our goal is to prove that <span class="math-inline"><span class="math-run math-style-p">A</span></span> will exit the fringe before <span class="math-inline"><span class="math-run math-style-p">B</span></span> does.</p>
+<p>If <span class="math-inline"><span class="math-run math-style-p">A</span></span> and <span class="math-inline"><span class="math-run math-style-p">B</span></span> are both in the fringe at the same time, then we already know <span class="math-inline"><span class="math-run math-style-p">A</span></span> will exit the fringe first.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">A</span>)<span class="math-run math-style-p">=g</span>(<span class="math-run math-style-p">A</span>)<span class="math-run math-style-p">+0</span></span>, since <span class="math-inline"><span class="math-run math-style-p">h</span>(<span class="math-run math-style-p">A</span>)<span class="math-run math-style-p">=0</span></span> (A is a goal state)
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">B</span>)<span class="math-run math-style-p">=g</span>(<span class="math-run math-style-p">B</span>)<span class="math-run math-style-p">+0</span></span>, since <span class="math-inline"><span class="math-run math-style-p">h</span>(<span class="math-run math-style-p">B</span>)<span class="math-run math-style-p">=0</span></span> (B is a goal state)
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">g</span>(<span class="math-run math-style-p">A</span>)<span class="math-run math-style-p">&lt;g</span>(<span class="math-run math-style-p">B</span>)</span>
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">A</span>)<span class="math-run math-style-p">&lt;f</span>(<span class="math-run math-style-p">B</span>)</span>
+  </li>
+</ol>
+<p>Since we have shown that <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">A</span>)</span> is always smaller, <span class="math-inline"><span class="math-run math-style-p">A</span></span> will be picked first if it is in the fringe.</p>
+<p>But what if we have a situation where <span class="math-inline"><span class="math-run math-style-p">B</span></span> is already in the fringe but <span class="math-inline"><span class="math-run math-style-p">A</span></span> is not. In that case, there will be some ancestor of <span class="math-inline"><span class="math-run math-style-p">A</span></span> that is in the fringe. This might even be the root node in the worst case. This situation is not practically possible, but for the sake of this proof, let us assume that we somehow ended up in this worst-case scenario. Suppose the ancestor of <span class="math-inline"><span class="math-run math-style-p">A</span></span> that is in the fringe is <span class="math-inline"><span class="math-run math-style-p">n</span></span>. Now we will prove that even <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">&lt;f</span>(<span class="math-run math-style-p">B</span>)</span>.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">=g</span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">+h</span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">≤f</span>(<span class="math-run math-style-p">A</span>)</span>, since the sum of the backward cost at <span class="math-inline"><span class="math-run math-style-p">n</span></span> at the forward cost from <span class="math-inline"><span class="math-run math-style-p">n</span></span> cannot be larger than <span class="math-inline"><span class="math-run math-style-p">A</span></span>.
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">≤f</span>(<span class="math-run math-style-p">A</span>)<span class="math-run math-style-p">&lt;f</span>(<span class="math-run math-style-p">B</span>)</span>
+  </li>
+</ol>
+<p>Thus, <span class="math-inline"><span class="math-run math-style-p">n</span></span> will be expanded before <span class="math-inline"><span class="math-run math-style-p">B</span></span>, since it has a lower cost. Since we did not specify which ancestor <span class="math-inline"><span class="math-run math-style-p">n</span></span> is, the above applies to all the ancestors. Thus, all ancestors of <span class="math-inline"><span class="math-run math-style-p">A</span></span> will be expanded before <span class="math-inline"><span class="math-run math-style-p">B</span></span>, meaning <span class="math-inline"><span class="math-run math-style-p">A</span></span> will enter the fringe before <span class="math-inline"><span class="math-run math-style-p">B</span></span> is expanded. As show above, once both are in the fringe, <span class="math-inline"><span class="math-run math-style-p">A</span></span> is expanded first.</p>
+<p>The fun part to this proof is that if we consider <span class="math-inline"><span class="math-run math-style-p">h</span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">=0</span></span>, the A* search algorithm becomes the uniform cost search algorithm. All of the above rules still apply if <span class="math-inline"><span class="math-run math-style-p">h</span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">=0</span></span>, which means this proof also works as the proof for the optimality of UCS.</p>
+
+<h2 id="ucs-vs-a" class="note-heading">UCS vs A* <a href="#ucs-vs-a" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Both UCS and A* are optimal, given that the heuristic A* uses is admissible. However, A* finds the optimal solution faster.</p>
+<figure class="note-figure"><img src="../images/note-03/image11.png" alt="Picture 15" loading="lazy" class="note-img" width="602" height="132" style="width: min(100%, 560px); aspect-ratio: 602 / 132;" /></figure>
+
+<h2 id="a-applications" class="note-heading">A* Applications <a href="#a-applications" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A* Search is used in a variety of applications including video games, pathing/routing problems, resource planning problems, robot motion planning, language analysis, machine translation, speech recognition, etc.</p>
+
+<h2 id="comparison-of-algorithms" class="note-heading">Comparison of Algorithms <a href="#comparison-of-algorithms" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>BFS:</p>
+<figure class="note-figure"><img src="../images/note-03/image12.gif" alt="Picture 16" loading="lazy" class="note-img" width="302" height="223" style="width: min(100%, 302px); aspect-ratio: 302 / 223;" /></figure>
+<p>UCS:</p>
+<figure class="note-figure"><img src="../images/note-03/image13.gif" alt="Picture 11" loading="lazy" class="note-img" width="302" height="223" style="width: min(100%, 302px); aspect-ratio: 302 / 223;" /></figure>
+<p>A*:</p>
+<figure class="note-figure"><img src="../images/note-03/image14.gif" alt="Picture 12" loading="lazy" class="note-img" width="302" height="223" style="width: min(100%, 302px); aspect-ratio: 302 / 223;" /></figure>
+<p>DFS:</p>
+<figure class="note-figure"><img src="../images/note-03/image15.gif" alt="Picture 13" loading="lazy" class="note-img" width="302" height="223" style="width: min(100%, 302px); aspect-ratio: 302 / 223;" /></figure>
+<p>Greedy:</p>
+<figure class="note-figure"><img src="../images/note-03/image16.gif" alt="Picture 14" loading="lazy" class="note-img" width="302" height="223" style="width: min(100%, 302px); aspect-ratio: 302 / 223;" /></figure>
+
+<h2 id="creating-admissible-heuristic" class="note-heading">Creating Admissible Heuristic <a href="#creating-admissible-heuristic" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Most of the work in solving a hard search problem optimally is in coming up with admissible heuristics. Mostly, the heuristics solve <strong><span style="color:#79B8FF;">relaxed problems</span></strong>, where new actions become available. For example, the Manhattan distance metric in Pac-Man assumes we can go through walls.</p>
+<p>Sometimes, even inadmissible heuristics are useful.</p>
+<p>Let’s try and create an admissible heuristic for the 8 Puzzle problem.</p>
+<figure class="note-figure"><img src="../images/note-03/image17.png" alt="Picture 17" loading="lazy" class="note-img" width="602" height="188" style="width: min(100%, 560px); aspect-ratio: 602 / 188;" /></figure>
+<p>First, we have to <strong><span style="color:#79B8FF;">formalize</span></strong> the problem:</p>
+
+<ul class="note-list">
+  <li>The <strong><span style="color:#79B8FF;">states</span></strong> are the different puzzle configurations
+  </li>
+  <li>The <strong><span style="color:#79B8FF;">number of states</span></strong> is <span class="math-inline"><span class="math-run math-style-p">9!</span></span>
+  </li>
+  <li>The <strong><span style="color:#79B8FF;">possible actions</span></strong> are moving the empty piece in 4 directions. We are considering this instead of moving a number piece, since this is easier.
+  </li>
+  <li>The number of <strong><span style="color:#79B8FF;">successors</span></strong> from each state is 4.
+  </li>
+  <li>The <strong><span style="color:#79B8FF;">cost</span></strong> is the total number of moves required to reach the goal state.
+  </li>
+</ul>
+<p>Now let’s attempt a few heuristics.</p>
+<p>Attempt 1:</p>
+<p>One heuristic could be the <strong><span style="color:#79B8FF;">number of misplaced tiles</span></strong>. Let this number be <span class="math-inline"><span class="math-run math-style-p">x</span></span>. This heuristic is admissible, since at least <span class="math-inline"><span class="math-run math-style-p">x</span></span> tiles must be moved to reach the goal state. For the given start state, <span class="math-inline"><span class="math-run math-style-p">h</span>(<span class="math-run math-style-p">start</span>)<span class="math-run math-style-p">=8</span></span>.</p>
+<p>Using this heuristic, the number of nodes that must be expanded by the UCS and A* algorithms respectively for the cases where the optimal number of steps is 4, 8 and 12 respectively is provided below.</p>
+<figure class="note-figure"><img src="../images/note-03/image18.png" alt="Picture 18" loading="lazy" class="note-img" width="275" height="125" style="width: min(100%, 275px); aspect-ratio: 275 / 125;" /></figure>
+<p>We can see that the A* algorithm does a much better job, exponentially better as the number of optimal steps increases.</p>
+<p>The heuristic relaxes the main problem by assuming that the tiles can be picked up and swapped with any location.</p>
+<p>Attempt 2:</p>
+<p>A second heuristic can be created by assuming that we can move in any direction, even if there are other tiles in the way. To get to the start state, we will thus need to calculate the sum of the <strong><span style="color:#79B8FF;">Manhattan distance</span></strong> for every tile. For the given start state, <span class="math-inline"><span class="math-run math-style-p">h</span>(<span class="math-run math-style-p">start</span>)<span class="math-run math-style-p">=18</span></span>. The movement restrictions we face in the real problem makes this heuristic admissible, since we will not be able to move in as few steps in reality.</p>
+<p>The number of nodes expanded in this case by UCS and A* are provided below.</p>
+<figure class="note-figure"><img src="../images/note-03/image19.png" alt="Picture 19" loading="lazy" class="note-img" width="296" height="115" style="width: min(100%, 296px); aspect-ratio: 296 / 115;" /></figure>
+<p>As can be seen, this gives us better performance. This is because the heuristic is closer to the actual cost. Thus, if we can create a heuristic that is closer to the actual cost while still being admissible, we will achieve better performance.</p>
+<p>Attempt 3:</p>
+<p>A third heuristic could be the actual cost. This is admissible and will actually give us better performance. The problem is if we want to calculate the heuristic, we have to actually solve the problem.</p>
+<p>From this we can reach one more conclusion. When designing a heuristic, there is a <strong><span style="color:#79B8FF;">trade-off</span></strong> between the quality of the heuristic and the work required to calculate the heuristic. The better the heuristic, the more work we need to do to calculate it.</p>
+<p><br></p>
+
+<h3 id="semi-lattice-of-heuristics" class="note-heading">Semi-Lattice of Heuristics <a href="#semi-lattice-of-heuristics" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Heuristics can be arranged based on how good they are.</p>
+<figure class="note-figure"><img src="../images/note-03/image20.png" alt="Picture 20" loading="lazy" class="note-img" width="100" height="198" style="width: min(100%, 100px); aspect-ratio: 100 / 198;" /></figure>
+<p>At the bottom, we have the zero heuristic. This is technically a heuristic, but it is basically worthless since we end up with UCS. At the top, we have the exact heuristic, which we saw is not a usable heuristic. In between lies all the other heuristics.</p>
+<p>If <span class="math-inline"><span class="math-run math-style-p">∀n</span></span>, <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">a</span></sub>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">≥</span><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">c</span></sub>(<span class="math-run math-style-p">n</span>)</span>, meaning the heuristic <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">a</span></sub></span> always does a better job than the heuristic <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">c</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">a</span></sub></span> is said to <strong><span style="color:#79B8FF;">dominate</span></strong> <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">c</span></sub></span>. On the other hand, if the heuristic <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">a</span></sub></span> does better in some states but the heuristic <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">b</span></sub></span> does better in some states, both are considered to be equally good. In this case, we can consider the maximum value of the two, <span class="math-inline"><span class="math-run math-style-p">h</span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">=</span><span class="math-func"><span class="math-run math-style-p">max</span></span> (<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">a</span></sub>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">,</span><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">b</span></sub>(<span class="math-run math-style-p">n</span>))</span>, thus getting the best of both.</p>
+<p><br></p>
+
+<h2 id="graph-search" class="note-heading">Graph Search <a href="#graph-search" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In tree search, we repeat ourselves a lot by expanding the same notes more than once. <strong><span style="color:#79B8FF;">Graph Search</span></strong> requires that we not expand the same node more than once, thus saving us this work.</p>
+<figure class="note-figure"><img src="../images/note-03/image21.png" alt="Picture 21" loading="lazy" class="note-img" width="388" height="207" style="width: min(100%, 388px); aspect-ratio: 388 / 207;" /></figure>
+<p>We implement this internally as though it were a tree search. The only change is that we also check if a node has been expanded earlier before expanding it. We keep track of previously expanded nodes using a set.</p>
+<p>Graph search is <strong><span style="color:#79B8FF;">complete</span></strong> since we check if a node is the goal node when we expand it. No node remains unexpanded, so we will definitely find a solution. However, depending on the algorithm, graph search may not be <strong><span style="color:#79B8FF;">optimal</span></strong>.</p>
+
+<h3 id="a-search-1" class="note-heading">A* Search <a href="#a-search-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A* Search is the best tree search algorithm we have seen so far. However, it does not guarantee optimality in graph search. Consider the diagram below.</p>
+<figure class="note-figure"><img src="../images/note-03/image22.png" alt="Picture 22" loading="lazy" class="note-img" width="419" height="209" style="width: min(100%, 419px); aspect-ratio: 419 / 209;" /></figure>
+<p>The heuristic used in this case is admissible, but it still fails to find the optimal path, which is <span class="math-inline"><span class="math-run math-style-p">A→C→G</span></span>. This is because the node <span class="math-inline"><span class="math-run math-style-p">C</span></span> is expanded once and not a second time.</p>
+<p>If we only consider the <strong><span style="color:#79B8FF;">backward cost</span></strong>, which would give us UCS, this will still be optimal. This is because UCS expands nodes from lowest to highest based on their real cost, which results in the optimal solution. However, A* Search does not expand nodes in the lowest to highest order. This is what breaks the optimality in this case. Since the backward cost is working for UCS, the issue must lie in the heuristic we are using, and indeed it does.</p>
+
+<h3 id="consistency" class="note-heading">Consistency <a href="#consistency" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span style="color:#79B8FF;">Admissibility</span></strong> only requires that the heuristic from a node be less than the actual cost from that node to the goal state. This can create some absurd situations, such as the one below.</p>
+<figure class="note-figure"><img src="../images/note-03/image23.png" alt="Picture 23" loading="lazy" class="note-img" width="100" height="173" style="width: min(100%, 100px); aspect-ratio: 100 / 173;" /></figure>
+<p>The heuristic values used implies that the cost from <span class="math-inline"><span class="math-run math-style-p">A</span></span> to <span class="math-inline"><span class="math-run math-style-p">C</span></span> is <span class="math-inline"><span class="math-run math-style-p">3</span></span>, even though the cost from <span class="math-inline"><span class="math-run math-style-p">C</span></span> to <span class="math-inline"><span class="math-run math-style-p">G</span></span>, a much larger distance, is <span class="math-inline"><span class="math-run math-style-p">1</span></span>. This is breaking a criteria called <strong><span style="color:#79B8FF;">consistency</span></strong>. It requires that the <strong><span style="color:#79B8FF;">heuristic arc cost</span></strong> be less than the <strong><span style="color:#79B8FF;">actual arc cost</span></strong>, i.e., <span class="math-inline"><span class="math-run math-style-p">h</span>(<span class="math-run math-style-p">A</span>)<span class="math-run math-style-p">-h</span>(<span class="math-run math-style-p">C</span>)<span class="math-run math-style-p">≤cost</span>(<span class="math-run math-style-p">A to C</span>)</span>.</p>
+<p>Based on this, if we can redefine the heuristic, the A* search algorithm will become optimal. The consequence of using consistency is that the <span class="math-inline"><span class="math-run math-style-p">f</span></span> value along a path <strong><span style="color:#79B8FF;">never decreases</span></strong>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">g</span>(<span class="math-run math-style-p">A</span>)<span class="math-run math-style-p">+h</span>(<span class="math-run math-style-p">A</span>)<span class="math-run math-style-p">≤g</span>(<span class="math-run math-style-p">A</span>)<span class="math-run math-style-p">+cost</span>(<span class="math-run math-style-p">A to C</span>)<span class="math-run math-style-p">+h</span>(<span class="math-run math-style-p">C</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">∴f</span>(<span class="math-run math-style-p">A</span>)<span class="math-run math-style-p">≤f</span>(<span class="math-run math-style-p">C</span>)</span></div>
+<p>Since A* search expands nodes based on increasing <span class="math-inline"><span class="math-run math-style-p">f</span></span> values, by incorporating consistency, this means nodes that reach some state <span class="math-inline"><span class="math-run math-style-p">s</span></span> optimally are expanded before nodes that reach <span class="math-inline"><span class="math-run math-style-p">s</span></span> suboptimally. Consistency also <strong><span style="color:#79B8FF;">implies admissibility</span></strong>.</p>
+<p>In general, most heuristics we make that are admissible also end up being consistent, especially when working with a relaxed version of the original problem.</p>
+
+<h3 id="proof-of-optimality" class="note-heading">Proof of Optimality <a href="#proof-of-optimality" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Our main concern in this case is that we have an optimal solution <span class="math-inline"><span class="math-run math-style-p">G</span></span> and a suboptimal solution <span class="math-inline"><span class="math-run math-style-p">G</span><sup><span class="math-run math-style-p">&#39;</span></sup></span> which are both reachable via some state <span class="math-inline"><span class="math-run math-style-p">n</span></span>. If we expand <span class="math-inline"><span class="math-run math-style-p">n</span></span> while going down the path to reaching <span class="math-inline"><span class="math-run math-style-p">G</span><sup><span class="math-run math-style-p">&#39;</span></sup></span>, the suboptimal path, we will be unable to re-expand <span class="math-inline"><span class="math-run math-style-p">n</span></span> while doing down the path to reaching <span class="math-inline"><span class="math-run math-style-p">G</span></span>, the optimal path, when dealing with a graph search. We claim that consistency makes it impossible to use the suboptimal path, meaning that that <span class="math-inline"><span class="math-run math-style-p">n</span></span> will not be expanded for the first time when going down the path to <span class="math-inline"><span class="math-run math-style-p">G</span><sup><span class="math-run math-style-p">&#39;</span></sup></span>. To make the equations less complicated, <span class="math-inline"><span class="math-run math-style-p">n</span></span> is denoted as <span class="math-inline"><span class="math-run math-style-p">n&#39;</span></span> when using the suboptimal path.</p>
+<figure class="note-figure"><img src="../images/note-03/image24.png" alt="Picture 24" loading="lazy" class="note-img" width="226" height="178" style="width: min(100%, 226px); aspect-ratio: 226 / 178;" /></figure>
+<p>Suppose <span class="math-inline"><span class="math-run math-style-p">n</span></span> and <span class="math-inline"><span class="math-run math-style-p">n</span><sup><span class="math-run math-style-p">&#39;</span></sup></span> have some ancestor <span class="math-inline"><span class="math-run math-style-p">p</span></span>. Thus,</p>
+<p><span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">≥f</span>(<span class="math-run math-style-p">p</span>)</span>&nbsp;&nbsp;&nbsp;&nbsp;[Due to consistency]</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">=g</span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">+h</span>(<span class="math-run math-style-p">n</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">n</span><sup><span class="math-run math-style-p">&#39;</span></sup>)<span class="math-run math-style-p">=g</span>(<span class="math-run math-style-p">n</span><sup><span class="math-run math-style-p">&#39;</span></sup>)<span class="math-run math-style-p">+h</span>(<span class="math-run math-style-p">n</span><sup><span class="math-run math-style-p">&#39;</span></sup>)</span></div>
+<p><span class="math-inline"><span class="math-run math-style-p">h</span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">=h</span>(<span class="math-run math-style-p">n</span><sup><span class="math-run math-style-p">&#39;</span></sup>)</span>&nbsp;&nbsp;&nbsp;&nbsp;[Since <span class="math-inline"><span class="math-run math-style-p">n</span></span> and <span class="math-inline"><span class="math-run math-style-p">n</span><sup><span class="math-run math-style-p">&#39;</span></sup></span> are the same state]</p>
+<p><span class="math-inline"><span class="math-run math-style-p">g</span>(<span class="math-run math-style-p">n</span><sup><span class="math-run math-style-p">&#39;</span></sup>)<span class="math-run math-style-p">&gt;g</span>(<span class="math-run math-style-p">n</span>)</span>&nbsp;&nbsp;&nbsp;&nbsp;[Since <span class="math-inline"><span class="math-run math-style-p">n</span><sup><span class="math-run math-style-p">&#39;</span></sup></span> is reached sub optimally]</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">n</span><sup><span class="math-run math-style-p">&#39;</span></sup>)<span class="math-run math-style-p">&gt;f</span>(<span class="math-run math-style-p">n</span>)<span class="math-run math-style-p">≥f</span>(<span class="math-run math-style-p">p</span>)</span></div>
+<p>Thus, <span class="math-inline"><span class="math-run math-style-p">p</span></span> is expanded before <span class="math-inline"><span class="math-run math-style-p">n</span></span> and <span class="math-inline"><span class="math-run math-style-p">n</span><sup><span class="math-run math-style-p">&#39;</span></sup></span>. Once <span class="math-inline"><span class="math-run math-style-p">p</span></span> is expanded, we choose the descendent path which has a lower cost, which is <span class="math-inline"><span class="math-run math-style-p">n</span></span>.</p>
+
+<h2 id="pseudocode" class="note-heading">Pseudocode <a href="#pseudocode" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="tree-search" class="note-heading">Tree Search <a href="#tree-search" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">function TREE-SEARCH(problem, fringe) returns a solution, or failure
+&#9;fringe ← INSERT(MAKE-NODE(INITIAL-STATE[problem]), fringe)
+&#9;loop do
+&#9;&#9;if fringe is empty then return failure
+&#9;&#9;node ← REMOVE-FRONT(fringe)
+&#9;&#9;if GOAL-TEST(problem, STATE[node]) then return node
+&#9;&#9;for child-node in EXPAND(STATE[node], problem) do
+&#9;&#9;&#9;fringe ← INSERT(child-node, fringe)
+&#9;&#9;end
+&#9;end</code></pre>
+</div>
+
+<h3 id="graph-search-1" class="note-heading">Graph Search <a href="#graph-search-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">function GRAPH-SEARCH(problem, fringe) return a solution, or failure
+&#9;closed ← an empty set
+&#9;fringe ← INSERT(MAKE-NODE(INITIAL-STATE[problem]), fringe)
+&#9;loop do
+&#9;&#9;if fringe is empty then return failure
+&#9;&#9;node ← REMOVE-FRONT(fringe)
+&#9;&#9;if GOAL-TEST(problem, STATE[node]) then return node
+&#9;&#9;if STATE[node] is not in closed then
+&#9;&#9;&#9;add STATE[node] to closed
+&#9;&#9;&#9;for child-node in EXPAND(STATE[node], problem) do
+&#9;&#9;&#9;&#9;fringe ← INSERT(child-node, fringe)
+&#9;&#9;&#9;end
+&#9;end</code></pre>
+</div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-02-uninformed-search.html" class="prev">&larr; 02. Uninformed Search</a>
+  <a href="note-04-constraint-satisfaction-problems-i.html" class="next">04. Constraint Satisfaction Problems &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

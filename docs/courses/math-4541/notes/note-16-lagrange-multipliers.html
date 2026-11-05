@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16. Lagrange Multipliers - Math 4541 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">Math 4541</a><span>/</span><span class="current">16. Lagrange Multipliers</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">Math 4541: Multivariable Calculus and Complex Variables</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-complex-numbers.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1: Complex Numbers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-functions-limits-and-continuity.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Functions, Limits and Continuity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-complex-differentiation-and-cauchy-riemann-equations.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 03: Complex Differentiation and Cauchy-Riemann Equations</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-complex-integration-and-cauchy-s-theorem.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 04: Complex Integration and Cauchy’s Theorem</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-cauchy-s-integral-formulas-and-related-theorems.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Cauchy’s Integral Formulas and Related Theorems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-parametric-equation-of-line-joining-two-points.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Parametric Equation of Line Joining Two Points</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-introduction-to-functions-of-several-variables.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Introduction to Functions of Several Variables</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-limits-and-continuity.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Limits and Continuity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-partial-derivatives.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Partial Derivatives</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-differentials.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Differentials</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chain-rules-for-functions-of-several-variables.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chain Rules for Functions of Several Variables</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-directional-derivatives-and-gradients.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Directional Derivatives and Gradients</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-tangent-planes-and-normal-lines.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Tangent Planes and Normal Lines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-extrema-functions-of-two-variables.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Extrema Functions of Two Variables</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-applications-of-extrema.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">13.9 Applications of Extrema</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-lagrange-multipliers.html" class="nav-link active">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Lagrange Multipliers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-laurent-s-theorem-and-cauchy-s-residue-theorem.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Laurent’s Theorem and Cauchy’s Residue Theorem</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 16</span>
+            <span class="sep">&bull;</span>
+            <span>Math 4541</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/Math%204541%20%28Multivariable%20Calculus%20and%20Complex%20Variables%29/Notes/16.%20Lagrange%20Multipliers.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Lagrange Multipliers</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (1 sections)</summary>
+  <ul>
+    <li ><a href="#two-constraints">Two Constraints</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>When we get a problem that goes along the lines of ‘Maximize the area of..’ or ‘Minimize the area of..’, these are called <strong><span class="highlight-cyan">optimization problems</span></strong>. Some optimization problems have additional <strong><span class="highlight-cyan">constraints</span></strong> on the values that can be used to produce the solution. Such constraints tend to complicate things, so we will now study a method to deal with them.</p>
+<p>Consider that we have an <strong><span class="highlight-cyan">ellipse</span></strong>, <span class="math-inline">g(x, y)=<span class="math-frac"><span class="math-num">x<sup>2</sup></span><span class="math-den">3<sup>2</sup></span></span>+<span class="math-frac"><span class="math-num">y<sup>2</sup></span><span class="math-den">4<sup>2</sup></span></span>=1</span>, which has a <strong><span class="highlight-cyan">rectangle inscribed</span></strong> inside of it. The top-right corner of the rectangle is at the point <span class="math-inline">(x, y)</span>.</p>
+<figure class="note-figure"><img src="../images/note-16/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="240" height="247" style="width: min(100%, 240px); aspect-ratio: 240 / 247;" /></figure>
+<p>Since the rectangle has sides of length <span class="math-inline">2x</span> and <span class="math-inline">2y</span>, the <strong><span class="highlight-cyan">area</span></strong> of the rectangle can be found by:</p>
+<div class="math-block"><span class="math-inline">f(x, y)=4xy</span></div>
+<p>Since the rectangle is inscribed in the ellipse, our choice of <span class="math-inline">(x, y)</span> is <strong><span class="highlight-cyan">constrained</span></strong> to the <strong><span class="highlight-cyan">first-quadrant</span></strong> point that <strong><span class="highlight-cyan">lie on the ellipse</span></strong>.</p>
+<p><code><span style="color:#F03A47;"><br></span></code></p>
+<p>We solve this problem using the equation below.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">∇</span>f(x, y)=λ<span class="math-run math-style-p">∇</span>g(x, y)</span></div>
+<p>The scalar multiple <span class="math-inline">λ</span> is called the <strong><span class="highlight-cyan">Lagrange Multiplier</span></strong>.</p>
+<p>This leads to three equations:</p>
+
+<ul class="note-list">
+  <li><span class="math-inline">f<sub>x</sub>(x, y)=λg<sub>x</sub>(x, y)</span>
+  </li>
+  <li><span class="math-inline">f<sub>y</sub>(x, y)=λg<sub>y</sub>(x, y)</span>
+  </li>
+  <li><span class="math-inline">g(x, y)=c</span>
+  </li>
+</ul>
+<p>Note that this method cannot be used if <span class="math-inline"><span class="math-run math-style-p">∇</span>f(x, y)</span> or <span class="math-inline"><span class="math-run math-style-p">∇</span>g(x, y)</span> are <span class="math-inline">0</span>.</p>
+<p>For the example we were studying,</p>
+<p><span class="math-inline">f<sub>x</sub>(x, y)=4y</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline">f<sub>y</sub>(x, y)=4x</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline">g<sub>x</sub>(x, y)=<span class="math-frac"><span class="math-num">2</span><span class="math-den">9</span></span>x</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline">g<sub>y</sub>(x, y)=<span class="math-frac"><span class="math-num">1</span><span class="math-den">8</span></span>y</span></p>
+<p>Thus,</p>
+<div class="math-block"><span class="math-inline">4y=<span class="math-frac"><span class="math-num">2</span><span class="math-den">9</span></span>λx</span></div>
+<div class="math-block"><span class="math-inline">λ=<span class="math-frac"><span class="math-num">18y</span><span class="math-den">x</span></span></span></div>
+<div class="math-block"><span class="math-inline">4x=<span class="math-frac"><span class="math-num">1</span><span class="math-den">8</span></span>λy</span></div>
+<div class="math-block"><span class="math-inline">4x=<span class="math-frac"><span class="math-num">9y<sup>2</sup></span><span class="math-den">4x</span></span></span></div>
+<div class="math-block"><span class="math-inline">x<sup>2</sup>=<span class="math-frac"><span class="math-num">9</span><span class="math-den">16</span></span>y<sup>2</sup></span></div>
+<p><br></p>
+<p>Since <span class="math-inline">g(x, y)=<span class="math-frac"><span class="math-num">x<sup>2</sup></span><span class="math-den">3<sup>2</sup></span></span>+<span class="math-frac"><span class="math-num">y<sup>2</sup></span><span class="math-den">4<sup>2</sup></span></span>=1</span>,</p>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num">1</span><span class="math-den">16</span></span>y<sup>2</sup>+<span class="math-frac"><span class="math-num">1</span><span class="math-den">16</span></span>y<sup>2</sup>=1</span></div>
+<div class="math-block"><span class="math-inline">y<sup>2</sup>=8</span></div>
+<div class="math-block"><span class="math-inline">y=&#177;2&radic;(2)</span></div>
+<p>We previously said that the point must be in the <strong><span class="highlight-cyan">first quadrant</span></strong>, so <span class="math-inline">y=2&radic;(2)</span>, which gives us <span class="math-inline">x=&#177;<span class="math-frac"><span class="math-num">3</span><span class="math-den">&radic;(2)</span></span></span>. Ignoring the negative value of <span class="math-inline">x</span> for the same reason, the extrema point is at <span class="math-inline">(2&radic;(2),<span class="math-frac"><span class="math-num">3</span><span class="math-den">&radic;(2)</span></span>)</span>.</p>
+<p>The area is</p>
+<div class="math-block"><span class="math-inline">f(2&radic;(2),<span class="math-frac"><span class="math-num">3</span><span class="math-den">&radic;(2)</span></span>)=4&#215;2&radic;(2)&#215;<span class="math-frac"><span class="math-num">3</span><span class="math-den">&radic;(2)</span></span>=24</span></div>
+<p>In the above example, we only got a <strong><span class="highlight-cyan">single possible critical point</span></strong>. However, say we get <strong><span class="highlight-cyan">multiple possible critical points</span></strong>. In that scenario, all the critical points are <strong><span class="highlight-cyan">extrema</span></strong>, but we do not know which are maximum and which are minimum. We can simply <strong><span class="highlight-cyan">calculate</span></strong> the results and <strong><span class="highlight-cyan">compare</span></strong> to determine this.</p>
+<p>The Lagrange Multiplier is used in economics as well, where it is called the <strong><span class="highlight-cyan">marginal productivity</span></strong> of money.</p>
+<p><br></p>
+
+<h2 id="two-constraints" class="note-heading">Two Constraints <a href="#two-constraints" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>If we have <strong><span class="highlight-cyan">two constraints</span></strong>, we can use a second Lagrange multiplier, <span class="math-inline">μ</span>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">∇</span>f=λ<span class="math-run math-style-p">∇</span>g+μ<span class="math-run math-style-p">∇</span>h</span></div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-15-applications-of-extrema.html" class="prev">&larr; 15. 13.9 Applications of Extrema</a>
+  <a href="note-17-laurent-s-theorem-and-cauchy-s-residue-theorem.html" class="next">17. Laurent’s Theorem and Cauchy’s Residue Theorem &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

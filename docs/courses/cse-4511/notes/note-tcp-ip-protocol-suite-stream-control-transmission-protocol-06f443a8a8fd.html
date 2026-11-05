@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16. Chapter 16: Stream Control Transmission Protocol - CSE 4511 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4511</a><span>/</span><span class="current">16. Chapter 16: Stream Control Transmission Protocol</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4511: Computer Networks</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-data-communications-and-networking-multiple-access-412d4797bce1.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 12: Multiple Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-wired-lans-ethernet-ab62eb68a1a9.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 13: Wired LANs – Ethernet</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-wireless-lans-c29d899abded.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 14: Wireless LANs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-connecting-lans-backbone-networks-and-virtual-lans-b8d7c0fb0f33.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 15: Connecting LANs, Backbone Networks and Virtual LANs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-network-layer-3f61895a14c2.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 04: Introduction to Network Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv4-addressing-f0a90b4a071e.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 05: IPv4 Addressing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-delivery-and-forwarding-of-ip-packets-ed4e7afa6f1e.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 06: Delivery and Forwarding of IP Packets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-internet-protocol-version-4-5e560e6dd3a8.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 07: Internet Protocol Version 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-address-resolution-protocol-1cf9ece8f997.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 08: Address Resolution Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-internet-control-message-protocol-version-4-aed2452c5416.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 09: Internet Control Message Protocol Version 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-unicast-routing-protocols-50b1750a9f91.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 11: Unicast Routing Protocols</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-the-transport-layer-9174f8f2422f.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 13: Introduction to the Transport Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-transmission-control-protocol-28d483a22010.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 15: Transmission Control Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-stream-control-transmission-protocol-06f443a8a8fd.html" class="nav-link active">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 16: Stream Control Transmission Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv6-addressing-ef5030667dc7.html" class="nav-link ">
+    <span class="nav-num">26.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 26: IPv6 Addressing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv6-protocol-19ffa06b7a1b.html" class="nav-link ">
+    <span class="nav-num">27.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 27: IPv6 Protocol</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 16</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4511</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204511%20%28Computer%20Networks%29/Notes/TCP%20IP%20Protocol%20Suite/16.%20Stream%20Control%20Transmission%20Protocol.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 16: Stream Control Transmission Protocol</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (13 sections)</summary>
+  <ul>
+    <li ><a href="#2-sctp-services">16.2 SCTP Services</a></li>
+<li style="padding-left: 1rem;"><a href="#multiple-streams">Multiple Streams</a></li>
+<li style="padding-left: 1rem;"><a href="#multihoming">Multihoming</a></li>
+<li ><a href="#3-sctp-features">16.3 SCTP Features</a></li>
+<li style="padding-left: 1rem;"><a href="#transmission-sequence-number">Transmission Sequence Number</a></li>
+<li style="padding-left: 1rem;"><a href="#stream-identifier">Stream Identifier</a></li>
+<li style="padding-left: 1rem;"><a href="#stream-sequence-number">Stream Sequence Number</a></li>
+<li style="padding-left: 1rem;"><a href="#packets">Packets</a></li>
+<li ><a href="#4-packet-format">16.4 Packet Format</a></li>
+<li style="padding-left: 1rem;"><a href="#chunks">Chunks</a></li>
+<li ><a href="#5-an-sctp-association">16.5 An SCTP Association</a></li>
+<li style="padding-left: 1rem;"><a href="#association-establishment">Association Establishment</a></li>
+<li style="padding-left: 1rem;"><a href="#association-termination">Association Termination</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>The <strong><span class="highlight-cyan">Stream Control Transmission Protocol</span></strong> (SCTP) is a new transport layer protocol that is designed to improve upon TCP.</p>
+<p>We originally used <strong><span class="highlight-cyan">UDP</span></strong>, which was <strong><span class="highlight-cyan">message-oriented</span></strong>, but <strong><span class="highlight-cyan">unreliable</span></strong>. To deal with the unreliability, we moved to <strong><span class="highlight-cyan">TCP</span></strong>, which was <strong><span class="highlight-cyan">reliable</span></strong>, but <strong><span class="highlight-cyan">byte-oriented</span></strong>. A message-oriented protocol preserves the <strong><span class="highlight-cyan">message boundaries</span></strong>. When a process sends a message, that message is just encapsulated in a user datagram and forwarded. This is useful in many cases. <strong><span class="highlight-cyan">UDP</span></strong> was capable of this, but TCP was not.</p>
+<p><strong><span class="highlight-cyan">SCTP</span></strong> combines the best features of both UDP and TCP. It is <strong><span class="highlight-cyan">message-oriented</span></strong> and also <strong><span class="highlight-cyan">reliable</span></strong>.  Over the following pages, we will see that SCTP is mostly the <strong><span class="highlight-cyan">same as TCP</span></strong>, with very minor changes. There are a few new features added, which are the ones we will be discussing. Areas where SCTP is the same as TCP are not discussed here.</p>
+<p><br></p>
+
+<h2 id="2-sctp-services" class="note-heading">16.2 SCTP Services <a href="#2-sctp-services" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>SCTP offers several services:</p>
+
+<ul class="note-list">
+  <li>Process-to-Process Communication
+  </li>
+  <li>Multiple Streams
+  </li>
+  <li>Multihoming
+  </li>
+  <li>Full-Duplex Communication
+  </li>
+  <li>Connection-Oriented Service
+  </li>
+  <li>Reliable Service
+  </li>
+</ul>
+<p>As can be seen, the only differences from TCP are the Multiple Streams service and the Multihoming service.</p>
+
+<h3 id="multiple-streams" class="note-heading">Multiple Streams <a href="#multiple-streams" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">TCP</span></strong> is a <strong><span class="highlight-cyan">stream-oriented</span></strong> protocol. This means that each connection between a <strong><span class="highlight-cyan">TCP client</span></strong> and a <strong><span class="highlight-cyan">TCP server</span></strong> is a <strong><span class="highlight-cyan">stream</span></strong>. The problem with streams however, is that if there is any issue at any point, then the stream gets <strong><span class="highlight-cyan">blocked</span></strong>.</p>
+<p><strong><span class="highlight-cyan">SCTP</span></strong> solves this by allowing <strong><span class="highlight-cyan">multiple streams</span></strong>. Data is sent by the processes to specific streams. If <strong><span class="highlight-cyan">one gets blocked</span></strong>, communication does not completely stop, since the <strong><span class="highlight-cyan">others are still active</span></strong>. All the streams are combined under a <strong><span class="highlight-cyan">single connection</span></strong>, called an <strong><span class="highlight-cyan">association</span></strong> in SCTP terminology.</p>
+<p><br></p>
+
+<h3 id="multihoming" class="note-heading">Multihoming <a href="#multihoming" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>It is possible to connect a client or a server to <strong><span class="highlight-cyan">multiple IP addresses</span></strong>. Such a host is called a <strong><span class="highlight-cyan">multihomed host</span></strong>.</p>
+<p><strong><span class="highlight-cyan">TCP</span></strong> only supports a <strong><span class="highlight-cyan">single source</span></strong> and a <strong><span class="highlight-cyan">single destination</span></strong> IP address, so for multihomed devices, just <strong><span class="highlight-cyan">one</span></strong> of the IP addresses on either end will be used. An <strong><span class="highlight-cyan">SCTP association</span></strong> on the other hand, supports <strong><span class="highlight-cyan">multihoming</span></strong>, which allows a host to define <strong><span class="highlight-cyan">multiple IP addresses</span></strong> on either end of the association. This is <strong><span class="highlight-cyan">fault-tolerant</span></strong>, since if one path fails, another can be used. If there are 2 IP addresses on either end, there are a total of 4 possible paths.</p>
+<p>Note however, that SCTP does not currently allow <strong><span class="highlight-cyan">load-sharing</span></strong>, meaning multiple paths cannot be used at the same time to send data. Only <strong><span class="highlight-cyan">one path</span></strong> is used, with the others serving as <strong><span class="highlight-cyan">backups</span></strong>.</p>
+<p><br></p>
+
+<h2 id="3-sctp-features" class="note-heading">16.3 SCTP Features <a href="#3-sctp-features" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="transmission-sequence-number" class="note-heading">Transmission Sequence Number <a href="#transmission-sequence-number" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In SCTP, the unit of data is a <strong><span class="highlight-cyan">data chunk</span></strong>. One data chunk may or may not consist of one message, due to fragmentation. Each data chunk is numbered using a <strong><span class="highlight-cyan">Transmission Sequence Number</span></strong> (TSN). This can be directly compared to the sequence numbers in TCP.</p>
+<p>TSNs are <strong><span class="highlight-cyan">32 bits</span></strong> long and <strong><span class="highlight-cyan">initialized randomly</span></strong> between <span class="math-inline">0</span> and <span class="math-inline">2<sup>32</sup>-1</span>. Each data chunk has its TSN in its <strong><span class="highlight-cyan">header</span></strong>.</p>
+
+<h3 id="stream-identifier" class="note-heading">Stream Identifier <a href="#stream-identifier" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Since there are <strong><span class="highlight-cyan">multiple streams</span></strong> in SCTP, we need to identify which stream a particular data chunk belongs to. This is done using the <strong><span class="highlight-cyan">Stream Identifier</span></strong> (SI). The SI value of a data chunk is included in its <strong><span class="highlight-cyan">header</span></strong>. This is a <strong><span class="highlight-cyan">16 bit</span></strong> value starting at <span class="math-inline">0</span>.</p>
+
+<h3 id="stream-sequence-number" class="note-heading">Stream Sequence Number <a href="#stream-sequence-number" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>SCTP <strong><span class="highlight-cyan">maintains the order</span></strong> of data chunks within each stream. This means that there is also a number that defines the position of each data chunk <strong><span class="highlight-cyan">within a stream</span></strong>. This value is the <strong><span class="highlight-cyan">Stream Sequence Number</span></strong> (SSN).</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-06f443a8a8fd/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="547" height="219" style="width: min(100%, 547px); aspect-ratio: 547 / 219;" /></figure>
+<p>The diagram above should prove useful in understanding TSN, SI and SSN. In SCTP, we combine chunks into packets. However, notice that <strong><span class="highlight-cyan">not all chunks in a packet</span></strong> necessarily belong to the <strong><span class="highlight-cyan">same stream</span></strong>. This tells us that the actual <strong><span class="highlight-cyan">association</span></strong> transfers <strong><span class="highlight-cyan">packets</span></strong>, not chunks.</p>
+
+<h3 id="packets" class="note-heading">Packets <a href="#packets" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In SCTP, instead of segments, we use <strong><span class="highlight-cyan">packets</span></strong>. A single packet may contain <strong><span class="highlight-cyan">several data chunks</span></strong> and <strong><span class="highlight-cyan">control chunks</span></strong>, which contain control information.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-06f443a8a8fd/image4.svg" alt="Picture 3" loading="lazy" class="note-img" width="602" height="156" style="width: min(100%, 560px); aspect-ratio: 602 / 156;" /></figure>
+<p>There are several changes in the format of SCTP packets compared to TCP segments:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The <strong><span class="highlight-cyan">control information</span></strong> is not directly included in the header, but instead added as separate <strong><span class="highlight-cyan">control chunks</span></strong>. There can be multiple types of  control chunks.
+  </li>
+  <li>The <strong><span class="highlight-cyan">data</span></strong> is not treated as a single entity, but as <strong><span class="highlight-cyan">separate chunks</span></strong>, which can belong to <strong><span class="highlight-cyan">different streams</span></strong>.
+  </li>
+  <li><strong><span class="highlight-cyan">Options</span></strong> no longer exist. Options are handled using <strong><span class="highlight-cyan">new chunk types</span></strong>.
+  </li>
+  <li>The general <strong><span class="highlight-cyan">header</span></strong> is <strong><span class="highlight-cyan">12 bytes</span></strong>, compared to the 20 bytes of mandatory header in TCP. This header includes the <strong><span class="highlight-cyan">TSN</span></strong>, <strong><span class="highlight-cyan">ACK number</span></strong> and <strong><span class="highlight-cyan">window size</span></strong>. There is <strong><span class="highlight-cyan">no header length</span></strong> field, since the length is fixed and <strong><span class="highlight-cyan">no urgent pointer</span></strong>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">checksum</span></strong> is <strong><span class="highlight-cyan">32 </span><span class="highlight-cyan">bits</span></strong>, compared to 16 bits in TCP.
+  </li>
+  <li>The <strong><span class="highlight-cyan">verification tag</span></strong> is new and is used to identify an <strong><span class="highlight-cyan">association</span></strong>. In TCP, we used the IP address and port number to identify a connection, but we cannot do that here because <strong><span class="highlight-cyan">multihoming</span></strong> exists. This also gets rid of an issue in TCP where successive connections using the same port number might cause older packets to go to the new connection. This was previously dealt with by using significantly different port numbers.
+  </li>
+  <li>The <strong><span class="highlight-cyan">sequence number</span></strong> from TCP is no longer necessary.
+  </li>
+  <li>Some TCP segments carried control information, like SYN and FIN, which consumed a sequence number. <strong><span class="highlight-cyan">Control chunks</span></strong> in SCTP <strong><span class="highlight-cyan">never use</span></strong> TSN, IS or SSN numbers, since those belong to <strong><span class="highlight-cyan">data chunks</span></strong>, not the packet.
+  </li>
+</ol>
+
+<h2 id="4-packet-format" class="note-heading">16.4 Packet Format <a href="#4-packet-format" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="chunks" class="note-heading">Chunks <a href="#chunks" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-06f443a8a8fd/image6.svg" alt="Picture 4" loading="lazy" class="note-img" width="483" height="106" style="width: min(100%, 483px); aspect-ratio: 483 / 106;" /></figure>
+<p>Chunks can be of <strong><span class="highlight-cyan">256 types</span></strong>. Some are given below:</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-06f443a8a8fd/image8.svg" alt="Picture 5" loading="lazy" class="note-img" width="496" height="273" style="width: min(100%, 496px); aspect-ratio: 496 / 273;" /></figure>
+<p>For a <strong><span class="highlight-cyan">data chunk</span></strong> for example, we have the following format:</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-06f443a8a8fd/image10.svg" alt="Picture 6" loading="lazy" class="note-img" width="494" height="208" style="width: min(100%, 494px); aspect-ratio: 494 / 208;" /></figure>
+<p>Notice that the <strong><span class="highlight-cyan">flags</span></strong> are shown for a specific chunk type, meaning <strong><span class="highlight-cyan">different chunk types</span></strong> can have <strong><span class="highlight-cyan">different flags</span></strong>.</p>
+<p>Here, the <strong><span class="highlight-cyan">U </span><span class="highlight-cyan">(unordered) flag</span></strong> is set if data is <strong><span class="highlight-cyan">out of order</span></strong>. This is similar to the <strong><span class="highlight-cyan">urgent flag</span></strong> from TCP. The <strong><span class="highlight-cyan">B </span><span class="highlight-cyan">(beginning)</span></strong> and <strong><span class="highlight-cyan">E </span><span class="highlight-cyan">(end)</span></strong> flags tell us about <strong><span class="highlight-cyan">fragmentation</span></strong>. A specific chunk could contain the entire message, the beginning of a message, the middle of a message or the end of a message.</p>
+<p><br></p>
+
+<h2 id="5-an-sctp-association" class="note-heading">16.5 An SCTP Association <a href="#5-an-sctp-association" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="association-establishment" class="note-heading">Association Establishment <a href="#association-establishment" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-06f443a8a8fd/image12.svg" alt="Picture 7" loading="lazy" class="note-img" width="483" height="188" style="width: min(100%, 483px); aspect-ratio: 483 / 188;" /></figure>
+<p><strong><span class="highlight-cyan">Association establishment</span></strong> involves a <strong><span class="highlight-cyan">four-way handshake</span></strong>.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Assuming that a <strong><span class="highlight-cyan">passive open</span></strong> on the server side has already taken place, the connection begins with an <strong><span class="highlight-cyan">active open</span></strong> on the client’s side. The first packet contains an <code><strong><span class="highlight-cyan">INIT</span></strong></code> chunk. The <strong><span class="highlight-cyan">verification tag</span></strong> is set to <strong><span class="highlight-cyan">0</span></strong>, since no tag has yet been established for this direction. The <strong><span class="highlight-cyan">INIT tag</span></strong> is given a value that will be used by the verification tags from the opposite direction. The <strong><span class="highlight-cyan">initial TSN</span></strong> and <strong><span class="highlight-cyan">rwnd</span></strong> values are also defined.
+  </li>
+  <li>In response to the above, the server sends a packet with an <code><strong><span class="highlight-cyan">INIT ACK</span></strong></code> chunk. Here, again, the <strong><span class="highlight-cyan">INIT tag</span></strong> is set which will now be used as the verification tag from the opposite direction, and the <strong><span class="highlight-cyan">initial TSN</span></strong> and <strong><span class="highlight-cyan">rwnd</span></strong> values are also set. Additionally, it also sends a <strong><span class="highlight-cyan">cookie</span></strong>, which is a <strong><span class="highlight-cyan">cryptographic</span></strong> piece of information that can only be read by the server itself.
+  </li>
+</ol>
+<p>Note that the <strong><span class="highlight-cyan">ACK value</span></strong> in SCTP indicates that packet number that has <strong><span class="highlight-cyan">already been received</span></strong>, not what is being expected next.</p>
+
+<ol class="note-list" style="list-style-type: decimal;" start="3">
+  <li>The client now sends a <code><strong><span class="highlight-cyan">COOKIE ECHO</span></strong></code> chunk, which is just the cookie that the server sent in the last step. This allows for <strong><span class="highlight-cyan">verification</span></strong>, thus avoiding attacks like SYN attacks, which we saw with TCP.
+  </li>
+</ol>
+<p>The server <strong><span class="highlight-cyan">does not reserve any resources</span></strong> for the client until it receives this packet. It does not even store the cookie it sent. Instead, when it receives a <code>COOKIE ECHO</code> chunk, it <strong><span class="highlight-cyan">creates the cookie again</span></strong> and verifies it. This means that the cookie is somehow connected to the client’s information.</p>
+
+<ol class="note-list" style="list-style-type: decimal;" start="4">
+  <li>Finally, the server sends a <code><strong><span class="highlight-cyan">COOKIE ACK</span></strong></code>, completing the association establishment.
+  </li>
+</ol>
+<p>Note that both <code>COOKIE ECHO</code> and <code>COOKIE ACK</code> packets are allowed to also contain <strong><span class="highlight-cyan">data chunks</span></strong>.</p>
+
+<h3 id="association-termination" class="note-heading">Association Termination <a href="#association-termination" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Unlike TCP, a <strong><span class="highlight-cyan">half-closed association</span></strong> cannot exist. Thus, we only need <strong><span class="highlight-cyan">three packets</span></strong>, a <code>SHUTDOWN</code> chunk in one packet, a <code>SHUTDOWN ACK</code> chunk in another packet and a <code>SHUTDOWN COMPLETE</code> chunk in a third packet.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-06f443a8a8fd/image14.svg" alt="Picture 8" loading="lazy" class="note-img" width="489" height="189" style="width: min(100%, 489px); aspect-ratio: 489 / 189;" /></figure>
+<p>Instead of <strong><span class="highlight-cyan">graceful termination</span></strong> like above, the association can also be <strong><span class="highlight-cyan">aborted</span></strong> by either end for a variety of reasons. This just involves sending an <code>ABORT</code> chunk in a packet.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-06f443a8a8fd/image16.svg" alt="Picture 9" loading="lazy" class="note-img" width="468" height="129" style="width: min(100%, 468px); aspect-ratio: 468 / 129;" /></figure>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-tcp-ip-protocol-suite-transmission-control-protocol-28d483a22010.html" class="prev">&larr; 15. Chapter 15: Transmission Control Protocol</a>
+  <a href="note-tcp-ip-protocol-suite-ipv6-addressing-ef5030667dc7.html" class="next">26. Chapter 26: IPv6 Addressing &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

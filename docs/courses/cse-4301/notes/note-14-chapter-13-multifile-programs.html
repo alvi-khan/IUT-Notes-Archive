@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14. Chapter 13: Multifile Programs - CSE 4301 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4301</a><span>/</span><span class="current">14. Chapter 13: Multifile Programs</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4301: Object-Oriented Programming</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction-to-object-oriented-programming.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Object-Oriented Programming</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 2</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 3</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 5</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-objects-and-classes.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-arrays-and-strings.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-07-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 7</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-08-operator-overloading.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 8</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-09-inheritence.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 9: Inheritance</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-10-pointers.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 10: Pointers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-11-virtual-functions.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 11: Virtual Functions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-chapter-12-streams-and-files.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Chapter 12: Stream and Files</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-chapter-13-multifile-programs.html" class="nav-link active">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Chapter 13: Multifile Programs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-chapter-14-templates-and-exceptions.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Chapter 14: Templates and Exceptions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-chapter-15-the-standard-template-library.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Chapter 15: The Standard Template Library</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 14</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4301</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204301%20%28Object-Oriented%20Programming%29/Notes/Chapter%2013%20-%20Multifile%20Programs.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 13: Multifile Programs</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (25 sections)</summary>
+  <ul>
+    <li ><a href="#reasons-for-multifile-programs">Reasons for Multifile Programs</a></li>
+<li style="padding-left: 1rem;"><a href="#class-libraries">Class Libraries</a></li>
+<li style="padding-left: 1rem;"><a href="#interface">Interface</a></li>
+<li style="padding-left: 1rem;"><a href="#implementation">Implementation</a></li>
+<li style="padding-left: 1rem;"><a href="#organization-and-conceptualization">Organization and Conceptualization</a></li>
+<li ><a href="#creating-a-multifile-program">Creating a Multifile Program</a></li>
+<li style="padding-left: 1rem;"><a href="#header-files">Header Files</a></li>
+<li style="padding-left: 1rem;"><a href="#directory">Directory</a></li>
+<li style="padding-left: 1rem;"><a href="#projects">Projects</a></li>
+<li ><a href="#inter-file-communication">Inter-File Communication</a></li>
+<li style="padding-left: 1rem;"><a href="#communication-among-source-files">Communication Among Source Files</a></li>
+<li style="padding-left: 1rem;"><a href="#inter-file-variables">Inter-File Variables</a></li>
+<li style="padding-left: 1rem;"><a href="#inter-file-functions">Inter-File Functions</a></li>
+<li style="padding-left: 1rem;"><a href="#inter-file-classes">Inter-File Classes</a></li>
+<li ><a href="#header-files-1">Header Files</a></li>
+<li style="padding-left: 1rem;"><a href="#common-information">Common Information</a></li>
+<li style="padding-left: 1rem;"><a href="#the-multiple-includes-hazard">The Multiple-Includes Hazard</a></li>
+<li style="padding-left: 1rem;"><a href="#preventing-multiple-includes">Preventing Multiple Includes</a></li>
+<li ><a href="#namespaces">Namespaces</a></li>
+<li style="padding-left: 1rem;"><a href="#defining-a-namespace">Defining a Namespace</a></li>
+<li style="padding-left: 1rem;"><a href="#access-namespace-members">Access Namespace Members</a></li>
+<li style="padding-left: 1rem;"><a href="#namespaces-in-header-files">Namespaces in Header Files</a></li>
+<li style="padding-left: 1rem;"><a href="#multiple-namespace-definitions">Multiple Namespace Definitions</a></li>
+<li style="padding-left: 1rem;"><a href="#unnamed-namespaces">Unnamed Namespaces</a></li>
+<li ><a href="#renaming-types-with-typedef">Renaming Types with typedef</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><strong><br></strong></p>
+<p>In this chapter, we will be looking at program organization involving multiple files. We will look at how the files communicate with each other, and how header files are involved.</p>
+<p><br></p>
+
+<h2 id="reasons-for-multifile-programs" class="note-heading">Reasons for Multifile Programs <a href="#reasons-for-multifile-programs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are many reasons to use multifile programs, including the use of class libraries, the organization of programmers working on a project and the conceptual design of a program.</p>
+
+<h3 id="class-libraries" class="note-heading">Class Libraries <a href="#class-libraries" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In traditional procedure-oriented languages, it has been customary for a long time for software vendors to make libraries of functions. Other programmers then combine these libraries with their own custom-written routines to make applications for end users.</p>
+<p>Libraries provide ready-made functions for a wide variety of fields. For example, a vendor may provide a library of functions to handle statistics calculations, or one for advanced memory management.</p>
+<p>Since C++ is organized around classes instead of functions, the libraries for C++ programs also consist of classes. A class library is far superior to a function library, since classes contain both data and functions. They also more closely model objects in real life, which makes the interface between a class library and the application which uses it much cleaner. Thus, a class library can take a larger portion of the programming burden. If the right class library is available, only a minimal amount of programming may be required to create a final product. As more and more class libraries are created, it is also very likely that one that solves a specific programming problem is available.</p>
+<p>A class library usually consists of two components: the interface and the implementation. We will look at these next.</p>
+
+<h4 id="interface" class="note-heading">Interface <a href="#interface" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Let the person who wrote the class library be called the class developer, and the person who uses the library be called the programmer. To use the class library, the programmer needs access to various declarations, including class declarations. These declarations can be thought of as the public part of the library and are usually furnished in source-code form as a header file, which is included with a <code>#include</code> statement.</p>
+<p>The declarations in a header file need to be public for several reasons. First, it is convenient for the client to be able to see the actual class definitions instead of a description of them. More importantly, the programmer will need to declare objects based on these classes and call member functions from these objects. This is only possible by declaring the classes in the source file.</p>
+<p>The declarations are called the interface, since that is what the programmer sees and interacts with. The programmer does not need to be concerned about the implementation.</p>
+
+<h4 id="implementation" class="note-heading">Implementation <a href="#implementation" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Class developers do not want to release source code, least it be illegally modified or pirated. Programmers do not need to know about the inner workings to be able to use the library. As such, member functions, except for short inline functions, are often distributed in object form, as <code>.obj</code> files, or as library (<code>.lib</code>) files.</p>
+<figure class="note-figure"><img src="../images/note-14/legacy-d80372ca670accc473663f697b23d57191afabfb9979fe42903131f08a82ed02.png" alt="#inclue THEIRS.H MINE.CPP MINE.H THEIRS.OBJ MINE.OBJ THEIRS.LIB MINE.EXE #inclue Vendor-Supplied Compiler User-Written Possible Library File Executable File Linker Header File Source File User-Written Header File Possible Vendor-Supplied Vendor-Supplied Object File" loading="lazy" class="note-img" width="390" height="581" style="width: min(100%, 340px); aspect-ratio: 390 / 581;" /></figure>
+<p><br></p>
+
+<h3 id="organization-and-conceptualization" class="note-heading">Organization and Conceptualization <a href="#organization-and-conceptualization" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Programs may need to be broken into multiple files for other reasons too. A common situation is when a project involves multiple programmers. Confining each programmer’s work to a separate file helps organize the project and cleanly define the interface among different parts of the program.</p>
+<p>Often, a program is also separated into different files based on functionality. For example, one file might handle the code involved in a graphics display, while another handles mathematical analysis and a third handles disk I/O. In large programs, a single file might simply become too large to handle conveniently.</p>
+<p><br></p>
+
+<h2 id="creating-a-multifile-program" class="note-heading">Creating a Multifile Program <a href="#creating-a-multifile-program" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Suppose we have a pre-written class file that we purchased, <code>theirs.obj</code>, which we want to include in our own source file <code>mine.cpp</code>. <code>.lib</code> files would be handled in a similar manner.</p>
+
+<h3 id="header-files" class="note-heading">Header Files <a href="#header-files" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The pre-written class file will most likely come with a header file, <code>theirs.h</code>. This can be easily incorporated into our own source file using a <code>#include</code> statement.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">#include &quot;theirs.h&quot;</code></pre>
+</div>
+<p>Notice that quotes are used instead of angle brackets. This tells the compiler to look for the file in the current directory instead of the default include directory.</p>
+
+<h3 id="directory" class="note-heading">Directory <a href="#directory" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>All the component files, include our own source code and the pre-written class file and its header file should be in the same directory. Separate projects should have their own directories to avoid confusion, though this is not, strictly speaking, mandatory.</p>
+<p>Each compiler keeps its own library files (the non-custom ones we have used so far such as <code><span style="color:#2ACA7C;">iostream</span></code>) in a particular directory inside the compiler’s directory. The compiler already knows where these files are.</p>
+<p>It is also possible to tell the compiler about include directories that we have created ourselves, to keep some header files to be available to multiple projects. It is possible to tell the compiler where such a directory is located.</p>
+
+<h3 id="projects" class="note-heading">Projects <a href="#projects" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Most compilers manage multiple files as a ‘project’. A project contains all the files necessary for an application. It also contains the instructions for combining the files, often in a special project file, the extension of which varies by compiler. Modern compilers construct and maintain this file automatically, so we do not need to worry about it. In general, we need to tell the compiler about all the source files we will be using, so that they can be added to the project. <code>.obj</code> and <code>.lib</code> files can be added in a similar way.</p>
+<p>Only a single command is needed to tell the compiler to compile all the source files and link the resulting object files into a final <code>.exe</code> file. This is called the build process. A project keeps track of the dates when each source file was compiled. Only the source files that were modified since the build are recompiled, which can save a lot of time on larger projects. Some compilers additionally have a ‘make’ command to achieve this, whereas the normal ‘build’ command compiles all files regardless of date.</p>
+<p><br></p>
+
+<h2 id="inter-file-communication" class="note-heading">Inter-File Communication <a href="#inter-file-communication" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In a multifile program, program elements in different files need to communicate with each other. Here, we will see how separately-compiled source files that are linked together are able to communicate, and where header files come into the picture.</p>
+
+<h3 id="communication-among-source-files" class="note-heading">Communication Among Source Files <a href="#communication-among-source-files" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We will be looking at three kinds of programming elements when discussing how source files communicate: variables, functions and classes. Each has its own rules for inter-file use.</p>
+<p>The idea of scope will be important. Remember that scope is the region of a program where a variable or other program element can be accessed. Elements declared inside functions have local scope, meaning they are only visible within the function body. Similarly, class members are only visible within the class, unless the scope resolution operator is used. Program elements declared outside of any function or class have a global scope. They can be used throughout an entire file, following the point where they are defined, and are also visible to other files.</p>
+
+<h3 id="inter-file-variables" class="note-heading">Inter-File Variables <a href="#inter-file-variables" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Recall the distinction between a declaration and a definition. Something is declared simply by giving it a name and a type. This does not provide the physical location in memory for the variable, but simply tells the compiler that a variable with this name and type may exist somewhere. A variable is defined, on the other hand, when it is given a place in memory that can hold the variable’s value.</p>
+<p>Most declarations are also definitions. In fact, the only way to declare a simple variable that is not a definition, is by explicitly using the <code>extern</code> keyword.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">int someVar;        // declaration + definition
+extern int someVar; // declaration only</code></pre>
+</div>
+<p>As you might expect, a global variable can only be declared in one place in an entire program.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">// file A
+int globalVar; // definition in file A
+C++
+
+
+// file B
+int globalVar; // same definition in file B; illegal</code></pre>
+</div>
+<p>Of course, variables of other types can be declared as many times as we want, given that each declaration is in a different class or function.</p>
+<p>A global variable defined in one file is not automatically visible in another file. As such, a global variable must be declared (but not defined) in every file in which it is to be used.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">// file A
+int globalVar;         // defined
+C++
+
+
+// file B
+extern int globalVar;  // declared
+globalVar = 3;</code></pre>
+</div>
+<p>Essentially, the compiler is being told to not worry about <code>globalVar</code> being undefined here, since the compiler is not able to see the other file. The linker, which can see all the files, takes care of connecting a reference to a variable in one file to its definition in another.</p>
+<p>A surprising restriction is that a declaration alone cannot simultaneously be used to initialize a variable. It will cause the compiler to think we meant to define the variable as well and will ignore the <code>extern</code> keyword. This can cause an error if the variable is defined elsewhere.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">extern int globalVar = 27;  // will cause definition instead of declaration</code></pre>
+</div>
+<p>If we want to restrict the scope of a global variable to the file in which it is defined, and thus allow other global variables in other files to have the same name, we need to use the <code><span class="highlight-magenta">static</span></code> keyword.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">static int gobalVar;</code></pre>
+</div>
+<p>Static variables are said to have ‘internal linkage’, while non-static global variables have ‘external linkage’.</p>
+<p>In multifile programs, it is a good idea to make global variables static whenever they are not accessed in other files. This prevents errors where the same name is used by mistake in another file. It also makes it clearer that we do not need to worry about this variable appearing anywhere else.</p>
+<p>Notice that <code><span class="highlight-magenta">static</span></code> has different meanings depending on whether it is used with a local or a global keyword. We have seen earlier that using <code><span class="highlight-magenta">static</span></code> with a local variable causes the lifetime of the variable to become the same as that of the program, while keeping its visibility restricted to the function. When used with a class member, <code><span class="highlight-magenta">static</span></code> causes that member to have the same value for every object of the class.</p>
+<p>A <code><span class="highlight-magenta">const</span></code> variable is, by default, not visible in other files. If it does need to be visible, the <code><span class="highlight-magenta">extern</span></code> keyword must be used with both the definition and the declaration in the other file.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">// file A
+extern const int conVar = 99;  // definition
+C++
+
+
+// file B
+extern const int conVar;   // declaration</code></pre>
+</div>
+<p>The difference between a <code><span class="highlight-magenta">const</span></code> declaration and a <code><span class="highlight-magenta">const</span></code> definition is identified by the compiler using the point where the variable is initialized.</p>
+
+<h3 id="inter-file-functions" class="note-heading">Inter-File Functions <a href="#inter-file-functions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A function declaration specifies the name of the function, its return type and the type of any arguments. A function definition is a declaration that includes a function body.</p>
+<p>When a compiler generates a call to a function, it does not need to know how the function works. It simply needs its name, return type and the types of its arguments. As such, a function can easily be defined in one file, and called from a second file without using any extra keywords like we had to do with global variables. All that is needed is that the function be declared in the second file before it is called.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">// file A
+int add (int a, int b) // function definition
+{ return a + b; }
+C++
+
+
+// file B
+int add (int, int);    // function declaration
+int answer = add (3, 2);   // function call</code></pre>
+</div>
+<p>Incidentally, we can declare a function (without defining it) as many times as we want, as long as the declarations are all the same.</p>
+<p>Like variables, functions can be made invisible to other files using the <code><span class="highlight-magenta">static</span></code> keyword.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">static int add (int a, int b)
+{ return a + b; }</code></pre>
+</div>
+<p><br></p>
+
+<h3 id="inter-file-classes" class="note-heading">Inter-File Classes <a href="#inter-file-classes" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Classes are unlike simple variables, in that a class definition does not set aside any memory. It only informs the compiler what members constitute the class (and thus how much memory will be required). A class definition contains declarations and definitions for all its members.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class someClass // class definition
+{
+private:
+    int memVar;    // member data definition
+public:
+    int memFunct(int, int);    // member function declaration
+};</code></pre>
+</div>
+<p>Members must be declared but do not need to be defined inside a class definition. As we have seen before, member functions are regularly placed outside the class and identified using the scope resolution operator.</p>
+<p>A class declaration is simply a statement that a certain name belongs to a class. It does not provide any information about the members of the class to the compiler.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class someClass;    // class declaration</code></pre>
+</div>
+<p>Note that this is different from the definition of an object of the class. Unlike a class declaration or definition, an object definition does set aside space in memory for the object.</p>
+<p>In inter-file communication, classes behave differently from variables or functions. To access a class across multiple files, it must be defined (not just declared) in each of the files. Simply declaring a class in one file that is defined in another file does not allow us to create objects of the class in the prior file. This is because the compiler needs to know the data type of everything it is compiling. A declaration is all that is needed to achieve this for simple variables, since the compiler already knows the data type, and for functions, since the declaration provides the required information. However, for a class, the entire definition is needed to specify the types of its member data and functions. The only exception to this is when pointers or references to objects are used.</p>
+<p>Thus, a class can only be defined once in a single source file, but can be defined in multiple source files. A class definition can be supplied to many files using header files, which we will look at next.</p>
+<p><br></p>
+
+<h2 id="header-files-1" class="note-heading">Header Files <a href="#header-files-1" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <code>#include</code> preprocessor causes the text from one file to be inserted into another. We have seen many examples of library files such as <code>iostream</code> being included in our source files. It is also possible to write our own header files and include them in our source files.</p>
+
+<h3 id="common-information" class="note-heading">Common Information <a href="#common-information" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>One reason to use a header file is to supply two or more source files with the same information. The header file holds variable or function declarations, and is included in the source files. As such, the variables and functions can be accessed from many files.</p>
+<p>Of course, each element must also be defined somewhere. Here, we declare a variable and function in a header file, define them in a source file and use them in another source file.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">// fileH.h
+extern int gloVar; // variable declaration
+int gloFunc (int); // function declaration
+C++
+
+
+// fileA.cpp
+int glover;    // variable definition
+int gloFunc (int n)    // function definition
+{ return n; }
+C++
+
+
+// fileB.cpp
+#include &quot;fileH.h&quot;
+gloVar = 5;
+int gloVarB = gloFunc (gloVar);</code></pre>
+</div>
+<p>Beware that we cannot put variable or function definitions in a header file that will be shared by multiple source files, unless they are <code><span class="highlight-magenta">static</span></code> or <code><span class="highlight-magenta">const</span></code>). If we do, the same definition will end up in two difference source files and the linker will show a ‘multiply defined’ error.</p>
+<p>A common (and almost essential) technique is to put a class definition in a header file that is included in every source file that needs it. This does not cause a multiply defined error, since class definitions do not set aside any memory.</p>
+<p>Why put class definitions in header files at all? Why not just copy the text of the class definition and paste it in every source file manually? Well, this would work, but any modifications to the class would mean the definition in each file needs to be changed separately. This would be time-consuming and error-prone.</p>
+<p>The external member function definitions for a class can be put in any source file, and the linker will connect them as needed. Just like in a single file, the external definition must include the class name and scope resolution operator.</p>
+<p><code><em><span style="color:#808080;"><br></span></em></code></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">// fileH.h
+class someClass    // class definition
+{
+private:
+    int memVar;
+public:
+    int memFunc (int, int);    // member function declaration
+};
+C++
+
+
+// fileA.cpp
+#inlcude &quot;fileH.h&quot;
+int someClass::memFunc (int n1, int n2)    // member function definition
+{ return n1 + n2; }
+C++
+
+// fileB.cpp
+#include &quot;fileH.h&quot;
+someClass anObj;
+int answer = anObj.memFunc (6, 7);</code></pre>
+</div>
+
+<h3 id="the-multiple-includes-hazard" class="note-heading">The Multiple-Includes Hazard <a href="#the-multiple-includes-hazard" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We have mentioned how you cannot define a function or variable in a header file that is shared by multiple source files, since it causes multiple-definition errors. A similar problem occurs when the same header file is included twice in a source file. This might seem like an impossible mistake to make, but suppose you include two header files, <code>headerOne.h</code> and <code>headerTwo.h</code> in a source file, but <code>headerTwo.h</code> was already included in <code>headerOne.h</code>. This would cause exactly this error to occur.</p>
+
+<h4 id="preventing-multiple-includes" class="note-heading">Preventing Multiple Includes <a href="#preventing-multiple-includes" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>To avoid the error highlighted above, we precede the definitions in the header file with the following pre-processor directive:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">#if !defined (someHeaderFile)
+#define someHeaderFile
+// contents of header file
+#endif</code></pre>
+</div>
+<p>Essentially, this says that if the header file is not already defined in the source file, it should first be defined and then the contents of the header file be pasted into the source file, right up to the closing <code>#endif</code>. If it has already been defined (by a previous <code>#include</code> statement), this will be ignored.</p>
+<p>An older directive, <code>#ifndef</code>, was used the same way as <code>#if<span class="highlight-magenta">!</span>defined<span class="highlight-magenta">()</span></code>, and can be spotted in some header files, but its use is now discouraged.</p>
+<p>The things shown above are called header guards, and should be used whenever there is even a possibility of a header file being included in a source file multiple times. Note that this does not prevent a global variable declared in the header file from being included in different source files, which will still cause the linker to show an error.</p>
+<p><br></p>
+
+<h2 id="namespaces" class="note-heading">Namespaces <a href="#namespaces" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We have seen how to restrict the visibility of program elements by declaring them within a file or class or by making global elements <code><span class="highlight-magenta">static</span></code> or <code><span class="highlight-magenta">const</span></code>. However, a more versatile approach may be required. For example, when writing a class library, a programmer may way to use short, common names for non-member functions and classes, like <code>add<span class="highlight-magenta">()</span></code> or <code>book</code>. However, these names will most likely also be used by the creators of other libraries or the applications that use the library. This leads to name clashes and multiple definition errors. Before namespaces, programmers were forced to use long names to avoid this problem. These were difficult to read and write and took up excessive space in a listing. Namespaces solve this problem.</p>
+<p>Note that member functions do not cause name clashes, since their scope is limited to the class.</p>
+
+<h3 id="defining-a-namespace" class="note-heading">Defining a Namespace <a href="#defining-a-namespace" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A namespace is a section of a file that is given a name and has some declarations inside it.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">namespace someNamespace
+{
+    const double PI = 3.14159;
+    double circumf (double radius)
+    { return 2 * PI * radius; }
+}  // end namespace someNamespace</code></pre>
+</div>
+<p>Variables and other program elements declared within the braces are called namespace members. Notice that there is no semicolon following the closing brace as there is with classes.</p>
+
+<h3 id="access-namespace-members" class="note-heading">Access Namespace Members <a href="#access-namespace-members" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Code outside a namespace cannot normally access the elements within the namespace. If we want to use those elements, we need to invoke the namespace name when referring to them. There are two ways to do this. The first way is to precede each element’s name with the namespace name and the scope resolution operator:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">double c = someNamespace::circumf(10);</code></pre>
+</div>
+<p>The second way is to use the <code><span class="highlight-magenta">using</span></code> directive.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">using namespace someNamespace;
+double c = circumf(10);</code></pre>
+</div>
+<p>The <code><span class="highlight-magenta">using</span></code> directive causes the namespace to be visible from that point onwards. However, the region in which it is in effect can be restricted to a particular block, such as a function.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">void someCalcs()
+{
+    using namespace someNamespace;
+    double c = circumf(10);
+}
+double c = circumf(10);    // will not work here</code></pre>
+</div>
+
+<h3 id="namespaces-in-header-files" class="note-heading">Namespaces in Header Files <a href="#namespaces-in-header-files" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Namespaces are most commonly used in header files containing library classes or functions. Each such library can have its own namespace. We have been regularly using the <code>std</code> namespace, whose members constitute the Standard C++ Library.</p>
+
+<h3 id="multiple-namespace-definitions" class="note-heading">Multiple Namespace Definitions <a href="#multiple-namespace-definitions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The same namespace can be defined several times. This will work like a continuation of the same definition, and not a redefinition. This allows the same namespace to be used in several header files, which can then all be included in a source file. There are dozens of header files that use the namespace <code>std</code>.</p>
+<p>It is also possible to place declarations outside a namespace that behave as if they were inside it. To do this, the namespace name and the scope resolution operator must be used.</p>
+<p><code><span class="highlight-magenta"><br></span></code></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">namespace beta
+{
+    int uno;
+}
+int beta::dos;</code></pre>
+</div>
+
+<h3 id="unnamed-namespaces" class="note-heading">Unnamed Namespaces <a href="#unnamed-namespaces" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can create a namespace without a name. This will cause the namespace to be automatically visible throughout the file in which it is defined, but not from any other files. The compiler gives it an internal name unique to the file.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">namespace
+{ int gloVar = 111; }</code></pre>
+</div>
+<p>This provides an alternative to the use of <code><span class="highlight-magenta">static</span></code> for restricting the scope of global variables to their own files. This approach is preferable.</p>
+
+<h2 id="renaming-types-with-typedef" class="note-heading">Renaming Types with <code><span class="highlight-magenta">typedef</span></code> <a href="#renaming-types-with-typedef" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <code><span class="highlight-magenta">typedef</span></code> keyword allows the creation of a new name for a data type.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">typedef unsigned long unlong;</code></pre>
+</div>
+<p><br></p>
+<p>Variables can then be declared using the new name.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">unlong var1, var2;</code></pre>
+</div>
+<p>This may save some space or make listings more readable. More usefully, new type names can be created that reveal the purpose of any variable declared with that type.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">typedef int FLAG;   // integer variables that hold flag values
+typedef int KILOGRAMS; // integer variables that hold values in kilograms</code></pre>
+</div>
+<p>Since classes are types in C++, <code><span class="highlight-magenta">typedef</span></code> can also be used to create alternate names for them.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Typedef GeorgeSmith_Display_utility GSDu;
+GSDu anObj;</code></pre>
+</div>
+<p>Type renaming is typically handled in header files, so that multiple source files can use the new names. Many software development organizations make extensive use of <code><span class="highlight-magenta">typedef</span></code>, which makes the result almost like a different language.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-13-chapter-12-streams-and-files.html" class="prev">&larr; 13. Chapter 12: Stream and Files</a>
+  <a href="note-15-chapter-14-templates-and-exceptions.html" class="next">15. Chapter 14: Templates and Exceptions &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

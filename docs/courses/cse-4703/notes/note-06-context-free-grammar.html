@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Context Free Grammar - CSE 4703 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4703</a><span>/</span><span class="current">06. Context Free Grammar</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4703: Theory of Computing</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-finite-state-machines.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Finite State Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-non-deterministic-finite-state-machines.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Non-Deterministic Finite State Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-regular-expressions.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Regular Expressions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-pumping-lemma.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Pumping Lemma</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-context-free-grammar.html" class="nav-link active">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Context Free Grammar</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-pushdown-automata.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Pushdown Automata</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-turing-machines.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Turing Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-decidability.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Decidability</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 06</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4703</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204703%20%28Theory%20of%20Computing%29/Notes/06.%20Context%20Free%20Grammar.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Context Free Grammar</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (5 sections)</summary>
+  <ul>
+    <li ><a href="#parse-tree">Parse Tree</a></li>
+<li ><a href="#converting-dfa-to-cfg">Converting DFA to CFG</a></li>
+<li ><a href="#chomsky-hierarchy">Chomsky Hierarchy</a></li>
+<li ><a href="#chomsky-normal-form">Chomsky Normal Form</a></li>
+<li ><a href="#converting-cfg-to-cnf">Converting CFG to CNF</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p><strong><span style="color:#79B8FF;">Context Free Grammar</span></strong> (CFG) is defined as <span class="math-inline"><span class="math-run math-style-p">G=</span>(<span class="math-run math-style-p">V, Σ, R, S</span>)</span>. Here, <span class="math-inline"><span class="math-run math-style-p">V</span></span> is the set of variables, also called <strong><span style="color:#79B8FF;">non-terminal symbols</span></strong>, <span class="math-inline"><span class="math-run math-style-p">Σ</span></span> is the set of alphabets, also called <strong><span style="color:#79B8FF;">terminal symbols</span></strong>, <span class="math-inline"><span class="math-run math-style-p">R</span></span> is the set of rules, also called <strong><span style="color:#79B8FF;">production rules</span></strong> and <span class="math-inline"><span class="math-run math-style-p">S</span></span> is the starting variable.</p>
+<p>Since <span class="math-inline"><span class="math-run math-style-p">V</span></span> is the non-terminal symbols and <span class="math-inline"><span class="math-run math-style-p">Σ</span></span> is the terminal symbols, <span class="math-inline"><span class="math-run math-style-p">V∩Σ={}</span></span>.</p>
+<p>Suppose we have the production rule <span class="math-inline"><span class="math-run math-style-p">R=S→aSb </span>|<span class="math-run math-style-p"> SS </span>|<span class="math-run math-style-p">ε</span></span>. Here, <span class="math-inline"><span class="math-run math-style-p">Σ=</span>{<span class="math-run math-style-p">ε, a, b</span>}</span>, <span class="math-inline"><span class="math-run math-style-p">V=</span>{<span class="math-run math-style-p">S</span>}</span> and the starting variable, <span class="math-inline"><span class="math-run math-style-p">S=</span>{<span class="math-run math-style-p">S</span>}</span>. This production can be used to generate a language, <span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">ε, ab, aababb,…</span>}</span>. The language generated by a context free grammar is called a <strong><span style="color:#79B8FF;">Context Free Language</span></strong> (CFL).</p>
+<p>The language <span class="math-inline"><span class="math-run math-style-p">L</span></span> as shown above is said to be in its <strong><span style="color:#79B8FF;">sentential form</span></strong>. It can also be written in short form as <span class="math-inline"><span class="math-run math-style-p">S→abab</span></span>.</p>
+<p>Examples</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">a</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">b</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p"> </span>|<span class="math-run math-style-p"> n≥0}</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">S→ε | aSb</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">a</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">b</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p"> </span>|<span class="math-run math-style-p"> n&gt;0}</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">S→ab | aSb</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">E→E+T | T</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">T→T*F | F</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F→</span>(<span class="math-run math-style-p">E</span>)<span class="math-run math-style-p"> | a</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">E→E+T</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">→E+F</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">→E+</span>(<span class="math-run math-style-p">E</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">→E+</span>(<span class="math-run math-style-p">T</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">→E+</span>(<span class="math-run math-style-p">T*F</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">→E+</span>(<span class="math-run math-style-p">F*F</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">→E+</span>(<span class="math-run math-style-p">a*a</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">→T+</span>(<span class="math-run math-style-p">a*a</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">→F+</span>(<span class="math-run math-style-p">a*a</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">→a+</span>(<span class="math-run math-style-p">a*a</span>)</span></div>
+
+<h2 id="parse-tree" class="note-heading">Parse Tree <a href="#parse-tree" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For the above equation, the <strong><span style="color:#79B8FF;">Parse Tree</span></strong> looks like this:</p>
+<figure class="note-figure"><img src="../images/note-06/image2.svg" alt="Graphic 1" loading="lazy" class="note-img" width="161" height="446" style="width: min(100%, 161px); aspect-ratio: 161 / 446;" /></figure>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">a</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">b</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p"> </span>│<span class="math-run math-style-p"> n≥1</span>}</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">S→ab</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">S→aSb</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">a</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">b</span><sup><span class="math-run math-style-p">m</span></sup><span class="math-run math-style-p"> </span>│<span class="math-run math-style-p"> n,m≥1</span>}</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">S→AB</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">A→aA | a</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">B→bB | b</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">a</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">b</span><sup><span class="math-run math-style-p">m</span></sup><span class="math-run math-style-p"> </span>│<span class="math-run math-style-p"> n,m≥0</span>}</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">S→AB</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">A→aA | ε</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">B→bB | ε</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">a</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">b</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">c</span><sup><span class="math-run math-style-p">m</span></sup><span class="math-run math-style-p"> </span>│<span class="math-run math-style-p"> n,m≥1</span>}</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">S→AB</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">A→aAb | ab</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">B→cB | c</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">a</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">c</span><sup><span class="math-run math-style-p">m</span></sup><span class="math-run math-style-p">b</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p"> </span>│<span class="math-run math-style-p"> m,n≥1</span>}</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">S=aSb | aAb</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">A=cA | c</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">a</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">b</span><sup><span class="math-run math-style-p">2n</span></sup><span class="math-run math-style-p"> </span>|<span class="math-run math-style-p"> n≥1}</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">S=abb | aSbb</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">a</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">b</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">c</span><sup><span class="math-run math-style-p">m</span></sup><span class="math-run math-style-p">d</span><sup><span class="math-run math-style-p">m</span></sup><span class="math-run math-style-p"> </span>|<span class="math-run math-style-p"> n,m≥1}</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">S→AB</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">A→ab | aAb</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">B→cd | cBd</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">a</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">b</span><sup><span class="math-run math-style-p">m</span></sup><span class="math-run math-style-p">c</span><sup><span class="math-run math-style-p">m</span></sup><span class="math-run math-style-p">d</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p"> </span>|<span class="math-run math-style-p"> n,m≥1}</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">S=aSd | aAd</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">A=bc | bAc</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">0</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">1</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p"> | n≥0</span>}</span></div>
+<p>It is not possible to generate a CFG for the above language, so it is not a CFL. In addition, it is also not a regular language since every regular language is a CFL.</p>
+
+<h2 id="converting-dfa-to-cfg" class="note-heading">Converting DFA to CFG <a href="#converting-dfa-to-cfg" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-06/image4.svg" alt="Graphic 3" loading="lazy" class="note-img" width="255" height="208" style="width: min(100%, 255px); aspect-ratio: 255 / 208;" /></figure>
+<p>To convert a DFA to a CFG, we have to go through 4 steps:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Make a variable for each state.
+  </li>
+  <li>Make a variable for the start state, i.e., the starting variable.
+  </li>
+  <li>Make a rule for each edge.
+  </li>
+  <li>Add a rule for the accepting state.
+  </li>
+</ol>
+<p>For the DFA shown above, the rules are:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">A→1B | 3C</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">B→2B | 3D</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C→1D</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">D→4D | ε</span></span></div>
+
+<h2 id="chomsky-hierarchy" class="note-heading">Chomsky Hierarchy <a href="#chomsky-hierarchy" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-06/image6.svg" alt="Graphic 2" loading="lazy" class="note-img" width="210" height="210" style="width: min(100%, 210px); aspect-ratio: 210 / 210;" /></figure>
+<p>The <strong><span style="color:#79B8FF;">Chomsky Hierarchy</span></strong> is a hierarchy of language categories. In the deepest circle, we have Type 3 languages, which are <strong><span style="color:#79B8FF;">regular languages</span></strong>. In the circle outside that we have Type 2 languages, <strong><span style="color:#79B8FF;">context free languages</span></strong>. Outside that are Type 1 languages, which are called <strong><span style="color:#79B8FF;">concept sensitive languages</span></strong>. On the outer-most circle, we have Type 0 languages, known as <strong><span style="color:#79B8FF;">Turing recognizable languages</span></strong>.</p>
+
+<h2 id="chomsky-normal-form" class="note-heading">Chomsky Normal Form <a href="#chomsky-normal-form" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">Chomsky Normal Form</span></strong> (CNF) is a form for writing <strong><span style="color:#79B8FF;">production rules</span></strong>. It has the format <span class="math-inline"><span class="math-run math-style-p">A→BC</span></span> or <span class="math-inline"><span class="math-run math-style-p">A→a</span></span>. Thus, it is possible to write the rule as a combination of exactly 2 variables, neither of which are the starting variable, or as a single terminal state. There is one exception to this form just for starting variables, <span class="math-inline"><span class="math-run math-style-p">S→ε</span></span>.</p>
+<p><br></p>
+
+<h2 id="converting-cfg-to-cnf" class="note-heading">Converting CFG to CNF <a href="#converting-cfg-to-cnf" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Every CFG can be represented as a CNF. To do this we must follow the following rules:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Make sure the starting symbol does not appear on the right-hand side of any production rules.
+  </li>
+  <li>Remove <span class="math-inline"><span class="math-run math-style-p">ε</span></span> production rules, e.g., <span class="math-inline"><span class="math-run math-style-p">A→ε</span></span>.
+  </li>
+  <li>Get rid of all unit production rules, e.g., <span class="math-inline"><span class="math-run math-style-p">A→B</span></span>.
+  </li>
+  <li>Get rid of all rules with more than 2 symbols on the right-hand side, e.g., <span class="math-inline"><span class="math-run math-style-p">A→BCDE</span></span>.
+  </li>
+  <li>All rules must be in the form <span class="math-inline"><span class="math-run math-style-p">A→BC</span></span> or <span class="math-inline"><span class="math-run math-style-p">A→a</span></span>.
+  </li>
+</ol>
+<p>Consider the following set of production rules:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">S→ABA</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">A→aA | ε</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">B→bB | ε</span></span></div>
+<p>These do not break rule 1, but they do break rule 2. We must remove <span class="math-inline"><span class="math-run math-style-p">A→ε</span></span> and <span class="math-inline"><span class="math-run math-style-p">B→ε</span></span>. We do this by placing <span class="math-inline"><span class="math-run math-style-p">A=ε</span></span> anywhere <span class="math-inline"><span class="math-run math-style-p">A</span></span> appears, and <span class="math-inline"><span class="math-run math-style-p">B=ε</span></span> anywhere <span class="math-inline"><span class="math-run math-style-p">B</span></span> appears.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">S→ABA </span>|<span class="math-run math-style-p"> BA </span>|<span class="math-run math-style-p"> AB </span>|<span class="math-run math-style-p"> B </span>|<span class="math-run math-style-p"> AA | A</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">A→aA | a</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">B→bB | b</span></span></div>
+<p>This setup still violates rule 3. To get rid of <span class="math-inline"><span class="math-run math-style-p">S→A</span></span> and <span class="math-inline"><span class="math-run math-style-p">S→B</span></span>, we must replace them with <span class="math-inline"><span class="math-run math-style-p">S→aA | A</span></span> and <span class="math-inline"><span class="math-run math-style-p">S→bB | B</span></span> respectively.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">S→ABA </span>|<span class="math-run math-style-p"> AA </span>|<span class="math-run math-style-p"> BA </span>|<span class="math-run math-style-p"> aA </span>|<span class="math-run math-style-p"> a </span>|<span class="math-run math-style-p"> AB </span>|<span class="math-run math-style-p"> bB | b</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">A→aA | a</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">B→bB | b</span></span></div>
+<p>Finally, we have combinations of variables and terminal states, which we are not allowed to have. To replace those, we need to introduce new variables. Let <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">→AB</span></span>, <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">→a</span></span> and <span class="math-inline"><span class="math-run math-style-p">B</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">→b</span></span>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">S→</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">A </span>|<span class="math-run math-style-p"> AA </span>|<span class="math-run math-style-p"> BA </span>|<span class="math-run math-style-p"> </span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">A </span>|<span class="math-run math-style-p"> a </span>|<span class="math-run math-style-p"> AB </span>|<span class="math-run math-style-p"> </span><span class="math-run math-style-p">B</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">B | b</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">A→</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">A | a</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">B→</span><span class="math-run math-style-p">B</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">B | b</span></span></div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-05-pumping-lemma.html" class="prev">&larr; 05. Pumping Lemma</a>
+  <a href="note-07-pushdown-automata.html" class="next">07. Pushdown Automata &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

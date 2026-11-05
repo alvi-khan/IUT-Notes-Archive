@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. Introduction to Compiler Design - CSE 4801 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4801</a><span>/</span><span class="current">01. Introduction to Compiler Design</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4801: Compiler Design</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-compiler-design.html" class="nav-link active">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Compiler Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-lexical-analysis.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Lexical Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-syntax-analysis.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Syntax Analysis</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 01</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4801</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2008/CSE%204801%20%28Compiler%20Design%29/Notes/01.%20Introduction%20to%20Compiler%20Design.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Introduction to Compiler Design</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (5 sections)</summary>
+  <ul>
+    <li ><a href="#generations-of-programming-languages">Generations of Programming Languages</a></li>
+<li ><a href="#bootstrapping">Bootstrapping</a></li>
+<li ><a href="#language-processing-system">Language Processing System</a></li>
+<li ><a href="#structure-of-a-compiler">Structure of a Compiler</a></li>
+<li ><a href="#compiler-construction-tools">Compiler Construction Tools</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>The purpose of a <strong><span style="color:#79B8FF;">compiler</span></strong> is to convert a high-level language, such as Python or C++, into a low-level language such as assembly language. This allows us to work with languages that are easier to read and write.</p>
+<p>Compilers are a form of <strong><span style="color:#79B8FF;">translator</span></strong>, which translate text from one language to another. A simple translator that only converts text sentence by sentence without considering the relations and dependencies between them is called an <strong><span style="color:#79B8FF;">interpreter</span></strong>. It the translator also checks the dependencies for correctness, it becomes a compiler.</p>
+<p>A <strong><span style="color:#79B8FF;">hybrid compiler</span></strong> combines the two types of translators but first generating <strong><span style="color:#79B8FF;">intermediate code</span></strong> using a compiler which is then passed through an <strong><span style="color:#79B8FF;">interpreter</span></strong> at execution time.</p>
+
+<h2 id="generations-of-programming-languages" class="note-heading">Generations of Programming Languages <a href="#generations-of-programming-languages" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Over time, programming languages have gotten easier to use. They can be divided into five generations:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span style="color:#79B8FF;">First Generation</span></strong> – These are Machine Languages, which are low-level languages that deal with binary numbers. These languages can be directly executed by the computer quickly and efficiently. Memory utilization is also efficient  since every bit of data can be tracked.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Second Generation</span></strong> – These are Assembly Languages, which are also low-level languages. However, these deal with mnemonics, which are symbolic names that represent the operation code and operands for instructions. Assembly languages are easier to work with and are less error prone.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Third Generation</span></strong> – The third generation is where high-level languages began to appear, such as C or C++. High-level languages allow the programmer to think about the logic of the program without having to think about the internal architecture of the computer system. This is done by making the language easy to develop with and understand, which in turn makes them less error prone and require less time to write with.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Fourth Generation</span></strong> – The fourth generation of languages are considered very-high-level programming languages since they further reduce the time, cost and effort needed to develop a program. The implement databases to efficiently use data, and are highly portable. Notable examples include Python and SQL.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Fifth Generation</span></strong> – These are Artificial Intelligence languages, since they are mainly used in artificial intelligence. The program is created based on user input instead of algorithms written by a programmer. These languages can query their databases quickly and efficiently, and allow the user to communicate with the computer in a simple and easy manner. 5<sup>th</sup> generation languages are not widely used yet. Examples include Prolog and Mercury.
+  </li>
+</ol>
+
+<h2 id="bootstrapping" class="note-heading">Bootstrapping <a href="#bootstrapping" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Bootstrapping</span></strong> is magical process by which a program can be developed using the program itself.</p>
+
+<h2 id="language-processing-system" class="note-heading">Language Processing System <a href="#language-processing-system" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For high-level languages to be converted to machine code, a series of steps, called the  <strong><span style="color:#79B8FF;">language</span><span style="color:#79B8FF;"> processing system</span></strong>, is required.</p>
+<figure class="note-figure"><img src="../images/note-01/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="512" height="251" style="width: min(100%, 512px); aspect-ratio: 512 / 251;" /></figure>
+<p>The source code is converted to a pure form (replacing include statements with the corresponding files and macros with their values) by a <strong><span style="color:#79B8FF;">preprocessor</span></strong>, which is turned into assembly language by the <strong><span style="color:#79B8FF;">compiler</span></strong>, which is turned into machine code by an <strong><span style="color:#79B8FF;">assembler</span></strong> to which library files are added using a linker. The only part in this entire process we are interested in is the details of the compiler and how it translates pure source code to assembly code.</p>
+
+<h2 id="structure-of-a-compiler" class="note-heading">Structure of a Compiler <a href="#structure-of-a-compiler" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-01/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="455" height="329" style="width: min(100%, 455px); aspect-ratio: 455 / 329;" /></figure>
+<p>A compiler has mainly 6 parts. The first three parts are the <strong><span style="color:#79B8FF;">front end</span></strong> which deal mostly with the source code itself. The last three parts are the <strong><span style="color:#79B8FF;">back end</span></strong> which deal with assembly code.</p>
+<p>For a language, each individual smallest meaning item is called a <strong><span style="color:#79B8FF;">token</span></strong>. For example, the words in a sentence can be considered tokens. The <strong><span style="color:#79B8FF;">lexical analyzer</span></strong> creates a stream of tokens from a stream of characters. The <strong><span style="color:#79B8FF;">syntax analyzer</span></strong> checks if the order of the tokens is correct based on some predefined rules. It creates a <strong><span style="color:#79B8FF;">parse tree</span></strong> from the tokens using context-free grammar, which is passed to the <strong><span style="color:#79B8FF;">semantic analyzer</span></strong>. This verifies that the parse tree is meaningful.</p>
+<p>The <strong><span style="color:#79B8FF;">intermediate code generator</span></strong> generates <strong><span style="color:#79B8FF;">three-address codes</span></strong> from the parse tree. This is then optimized by the <strong><span style="color:#79B8FF;">code optimizer</span></strong> and finally converted to <strong><span style="color:#79B8FF;">assembly code</span></strong> by the <strong><span style="color:#79B8FF;">code generator</span></strong>.</p>
+<p>In addition to these we also have the <strong><span style="color:#79B8FF;">Symbol Table Manager</span></strong> and the <strong><span style="color:#79B8FF;">Error Handler</span></strong>, which supports all of the 6 sections.</p>
+<p>An example of the entire process is provided below:</p>
+<figure class="note-figure"><img src="../images/note-01/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="602" height="379" style="width: min(100%, 560px); aspect-ratio: 602 / 379;" /></figure>
+
+<h2 id="compiler-construction-tools" class="note-heading">Compiler Construction Tools <a href="#compiler-construction-tools" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are various tools available that can help us create each of the parts of the compiler:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span style="color:#79B8FF;">Scanner Generators</span></strong> like Lex, which can help create lexical analyzers.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Parser Generators</span></strong> like Yacc, which can help create syntax analyzers.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Syntax-Generated Translation Engines</span></strong> which generate collections of procedures that walk through the parse tree.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Automatic Code Generators</span></strong>
+  </li>
+  <li><strong><span style="color:#79B8FF;">Data Flow Engines</span></strong>
+  </li>
+</ol>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <span></span>
+  <a href="note-02-lexical-analysis.html" class="next">02. Lexical Analysis &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Binary Search Tree - CSE 4303 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4303</a><span>/</span><span class="current">02. Binary Search Tree</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4303: Data Structures</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-asymptotic-complexity-and-big-o-notation.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Asymptotic Complexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-binary-search-trees-and-avl-trees.html" class="nav-link active">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Binary Search Tree</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-hashing.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Hash Tables</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-heaps-and-heapsort.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Heaps and Heapsort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-insertion-sort.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Insertion Sort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-introduction-to-algorithms.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Introduction to Algorithms</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-linked-list.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Linked List</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-priority-queue.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Priority Queue</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-queue.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Queue</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-segment-trees.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Segment Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-stacks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Stacks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-trie-prefix-tree.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Trie/Prefix Tree</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 02</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4303</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204303%20%28Data%20Structures%29/Notes/Binary%20Search%20Trees%20and%20AVL%20Trees.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Binary Search Tree</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (8 sections)</summary>
+  <ul>
+    <li ><a href="#binary-search-tree-operations">Binary Search Tree Operations</a></li>
+<li style="padding-left: 1rem;"><a href="#searching-for-a-node">Searching for a Node</a></li>
+<li style="padding-left: 1rem;"><a href="#finding-the-minimum-value">Finding the Minimum Value</a></li>
+<li style="padding-left: 1rem;"><a href="#successors-predecessors-ancestors-and-descendants">Successors, Predecessors, Ancestors and Descendants</a></li>
+<li style="padding-left: 1rem;"><a href="#finding-the-successor">Finding the Successor</a></li>
+<li style="padding-left: 1rem;"><a href="#inserting-a-node">Inserting a Node</a></li>
+<li style="padding-left: 1rem;"><a href="#node-deletion">Node Deletion</a></li>
+<li ><a href="#balanced-binary-search-trees-avl-trees">Balanced Binary Search Trees (AVL Trees)</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><strong><br></strong></p>
+<p>We previously looked at binary trees while studying heaps. There, the trees were nearly complete, and nicely arranged with each node going from left to right on the same level. This made it possible to store those trees inside arrays. However, binary trees can also look like these:</p>
+<figure class="note-figure"><img src="../images/note-02/image2.svg" alt="Graphic 3" loading="lazy" class="note-img" width="384" height="74" style="width: min(100%, 384px); aspect-ratio: 384 / 74;" /></figure><figure class="note-figure"><img src="../images/note-02/image4.svg" alt="Graphic 5" loading="lazy" class="note-img" width="215" height="89" style="width: min(100%, 215px); aspect-ratio: 215 / 89;" /></figure>
+<p>These are very difficult to store in arrays. They contain nodes in arbitrary positions, with some having both children, some having only the right child, etc. We can store such a tree like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">struct node
+{
+    int value;
+    struct node* leftChild;
+    struct node* rightChild;
+    struct node* parent;
+};</code></pre>
+</div>
+<p>Using this structure, we could practically store anything. At every node, we are storing pointers to the parent and left and right children. From the left tree in the image above, the node <code><span style="color:#AE81FF;">6</span></code> points <code><span style="color:#AE81FF;">left</span></code> to <code><span style="color:#AE81FF;">4</span></code>, <code><span style="color:#AE81FF;">right</span></code> to <code><span style="color:#AE81FF;">7</span></code> and <code><span style="color:#AE81FF;">parent</span></code> to <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code>. <code><span style="color:#AE81FF;">4</span></code> on the other hand, points <code><span style="color:#AE81FF;">parent</span></code> to <code><span style="color:#AE81FF;">6</span></code>, <code><span style="color:#AE81FF;">left</span></code> to <code><span style="color:#AE81FF;">2</span></code> and <code><span style="color:#AE81FF;">right</span></code> to <code><span style="color:#AE81FF;">5</span></code>.</p>
+<p>Sometimes however, we may have situations where each node has multiple children. This presents two problems. First, storing multiple children for each node means a lot of pointers, which becomes messy. Second, not every node may have the same number of children, but every node will have those pointers. For nodes with fewer children, the pointers are wasted memory. To solve these issues, we can do something differently. At each node, we could store the parent, and just the left-most child. Each node would also point to its immediate right sibling, so that a parent node must just go to the left-most node and can then continue from there going to each of the immediate right siblings in turn. This algorithm of course, assumes that the nodes will be arranged from left to right.</p>
+<p>We will now go back to binary search trees, the ones with just two children. We will look into algorithms that will allow us to insert a node, remove a node, or search for a node, very fast, specifically in <code>O(h)</code>.</p>
+<p>In order to do this, we will arrange each node such that it has a left child that is an entire branch, and a right child that is another entire branch. Every node in the left branch will have a value that is lower than or equal to the parent’s value, and every node in the right branch will have a value that is higher than the parent’s value. It looks a little like this:</p>
+<figure class="note-figure"><img src="../images/note-02/image6.svg" alt="Picture 2" loading="lazy" class="note-img" width="464" height="137" style="width: min(100%, 464px); aspect-ratio: 464 / 137;" /></figure>
+<p>Consider <code><span style="color:#AE81FF;">15</span></code>. Every node to its left is smaller, and every node to its right is larger. Similarly, for <code><span style="color:#AE81FF;">6</span></code>, every value to its left is smaller, and every value to its right is larger. This type of data structure is non-linear, and this one in particular is called a binary search tree, due to its binary search capabilities. Note that if we wanted to insert, remove or look for any node, we would just have to start at the root and check if what we were looking for was equal, smaller or greater, and move accordingly. Since even in the worst case we would need to go from the root to one of the leaves, we would need to perform at most <code>h</code> searches, where <code>h</code> is the height of the tree. Thus, the algorithm has a time complexity of <code>O(h)</code>.</p>
+<p>Notice that the order in which the tree given is set up depends purely on the order in which inputs were received. We got <code><span style="color:#AE81FF;">15</span></code> first, then <code><span style="color:#AE81FF;">6</span></code>, which we put as its left child. If we had received <code><span style="color:#AE81FF;">13</span></code> before <code><span style="color:#AE81FF;">6</span></code> instead, the left child would be <code><span style="color:#AE81FF;">13</span></code>, which would change the entire tree.</p>
+<p>We now need to consider how we can print the tree. We could do this in three ways, by using pre order traversal, in order traversal or post order traversal. In pre order traversal, for every node, we first print the parent, then go to the left branch and traverse that, then the right branch. For the tree above, we would print <code><span style="color:#AE81FF;">15</span></code>, go to <code><span style="color:#AE81FF;">6</span></code>, print <code><span style="color:#AE81FF;">6</span></code>, go to <code><span style="color:#AE81FF;">3</span></code>, print <code><span style="color:#AE81FF;">3</span></code>, go to <code><span style="color:#AE81FF;">2</span></code>, print <code><span style="color:#AE81FF;">2</span></code>, then go to <code><span style="color:#AE81FF;">4</span></code>, print <code><span style="color:#AE81FF;">4</span></code>, then go to <code><span style="color:#AE81FF;">7</span></code> and so on. In in order traversal, we first traverse the left child, then print the node, then traverse the right child. In post order traversal, we first traverse the left child, then traverse the right child, and then print the node. We will only look into in order traversal in detail since we will be needing that. The code for in order traversal should look something like this:&nbsp;&nbsp;&nbsp;&nbsp;</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">void inorder (Node* x)
+    if (x != NULL)
+        inorder(x-&gt;leftChild);
+        cout&lt;&lt;x-&gt;value&lt;&lt;&quot; &quot;;
+        inorder(x-&gt;rightChild);</code></pre>
+</div>
+<p>We went to some node <code>x</code>, called the traversal algorithm on its left child, then printed the value of <code>x</code> and then called the traversal algorithm on the right child. When we try to call the algorithm on a child that has a <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code> value, the <code><span class="highlight-magenta">if</span></code> statement stops that recursion and goes back to the previous recursion. Notice that by changing the order of the statements we can create pre order and post order traversal algorithms.</p>
+<figure class="note-figure"><img src="../images/note-02/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="568" height="127" style="width: min(100%, 560px); aspect-ratio: 568 / 127;" /></figure>
+<p>The following table shows the series of events that would take place if we used this algorithm on the root of the tree we gave above.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Step</p></th><th><p>Event</p></th><th><p>Current Stack</p></th></tr></thead><tbody><tr><td><p><code>inorder<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></td><td><p>Go to node <code><span style="color:#AE81FF;">6</span></code></p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th></th><th></th><th></th></tr></thead></table></div></td></tr><tr><td><p><code>    inorder<span class="highlight-magenta">(</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">)</span></code></p></td><td><p>Go to left child of node <code><span style="color:#AE81FF;">6</span></code> (node <code><span style="color:#AE81FF;">4</span></code>)</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">)</span></code></p></th><th></th><th></th></tr></thead></table></div></td></tr><tr><td><p><code>        inorder<span class="highlight-magenta">(</span><span style="color:#AE81FF;">2</span><span class="highlight-magenta">)</span></code></p></td><td><p>Go to left child of node <code><span style="color:#AE81FF;">4</span></code> (node <code><span style="color:#AE81FF;">2</span></code>)</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">2</span><span class="highlight-magenta">)</span></code></p></th><th></th></tr></thead></table></div></td></tr><tr><td><p><code>            inorder<span class="highlight-magenta">(</span><strong><span style="color:#2ACA7C;">NULL</span></strong><span class="highlight-magenta">)</span></code></p></td><td><p>Go to left child of node <code><span style="color:#AE81FF;">2</span></code> (<code><strong><span style="color:#2ACA7C;">NULL</span></strong></code>)</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">2</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><strong><span style="color:#2ACA7C;">NULL</span></strong><span class="highlight-magenta">)</span></code></p></th></tr></thead></table></div></td></tr><tr><td><p><code>        print<span class="highlight-magenta">(</span><span style="color:#AE81FF;">2</span><span class="highlight-magenta">)</span></code></p></td><td><p>Left child of node <code><span style="color:#AE81FF;">2</span></code> traversal complete</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">2</span><span class="highlight-magenta">)</span></code></p></th><th></th></tr></thead></table></div></td></tr><tr><td><p><code>            inorder<span class="highlight-magenta">(</span><strong><span style="color:#2ACA7C;">NULL</span></strong><span class="highlight-magenta">)</span></code></p></td><td><p>Go to right child of node <code><span style="color:#AE81FF;">2</span></code> (<code><strong><span style="color:#2ACA7C;">NULL</span></strong></code>)</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">2</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><strong><span style="color:#2ACA7C;">NULL</span></strong><span class="highlight-magenta">)</span></code></p></th></tr></thead></table></div></td></tr><tr><td><p><code>    print<span class="highlight-magenta">(</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">)</span></code></p></td><td><p>Node <code><span style="color:#AE81FF;">2</span></code> traversal complete</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">)</span></code></p></th><th></th><th></th></tr></thead></table></div></td></tr><tr><td><p><code>        inorder<span class="highlight-magenta">(</span><span style="color:#AE81FF;">5</span><span class="highlight-magenta">)</span></code></p></td><td><p>Go to right child of node <code><span style="color:#AE81FF;">4</span></code> (node <code><span style="color:#AE81FF;">5</span></code>)</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">5</span><span class="highlight-magenta">)</span></code></p></th><th></th></tr></thead></table></div></td></tr><tr><td><p><code>            inorder<span class="highlight-magenta">(</span><strong><span style="color:#2ACA7C;">NULL</span></strong><span class="highlight-magenta">)</span></code></p></td><td><p>Go to left child of node <code><span style="color:#AE81FF;">5</span></code></p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">5</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><strong><span style="color:#2ACA7C;">NULL</span></strong><span class="highlight-magenta">)</span></code></p></th></tr></thead></table></div></td></tr><tr><td><p><code>        print<span class="highlight-magenta">(</span><span style="color:#AE81FF;">5</span><span class="highlight-magenta">)</span></code></p></td><td><p>Left child of node <code><span style="color:#AE81FF;">5</span></code> traversal complete</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">5</span><span class="highlight-magenta">)</span></code></p></th><th></th></tr></thead></table></div></td></tr><tr><td><p><code>            inorder<span class="highlight-magenta">(</span><strong><span style="color:#2ACA7C;">NULL</span></strong><span class="highlight-magenta">)</span></code></p></td><td><p>Go to right child of node <code><span style="color:#AE81FF;">5</span></code></p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">5</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><strong><span style="color:#2ACA7C;">NULL</span></strong><span class="highlight-magenta">)</span></code></p></th></tr></thead></table></div></td></tr><tr><td><p><code>print<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></td><td><p>Node <code><span style="color:#AE81FF;">5</span></code>, <code><span style="color:#AE81FF;">4</span></code> traversals complete</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th></th><th></th><th></th></tr></thead></table></div></td></tr><tr><td><p><code>    inorder<span class="highlight-magenta">(</span><span style="color:#AE81FF;">7</span><span class="highlight-magenta">)</span></code></p></td><td><p>Go to right child of node <code><span style="color:#AE81FF;">6</span></code> (node <code><span style="color:#AE81FF;">7</span></code>)</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">7</span><span class="highlight-magenta">)</span></code></p></th><th></th><th></th></tr></thead></table></div></td></tr><tr><td><p><code>        inorder<span class="highlight-magenta">(</span><strong><span style="color:#2ACA7C;">NULL</span></strong><span class="highlight-magenta">)</span></code></p></td><td><p>Go to left child of node <code><span style="color:#AE81FF;">7</span></code> (<code><strong><span style="color:#2ACA7C;">NULL</span></strong></code>)</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">7</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><strong><span style="color:#2ACA7C;">NULL</span></strong><span class="highlight-magenta">)</span></code></p></th><th></th></tr></thead></table></div></td></tr><tr><td><p><code>    print<span class="highlight-magenta">(</span><span style="color:#AE81FF;">7</span><span class="highlight-magenta">)</span></code></p></td><td><p>Left child of node <code><span style="color:#AE81FF;">7</span></code> traversal complete</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">7</span><span class="highlight-magenta">)</span></code></p></th><th></th><th></th></tr></thead></table></div></td></tr><tr><td><p><code>        inorder<span class="highlight-magenta">(</span><span style="color:#AE81FF;">8</span><span class="highlight-magenta">)</span></code></p></td><td><p>Go to right child of node <code><span style="color:#AE81FF;">7</span></code> (node <code><span style="color:#AE81FF;">8</span></code>)</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">7</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">8</span><span class="highlight-magenta">)</span></code></p></th><th></th></tr></thead></table></div></td></tr><tr><td><p><code>            inorder<span class="highlight-magenta">(</span><strong><span style="color:#2ACA7C;">NULL</span></strong><span class="highlight-magenta">)</span></code></p></td><td><p>Go to left child of node <code><span style="color:#AE81FF;">8</span></code> (<code><strong><span style="color:#2ACA7C;">NULL</span></strong></code>)</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">7</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">8</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><strong><span style="color:#2ACA7C;">NULL</span></strong><span class="highlight-magenta">)</span></code></p></th></tr></thead></table></div></td></tr><tr><td><p><code>        print<span class="highlight-magenta">(</span><span style="color:#AE81FF;">8</span><span class="highlight-magenta">)</span></code></p></td><td><p>Left child of node <code><span style="color:#AE81FF;">8</span></code> traversal complete</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">7</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">8</span><span class="highlight-magenta">)</span></code></p></th><th></th></tr></thead></table></div></td></tr><tr><td><p><code>            inorder<span class="highlight-magenta">(</span><strong><span style="color:#2ACA7C;">NULL</span></strong><span class="highlight-magenta">)</span></code></p></td><td><p>Go to right child of node <code><span style="color:#AE81FF;">8</span></code> (<code><strong><span style="color:#2ACA7C;">NULL</span></strong></code>)</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">7</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><span style="color:#AE81FF;">8</span><span class="highlight-magenta">)</span></code></p></th><th><p><code>IO<span class="highlight-magenta">(</span><strong><span style="color:#2ACA7C;">NULL</span></strong><span class="highlight-magenta">)</span></code></p></th></tr></thead></table></div></td></tr><tr><td></td><td><p>Node <code><span style="color:#AE81FF;">8</span></code>, <code><span style="color:#AE81FF;">7</span></code>, <code><span style="color:#AE81FF;">6</span></code> traversals complete</p></td><td><div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th></th><th></th><th></th></tr></thead></table></div></td></tr></tbody></table></div><p>Notice the order in which we ended up printing the nodes, <code><span style="color:#AE81FF;">2</span></code>, <code><span style="color:#AE81FF;">4</span></code>, <code><span style="color:#AE81FF;">5</span></code>, <code><span style="color:#AE81FF;">6</span></code>, <code><span style="color:#AE81FF;">7</span></code>, <code><span style="color:#AE81FF;">8</span></code>. Using an in-order traversal algorithm, we can create a sorted list, given that we already have a created binary search tree.</p>
+<p><br></p>
+
+<h2 id="binary-search-tree-operations" class="note-heading">Binary Search Tree Operations <a href="#binary-search-tree-operations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-02/image6.svg" alt="Picture 2" loading="lazy" class="note-img" width="484" height="143" style="width: min(100%, 484px); aspect-ratio: 484 / 143;" /></figure>
+
+<h3 id="searching-for-a-node" class="note-heading">Searching for a Node <a href="#searching-for-a-node" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We start our search at the root. We compare the value of the key we are looking for against the value of the root. We know that at every node, the branch from the left child contains only those values that are smaller and the branch from the right child contains only those values that are larger. Thus, if we find that our key is smaller than the value of the current node, we go to the left child of that node, and if we find that our key is larger than the value of the current node, we go to the right child of that node. We repeatedly keep doing this until we find the node we are looking for, or if we reach a <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code> value, which indicates that we reached the end of the tree without finding our key, meaning it is not present in the tree.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Node* searchTree (Node* x, int key)
+{
+    if (x == NULL || key == x-&gt;value)  return x;
+    else if (key &lt; x-&gt;value)           return searchTree (x-&gt;leftChild, key);
+    else if (key &gt; x-&gt;value)           return searchTree (x-&gt;rightChild, key);
+}</code></pre>
+</div>
+<p>Notice that, in the worst case, with a tree of height <code>h</code>, we will have to call the function <code>h</code> times, when the node we want is at the lowest level of the tree. Thus, the worst-case time complexity of this function is <code>O(h)</code>.</p>
+<p>Instead of using the function above in a recursive manner, we could also have done it in an iterative manner like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Node* searchTree (Node* x, int key)
+{
+    while (x-&gt;value != key &amp;&amp; x != NULL)
+    {
+        if (key &gt; x-&gt;value)       x = x-&gt;rightChild;
+        else if (key &lt; x-&gt;value)   x = x-&gt;leftChild;
+    }
+    return x;
+}</code></pre>
+</div>
+
+<h3 id="finding-the-minimum-value" class="note-heading">Finding the Minimum Value <a href="#finding-the-minimum-value" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We know that for every node, the nodes with a smaller value are stored in the left branch. Thus, if we just keep following the left branch until we find a left branch that has a <code>NULL</code> value, we will find the minimum value present in the tree.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Node* findMinimum (Node* x)
+{
+    while (x-&gt;leftChild != NULL)   x = x-&gt;leftChild;
+    return x;
+}</code></pre>
+</div>
+<p>We can create a function to find the maximum value in a similar manner. We began this search at the root and had to go to the lowest level, so the time complexity is again <code>O(h)</code>.</p>
+<p><br></p>
+
+<h3 id="successors-predecessors-ancestors-and-descendants" class="note-heading">Successors, Predecessors, Ancestors and Descendants <a href="#successors-predecessors-ancestors-and-descendants" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The successor of a particular node is the node that comes after it in a particular traversal algorithm. For example, if we traversed the tree given above using in order traversal, the successor of <code><span style="color:#AE81FF;">13</span></code> is <code><span style="color:#AE81FF;">15</span></code>, since we know that in order traversal gives us values in ascending order. The predecessor of a particular node is the node that comes before it in a particular traversal algorithm. Again, for the tree given above being traversed using in order traversal, the predecessor of <code><span style="color:#AE81FF;">13</span></code> is <code><span style="color:#AE81FF;">9</span></code>.</p>
+<p>Ancestors are all nodes that are ‘above’ that particular node. For <code><span style="color:#AE81FF;">13</span></code>, ancestors are <code><span style="color:#AE81FF;">7</span></code>, <code><span style="color:#AE81FF;">6</span></code> and <code><span style="color:#AE81FF;">15</span></code>. Descendants are all nodes that are ‘below’ that particular node. For <code><span style="color:#AE81FF;">13</span></code>, the descendant is just <code><span style="color:#AE81FF;">9</span></code>.</p>
+
+<h3 id="finding-the-successor" class="note-heading">Finding the Successor <a href="#finding-the-successor" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>To find the successor of a particular node, we first need to find the node itself. This is because we do not directly have access to any node other than the root. We can find the node using the <code>searchTree</code> function we defined above, which will return the node to us so that we can perform further operations on it. This will also allow us to ensure that the node for which we are trying to find the successor actually exists in the tree.</p>
+<p>Notice that the successor for any node is going to be the minimum value that is greater than that node. Well, since all values greater than the node are in its right branch, we can just get the minimum value from that branch using the <code>findMinimum</code> function. However, we face a problem there. What if the node has no right branch at all, like <code><span style="color:#AE81FF;">13</span></code> in the tree above? In that scenario, we will find that the right branch is <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code>. If it had any right branch, that would have to be the next largest value. We will start looking upwards towards the ancestors of the node now, since it is possible that the node we are looking at is part of the left branch of some ancestor node, meaning that ancestor node has the next largest value. We know that that node is the next largest for certain, since any nodes that are larger than that one will be part of the right branch of that node, not the left branch where we are. We keeping going up, and if we fail to find any nodes that are larger, we will reach the root, at which point we will find that the next parent is <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code>. This is where we conclude that there is no larger node.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Node* findSuccessor (Node* root, int key)
+{
+    Node* x = searchTree(root, key);   //getting the node we want
+    if (x-&gt;rightChild != NULL) return findMinimum(x-&gt;rightChild);
+    else
+    {
+        Node* parent = x-&gt;parent;
+        while (parent != NULL &amp;&amp; x-&gt;value &gt; parent-&gt;value)
+            parent = parent-&gt;parent;
+        return parent;
+    }
+}</code></pre>
+</div>
+<p>Again, in the worst case, we had to travel all the way back to the root of the tree from the lowest level, which means the worst-case time complexity is <code>O(h)</code>.</p>
+<p><strong><br></strong></p>
+
+<h3 id="inserting-a-node" class="note-heading">Inserting a Node <a href="#inserting-a-node" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Every function we have looked at till now has been for a tree that has already been created. We will now look at how to actually create the tree by inserting nodes. The first step here is to make a function that creates nodes, like we did for linked lists. If our tree is a binary search tree, it could look something like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Node* createNode(int value)
+{
+    Node* newNode = new Node();
+    newNode-&gt;value = value;
+    newNode-&gt;parent = NULL;
+    newNode-&gt;leftChild = NULL;
+    newNode-&gt;rightChild = NULL;
+}</code></pre>
+</div>
+<p>To insert a node, we start from the root and keep checking if the node we are inserting is smaller or larger. If it is smaller or equal, we go left, and if it is larger, we go right. Once we find a <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code> value, we have reached a point where we can insert the node. However, there we have to keep track of the parent of the node we are on right now as well, since we will be unable to reach the parent again to link the new node once we have reached a <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code> value. We also need to check the condition where we have no root at all yet, and return the new node to the main function if this occurs, so that we can use the root for further operations.</p>
+<p><br></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Node* insertNode (Node* root, int value)
+{
+    Node* cur = root;
+    Node* newNode = createNode(value);
+    if (cur == NULL)   return newNode;
+    else
+    {
+        Node* parent;
+        while (cur != NULL)
+        {
+            parent = cur;
+            if (value &gt; cur-&gt;value)        cur = cur-&gt;rightChild;
+            else if (value &lt;= cur-&gt;value)  cur = cur-&gt;leftChild;
+        }
+
+        newNode-&gt;parent = parent;
+        if (value &gt; parent-&gt;value)         parent-&gt;rightChild = newNode;
+        else if (value &lt;= parent-&gt;value)   parent-&gt;leftChild = newNode;
+        return root;
+    }
+}</code></pre>
+</div>
+<p><br></p>
+
+<h3 id="node-deletion" class="note-heading">Node Deletion <a href="#node-deletion" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Say we have the following binary search tree:</p>
+<figure class="note-figure"><img src="../images/note-02/image10.svg" alt="Picture 1" loading="lazy" class="note-img" width="444" height="113" style="width: min(100%, 444px); aspect-ratio: 444 / 113;" /></figure>
+<p>If we wanted to delete <code>90</code>, we would first search the tree to make sure that node exists, then we would go to its parent, check if <code><span style="color:#AE81FF;">90</span></code> is the left child or the right child, and set that child to <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code> accordingly. Since <code><span style="color:#AE81FF;">90</span></code> is a leaf node, the process for deletion is very simple.</p>
+<p>Say we wanted to delete <code><span style="color:#AE81FF;">75</span></code> instead. This is still fairly simple since <code><span style="color:#AE81FF;">75</span></code> only has one child subtree, the one starting with <code><span style="color:#AE81FF;">100</span></code>. Thus, we can just set the respective child of the parent of <code><span style="color:#AE81FF;">75</span></code> to <code><span style="color:#AE81FF;">100</span></code> instead. The properties of a binary search tree are still maintained, and we get a tree that looks like this:</p>
+<figure class="note-figure"><img src="../images/note-02/image12.svg" alt="Picture 2" loading="lazy" class="note-img" width="407" height="123" style="width: min(100%, 407px); aspect-ratio: 407 / 123;" /></figure>
+<p>Things get a little more complicated if we want to delete a node that has two children though. Say we want to delete <code><span style="color:#AE81FF;">50</span></code>. There are two ways we can do this without violating the conditions of a binary tree. First, we could get the successor of <code><span style="color:#AE81FF;">50</span></code>, i.e. the smallest value from its right subtree (which is <code><span style="color:#AE81FF;">90</span></code>). Doing so would result in a node that still has all values larger than <code><span style="color:#AE81FF;">90</span></code> on the right, since <code><span style="color:#AE81FF;">90</span></code> was the smallest value from the right, and all values smaller than <code><span style="color:#AE81FF;">90</span></code> on the left, since <code><span style="color:#AE81FF;">90</span></code> was larger than <code><span style="color:#AE81FF;">50</span></code> which means it is also larger than all values smaller than <code><span style="color:#AE81FF;">50</span></code> (that are on the left). Alternatively, we could get the predecessor of <code><span style="color:#AE81FF;">50</span></code>, which is the largest value from the left subtree. This approach follows a similar thinking. Using the first approach, we get a tree like this:</p>
+<figure class="note-figure"><img src="../images/note-02/image14.svg" alt="Picture 3" loading="lazy" class="note-img" width="382" height="115" style="width: min(100%, 382px); aspect-ratio: 382 / 115;" /></figure>
+<p>The pseudocode for deleting a node is:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">deleteNode(key)
+    temp = searchTree(key)
+    if (temp == NULL)  //error message
+    else if (both children of temp == NULL)
+        set corresponding child of parent to NULL
+    else if (one child of temp != NULL)
+        set corresponding child of parent to that child
+    else
+        replacement = findMinimum(temp-&gt;rightChild)
+        replace temp with replacement</code></pre>
+</div>
+<p>In the actual code, we also need to check for the condition where the root is being deleted and change multiple pointers during replacement. All of this has been included in this code:</p>
+<p><code><br></code></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Node* deleteNode(Node* root, int key)
+{
+    Node* temp = searchTree(root, key);         //finding node
+    if (temp == NULL)   return root;   //if node not found, no change
+    if (temp-&gt;leftChild != NULL &amp;&amp; temp-&gt;rightChild != NULL)
+        //node has two children
+    {
+        Node* replacement = findMinimum(temp-&gt;rightChild);
+        //replacement is minimum value of right subtree
+        if (replacement-&gt;parent == temp)    temp-&gt;rightChild = NULL;
+            //if replacement parent is temp, right child of temp is NULL
+        else   replacement-&gt;parent-&gt;leftChild = NULL;
+        //else left child of parent is NULL
+        replacement-&gt;parent = temp-&gt;parent; //changing replacement&#39;s pointers
+        replacement-&gt;leftChild = temp-&gt;leftChild;
+        replacement-&gt;rightChild = temp-&gt;rightChild;
+        if (temp-&gt;parent == NULL)  return replacement;&#9;//if temp was root
+        else if (temp-&gt;parent-&gt;leftChild == temp) //else change parent&#39;s child
+            temp-&gt;parent-&gt;leftChild = replacement;
+        else   temp-&gt;parent-&gt;rightChild = replacement;
+    }
+    else if (temp-&gt;leftChild != NULL)
+        //if node does not have two children, but has left child
+    {
+        temp-&gt;leftChild-&gt;parent = temp-&gt;parent; //changing left child&#39;s parent
+        if (temp-&gt;parent == NULL)         return temp-&gt;leftChild;
+        //if node was root, return left child
+        //else change parent&#39;s child
+
+        if (temp-&gt;parent-&gt;leftChild == temp)
+            temp-&gt;parent-&gt;leftChild = temp-&gt;leftChild;
+        else   temp-&gt;parent-&gt;rightChild = temp-&gt;leftChild;
+    }
+    else    //if node has right child or no children
+    {
+        if (temp-&gt;rightChild != NULL) temp-&gt;rightChild-&gt;parent = temp-&gt;parent;
+        //if right child exists, change parent
+        if (temp-&gt;parent == NULL)  return temp-&gt;rightChild;
+            //if node is root, return right child. This could be NULL.
+&#9;else if(temp-&gt;parent-&gt;leftChild == temp)  //else change parent&#39;s child
+            temp-&gt;parent-&gt;leftChild = temp-&gt;rightChild;
+        else   temp-&gt;parent-&gt;rightChild = temp-&gt;rightChild;
+    }
+    return root;    //root returned if root was untouched
+}</code></pre>
+</div>
+
+<h2 id="balanced-binary-search-trees-avl-trees" class="note-heading">Balanced Binary Search Trees (AVL Trees) <a href="#balanced-binary-search-trees-avl-trees" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For all the operations we have seen so far regarding binary search trees, the time complexity has been <code>O(height)</code>. This is due to the fact that we do not know the order in which nodes are added to the tree beforehand. Thus, we may get trees that look like this:</p>
+<figure class="note-figure"><img src="../images/note-02/image16.svg" alt="Picture 4" loading="lazy" class="note-img" width="310" height="220" style="width: min(100%, 310px); aspect-ratio: 310 / 220;" /></figure>
+<p>This is still a binary search tree, but since nodes have been added in descending order, we get this structure. Cases like this prevent us from making full use of the functions we have created. The above tree could perform the functions with a time complexity of <code>O(6)</code>, i.e. <code>O(height)</code>. This tree is said to be unbalanced and skewed to the left. If we had a tree that was balanced, like the one below, we could perform our functions with a time complexity of <code>O(log n)</code>, which is the best we can hope for.</p>
+<figure class="note-figure"><img src="../images/note-02/image18.svg" alt="Picture 5" loading="lazy" class="note-img" width="470" height="89" style="width: min(100%, 470px); aspect-ratio: 470 / 89;" /></figure>
+<p>The difference in heights of the left and right children for any particular node is known as that nodes balance factor. For example, for the node <code><span style="color:#AE81FF;">42</span></code>, <span class="math-inline">h<sub>l</sub><span class="math-run math-style-p">=1</span></span> and <span class="math-inline">h<sub>r</sub><span class="math-run math-style-p">=1</span></span>, thus, the balance factor is <span class="math-inline">h<sub>l</sub><span class="math-run math-style-p">-</span>h<sub>r</sub><span class="math-run math-style-p">=0</span></span>. In general, balance factors of <span class="math-inline"><span class="math-run math-style-p">-1</span></span>, <span class="math-inline"><span class="math-run math-style-p">0</span></span> or <span class="math-inline"><span class="math-run math-style-p">1</span></span> will be considered as balanced, while anything else will be considered imbalanced. Null values are given a height of <span class="math-inline"><span class="math-run math-style-p">-1</span></span>, while leaf nodes have a height of <span class="math-inline"><span class="math-run math-style-p">0</span></span>.</p>
+<p>We can find the height of any node using this function:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">int height (Node * x)
+{
+    if (x == NULL) return -1;
+    else if (height(x-&gt;leftChild) &gt; height(x-&gt;rightChild))
+        return height(x-&gt;leftChild) + 1;
+    else   return height(x-&gt;rightChild) + 1;
+}</code></pre>
+</div>
+<p>As we add nodes, the height of its parents increases.</p>
+<figure class="note-figure"><img src="../images/note-02/image20.svg" alt="Picture 8" loading="lazy" class="note-img" width="332" height="88" style="width: min(100%, 332px); aspect-ratio: 332 / 88;" /></figure>
+<p>Here, <code><span style="color:#AE81FF;">40</span></code> and <code><span style="color:#AE81FF;">100</span></code> have heights of <code><span style="color:#AE81FF;">0</span></code>, <code><span style="color:#AE81FF;">25</span></code> has a height of <code><span style="color:#AE81FF;">1</span></code> and <code><span style="color:#AE81FF;">50</span></code> has a height of <code><span style="color:#AE81FF;">2</span></code>. The balance factors of <code><span style="color:#AE81FF;">40</span></code> and <code><span style="color:#AE81FF;">100</span></code> are <code><span style="color:#AE81FF;">0</span></code>, the balance factor of <code><span style="color:#AE81FF;">25</span></code> is <code><span class="highlight-magenta">-</span><span style="color:#AE81FF;">1</span></code> since <span class="math-inline">h<sub>l</sub><span class="math-run math-style-p">-</span>h<sub>r</sub><span class="math-run math-style-p">=-1-0=-1</span></span> and the balance factor of <code><span style="color:#AE81FF;">50</span></code> is <code><span style="color:#AE81FF;">1</span></code> since <span class="math-inline">h<sub>l</sub><span class="math-run math-style-p">-</span>h<sub>r</sub><span class="math-run math-style-p">=1-0=1</span></span>.</p>
+<p><br></p>
+<p>Now consider this tree:</p>
+<figure class="note-figure"><img src="../images/note-02/image22.svg" alt="Picture 9" loading="lazy" class="note-img" width="422" height="123" style="width: min(100%, 422px); aspect-ratio: 422 / 123;" /></figure>
+<p>Following the left side of the tree, <code><span style="color:#AE81FF;">2</span></code> has a balance factor of <code><span style="color:#AE81FF;">0</span></code>, <code><span style="color:#AE81FF;">4</span></code> has a balance factor of <code><span style="color:#AE81FF;">1</span></code>, <code><span style="color:#AE81FF;">7</span></code> has a balance factor of <code><span style="color:#AE81FF;">0</span></code>, <code><span style="color:#AE81FF;">5</span></code> has a balance factor of <code><span style="color:#AE81FF;">1</span></code> and <code><span style="color:#AE81FF;">11</span></code> has a balance factor of <code><span style="color:#AE81FF;">0</span></code>. All of these are acceptable. However, <code><span style="color:#AE81FF;">8</span></code> has a balance factor of <code><span style="color:#AE81FF;">2</span></code>, which is a problem. We have found the first point of imbalance, and we need to fix it. We will do this through something called rotation.</p>
+<p>Consider this scenario:</p>
+<figure class="note-figure"><img src="../images/note-02/image24.svg" alt="Picture 11" loading="lazy" class="note-img" width="203" height="69" style="width: min(100%, 203px); aspect-ratio: 203 / 69;" /></figure>
+<p>The first node, <code><span style="color:#AE81FF;">3</span></code> is left heavy. Its heavy side child, <code><span style="color:#AE81FF;">2</span></code> is also left heavy. This scenario is thus called <code>LL</code>. To fix this, we perform right rotation. Thus, the tree becomes like this:</p>
+<figure class="note-figure"><img src="../images/note-02/image26.svg" alt="Picture 12" loading="lazy" class="note-img" width="333" height="56" style="width: min(100%, 333px); aspect-ratio: 333 / 56;" /></figure>
+<p>If the tree were like this:</p>
+<figure class="note-figure"><img src="../images/note-02/image28.svg" alt="Picture 13" loading="lazy" class="note-img" width="253" height="87" style="width: min(100%, 253px); aspect-ratio: 253 / 87;" /></figure>
+<p>Then the first node is right heavy, and its heavy side child, <code><span style="color:#AE81FF;">2</span></code>, is also right heavy. This is thus a <code>RR</code> situation, and we will fix it by performing left rotation, giving us a tree that looks like this:</p>
+<figure class="note-figure"><img src="../images/note-02/image26.svg" alt="Picture 14" loading="lazy" class="note-img" width="333" height="56" style="width: min(100%, 333px); aspect-ratio: 333 / 56;" /></figure>
+<p>The next two scenarios are a little more complicated. Consider this tree:</p>
+<figure class="note-figure"><img src="../images/note-02/image30.svg" alt="Picture 15" loading="lazy" class="note-img" width="162" height="80" style="width: min(100%, 162px); aspect-ratio: 162 / 80;" /></figure>
+<p>The original node is left heavy, but its heavy side child is right heavy. This is called <code>LR</code>. Here, if we perform simple right rotation, we will get <code><span style="color:#AE81FF;">1</span></code> at the top with <code><span style="color:#AE81FF;">2</span></code> on the left and <code><span style="color:#AE81FF;">3</span></code> on the right. This breaks the properties of a BST since all values larger than <code><span style="color:#AE81FF;">1</span></code> must be on its right. Thus, to fix this, we must first perform left rotation on the child node, making it <code>LL</code>, and then right rotation on the original node. We will get this tree at the end:</p>
+<figure class="note-figure"><img src="../images/note-02/image26.svg" alt="Picture 16" loading="lazy" class="note-img" width="333" height="56" style="width: min(100%, 333px); aspect-ratio: 333 / 56;" /></figure>
+<p>The final scenario is this one:</p>
+<figure class="note-figure"><img src="../images/note-02/image32.svg" alt="Picture 17" loading="lazy" class="note-img" width="175" height="87" style="width: min(100%, 175px); aspect-ratio: 175 / 87;" /></figure>
+<p>The original node is right heavy, while its heavy side child is left heavy, thus <code>RL</code>. Here we must first perform right rotation on the child, and then left rotation on the original node. Again, the resulting tree is:</p>
+<figure class="note-figure"><img src="../images/note-02/image26.svg" alt="Picture 18" loading="lazy" class="note-img" width="333" height="56" style="width: min(100%, 333px); aspect-ratio: 333 / 56;" /></figure>
+<p>To make the inner workings of these rotation clear, we will look at examples that are a little more complicated now.</p>
+<figure class="note-figure"><img src="../images/note-02/image34.svg" alt="Picture 19" loading="lazy" class="note-img" width="398" height="107" style="width: min(100%, 398px); aspect-ratio: 398 / 107;" /></figure>
+<p>The balance factor of <code><span style="color:#AE81FF;">21</span></code> is <code><span style="color:#AE81FF;">0</span></code>. The balance factor of <code><span style="color:#AE81FF;">35</span></code> is <code><span style="color:#AE81FF;">1</span></code>. <code><span style="color:#AE81FF;">35</span></code> is left heavy. The balance factor of <code><span style="color:#AE81FF;">45</span></code> is <code><span style="color:#AE81FF;">2</span></code>. <code><span style="color:#AE81FF;">45</span></code> is also left heavy, and we have found an imbalance. This is an <code>LL</code> situation.</p>
+<p>To perform right rotation, we need to do a few things. <code><span style="color:#AE81FF;">35</span></code> will become the root in this situation. Thus, the parent of <code><span style="color:#AE81FF;">45</span></code>, which is <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code> but could have been something else as well, needs to be set as the parent of <code><span style="color:#AE81FF;">35</span></code>, while <code><span style="color:#AE81FF;">35</span></code> is set as the parent of <code><span style="color:#AE81FF;">45</span></code>. The left child of <code><span style="color:#AE81FF;">35</span></code> stays as it is, but its right child, which was <code><span style="color:#AE81FF;">38</span></code>, must be <code><span style="color:#AE81FF;">45</span></code> now. So where does <code><span style="color:#AE81FF;">38</span></code> go? <code><span style="color:#AE81FF;">38</span></code> becomes the left child of <code><span style="color:#AE81FF;">45</span></code>. If the right child of <code><span style="color:#AE81FF;">35</span></code> had been <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code>, we still could not skip this step since not changing the left child of <code><span style="color:#AE81FF;">45</span></code> would mean it still pointed to <code><span style="color:#AE81FF;">35</span></code>, which would cause problems. The right child of <code><span style="color:#AE81FF;">45</span></code> stays as it is. There are no other changes. Thus, to perform this single rotation, we are having to change a total of 6 pointers. We also need to change the pointers in the right order to avoid messing things up. For the node <code>x</code> at which we found the <code>LL</code> imbalance:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">x-&gt;leftChild-&gt;parent = x-&gt;parent
+x-&gt;parent-&gt;child = x-&gt;leftChild
+x-&gt;parent = x-&gt;leftChild
+
+
+x-&gt;leftChild = x-&gt;parent-&gt;rightChild
+x-&gt;leftChild-&gt;parent = x
+x-&gt;parent-&gt;rightChild = x</code></pre>
+</div>
+<p>The resulting tree looks like this:</p>
+<figure class="note-figure"><img src="../images/note-02/image36.svg" alt="Picture 20" loading="lazy" class="note-img" width="519" height="97" style="width: min(100%, 519px); aspect-ratio: 519 / 97;" /></figure>
+<p>Similarly, if we had a tree with any node that is imbalanced and right heavy and has a child that is also right heavy, we would perform left rotation. For this tree:</p>
+<figure class="note-figure"><img src="../images/note-02/image38.svg" alt="Picture 22" loading="lazy" class="note-img" width="383" height="103" style="width: min(100%, 383px); aspect-ratio: 383 / 103;" /></figure>
+<p>The balance factor of <code><span style="color:#AE81FF;">23</span></code>, <code><span style="color:#AE81FF;">28</span></code>, <code><span style="color:#AE81FF;">45</span></code> and <code><span style="color:#AE81FF;">35</span></code> is <code><span style="color:#AE81FF;">0</span></code>. The balance factor of <code><span style="color:#AE81FF;">25</span></code> is <code><span class="highlight-magenta">-</span><span style="color:#AE81FF;">1</span></code>, which is still acceptable, but the balance factor of <code><span style="color:#AE81FF;">21</span></code> is <code><span class="highlight-magenta">-</span><span style="color:#AE81FF;">2</span></code>, which is not acceptable. <code><span style="color:#AE81FF;">21</span></code> is right heavy, and its heavy side child, <code><span style="color:#AE81FF;">25</span></code> is also right heavy. Thus, we perform left rotation.</p>
+<p>The parent of <code><span style="color:#AE81FF;">25</span></code> is switched to the parent of <code><span style="color:#AE81FF;">21</span></code>, while <code><span style="color:#AE81FF;">21</span></code> becomes the left child of <code><span style="color:#AE81FF;">25</span></code>. The existing left child of <code><span style="color:#AE81FF;">25</span></code>, <code><span style="color:#AE81FF;">23</span></code>, is switched to the right child of <code><span style="color:#AE81FF;">21</span></code>. The right child of <code><span style="color:#AE81FF;">25</span></code> and the left child of <code><span style="color:#AE81FF;">21</span></code> stay as they are. Again, this takes 6 separate pointer changes. If we consider the point of imbalance, <code><span style="color:#AE81FF;">21</span></code>, to be <code>x</code>, for the <code>RR</code> situation,</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">x-&gt;rightChild-&gt;parent = x-&gt;parent
+x-&gt;parent-&gt;child = x-&gt;rightChild
+x-&gt;parent = x-&gt;rightChild
+x-&gt;rightChild = x-&gt;parent-&gt;leftChild
+x-&gt;rightChild-&gt;parent = x
+x-&gt;parent-&gt;leftChild = x</code></pre>
+</div>
+<p>The resulting tree looks like this:</p>
+<figure class="note-figure"><img src="../images/note-02/image40.svg" alt="Picture 23" loading="lazy" class="note-img" width="411" height="78" style="width: min(100%, 411px); aspect-ratio: 411 / 78;" /></figure>
+<p>Now we go to the more complicated situations. First, look at the following tree:</p>
+<figure class="note-figure"><img src="../images/note-02/image42.svg" alt="Picture 24" loading="lazy" class="note-img" width="339" height="102" style="width: min(100%, 339px); aspect-ratio: 339 / 102;" /></figure>
+<p>The balance factor of <code><span style="color:#AE81FF;">36</span></code>, <code><span style="color:#AE81FF;">38</span></code>, <code><span style="color:#AE81FF;">42</span></code>, <code><span style="color:#AE81FF;">25</span></code> and <code><span style="color:#AE81FF;">50</span></code> is <code><span style="color:#AE81FF;">0</span></code>. The balance factor of <code><span style="color:#AE81FF;">35</span></code> is <code><span class="highlight-magenta">-</span><span style="color:#AE81FF;">1</span></code>. The balance factor of <code><span style="color:#AE81FF;">45</span></code> is <code><span style="color:#AE81FF;">2</span></code> so we have a problem. <code><span style="color:#AE81FF;">45</span></code> is left heavy and the heavy side child of <code><span style="color:#AE81FF;">45</span></code> is <code><span style="color:#AE81FF;">35</span></code>, which is right heavy. We have an <code>LR</code> situation. To fix this, we need to perform left rotation on the child, <code><span style="color:#AE81FF;">35</span></code>, and right rotation on the parent <code><span style="color:#AE81FF;">45</span></code>. We simply use the two methods described earlier one after another to do this. After the left rotation on the child we have this:</p>
+<figure class="note-figure"><img src="../images/note-02/image44.svg" alt="Picture 25" loading="lazy" class="note-img" width="352" height="95" style="width: min(100%, 352px); aspect-ratio: 352 / 95;" /></figure>
+<p>After right rotation on the parent we have this:</p>
+<figure class="note-figure"><img src="../images/note-02/image46.svg" alt="Picture 26" loading="lazy" class="note-img" width="380" height="72" style="width: min(100%, 380px); aspect-ratio: 380 / 72;" /></figure>
+<p>Finally, we look at the last form, <code>RL</code>. Look at this tree:</p>
+<figure class="note-figure"><img src="../images/note-02/image48.svg" alt="Picture 27" loading="lazy" class="note-img" width="330" height="99" style="width: min(100%, 330px); aspect-ratio: 330 / 99;" /></figure>
+<p>The balance factors of <code><span style="color:#AE81FF;">28</span></code>, <code><span style="color:#AE81FF;">20</span></code>, <code><span style="color:#AE81FF;">25</span></code>, <code><span style="color:#AE81FF;">10</span></code>, and <code><span style="color:#AE81FF;">50</span></code> are <code><span style="color:#AE81FF;">0</span></code>. The balance factor for <code><span style="color:#AE81FF;">30</span></code> is <code><span style="color:#AE81FF;">1</span></code> and the balance factor for <code><span style="color:#AE81FF;">15</span></code> is <code><span class="highlight-magenta">-</span><span style="color:#AE81FF;">2</span></code>. The final bit, is the problem. We have a right heavy imbalanced node, <code><span style="color:#AE81FF;">25</span></code>, with a left heavy child, <code><span style="color:#AE81FF;">30</span></code>. Thus, we must first perform right rotation on the child, and then left rotation on the parent. Again, we do this using the same functions we described earlier on. After the right rotation on the child, we get this:</p>
+<figure class="note-figure"><img src="../images/note-02/image50.svg" alt="Picture 28" loading="lazy" class="note-img" width="369" height="102" style="width: min(100%, 369px); aspect-ratio: 369 / 102;" /></figure>
+<p>And after the left rotation on the parent we get this:</p>
+<figure class="note-figure"><img src="../images/note-02/image52.svg" alt="Picture 29" loading="lazy" class="note-img" width="368" height="70" style="width: min(100%, 368px); aspect-ratio: 368 / 70;" /></figure>
+<p>None of the rotations are ever actually done on a created BST. Instead, we check for imbalances as we add nodes and correct them immediately. If we do not do this, then we might have errors higher up in the tree which we miss. Since all the examples we saw thus far had no ancestors attached to them, we did not have to face this problem. To get an idea of how a BST is balanced during insertion, look at the following example.</p>
+<p>Say we add three nodes one after another, and get a tree that looks like this:</p>
+<figure class="note-figure"><img src="../images/note-02/image54.svg" alt="Picture 32" loading="lazy" class="note-img" width="196" height="70" style="width: min(100%, 196px); aspect-ratio: 196 / 70;" /></figure>
+<p>As soon as the third node, <code><span style="color:#AE81FF;">75</span></code>, is added, we get an imbalance. The node <code><span style="color:#AE81FF;">25</span></code>, has a balance factor of <code><span class="highlight-magenta">-</span><span style="color:#AE81FF;">2</span></code>. We have to correct this before we move on, since if we do not then this imbalance will not be found later on. We use right rotation since this is an <code>RR</code> case. The resulting tree is:</p>
+<figure class="note-figure"><img src="../images/note-02/image56.svg" alt="Picture 33" loading="lazy" class="note-img" width="316" height="53" style="width: min(100%, 316px); aspect-ratio: 316 / 53;" /></figure>
+<p>Now we add a few more nodes:</p>
+<figure class="note-figure"><img src="../images/note-02/image58.svg" alt="Picture 34" loading="lazy" class="note-img" width="342" height="100" style="width: min(100%, 342px); aspect-ratio: 342 / 100;" /></figure>
+<p>Now we get another error. The balance factor of <code><span style="color:#AE81FF;">50</span></code> has become <code><span class="highlight-magenta">-</span><span style="color:#AE81FF;">2</span></code>. Notice that had we not corrected the previous imbalance immediately, we would now have had an imbalance above this one as well, which we would be unable to correct due to the way we set up our algorithm. Since here, the imbalanced node has a right heavy child and that child is left heavy, the situation is <code>RL</code>. We first perform right rotation on the child, and then left rotation on the parent. The result, is this:</p>
+<figure class="note-figure"><img src="../images/note-02/image60.svg" alt="Picture 35" loading="lazy" class="note-img" width="374" height="68" style="width: min(100%, 374px); aspect-ratio: 374 / 68;" /></figure>
+<p>Notice that unlike every previous example, this is not a perfectly balanced tree. However, it is not imbalanced either, so it is acceptable.</p>
+<p>For further proof of the fact that we do not need to correct anything other than just the first imbalance we find, look at this example:</p>
+<figure class="note-figure"><img src="../images/note-02/image62.svg" alt="Picture 36" loading="lazy" class="note-img" width="419" height="122" style="width: min(100%, 419px); aspect-ratio: 419 / 122;" /></figure>
+<p>Going up, we find the first imbalance at <code><span style="color:#AE81FF;">10</span></code>, where the balance factor is <code><span style="color:#AE81FF;">2</span></code>. Of course, this also means that the ancestors of <code><span style="color:#AE81FF;">10</span></code> are also imbalanced, but we do not need to worry about that. Correcting the imbalance at <code><span style="color:#AE81FF;">10</span></code> will give us this tree:</p>
+<figure class="note-figure"><img src="../images/note-02/image64.svg" alt="Picture 37" loading="lazy" class="note-img" width="382" height="89" style="width: min(100%, 382px); aspect-ratio: 382 / 89;" /></figure>
+<p>If we did not have <code><span style="color:#AE81FF;">16</span></code> in the original tree, then <code><span style="color:#AE81FF;">13</span></code> would still have been imbalanced. However, since we are performing these operations while inserting nodes, we would have caught the problem at <code><span style="color:#AE81FF;">13</span></code> in that case before the problem at <code><span style="color:#AE81FF;">10</span></code> had even arisen. Thus, fixing just one imbalance as soon as it occurs, while inserting nodes, fixes any imbalances higher up as well.</p>
+<p>So far, we have only discussed inserting nodes. Deleting nodes in an AVL trees is done using the normal BST deletion function, but it makes life a little more difficult. In that scenario, we might have imbalances that are above the node we just deleted. This will be easier to understand with a few examples:</p>
+<figure class="note-figure"><img src="../images/note-02/image66.svg" alt="Picture 38" loading="lazy" class="note-img" width="352" height="67" style="width: min(100%, 352px); aspect-ratio: 352 / 67;" /></figure>
+<p>In this tree, if we delete <code><span style="color:#AE81FF;">8</span></code>, then the tree is still balanced, albeit barely. If we delete <code><span style="color:#AE81FF;">5</span></code> as well, then we have an imbalanced tree. However, we can just perform right rotation on <code><span style="color:#AE81FF;">4</span></code> to fix the situation. This is easy enough. Now take a look at this tree:</p>
+<figure class="note-figure"><img src="../images/note-02/image68.svg" alt="Picture 39" loading="lazy" class="note-img" width="446" height="127" style="width: min(100%, 446px); aspect-ratio: 446 / 127;" /></figure>
+<p>If we delete <code><span style="color:#AE81FF;">80</span></code>, then we get an imbalance at <code><span style="color:#AE81FF;">70</span></code>, since the balance factor there becomes <code><span style="color:#AE81FF;">2</span></code>. We fix this with right rotation, since we have an <code>LL</code> situation. The tree becomes like this:</p>
+<figure class="note-figure"><img src="../images/note-02/image70.svg" alt="Picture 40" loading="lazy" class="note-img" width="445" height="125" style="width: min(100%, 445px); aspect-ratio: 445 / 125;" /></figure>
+<p>However, we are still left with an imbalance. Looking at <code><span style="color:#AE81FF;">60</span></code>, we see that the balance factor is <code><span style="color:#AE81FF;">2</span></code>. Thus, we have to fix that as well now. Perform right rotation, we get this:</p>
+<figure class="note-figure"><img src="../images/note-02/image72.svg" alt="Picture 41" loading="lazy" class="note-img" width="425" height="92" style="width: min(100%, 425px); aspect-ratio: 425 / 92;" /></figure>
+<p>This tree is balanced. Thus, we can see that if we delete a node, we need to check for imbalances at each of its parents and fix them accordingly.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-01-asymptotic-complexity-and-big-o-notation.html" class="prev">&larr; 01. Asymptotic Complexity</a>
+  <a href="note-03-hashing.html" class="next">03. Hash Tables &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

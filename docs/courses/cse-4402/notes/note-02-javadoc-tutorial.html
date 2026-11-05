@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Javadoc Tutorial - CSE 4402 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4402</a><span>/</span><span class="current">02. Javadoc Tutorial</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4402: Visual Programming Lab</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-java-fx-tutorials-for-netbeans.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Java FX Tutorials for NetBeans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-javadoc-tutorial.html" class="nav-link active">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Javadoc Tutorial</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 02</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4402</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2004/CSE%204402%20%28Visual%20Programming%20Lab%29/Notes/Javadoc%20Tutorial.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Javadoc Tutorial</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (4 sections)</summary>
+  <ul>
+    <li ><a href="#basics">Basics</a></li>
+<li ><a href="#tags">Tags</a></li>
+<li ><a href="#example">Example</a></li>
+<li ><a href="#html-webpage">HTML Webpage</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>Javadoc is a documentation tool that comes built in with any IDE for Java. It helps us create professional documentation for our projects.</p>
+<p>Javadoc comments are similar to comments within our code. They are written like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">// some code
+
+/**
+ * This is a Javadoc comment.
+ */
+
+// some more code</code></pre>
+</div>
+<p>Notice that the only difference between a Javadoc comment and a multiline comment is that there are two <code><span style="color:#808080;">*</span></code> symbols on the first line.</p>
+<p><br></p>
+
+<h2 id="basics" class="note-heading">Basics <a href="#basics" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The way Javadoc comments work is, if we want to add documentation for any part of the code, we should add it before the code.</p>
+<p>For example, if we want to add documentation for a class, we add the text before the class. If we want to add documentation for a function, we add the text before the function.</p>
+<p>The documentation for a class is generally used to describe the class and how it works. Thus, anyone looking at the code will be able to quickly understand what is going on in the class without going over the code.</p>
+<p>The documentation for a function describes the work of the function as well as the parameters and return types of the function. For small functions, this is not always necessary, but it is always better to use Javadoc comments.</p>
+<p>When writing Javadoc comments, it is easier to use an IDE. The benefit to is that a lot of the text will be autogenerated. For example, just writing <code><span style="color:#808080;">/**</span></code> and pressing <code>Enter</code> before a function will automatically add the parameters and return type of the function to the Javadoc comment. We will just need to add text next to those to describe what the parameters are being used for.</p>
+<p>Once Javadoc comments have been added, whenever we try to use any of the functions or create objects of the classes, the Javadoc documentation will be shown in a visually pleasing format in the autocomplete suggestions.</p>
+<p><code><span style="color:#F03A47;">Note that suggestions are not shown by default while typing within the NetBeans IDE. To be able to see it, we need to press Ctrl + Space.</span></code></p>
+
+<h2 id="tags" class="note-heading">Tags <a href="#tags" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>An important feature of Javadoc is the availability of tags. In the default Javadoc created by the IDE when we make a new class, there may be a tag like <code>@author</code>, followed by the name of the author. There are many such tags, such as <code>@params</code> for (non-private) parameters to a function, <code>@return</code> for return types etc.</p>
+<p><br></p>
+
+<h2 id="example" class="note-heading">Example <a href="#example" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The following code is for an additional class created inside a project. Javadoc comments can, of course, be used anywhere in the project.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">package untitledJavaApplication;
+import java.lang.Math;
+
+/**
+ * This is an example class for Javadoc.
+ *
+ * @author Me
+ */
+public class Point
+{
+    private int x, y;
+
+    /**
+     * Constructs and initializes a 2D point on (x, y) coordinate.
+     *
+     * @param x x coordinate
+     * @param y y coordinate
+     */
+
+    public Point (int x, int y)
+    {
+        this.x = x;
+        this.y = y;
+    }
+
+
+    /**
+     * Calculates the straight line distance between this point and the other point given in the argument.
+     *
+     * @param other The other point to calculate the distance from
+     * @return straight line distance between the two points
+     */
+    public double distance (Point other)
+    {
+        return Math.sqrt(Math.pow(this.x - other.x, 2) + Math.pow(this.y - other.y, 2));
+    }
+
+&#32;&#32;&#32;&#32;
+    /**
+     * Give access to the private attribute x.
+     *
+     * @return x coordinate of the object
+     */
+    public int getX()
+    {
+        return x;
+    }
+
+    /**
+     * Give access to the private attribute y.
+     *
+     * @return y coordinate of the object
+     */
+    public int getY()
+    {
+        return y;
+    }
+}</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="html-webpage" class="note-heading">HTML Webpage <a href="#html-webpage" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Most IDEs will also provide a way to view all of the documentation for a particular project as a webpage. The exact way to do this may vary from IDE to IDE.</p>
+<p>In NetBeans, the webpage can be generated by going to the <code>Run</code> tab and clicking <code>Generate Javadoc</code>. This will open the generated webpage in the default browser. The files for the webpage can be found in the <code>Javadoc</code> subfolder inside the <code>dist</code> subfolder of the main project folder.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-01-java-fx-tutorials-for-netbeans.html" class="prev">&larr; 01. Java FX Tutorials for NetBeans</a>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

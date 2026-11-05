@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10. Chapter 02: Modelling Complex Systems - CSE 4549 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4549</a><span>/</span><span class="current">10. Chapter 02: Modelling Complex Systems</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4549: Simulation and Modelling</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-basic-simulation-modeling.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 01: Basic Simulation Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-single-server-queuing-system.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Single Server Queuing System</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-inventory-system-analysis.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Inventory System Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-analytical-modelling.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Analytical Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multiple-server-queueing-systems.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multiple Server Queuing Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-random-number-generation.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 07: Random Number Generation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-generating-random-variates.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 08: Generating Random Variates</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-input-data-modelling.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Input Data Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-output-data-analysis.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Output Data Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-modelling-complex-systems.html" class="nav-link active">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 02: Modelling Complex Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-variance-reduction-techniques.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Variance-Reduction Techniques</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-experimental-design-and-optimization.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Experimental Design and Optimization</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 10</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4549</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204549%20%28Simulation%20and%20Modelling%29/Notes/10.%20Modelling%20Complex%20Systems.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 02: Modelling Complex Systems</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (16 sections)</summary>
+  <ul>
+    <li ><a href="#time-shared-computer-model">Time-Shared Computer Model</a></li>
+<li style="padding-left: 1rem;"><a href="#output-statistics">Output Statistics</a></li>
+<li style="padding-left: 1rem;"><a href="#events">Events</a></li>
+<li style="padding-left: 1rem;"><a href="#state-variables">State Variables</a></li>
+<li style="padding-left: 1rem;"><a href="#event-handlers">Event Handlers</a></li>
+<li ><a href="#determining-events">Determining Events</a></li>
+<li style="padding-left: 1rem;"><a href="#unnecessary-events">Unnecessary Events</a></li>
+<li style="padding-left: 1rem;"><a href="#initialization-edges">Initialization Edges</a></li>
+<li ><a href="#multi-teller-bank-with-jockeying">Multi-Teller Bank with Jockeying</a></li>
+<li style="padding-left: 1rem;"><a href="#state-variables-1">State Variables</a></li>
+<li style="padding-left: 1rem;"><a href="#events-1">Events</a></li>
+<li style="padding-left: 1rem;"><a href="#arrival-handler">Arrival Handler</a></li>
+<li style="padding-left: 1rem;"><a href="#departure-handler">Departure Handler</a></li>
+<li style="padding-left: 1rem;"><a href="#jockeying">Jockeying</a></li>
+<li style="padding-left: 1rem;"><a href="#termination-handler">Termination Handler</a></li>
+<li ><a href="#job-shop-model">Job-Shop Model</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="time-shared-computer-model" class="note-heading">Time-Shared Computer Model <a href="#time-shared-computer-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A long time ago, there used to exist large <strong><span class="highlight-cyan">CPU</span><span class="highlight-cyan">s</span></strong> that served several <strong><span class="highlight-cyan">terminals</span></strong>. The terminals did not have any <strong><span class="highlight-cyan">resources</span></strong> to themselves, but rather received the resources from the CPU.</p>
+<p>In a <strong><span class="highlight-cyan">Time-Shared Comput</span><span class="highlight-cyan">er</span><span class="highlight-cyan"> Model</span></strong>, each of the terminals submits their <strong><span class="highlight-cyan">jobs</span></strong> to the CPU, where they join a <strong><span class="highlight-cyan">round-robin queue</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-10/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="467" height="236" style="width: min(100%, 467px); aspect-ratio: 467 / 236;" /></figure>
+<p>In a round-robin queue, there is a <strong><span class="highlight-cyan">time quantum</span></strong>, <span class="math-inline"><span class="math-run math-style-p">q</span></span>. Each job in the queue is given the specified amount of time, and after that time is finished, the job must stop running. If the job is <strong><span class="highlight-cyan">unfinished</span></strong>, it is <strong><span class="highlight-cyan">paused</span></strong> and placed at the <strong><span class="highlight-cyan">end</span></strong> of the queue. If the job <strong><span class="highlight-cyan">finishes</span></strong> within the time, it is sent back to its respective terminal. For our example, we will consider that <span class="math-inline"><span class="math-run math-style-p">q=0.1</span><span class="math-run math-style-p">s</span></span>.</p>
+<p>We also need to consider the amount of time required to perform a <strong><span class="highlight-cyan">context switch</span></strong>, called the <strong><span class="highlight-cyan">switching time</span></strong>, <span class="math-inline"><span class="math-run math-style-p">τ</span></span>. This is considered to be <span class="math-inline"><span class="math-run math-style-p">τ=0.015s</span></span>.</p>
+<p><br></p>
+<p>For this system, the <strong><span class="highlight-cyan">initial conditions</span></strong> are assumed to be:</p>
+
+<ul class="note-list">
+  <li>The <strong><span class="highlight-cyan">terminals</span></strong> are <strong><span class="highlight-cyan">idle</span></strong>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">queue</span></strong> is <strong><span class="highlight-cyan">empty</span></strong>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">CPU</span></strong> is <strong><span class="highlight-cyan">idle</span></strong>.
+  </li>
+</ul>
+<p>Each terminal is operated by a <strong><span class="highlight-cyan">human operator</span></strong>. Before they can <strong><span class="highlight-cyan">submit a job</span></strong> using their terminal, they need to <strong><span class="highlight-cyan">think</span></strong> for a while. The time they require to do this is called the <strong><span class="highlight-cyan">thinking time</span></strong>. Let the thinking time of the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th operator be <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub></span>. For this example, let us consider that <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">~</span><span class="math-func"><span class="math-run math-style-p">exp</span></span> (<span class="math-run math-style-p">25s</span>)</span>.</p>
+<p>After this time, the operator <strong><span class="highlight-cyan">creates a job</span></strong> and submits it to the CPU. The jobs being created are considered to have a <strong><span class="highlight-cyan">service time</span></strong>, <span class="math-inline"><span class="math-run math-style-p">S</span></span>, that has the distribution <span class="math-inline"><span class="math-run math-style-p">S~</span><span class="math-func"><span class="math-run math-style-p">exp</span></span> (<span class="math-run math-style-p">0.8s</span>)</span>.</p>
+<p>Since a job might not necessarily be finished in a <strong><span class="highlight-cyan">single run</span></strong>, we also need to keep track of the <strong><span class="highlight-cyan">remaining service time</span></strong> of each job, <span class="math-inline"><span class="math-run math-style-p">s</span></span>. Thus, initially, <span class="math-inline"><span class="math-run math-style-p">s=S</span></span>. At the end of each quantum, we check if <span class="math-inline"><span class="math-run math-style-p">s≤0</span></span>. If it is, it means the job finished within that quantum and can be returned to its terminal. If it is not, then the job is still unfinished. In this case, <span class="math-inline"><span class="math-run math-style-p">s</span></span> is decremented by <span class="math-inline"><span class="math-run math-style-p">q</span></span> and the job is returned to the queue.</p>
+<p>The simulation <strong><span class="highlight-cyan">terminates</span></strong> after the first <span class="math-inline"><span class="math-run math-style-p">1000</span></span> jobs.</p>
+
+<h3 id="output-statistics" class="note-heading">Output Statistics <a href="#output-statistics" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We want to measure the <strong><span class="highlight-cyan">average response time</span></strong>, which is the time between the moment a job is submitted to the CPU and the moment the job is returned to its terminal.</p>
+<p>This is also the <strong><span class="highlight-cyan">waiting time</span></strong> for the operator of that terminal, i.e. a new job is not submitted by the operator until the old one is returned.</p>
+<p>It can be calculated for all jobs and for each of the terminals, which will help verify <strong><span class="highlight-cyan">fairness</span></strong>, i.e. whether or not the average response times for each terminal are nearly identical to the average response time for the overall system. The system will be unfair if we use a priority queue.</p>
+<p>We should generally try to keep the average response time below <span class="math-inline"><span class="math-run math-style-p">30s</span></span>. We can vary the number of terminals to see how it affects the average response times and adjust our system accordingly.</p>
+<p>Other output statistics we might be interested in include the <strong><span class="highlight-cyan">time-average number of jobs in the queue</span></strong> and the <strong><span class="highlight-cyan">CPU utilization</span></strong>.</p>
+
+<h3 id="events" class="note-heading">Events <a href="#events" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">events</span></strong> are:</p>
+
+<ul class="note-list">
+  <li>Job Arrival Event
+  </li>
+  <li>End-of-Time-Quantum Event
+  </li>
+  <li>Termination Event
+  </li>
+</ul>
+<p>Notice that the <strong><span class="highlight-cyan">Start-of-Time-Quantum Event</span></strong> is not being considered. This is because the start of a time quantum is triggered when a job arrives or departs.</p>
+<p>If an arriving job finds the CPU idle, an End-of-Time-Quantum Event is scheduled after <span class="math-inline"><span class="math-run math-style-p">q</span></span> time. If, as a job is departing, it is seen that the queue is not empty, another End-of-Time-Quantum Event is scheduled after <span class="math-inline"><span class="math-run math-style-p">q+0.015s</span></span> time.</p>
+<p>Similarly, a <strong><span class="highlight-cyan">Departure</span></strong> Event is not being considered either. At the end of each quantum, the serviced job will either leave the CPU or re-join the queue.</p>
+<p>There can also be <strong><span class="highlight-cyan">multiple arrival events</span></strong> simultaneously, from multiple terminals. This means, in our code, we cannot simply reschedule a single arrival event object repeatedly. We need to actually have <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">n</span></span></span><strong><span class="highlight-cyan"> terminal objects</span></strong>, each with their own arrival event.</p>
+
+<h3 id="state-variables" class="note-heading">State Variables <a href="#state-variables" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">state variables</span></strong> are:</p>
+
+<ul class="note-list">
+  <li>CPU Status
+  </li>
+  <li>Queue Length
+  </li>
+</ul>
+<p>Each job must also maintain:</p>
+
+<ul class="note-list">
+  <li>Start Time
+  </li>
+  <li>End Time
+  </li>
+  <li>Remaining Time
+  </li>
+  <li>Total Time
+  </li>
+  <li>Total Queueing Delay
+  </li>
+</ul>
+
+<h3 id="event-handlers" class="note-heading">Event Handlers <a href="#event-handlers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Arrival Event Handler:</p>
+<figure class="note-figure"><img src="../images/note-10/image4.svg" alt="Picture 4" loading="lazy" class="note-img" width="224" height="313" style="width: min(100%, 224px); aspect-ratio: 224 / 313;" /></figure>
+<p>In this flowchart, we are <strong><span class="highlight-cyan">creating a job</span></strong> and <strong><span class="highlight-cyan">placing it in the queue</span></strong> first. Notice that an <strong><span class="highlight-cyan">arrival event</span></strong> is <strong><span class="highlight-cyan">not scheduled</span></strong>, since the terminal that sent this job must wait. Then we check if the <strong><span class="highlight-cyan">CPU is idle</span></strong>, and if it is, we start the <strong><span class="highlight-cyan">time quantum</span></strong>. It would also have been acceptable to check if the CPU is idle first and place the job in the queue if it was not.</p>
+<figure class="note-figure"><img src="../images/note-10/image6.svg" alt="Picture 5" loading="lazy" class="note-img" width="131" height="408" style="width: min(100%, 131px); aspect-ratio: 131 / 408;" /></figure>
+<p>Starting the <strong><span class="highlight-cyan">time quantum</span></strong> causes the first job in the queue to be <strong><span class="highlight-cyan">dequeued</span></strong>. That job’s <strong><span class="highlight-cyan">remaining service time</span></strong> is decremented by the value <span class="math-inline"><span class="math-run math-style-p">q</span></span>. It is placed on the CPU, which for the simulation’s purposes means nothing, and the <strong><span class="highlight-cyan">End-Time-Quantum Event</span></strong> is scheduled. The time for this event is actually <span class="math-inline"><span class="math-run math-style-p">t=q+τ</span></span>, taking into account the <strong><span class="highlight-cyan">switching time</span></strong> as well.</p>
+<p><br></p>
+<p>End-Time-Quantum Event Handler:</p>
+<figure class="note-figure"><img src="../images/note-10/image8.svg" alt="Picture 7" loading="lazy" class="note-img" width="512" height="712" style="width: min(100%, 512px); aspect-ratio: 512 / 712;" /></figure>
+<p>The End-of-Time-Quantum event is more complicated. We first check if the job requires more time, i.e. whether the <strong><span class="highlight-cyan">remaining service time</span></strong> is more than <span class="math-inline"><span class="math-run math-style-p">0</span></span>. It if is, the job is placed at the <strong><span class="highlight-cyan">end of the queue</span></strong> and the next time quantum is started.</p>
+<p>If the job is <strong><span class="highlight-cyan">finished</span></strong>, we calculate the statistics for the job and schedule an <strong><span class="highlight-cyan">arrival event</span></strong> for the corresponding terminal. Then we check if we have processed the <strong><span class="highlight-cyan">maximum number of jobs</span></strong>. If we have, we schedule a <strong><span class="highlight-cyan">termination event</span></strong>. Otherwise, we check the <strong><span class="highlight-cyan">queue</span></strong>, and if there is a job, we start the next time quantum.</p>
+<p><br></p>
+
+<h2 id="determining-events" class="note-heading">Determining Events <a href="#determining-events" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are several ways in which we can make sure that the <strong><span class="highlight-cyan">events</span></strong> that we are selecting for a particular simulation are correct. One of these is to use an <strong><span class="highlight-cyan">event graph</span></strong>.</p>
+<p>An event graph consists of events as <strong><span class="highlight-cyan">nodes</span></strong> and <strong><span class="highlight-cyan">directed edges</span></strong>, which represent the connections between events. If we have an edge from Event A to Event B, it means that Event A <strong><span class="highlight-cyan">schedule’s</span></strong> Event B.</p>
+<figure class="note-figure"><img src="../images/note-10/image10.svg" alt="Picture 4" loading="lazy" class="note-img" width="349" height="120" style="width: min(100%, 349px); aspect-ratio: 349 / 120;" /></figure>
+<p>Note that by <strong><span class="highlight-cyan">schedule</span></strong>, we mean that the event is placed in the event list of the scheduler, as opposed to <strong><span class="highlight-cyan">trigger</span></strong>, which would mean that the event is fired, meaning the event handler is called.</p>
+<p>Edges can be of three types:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>A <strong><span class="highlight-cyan">thick edge</span></strong> means that there is a delay between the moment an event is scheduled and the moment an event is triggered.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-10/image12.svg" alt="Picture 1" loading="lazy" class="note-img" width="113" height="14" style="width: min(100%, 113px); aspect-ratio: 113 / 14;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;" start="2">
+  <li>A <strong><span class="highlight-cyan">thin edge</span></strong> means that the event is trigged instantaneously after it is scheduled.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-10/image14.svg" alt="Picture 5" loading="lazy" class="note-img" width="113" height="16" style="width: min(100%, 113px); aspect-ratio: 113 / 16;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;" start="3">
+  <li>A <strong><span class="highlight-cyan">jagged edge</span></strong> means that the event is initialized at the start of the simulation.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-10/image16.svg" alt="Picture 6" loading="lazy" class="note-img" width="113" height="17" style="width: min(100%, 113px); aspect-ratio: 113 / 17;" /></figure>
+
+<h3 id="unnecessary-events" class="note-heading">Unnecessary Events <a href="#unnecessary-events" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If we consider an <strong><span class="highlight-cyan">SSQS</span></strong>, the event graph would look like this:</p>
+<figure class="note-figure"><img src="../images/note-10/image10.svg" alt="Picture 7" loading="lazy" class="note-img" width="302" height="104" style="width: min(100%, 302px); aspect-ratio: 302 / 104;" /></figure>
+
+<ul class="note-list">
+  <li>An <strong><span class="highlight-cyan">arrival event</span></strong> schedules another <strong><span class="highlight-cyan">arrival event</span></strong>. There is a <strong><span class="highlight-cyan">delay</span></strong>.
+  </li>
+  <li>An <strong><span class="highlight-cyan">arrival event</span></strong> might schedule a <strong><span class="highlight-cyan">departure event</span></strong>, in case the arriving item finds the <strong><span class="highlight-cyan">server idle</span></strong>. Again, there is a <strong><span class="highlight-cyan">delay</span></strong>.
+  </li>
+  <li>A <strong><span class="highlight-cyan">departing event</span></strong> might schedule another <strong><span class="highlight-cyan">departing event</span></strong>, if the <strong><span class="highlight-cyan">queue is not empty</span></strong>. Again, there is a <strong><span class="highlight-cyan">delay</span></strong>.
+  </li>
+  <li>At the <strong><span class="highlight-cyan">start</span></strong> of the simulation, an <strong><span class="highlight-cyan">arrival event</span></strong> is scheduled.
+  </li>
+</ul>
+<p>Remember that in an SSQS, we ignore the ‘event’ where an item <strong><span class="highlight-cyan">enters service</span></strong>. This is because that ‘event’ is triggered <strong><span class="highlight-cyan">instantaneously</span></strong> by one of the other two events. If an arriving item finds the server idle, it instantaneously enters service. If a departing item finds a non-empty queue, another item instantaneously enters service. But consider what would happen if we <strong><span class="highlight-cyan">did not ignore</span></strong> that event.</p>
+<figure class="note-figure"><img src="../images/note-10/image18.svg" alt="Picture 8" loading="lazy" class="note-img" width="386" height="107" style="width: min(100%, 386px); aspect-ratio: 386 / 107;" /></figure>
+
+<ul class="note-list">
+  <li>An <strong><span class="highlight-cyan">arrival event</span></strong> schedules an <strong><span class="highlight-cyan">enter service</span></strong> event, which triggers <strong><span class="highlight-cyan">instantaneously</span></strong>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">enter service event</span></strong> schedules a <strong><span class="highlight-cyan">departure event</span></strong>, which triggers after a <strong><span class="highlight-cyan">delay</span></strong>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">departure event</span></strong> schedules an <strong><span class="highlight-cyan">enter service</span></strong> event if the queue is not empty, which triggers <strong><span class="highlight-cyan">instantaneously</span></strong>.
+  </li>
+</ul>
+<p>If the event graph still exists and is <strong><span class="highlight-cyan">accurate</span></strong>, then how did we know that this extra event could be <strong><span class="highlight-cyan">eliminated</span></strong>? The rule is that if <strong><span class="highlight-cyan">all incoming edges are thin and smooth</span></strong>, then the event can be <strong><span class="highlight-cyan">eliminated</span></strong>.</p>
+
+<h3 id="initialization-edges" class="note-heading">Initialization Edges <a href="#initialization-edges" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Another question is when do we add the <strong><span class="highlight-cyan">initialization edge</span></strong>? To understand that, we need to define <strong><span class="highlight-cyan">strongly connected components</span></strong>.</p>
+<p>A strongly connected component is one where we can <strong><span class="highlight-cyan">travel from any node to all other nodes</span></strong>. This essentially means that the component forms a <strong><span class="highlight-cyan">cycle</span></strong>, but for single nodes, the node itself will suffice (without any self-loop).</p>
+<p>If we consider the original graph for an SSQS, the arrival event alone forms a cycle and the departure event alone forms a cycle, so these are both strongly connected components.</p>
+<figure class="note-figure"><img src="../images/note-10/image20.svg" alt="Picture 9" loading="lazy" class="note-img" width="95" height="122" style="width: min(100%, 95px); aspect-ratio: 95 / 122;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-10/image22.svg" alt="Picture 10" loading="lazy" class="note-img" width="96" height="124" style="width: min(100%, 96px); aspect-ratio: 96 / 124;" /></figure>
+<p>For the second graph of an SSQS, the enter service and departure events together form a cycle, so they form a single strongly connected component.</p>
+<figure class="note-figure"><img src="../images/note-10/image24.svg" alt="Picture 11" loading="lazy" class="note-img" width="227" height="119" style="width: min(100%, 227px); aspect-ratio: 227 / 119;" /></figure>
+<p>For a strongly connected component, if there are <strong><span class="highlight-cyan">no edges entering</span></strong> the component <strong><span class="highlight-cyan">from the outside</span></strong>, then we need to add an <strong><span class="highlight-cyan">initialization edge</span></strong>.</p>
+<p>For example, in the original graph of an SSQS, the departure event had an edge entering from outside, from the arrival event, so that did not require any initialization edge, but the arrival event did not, so that did.</p>
+<figure class="note-figure"><img src="../images/note-10/image26.svg" alt="Picture 12" loading="lazy" class="note-img" width="162" height="122" style="width: min(100%, 162px); aspect-ratio: 162 / 122;" /></figure>
+<p>The same situation applies for the second form of the SSQS graph we saw.</p>
+<p>Note that just because an initialization edge <strong><span class="highlight-cyan">schedules</span></strong> an event right at the start of the simulation, it does not necessarily mean that the event will be <strong><span class="highlight-cyan">triggered</span></strong> immediately. It might even be triggered at the end, for example with a termination event.</p>
+<figure class="note-figure"><img src="../images/note-10/image28.svg" alt="Picture 13" loading="lazy" class="note-img" width="319" height="207" style="width: min(100%, 319px); aspect-ratio: 319 / 207;" /></figure>
+<p><br></p>
+
+<h2 id="multi-teller-bank-with-jockeying" class="note-heading">Multi-Teller Bank with Jockeying <a href="#multi-teller-bank-with-jockeying" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We will now consider a scenario where customers are being served by <strong><span class="highlight-cyan">multiple servers</span></strong>, each with their <strong><span class="highlight-cyan">own queue</span></strong>. For our example, we will consider that there are <strong><span class="highlight-cyan">five servers</span></strong>. In addition, the customers are allowed to <strong><span class="highlight-cyan">jockey</span></strong>, i.e. move from one queue to another, if it seems that this will get them served faster.</p>
+<p>The bank <strong><span class="highlight-cyan">opens at 9AM</span></strong> and <strong><span class="highlight-cyan">closes at 5PM</span></strong>. No customers are allowed <strong><span class="highlight-cyan">after 5PM</span></strong>, but customers who are already inside <strong><span class="highlight-cyan">will be served</span></strong>.</p>
+<p>The <strong><span class="highlight-cyan">arrival times</span></strong> are in the set <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">~</span><span class="math-func"><span class="math-run math-style-p">exp</span></span> (<span class="math-run math-style-p">1 min</span>)</span>, meaning the arrival events are <strong><span class="highlight-cyan">exponential distributed</span></strong> with a mean of <strong><span class="highlight-cyan">1 minute</span></strong>.</p>
+<p>The <strong><span class="highlight-cyan">service times</span></strong> are in the set <span class="math-inline"><span class="math-run math-style-p">Y</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">~</span><span class="math-func"><span class="math-run math-style-p">exp</span></span> (<span class="math-run math-style-p">4.5 min</span>)</span>, meaning the departure events are <strong><span class="highlight-cyan">exponential distributed</span></strong> with a mean of <strong><span class="highlight-cyan">4.5 minutes</span></strong>.</p>
+<p>Note that this means <span class="math-inline"><span class="math-run math-style-p">λ=1/min</span></span> and <span class="math-inline"><span class="math-run math-style-p">μ=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">4.5</span></span></span><span class="math-run math-style-p">&#215;5</span></span> meaning <span class="math-inline"><span class="math-run math-style-p">ρ=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">μ</span></span></span><span class="math-run math-style-p">=0.9</span></span>.</p>
+
+<h3 id="state-variables-1" class="note-heading">State Variables <a href="#state-variables-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Status</span></strong> of the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th server, <span class="math-inline"><span class="math-run math-style-p">s</span>[<span class="math-run math-style-p">i</span>]<span class="math-run math-style-p">→status</span></span>
+  </li>
+  <li><strong><span class="highlight-cyan">Queue length</span></strong> of the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th server, <span class="math-inline"><span class="math-run math-style-p">s</span>[<span class="math-run math-style-p">i</span>]<span class="math-run math-style-p">→q→length</span></span>
+  </li>
+</ul>
+
+<h3 id="events-1" class="note-heading">Events <a href="#events-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>As before, there are just two events, an <strong><span class="highlight-cyan">arrival event</span></strong> and a <strong><span class="highlight-cyan">departure event</span></strong>. We also have the <strong><span class="highlight-cyan">termination event</span></strong>.</p>
+
+<h3 id="arrival-handler" class="note-heading">Arrival Handler <a href="#arrival-handler" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>An <strong><span class="highlight-cyan">arriving customer</span></strong> will first check for a <strong><span class="highlight-cyan">free server</span></strong>. If so, the customer will take service from that server.</p>
+<p>If there are <strong><span class="highlight-cyan">no free servers</span></strong>, they will join the <strong><span class="highlight-cyan">shortest queue</span></strong>. If there are <strong><span class="highlight-cyan">multiple queues</span></strong> with the same shortest size, they will join the <strong><span class="highlight-cyan">leftmost queue</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-10/image30.svg" alt="Picture 16" loading="lazy" class="note-img" width="397" height="475" style="width: min(100%, 397px); aspect-ratio: 397 / 475;" /></figure>
+<p><br></p>
+
+<h3 id="departure-handler" class="note-heading">Departure Handler <a href="#departure-handler" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When a <strong><span class="highlight-cyan">departure</span></strong> occurs, the <strong><span class="highlight-cyan">next customer</span></strong> in the corresponding <strong><span class="highlight-cyan">queue</span></strong> gets service.</p>
+<figure class="note-figure"><img src="../images/note-10/image32.svg" alt="Picture 17" loading="lazy" class="note-img" width="382" height="452" style="width: min(100%, 382px); aspect-ratio: 382 / 452;" /></figure>
+
+<h3 id="jockeying" class="note-heading">Jockeying <a href="#jockeying" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">departure</span></strong> can also cause <strong><span class="highlight-cyan">jockeying</span></strong>. After a customer has departed from the <span class="math-inline"><span class="math-run math-style-p">ith</span></span> server and the next customer (if any) from the corresponding queue is called, we start checking the other queues.</p>
+<p><br></p>
+<p>For the <span class="math-inline"><span class="math-run math-style-p">j</span></span>th server, if the <strong><span class="highlight-cyan">total customers</span></strong> for that server (in service and in queue) is <span class="math-inline"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">j</span></sub></span> and we find that <span class="math-inline"><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-b">n</span></span><sub><span style="color:#66D9EE;"><span class="math-run math-style-b">j</span></span></sub></span><span style="color:#66D9EE;"><span class="math-run math-style-b">&gt;</span></span><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-b">n</span></span><sub><span style="color:#66D9EE;"><span class="math-run math-style-b">i</span></span></sub></span><span style="color:#66D9EE;"><span class="math-run math-style-b">+1</span></span></span>, where <span class="math-inline"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">i</span></sub></span> is the total customers for the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th server, then <strong><span class="highlight-cyan">one customer</span></strong> from the <span class="math-inline"><span class="math-run math-style-p">j</span></span>th server will go to the <span class="math-inline"><span class="math-run math-style-p">ith</span></span> server or join the queue of the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th server.</p>
+<p>If there are <strong><span class="highlight-cyan">multiple servers</span></strong> that satisfy the condition required for <strong><span class="highlight-cyan">jockeying</span></strong>, then the <strong><span class="highlight-cyan">leftmost server</span></strong> will have its customers shifted.</p>
+<figure class="note-figure"><img src="../images/note-10/image34.svg" alt="Picture 14" loading="lazy" class="note-img" width="322" height="127" style="width: min(100%, 322px); aspect-ratio: 322 / 127;" /></figure>
+<figure class="note-figure"><img src="../images/note-10/image36.svg" alt="Picture 18" loading="lazy" class="note-img" width="439" height="498" style="width: min(100%, 439px); aspect-ratio: 439 / 498;" /></figure>
+
+<h3 id="termination-handler" class="note-heading">Termination Handler <a href="#termination-handler" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-10/image38.svg" alt="Picture 19" loading="lazy" class="note-img" width="118" height="265" style="width: min(100%, 118px); aspect-ratio: 118 / 265;" /></figure>
+<p><br></p>
+
+<h2 id="job-shop-model" class="note-heading">Job-Shop Model <a href="#job-shop-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Consider that we have a system with <strong><span class="highlight-cyan">five workstations</span></strong> and <strong><span class="highlight-cyan">three types</span></strong> of jobs. The <strong><span class="highlight-cyan">probabilities</span></strong> of a newly arrived job being a Type 1 job, a Type 2 job or a Type 3 job are <span class="math-inline"><span class="math-run math-style-p">0.3</span></span>, <span class="math-inline"><span class="math-run math-style-p">0.5</span></span> and <span class="math-inline"><span class="math-run math-style-p">0.2</span></span> respectively.</p>
+<p>Each workstation has a number of <strong><span class="highlight-cyan">identical machines</span></strong>, with 3, 2, 4, 3 and 1 machines in each of the workstations respectively. Thus, each of the machines can serve the corresponding number of jobs <strong><span class="highlight-cyan">simultaneously</span></strong>. If a machine is given more jobs than it can serve, the extra jobs enter a <strong><span class="highlight-cyan">single queue</span></strong>.</p>
+<p>Each <strong><span class="highlight-cyan">job type</span></strong> must follow a <strong><span class="highlight-cyan">specific order</span></strong> in which to navigate the machines, as given below:</p>
+<figure class="note-figure"><img src="../images/note-10/image40.svg" alt="Picture 20" loading="lazy" class="note-img" width="285" height="90" style="width: min(100%, 285px); aspect-ratio: 285 / 90;" /></figure>
+<p>Thus, for a Type 1 job, the path might look like this:</p>
+<figure class="note-figure"><img src="../images/note-10/image42.svg" alt="Picture 21" loading="lazy" class="note-img" width="267" height="290" style="width: min(100%, 267px); aspect-ratio: 267 / 290;" /></figure>
+<p>Clearly this is very complicated. To deal with it, we will essentially create a <strong><span class="highlight-cyan">network</span></strong>.</p>
+<p>Consider that we have a <strong><span class="highlight-cyan">WorkStation class</span></strong>. This class has a ‘connectivity layer’, which <strong><span class="highlight-cyan">sends and receives jobs</span></strong> to and from a connected <strong><span class="highlight-cyan">channel</span></strong>.</p>
+<p>On top of this, we have a ‘network layer’, which has a <strong><span class="highlight-cyan">routing table</span></strong> of sorts. For each workstation, based on the table above, we can determine the <strong><span class="highlight-cyan">next workstation</span></strong> depending on the <strong><span class="highlight-cyan">job type</span></strong>.</p>
+<p>The ‘network layer’ will add jobs to either the <strong><span class="highlight-cyan">machines</span></strong> or the <strong><span class="highlight-cyan">queue</span></strong>. Once a job is done being served, it may <strong><span class="highlight-cyan">exit</span></strong> the system, if this workstation was the last one for it, or it may return to the network layer, to be send to the <strong><span class="highlight-cyan">next workstation</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-10/image44.svg" alt="Picture 22" loading="lazy" class="note-img" width="286" height="224" style="width: min(100%, 286px); aspect-ratio: 286 / 224;" /></figure>
+<p>Each of the ‘layers’ have their own <strong><span class="highlight-cyan">state variables</span></strong> and <strong><span class="highlight-cyan">events</span></strong>.</p>
+<p><br></p>
+<p>Coming back to the <strong><span class="highlight-cyan">channel</span></strong>. The <strong><span class="highlight-cyan">channel</span></strong> will simply forward the job from one workstation to a common <strong><span class="highlight-cyan">switch</span></strong>. The sending workstation’s ‘connectivity layer’ will inform the switch while sending the packet where to send the packet next.</p>
+<figure class="note-figure"><img src="../images/note-10/image46.svg" alt="Picture 23" loading="lazy" class="note-img" width="391" height="232" style="width: min(100%, 391px); aspect-ratio: 391 / 232;" /></figure>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-09-output-data-analysis.html" class="prev">&larr; 09. Output Data Analysis</a>
+  <a href="note-11-variance-reduction-techniques.html" class="next">11. Chapter 11: Variance-Reduction Techniques &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

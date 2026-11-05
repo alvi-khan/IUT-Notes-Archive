@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. Performance Analysis of a Multiple-Server Queuing System - CSE 4550 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4550</a><span>/</span><span class="current">01. Performance Analysis of a Multiple-Server Queuing System</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4550: Simulation and Modelling Lab</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-performance-analysis-of-a-multiple-server-queuing-system.html" class="nav-link active">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Performance Analysis of a Multiple-Server Queuing System</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 01</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4550</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204550%20%28Simulation%20and%20Modelling%20Lab%29/Notes/01.%20Performance%20Analysis%20of%20a%20Multiple-Server%20Queuing%20System.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Performance Analysis of a Multiple-Server Queuing System</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (8 sections)</summary>
+  <ul>
+    <li ><a href="#events-and-state-variables">Events and State Variables</a></li>
+<li style="padding-left: 1rem;"><a href="#arrival-event">Arrival Event</a></li>
+<li style="padding-left: 1rem;"><a href="#server-1-departure-event">Server 1 Departure Event</a></li>
+<li style="padding-left: 1rem;"><a href="#server-2-departure-event">Server 2 Departure Event</a></li>
+<li ><a href="#event-handlers">Event Handlers</a></li>
+<li style="padding-left: 1rem;"><a href="#arrival-handler">Arrival Handler</a></li>
+<li ><a href="#extending-the-system">Extending the System</a></li>
+<li style="padding-left: 1rem;"><a href="#sending-and-receiving-jobs">Sending and Receiving Jobs</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>We will not begin the <strong><span class="highlight-cyan">performance analysis</span></strong> of a <strong><span class="highlight-cyan">queueing system</span></strong> with <strong><span class="highlight-cyan">multiple servers</span></strong>. What we mean by this is that the servers are connected <strong><span class="highlight-cyan">one after another</span></strong>, each with their own queues.</p>
+<figure class="note-figure"><img src="../images/note-01/image2.svg" alt="Picture 6" loading="lazy" class="note-img" width="585" height="118" style="width: min(100%, 560px); aspect-ratio: 585 / 118;" /></figure>
+<p>For simplicity, we will be dealing with just <strong><span class="highlight-cyan">two servers</span></strong>, but the code we will create will be <strong><span class="highlight-cyan">extensible</span></strong>, to accommodate as many servers as we wish.</p>
+<p>As can be seen in the diagram above, the <strong><span class="highlight-cyan">initial entry</span></strong> <strong><span class="highlight-cyan">rate</span></strong> is  <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-bi">λ</span></span></span>, the <strong><span class="highlight-cyan">departure rate</span></strong> from the <strong><span class="highlight-cyan">first server</span></strong>, which is also the <strong><span class="highlight-cyan">entry rate</span></strong> for the <strong><span class="highlight-cyan">second server</span></strong>, is <span class="math-inline">μ<sub>1</sub></span> and the final <strong><span class="highlight-cyan">departure rate</span></strong> from the <strong><span class="highlight-cyan">second server</span></strong> is <span class="math-inline">μ<sub>2</sub></span>.</p>
+<p><br></p>
+
+<h2 id="events-and-state-variables" class="note-heading">Events and State Variables <a href="#events-and-state-variables" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are <strong><span class="highlight-cyan">three events</span></strong> in this system, the <strong><span class="highlight-cyan">arrival event</span></strong>, the <strong><span class="highlight-cyan">departure event</span></strong> from <strong><span class="highlight-cyan">server 1</span></strong> and the <strong><span class="highlight-cyan">departure event</span></strong> from <strong><span class="highlight-cyan">server 2</span></strong>.</p>
+<p>There are <strong><span class="highlight-cyan">four state variables</span></strong>, <code>q<span class="highlight-magenta">[</span><span style="color:#AE8AFF;">1</span><span class="highlight-magenta">].</span><span style="color:#AE81FF;">length</span></code>, <code>q<span class="highlight-magenta">[</span><span style="color:#AE8AFF;">2</span><span class="highlight-magenta">].</span><span style="color:#AE81FF;">length</span></code>, <code>s<span class="highlight-magenta">[</span><span style="color:#AE8AFF;">1</span><span class="highlight-magenta">].</span><span style="color:#AE81FF;">status</span></code> and <code>s<span class="highlight-magenta">[</span><span style="color:#AE8AFF;">2</span><span class="highlight-magenta">].</span><span style="color:#AE81FF;">status</span></code>.</p>
+<p>For each event, the <strong><span class="highlight-cyan">state variables</span></strong> will change. Here, we are describing the changes that occur during each event, so that corresponding <strong><span class="highlight-cyan">state equations</span></strong> can be created for each of the state variables.</p>
+
+<h3 id="arrival-event" class="note-heading">Arrival Event <a href="#arrival-event" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">if (s[1].status == 0)   s[1].status = 1;   // if server free, make busy
+else                    q[1].length++;     // else join queue</code></pre>
+</div>
+
+<h3 id="server-1-departure-event" class="note-heading">Server 1 Departure Event <a href="#server-1-departure-event" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">if (q[1].length == 0)   s[1].status = 0;   // if queue empty, make server free
+else                    q[1].length--;     // else shorten queue
+
+if (!s[1] == final_server)                // if not the last server
+{                                         // handle arrival for next server
+   if (s[2].status == 0)  s[2].status = 1;
+   else                   q[2].length++;
+}</code></pre>
+</div>
+
+<h3 id="server-2-departure-event" class="note-heading">Server 2 Departure Event <a href="#server-2-departure-event" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">if (q[2].length == 0)   s[2].status = 0;   // if queue empty, make server free
+else                    q[2].length--;     // else shorten queue</code></pre>
+</div>
+<p>As stated before, the actual code will not have separate sections for each section, but rather will be modified to accommodate <strong><span class="highlight-cyan">both servers</span></strong> using <strong><span class="highlight-cyan">reusable code</span></strong>. To do this however, each <strong><span class="highlight-cyan">job</span></strong> must keep track of which <strong><span class="highlight-cyan">server</span></strong> it belongs to. This means each job must have some <strong><span class="highlight-cyan">variable</span></strong>, such as <code>server_id</code>.</p>
+<p><br></p>
+
+<h2 id="event-handlers" class="note-heading">Event Handlers <a href="#event-handlers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="arrival-handler" class="note-heading">Arrival Handler <a href="#arrival-handler" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We need to accommodate both the <strong><span class="highlight-cyan">initial arrival</span></strong> and movement from <strong><span class="highlight-cyan">one queue to another</span></strong>. For this, the initial <strong><span class="highlight-cyan">arrival handler</span></strong> will only <strong><span class="highlight-cyan">create the job</span></strong> and then pass it to a different function, where it will be processed. This will allow us to <strong><span class="highlight-cyan">reuse</span></strong> the code for the job processing for the other servers.</p>
+<figure class="note-figure"><img src="../images/note-01/image4.svg" alt="Graphic 9" loading="lazy" class="note-img" width="158" height="437" style="width: min(100%, 158px); aspect-ratio: 158 / 437;" /></figure>
+<figure class="note-figure"><img src="../images/note-01/image6.svg" alt="Graphic 11" loading="lazy" class="note-img" width="333" height="432" style="width: min(100%, 333px); aspect-ratio: 333 / 432;" /></figure>
+<p><br></p>
+
+<h2 id="extending-the-system" class="note-heading">Extending the System <a href="#extending-the-system" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>As mentioned before, we need to write out code in a way so that we can accommodate an <strong><span class="highlight-cyan">undefined number of objects</span></strong>. The thing we are discussing right now is that we can have <strong><span class="highlight-cyan">multiple servers</span></strong>, but the same can be true for <strong><span class="highlight-cyan">all entities</span></strong> in the system, as we will see here.</p>
+<p>Right now, we have <strong><span class="highlight-cyan">two servers</span></strong>. Each server has a <code>next</code> pointer and a <code>prev</code> pointer which point to the <strong><span class="highlight-cyan">next server</span></strong> and <strong><span class="highlight-cyan">previous server</span></strong> respectively.</p>
+<figure class="note-figure"><img src="../images/note-01/image8.svg" alt="Picture 3" loading="lazy" class="note-img" width="563" height="189" style="width: min(100%, 560px); aspect-ratio: 563 / 189;" /></figure>
+<p>Since we want to be a bit more general, it might be beneficial to <strong><span class="highlight-cyan">inherit</span></strong> the <code>Server</code> class we create from a new <code>SimulationEntity</code> class, which will in turn have the <code>next</code> and <code>prev</code> pointers.</p>
+<p>Why would this be useful? Say we are dealing with a <strong><span class="highlight-cyan">large system</span></strong> where the entire multi-server system we have created is just one of <strong><span class="highlight-cyan">multiple similar facilities</span></strong>. Then we can <strong><span class="highlight-cyan">encapsulate</span></strong> the entire thing in a <code>ServiceFacility</code> class, which also inherits from the <code>SimulationEntity</code> class.</p>
+<figure class="note-figure"><img src="../images/note-01/image10.svg" alt="Picture 4" loading="lazy" class="note-img" width="558" height="220" style="width: min(100%, 558px); aspect-ratio: 558 / 220;" /></figure>
+<p>Insider the <code>ServiceFacility</code> class we would simply create <strong><span class="highlight-cyan">new servers</span></strong> as needed.</p>
+<p>We can create very complicated systems from this, such as one in which we have <strong><span class="highlight-cyan">multiple service facilities</span></strong> and jobs go to each of them in a <strong><span class="highlight-cyan">different order</span></strong> depending on the type of the job.</p>
+<figure class="note-figure"><img src="../images/note-01/image12.svg" alt="Picture 1" loading="lazy" class="note-img" width="562" height="281" style="width: min(100%, 560px); aspect-ratio: 562 / 281;" /></figure>
+<p><br></p>
+
+<h3 id="sending-and-receiving-jobs" class="note-heading">Sending and Receiving Jobs <a href="#sending-and-receiving-jobs" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>One important aspect of extending our system like this is that the entities must be able to <strong><span class="highlight-cyan">communicate</span></strong> with each other. This is why we have the <code>next</code> and <code>prev</code> pointers. Say one server wants to <strong><span class="highlight-cyan">forward a job</span></strong> to the next server. The first server could call a function, <code>send<span class="highlight-magenta">()</span></code> which would internally call another function from the second server, <code>receive<span class="highlight-magenta">()</span></code>. Thus, by deriving our servers from a common parent and giving them connections to each other, we are allowing them to <strong><span class="highlight-cyan">communicate</span></strong>.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <span></span>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09. Graph Traversal Algorithms - CSE 4803 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4803</a><span>/</span><span class="current">09. Graph Traversal Algorithms</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4803: Graph Theory</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-00-pre-introduction-discarded-materials.html" class="nav-link ">
+    <span class="nav-num">00.</span>
+    <span class="nav-text">Pre-Introduction (Discarded Materials)</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-paths-and-circuits.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Paths and Circuits</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-trees.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-cut-sets-and-cut-vertices.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 04: Cut-Sets and Cut-Vertices</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-planar-and-dual-graphs.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 05: Planar and Dual Graphs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-08-coloring-covering-and-partitioning.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 08: Coloring, Covering and Partitioning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-09-directed-graphs.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 09: Directed Graphs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-de-bruijn-sequences.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">De Bruijn Sequences</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-graph-traversal-algorithms.html" class="nav-link active">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Graph Traversal Algorithms</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 09</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4803</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2008/CSE%204803%20%28Graph%20Theory%29/Notes/09.%20Graph%20Traversal%20Algorithms.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Graph Traversal Algorithms</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (6 sections)</summary>
+  <ul>
+    <li ><a href="#depth-first-search">Depth First Search</a></li>
+<li ><a href="#breadth-first-search">Breadth First Search</a></li>
+<li ><a href="#dijkstra-s-algorithm">Dijkstra’s Algorithm</a></li>
+<li ><a href="#bellman-ford-algorithm">Bellman-Ford Algorithm</a></li>
+<li ><a href="#floyd-warshall">Floyd-Warshall</a></li>
+<li ><a href="#ford-fulkerson-algorithm">Ford-Fulkerson Algorithm</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="depth-first-search" class="note-heading">Depth First Search <a href="#depth-first-search" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-09/image1.gif" alt="Picture 1" loading="lazy" class="note-img" width="218" height="218" style="width: min(100%, 218px); aspect-ratio: 218 / 218;" /></figure>
+<p><strong><span style="color:#79B8FF;">Depth First Search</span></strong> (DFS) explores as far as possible along each branch before backtracking. During the traversal, each node is marked as it is visited to prevent revisiting it again. It has a time complexity of <span class="math-inline">O(V + E)</span>.</p>
+
+<h2 id="breadth-first-search" class="note-heading">Breadth First Search <a href="#breadth-first-search" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-09/image2.gif" alt="Picture 2" loading="lazy" class="note-img" width="223" height="223" style="width: min(100%, 223px); aspect-ratio: 223 / 223;" /></figure>
+<p><strong><span style="color:#79B8FF;">Breadth First Search</span></strong> (BFS) traverses the graph level-by-level. It has a time complexity of <span class="math-inline">O(V+E)</span>.</p>
+
+<h2 id="dijkstra-s-algorithm" class="note-heading">Dijkstra’s Algorithm <a href="#dijkstra-s-algorithm" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-09/image3.gif" alt="Picture 3" loading="lazy" class="note-img" width="283" height="222" style="width: min(100%, 283px); aspect-ratio: 283 / 222;" /></figure>
+<p><strong><span style="color:#79B8FF;">Dijkstra’s Algorithm</span></strong> is used to find the shortest path between a starting node and all other nodes in a graph. It maintains a set of visited and unvisited nodes and assigns a distance to each node that is updated as the algorithm progresses. The edge weights must not be negative. The time complexity of the algorithm is <span class="math-inline">O(E+V<span class="math-func"><span class="math-run math-style-p">log</span></span> V)</span>.</p>
+
+<h2 id="bellman-ford-algorithm" class="note-heading">Bellman-Ford Algorithm <a href="#bellman-ford-algorithm" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-09/image4.gif" alt="Picture 4" loading="lazy" class="note-img" width="371" height="268" style="width: min(100%, 371px); aspect-ratio: 371 / 268;" /></figure>
+<p>The <strong><span style="color:#79B8FF;">Bellman-Ford Algorithm</span></strong> also finds the shortest distance between one node and every other node, but it can also work with negative edge weights. It maintains an array of distances to each node and ‘relaxes’ all of the edges of the graph <span class="math-inline">V-1</span> times. Essentially, all of the edges are traversed <span class="math-inline">V-1</span> times which results in the shortest paths being found. Finally, it relaxes the edges one more time and checks if the shortest path changes. If it does, it means there is a negative weight cycle and an error is thrown. The algorithm has a time complexity of <span class="math-inline">O(VE)</span>.</p>
+
+<h2 id="floyd-warshall" class="note-heading">Floyd-Warshall <a href="#floyd-warshall" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">Floyd-Warshall</span></strong> algorithm can find the shortest path between all pairs of nodes and also works with negative edge weights. The algorithm maintains a matrix of shortest path distances between any two nodes in the graph. The matrix is initialized with the weights of the edges between adjacent nodes, and the distances between non-adjacent nodes are set to infinity. The algorithm then considers all possible intermediate nodes between any two nodes and checks if the path through the intermediate node results in a shorter distance than the current shortest path between the two nodes. If it does, the shortest path distance is updated. The time complexity of the algorithm is <span class="math-inline">O(V<sup>3</sup>)</span>.</p>
+
+<h2 id="ford-fulkerson-algorithm" class="note-heading">Ford-Fulkerson Algorithm <a href="#ford-fulkerson-algorithm" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-09/image5.gif" alt="Picture 6" loading="lazy" class="note-img" width="310" height="176" style="width: min(100%, 310px); aspect-ratio: 310 / 176;" /></figure>
+<p>The <strong><span style="color:#79B8FF;">Ford-Fulkerson algorithm</span></strong> is used to find the maximum flow in a flow network. It works by repeatedly finding an augmenting path in the residual network, which is a modified version of the original network that keeps track of the remaining capacity of the edges.</p>
+<p>The algorithm starts by setting the flow on all edges to zero and finding an augmenting path from the source node to the sink node in the residual network using a search algorithm such as DFS or BFS. An augmenting path is a path from the source to the sink that has residual capacity (remaining capacity) on all its edges. It then increases the flow along the augmenting path by the smallest residual capacity on the path. This process is repeated until no more augmenting paths can be found in the residual network. At this point, the flow on each edge in the network represents the maximum flow that can be sent from the source to the sink.</p>
+<p>The time complexity of the Ford-Fulkerson algorithm depends on the method used to find augmenting paths. The <strong><span style="color:#79B8FF;">Edmonds-Karp algorithm</span></strong>, a variant of the Ford-Fulkerson algorithm which uses BFS to find augmenting paths, has a time complexity of <span class="math-inline">O(VE<sup>2</sup>)</span>, where V is the number of vertices and E is the number of edges in the graph.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-08-de-bruijn-sequences.html" class="prev">&larr; 08. De Bruijn Sequences</a>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

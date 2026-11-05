@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15. Chapter 14: Templates and Exceptions - CSE 4301 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4301</a><span>/</span><span class="current">15. Chapter 14: Templates and Exceptions</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4301: Object-Oriented Programming</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction-to-object-oriented-programming.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Object-Oriented Programming</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 2</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 3</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 5</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-objects-and-classes.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-arrays-and-strings.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-07-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 7</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-08-operator-overloading.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 8</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-09-inheritence.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 9: Inheritance</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-10-pointers.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 10: Pointers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-11-virtual-functions.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 11: Virtual Functions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-chapter-12-streams-and-files.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Chapter 12: Stream and Files</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-chapter-13-multifile-programs.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Chapter 13: Multifile Programs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-chapter-14-templates-and-exceptions.html" class="nav-link active">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Chapter 14: Templates and Exceptions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-chapter-15-the-standard-template-library.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Chapter 15: The Standard Template Library</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 15</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4301</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204301%20%28Object-Oriented%20Programming%29/Notes/Chapter%2014%20-%20Templates%20and%20Exceptions.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 14: Templates and Exceptions</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (14 sections)</summary>
+  <ul>
+    <li ><a href="#exceptions">Exceptions</a></li>
+<li style="padding-left: 1rem;"><a href="#why-do-we-need-exceptions">Why Do We Need Exceptions?</a></li>
+<li style="padding-left: 1rem;"><a href="#exception-syntax">Exception Syntax</a></li>
+<li style="padding-left: 1rem;"><a href="#multiple-exceptions">Multiple Exceptions</a></li>
+<li style="padding-left: 1rem;"><a href="#exceptions-with-arguments">Exceptions with Arguments</a></li>
+<li style="padding-left: 1rem;"><a href="#the-bad-alloc-class">The bad_alloc Class</a></li>
+<li style="padding-left: 1rem;"><a href="#exception-notes">Exception Notes</a></li>
+<li ><a href="#function-templates">Function Templates</a></li>
+<li style="padding-left: 1rem;"><a href="#syntax-and-usage">Syntax and Usage</a></li>
+<li style="padding-left: 1rem;"><a href="#inner-workings">Inner Workings</a></li>
+<li style="padding-left: 1rem;"><a href="#the-macro-alternative">The Macro Alternative</a></li>
+<li ><a href="#class-templates">Class Templates</a></li>
+<li style="padding-left: 1rem;"><a href="#object-declarations">Object Declarations</a></li>
+<li style="padding-left: 1rem;"><a href="#external-member-functions">External Member Functions</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="exceptions" class="note-heading">Exceptions <a href="#exceptions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Exceptions provide a systematic, object-oriented approach to handling errors generated by C++ classes. Exceptions are errors that occur at runtime. They are caused by a wide variety of problems, such as running out of memory, being unable to open a file, trying to initialize an object to an impossible value, or using an out-of-bounds index.</p>
+
+<h3 id="why-do-we-need-exceptions" class="note-heading">Why Do We Need Exceptions? <a href="#why-do-we-need-exceptions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>C-language programs often signal an error by returning a particular value from the function in which it occurred. For example, disk-file functions often return <code><span class="highlight-magenta">NULL</span></code> or <code><span style="color:#AE81FF;">0</span></code> to indicate an error. We could check for these values when we call the functions using simple if-else statements, and design our program to behave accordingly by writing code to handle the errors (called error-handling routines).</p>
+<p>One problem with this approach is that we would need to write error-handling routines every single time the function was called. This would make our code very disorganized. Another problem is when we use classes, which can cause exceptions without any explicit function calls, such as in the constructor function. The most serious problem we would face is when using class libraries, which are often designed by separate people. It is very difficult to communicate error values from a class member function to the program calling the function in this case.</p>
+<p>Old-time C programming had another approach to catching errors, combining two functions, <code>setjmp<span class="highlight-magenta">()</span></code> and <code>longjmp<span class="highlight-magenta">()</span></code>. However, that method is inappropriate in an object-oriented environment, since it does not properly handle the destruction of objects.</p>
+
+<h3 id="exception-syntax" class="note-heading">Exception Syntax <a href="#exception-syntax" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Consider an application that interacts with objects of a certain class. If the application makes a mistake, an error occurs in one of the member functions. The member function then informs the application about that error.</p>
+<p>With exceptions, this scenario is called ‘throwing an exception’. In the application, we write a separate section of code, called the exception handler or the catch block, specifically to handle the error. When the member function throws the exception, the catch block catches it.</p>
+<p>Any code that has a possibility of causes an exception is put inside a try block. Essentially, exceptions thrown due to the code in the try block are caught in the catch block.</p>
+<p>Another thing to note is that we will have to create a new kind of class, called an exception class. An object of this class is what will be thrown.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class AClass
+{
+public:
+    class AnError {};   // exception class; empty body for now
+    void func()
+    {
+        if (/* error condition */) throw AnError();
+        // throwing an exception class object (notice constructor)
+    }
+};
+
+int main()
+{
+    try       // try block
+    {
+        AClass obj1;
+        obj1.func();
+    }
+
+
+    catch (AClass::AnError)    // catch block
+    {
+        // some code to deal with this situation
+    }
+}</code></pre>
+</div>
+<p>Due to the way exceptions work, we are able to have finer control over what happens when an error occurs. We can write code that simply notifies the user about the error and continues with program execution, or we can write code that takes care of any necessary tasks before terminating the program, such as deleting objects we created. When using exceptions in the former method, it is common to put the try and catch blocks inside a loop, so that the user is brought back to the top of the try block after the error.</p>
+<p>Note that if there is an exception that we do not provide an exception handler for, the program is terminated abruptly by the system, as though we did not use any exceptions at all.</p>
+<p><br></p>
+
+<h3 id="multiple-exceptions" class="note-heading">Multiple Exceptions <a href="#multiple-exceptions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can make as many exception classes as we want inside a class. This allows us to throw a different class’s object depending on what error has occurred, which in turn allows us to write code specific to that error in the corresponding catch block.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class Stack
+{
+public:
+    class Full {};
+    class Empty {};
+    void someFunc()
+    {
+        if (/* condition to check that class is empty */)  throw Empty();
+        else (/* condition to check that class is full */) throw Full();
+    }
+};
+
+int main()
+{
+    Stack s1;
+    try
+    {
+        s1.someFunc();
+    }
+    catch (Stack::Empty)
+    {
+        cout&lt;&lt;&quot;Exception: Stack is empty.&quot;&lt;&lt;endl;
+    }
+    catch (Stack::Full)
+    {
+        cout&lt;&lt;&quot;Exception: Stack is full.&quot;&lt;&lt;endl;
+    }
+}</code></pre>
+</div>
+<p>A group of catch blocks like this is called a catch ladder. Notice the similarities with a switch statement.</p>
+<p>Note that all the catch blocks that are being used with a particular try block must immediately follow the try block. Only one of the catch blocks may be activated by a single exception.</p>
+
+<h3 id="exceptions-with-arguments" class="note-heading">Exceptions with Arguments <a href="#exceptions-with-arguments" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>It possible to pass extra information to the catch block when an exception occurs, such as what caused the exception or what function was being executed when it occurred. This is done using the exception object we throw.</p>
+<p>If we add some attributes and a constructor to the exception class definition, and we initialize the corresponding object accordingly when we throw it, we can use that information in the catch block.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+class someClass
+{
+public:
+    class exceptionClass
+    {
+    public:
+        string functionName;
+        int someInteger
+        exceptionClass (string s, int i) : functionName(s), someInteger(i) {}; // constructor
+    };
+    void someFunc()
+    {
+        throw exceptionClass (&quot;someFunc&quot;, -1);
+    }
+};
+
+
+
+
+int main()
+{
+    try
+    {
+        someClass c1;
+        c1.someFunc();
+    }
+    catch (someClass::exceptionClass c2)
+    {
+        cout&lt;&lt;&quot;Exception in function: &quot;&lt;&lt;c2.functionName&lt;&lt;endl;
+        cout&lt;&lt;&quot;Error code: &quot;&lt;&lt;c2.someInteger&lt;&lt;endl;
+    }
+}</code></pre>
+</div>
+<p>We can of course use this method to do whatever we want, but exception arguments usually carry information that helps diagnose errors.</p>
+
+<h3 id="the-bad-alloc-class" class="note-heading">The <code>bad_alloc</code> Class <a href="#the-bad-alloc-class" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>C++ has many built-in exception classes. <code>bad_alloc</code> is probably the most commonly used one. It throws an error when attempting to allocate memory with the <code><span class="highlight-magenta">new</span></code> operator. This exception was called <code>xalloc</code> in older versions of C++.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">int main()
+{
+    char* ptr;
+    try
+    {
+        ptr = new char[1000];
+    }
+    catch (bad_alloc)
+    { // error code }
+    delete[] ptr;
+}</code></pre>
+</div>
+
+<h3 id="exception-notes" class="note-heading">Exception Notes <a href="#exception-notes" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We have only covered the simplest and most common approaches to using exceptions. There is much more, but we will not be discussing it for now. Instead, we shall end this topic with a few notes.</p>
+<p>It is not necessary that the statement that causes an exception be directly in the try block. The exception will still work if there is a function in the try block that contains a statement that causes the error. This sort of nesting can (theoretically) go on indefinitely. Thus, it is not necessary to burden all the functions with error-handling capabilities. However, it can sometimes be useful for a lower-level function to be able to add their own identifying data to an exception before throwing it to an upper-level function. Exceptions are transmitted up nested functions until a catch block is found.</p>
+<p>We mentioned that exceptions are very useful with class libraries. Often, a library routine is written by people unrelated to the program using it. As such, they may not know what to do when a particular error occurs. Instead, they use exceptions to inform the main program about the error and pass along any relevant data.</p>
+<p>Exceptions should not be used for every kind of error. They add some overhead in terms of program size and, if an error occurs, execution time. For example, user input errors are easily detectable by the program itself and should not be handled with exceptions.</p>
+<p>When an exception is thrown, any objects that were created by the code up to that point in the try block automatically have their destructors called. This is necessary because the program cannot tell which particular statement inside the try block caused the error, and to recover from it, it will at least have to start over from the top of the try block. Thus, the exception mechanism guarantees that the code in the try block is ‘reset’, in this sense.</p>
+<p><br></p>
+
+<h2 id="function-templates" class="note-heading">Function Templates <a href="#function-templates" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Templates make it possible to use one function or class to handle many different data types. We shall be looking at function templates first.</p>
+<p>Say we create a function that accepts an integer and returns its absolute value. If we want to find the absolute values for data of many different data types, we will need to write separate functions for each data type, making use of the concept of overloading.</p>
+<p>This is perfectly valid in C++, but it is a waste of time and space. In C, we cannot even use the same function name, since the concept of overloading does not exist. Further, if we make a tiny mistake, we would need to go to every function we created to correct it, least we have inconsistencies in our program.</p>
+<p>Function templates make tasks like this easier. We create one function that is capable of working with several different data types. Which ‘version’ of the function will be used depends entirely on what the data type of the argument we pass to it is.</p>
+<p><br></p>
+
+<h3 id="syntax-and-usage" class="note-heading">Syntax and Usage <a href="#syntax-and-usage" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When creating a template function, it is probably best to start with a normal function for a specific data type. Once we have that working, then we can switch it to a template function. This makes it easier to debug the function itself.</p>
+<p>The final template function may look something like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">template &lt;class T&gt;  // function template
+T abs (T n)
+{
+    return (n &lt; 0) ? -n : n;
+}</code></pre>
+</div>
+<p>This entire syntax, starting from the first line to the function definition, is called a function template. The one we have defined above will work with absolutely everything, including user-defined data types, provided that any operators used within the function can be used with those data types.</p>
+<p>Notice the lack of a semicolon at the end of the first line. Also note that the name we have used, <code><span style="color:#F39720;">T</span></code>, is nothing special. Any name is valid. <code><span style="color:#F39720;">T</span></code> is called the template argument. The first line essentially declares the template argument. The <code><span class="highlight-magenta">class</span></code> keyword is used, since classes can be used to define data types.</p>
+<p>Throughout the template definition, wherever we would have used a normal data type, we use the template argument <code><span style="color:#F39720;">T</span></code> instead.</p>
+<p><br></p>
+<p>Whenever a template function is invoked, all instances of the same template argument must be of the same type. This means that if we pass two arguments to a function using the same template argument as its parameters, both have to be the same data type for the template function to work. Of course, if we used two different template arguments for the two parameters of the function, then we can pass two arguments of different data types.</p>
+<p>We can declare two separate template arguments that we want to use with a particular function like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">template &lt;class aType, class bType&gt;
+bType someFunc(aType* array, aType value, bType size);</code></pre>
+</div>
+
+<h3 id="inner-workings" class="note-heading">Inner Workings <a href="#inner-workings" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The function template itself does not cause the compiler to do anything at all. After all, the compiler does not know what data type it is. Code is not generated until the function is actually called.</p>
+<p>At the function call, the compiler gets to know the data type of the argument passed to the function. It then generates a specific version of the function substituting that data type wherever it sees the template argument <code><span style="color:#F39720;">T</span></code>. This is known as instantiating the function template, and each instantiated version of the function is called a template function (yes, confusing I know). Finally, the compiler generates a call to the newly instantiated function. The compiler will only generate one version of the function for each data type. Notice how the function template is like a blueprint for making functions and not a function in itself, similar to how a class is a blueprint for objects.</p>
+<p>Note that the return type of the function is irrelevant to the generation of a new instance of the function. That depends solely on the arguments passed.</p>
+<p>Also note that using templates does not cause any extra usage of system resources such as RAM. Generating a template function for a number of different data types will indeed cause a lot of memory usage, especially if there are multiple templates being used in one function, but this is no different than if we had simply written all the different versions of the function. This is because nothing is generated until a function call is actually made.</p>
+
+<h3 id="the-macro-alternative" class="note-heading">The Macro Alternative <a href="#the-macro-alternative" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There is an alternative way to achieve the same thing we did with templates by using macros. This method was followed in old versions of C programs.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">#define abs(n) ( (n &lt; 0) ? (-n) : (n) )</code></pre>
+</div>
+<p>However, it is strongly discouraged to ever do this, since it has many small and big problems. For one thing, macros are hardly ever used in C++. For another, the macro will not provide any form of type checking. If we have multiple arguments that should be of the same data type, we could have used the same template argument in their definition to ensure that they are the same type. In macros, those arguments could be given different data types and we would not know until it is too late. Similarly, since a macro has no return type specified, the compiler will be unable to tell if the returned value is being assigned to an incompatible variable.</p>
+
+<h2 id="class-templates" class="note-heading">Class Templates <a href="#class-templates" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Class templates are generally used for data storage classes, also known as container classes. Stacks and linked lists are examples of data-storage classes. These classes, as far as we have seen them, can only store data of a particular data type, such as an integer. Instead of writing a separate class for every type of data we want to use, we can use a class template.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">template &lt;class Type&gt;
+class Stack
+{
+private:
+    Type st[100];
+    int top;
+public:
+    Stack()
+    { top = -1; }
+};</code></pre>
+</div>
+<p>The approach is similar to that used for function templates. The <code><span class="highlight-magenta">template</span></code> keyword and the class definition indicate that the entire class is meant to be a template. The template argument <code><span style="color:#F39720;">Type</span></code> should be used in every place where a data type would normally be used.</p>
+<p>A template class can of course, also work with user-defined data types. However, we will need to ensure every function we use in the class can operate properly in this case. This may require that we overload certain operators for the user-defined data type. This limitation also applies to non-user-defined data types that cannot work with the required operators, such as character arrays (<code><span class="highlight-magenta">char*</span></code>) with the extraction (<code><span class="highlight-magenta">&lt;&lt;</span></code>) operator.</p>
+
+<h3 id="object-declarations" class="note-heading">Object Declarations <a href="#object-declarations" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The difference between a class template and a function template is in the way that they are instantiated. Function templates make use of the arguments provided to the function to determine what the data type of the template arguments should be. However, we have no way of doing this with a class, since we simply create objects of the class. Thus, we have to explicitly tell the compiler what data type to use with a particular class object.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Stack&lt;float&gt; s1;</code></pre>
+</div>
+<p>This creates an object that uses floats in place of the template arguments. Again, the compiler will generate a different class definition for each data type. Every new generation will cause a new set of member functions to be generated and every new object will cause some new memory space to be allocated to that object.</p>
+
+<h3 id="external-member-functions" class="note-heading">External Member Functions <a href="#external-member-functions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>With classes, it is possible to define member functions externally, outside of the class definition. With template classes, this is still possible, albeit with a slightly different syntax.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">template&lt;class Type&gt;
+Stack&lt;Type&gt;::Stack()   // external constructor definition
+{ top = -1; }</code></pre>
+</div>
+<p>Notice how the line <code><span class="highlight-magenta">template&lt;class </span><span style="color:#FE9720;">Type</span><span class="highlight-magenta">&gt;</span></code> is written again. This line must precede every single external member function definition we write.</p>
+<p>We must be careful to uses the correct syntax depending on what we are doing. Notice how in the original class definition, simply writing <code><span style="color:#2ACA7C;">Stack</span></code> was enough everywhere within the definition. However, we needed to use <code><span style="color:#2ACA7C;">Stack</span><span class="highlight-magenta">&lt;</span><span style="color:#FE9720;">Type</span><span class="highlight-magenta">&gt;</span></code> both when defining a member function externally (and everywhere inside the function definition) and when declaring an object, where we gave <code><span style="color:#FE9720;">Type</span></code> a specific data type. Similarly, if we were to return a <code><span style="color:#FE9720;">Type</span></code> value, we would need to specify that yet again. However, if we pass an object to a function, we do not need to specify <code><span style="color:#FE9720;">Type</span></code>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Template&lt;class Type&gt;
+Stack&lt;Type&gt; Stack&lt;Type&gt;::someFunc(Stack arg)
+{}</code></pre>
+</div>
+<p>This function may feel extremely confusing due to the different syntaxes we had to use. Essentially, we have some member function that takes an object of the <code><span style="color:#2ACA7C;">Stack</span></code> class as an argument. We do no need to care about the data type this object uses. The function also returns an object of the <code><span style="color:#2ACA7C;">Stack</span></code> class, but this time we do need to specify the data type the object being returned uses.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-14-chapter-13-multifile-programs.html" class="prev">&larr; 14. Chapter 13: Multifile Programs</a>
+  <a href="note-16-chapter-15-the-standard-template-library.html" class="next">16. Chapter 15: The Standard Template Library &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

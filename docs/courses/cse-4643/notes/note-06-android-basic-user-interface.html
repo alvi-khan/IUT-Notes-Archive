@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Android Basic User Interface: Layouts Overview - CSE 4643 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4643</a><span>/</span><span class="current">06. Android Basic User Interface: Layouts Overview</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4643: Mobile Application Development</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-types-of-mobile-applications.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Types of Mobile Applications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-android-versions.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Android Versions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-android-overview.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Android Overview</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-android-development-tools.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Android Development Tools</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-activities-and-intents.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Activities and Intents</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-android-basic-user-interface.html" class="nav-link active">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Android Basic User Interface: Layouts Overview</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-android-permissions.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Android Permissions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-android-data-storage-and-access.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Android Data Storage and Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-mobile-application-development-challenges.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Mobile Application Development Challenges</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-mobile-cloud-computing.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Mobile Cloud Computing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-android-sensors.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Android Sensors</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 06</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4643</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204643%20%28Mobile%20Application%20Development%29/Notes/06.%20Android%20Basic%20User%20Interface.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Android Basic User Interface: Layouts Overview</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (10 sections)</summary>
+  <ul>
+    <li ><a href="#view-and-viewgroup-objects">View and ViewGroup Objects</a></li>
+<li ><a href="#xml-files">XML Files</a></li>
+<li ><a href="#viewgroup-object-types">ViewGroup Object Types</a></li>
+<li ><a href="#layout-attributes-and-parameters">Layout Attributes and Parameters</a></li>
+<li style="padding-left: 1rem;"><a href="#size">Size</a></li>
+<li style="padding-left: 1rem;"><a href="#margins-and-padding">Margins and Padding</a></li>
+<li ><a href="#linear-layout">Linear Layout</a></li>
+<li ><a href="#relative-layout">Relative Layout</a></li>
+<li ><a href="#constraint-layout">Constraint Layout</a></li>
+<li style="padding-left: 1rem;"><a href="#differences-with-relative-layouts">Differences with Relative Layouts</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="view-and-viewgroup-objects" class="note-heading">View and ViewGroup Objects <a href="#view-and-viewgroup-objects" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span class="highlight-cyan">layout</span></strong> defines the structure for the user interface in an application, such as in an activity. All user interface elements in an Android application are built using <code><span style="color:#2ACA7C;">View</span></code> and <code><span style="color:#2ACA7C;">ViewGroup</span></code> objects.</p>
+<p>A <code><strong><span style="color:#2ACA7C;">View</span></strong></code> object draws something onto the screen that the user can interact with. For example, buttons and text fields are <code><span style="color:#2ACA7C;">View</span></code> objects.</p>
+<p>A <code><strong><span style="color:#2ACA7C;">ViewGroup</span></strong></code> object is an invisible container that holds other <code><span style="color:#2ACA7C;">View</span></code> and <code><span style="color:#2ACA7C;">ViewGroup</span></code> objects in a specified order to define the layout of the interface. We will look into the types of <code><span style="color:#2ACA7C;">ViewGroup</span></code> objects soon.</p>
+<figure class="note-figure"><img src="../images/note-06/image2.svg" alt="Picture 3" loading="lazy" class="note-img" width="391" height="179" style="width: min(100%, 391px); aspect-ratio: 391 / 179;" /></figure>
+<p>From the tree above, we can see that the root-level element is always a <code><span style="color:#2ACA7C;">ViewGroup</span></code> object, and we nest <code><span style="color:#2ACA7C;">View</span></code> objects and other <code><span style="color:#2ACA7C;">ViewGroup</span></code> objects underneath this element. The <code><span style="color:#2ACA7C;">ViewGroup</span></code> object holding other <code><span style="color:#2ACA7C;">View</span></code> or <code><span style="color:#2ACA7C;">ViewGroup</span></code> objects can be considered the parent to the child objects.</p>
+<p><br></p>
+
+<h2 id="xml-files" class="note-heading">XML Files <a href="#xml-files" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Generally, we drag and drop <code><span style="color:#2ACA7C;">ViewGroup</span></code> and <code><span style="color:#2ACA7C;">View</span></code> objects onto the activity’s layout editor. However, underneath this design editor is an <strong><span class="highlight-cyan">XML file</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-06/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="180" height="337" style="width: min(100%, 180px); aspect-ratio: 180 / 337;" /></figure>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">XML</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-markup">&lt;ConstraintLayout
+    xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;
+    xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    tools:context=&quot;.MainActivity&quot;&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/button2&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:text=&quot;This is a button&quot;
+        app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot;
+        app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+
+
+
+
+    &lt;EditText
+        android:id=&quot;@+id/editTextTextPersonName2&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:ems=&quot;10&quot;
+        android:inputType=&quot;textPersonName&quot;
+        android:text=&quot;This is an EditText&quot;
+        app:layout_constraintBottom_toTopOf=&quot;@+id/button2&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot;
+        app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+&lt;/ConstraintLayout&gt;</code></pre>
+</div>
+<p>In the example above, we have a <code><span style="color:#2ACA7C;">RelativeLayout</span></code>, which is a <code><span style="color:#2ACA7C;">ViewGroup</span></code> object, containing two <code><span style="color:#2ACA7C;">View</span></code> objects, an <code><span style="color:#2ACA7C;">EditText</span></code> and a <code><span style="color:#2ACA7C;">Button</span></code>. All of these and their corresponding attributes and parameters, which define how they will be positioned and what they will look like, can be found in the XML file. When we drag and drop the elements onto the design editor, this XML file is automatically updated.</p>
+
+<h2 id="viewgroup-object-types" class="note-heading">ViewGroup Object Types <a href="#viewgroup-object-types" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are many different types of <code><span style="color:#2ACA7C;">ViewGroup</span></code> objects:</p>
+
+<ul class="note-list">
+  <li>Linear Layout: A view group that aligns all children in a single direction, vertically or horizontally.
+  </li>
+  <li>Relative Layout: A view group that displays child views in relative positions.
+  </li>
+  <li>Constraint Layout:  A view group where child views can be positioned in&#160;adaptable and flexible ways.
+  </li>
+  <li>Table Layout: A view group that groups views into rows and columns.
+  </li>
+  <li>Absolute Layout: A view group enables you to specify the exact location of its children. This layout is never used.
+  </li>
+  <li>Frame Layout: The FrameLayout is a placeholder on screen that you can use to display a single view.
+  </li>
+  <li>Motion Layout: A view group that manages view motion and widget animations.
+  </li>
+  <li>Coordinator Layout: A view group that enables views to inherit the attributes of the underlying view.
+  </li>
+  <li>List View: A view group that displays a list of scrollable items.
+  </li>
+  <li>Grid View: A view group that displays items in a two-dimensional, scrollable grid.
+  </li>
+  <li>Adapter View: A view group that displays items loaded into an adapter, which is a type of array.
+  </li>
+</ul>
+<p>The most common amongst these are the Linear Layout, the Relative Layout and the Constraint Layout. We will be looking into these in more detail soon.</p>
+
+<h2 id="layout-attributes-and-parameters" class="note-heading">Layout Attributes and Parameters <a href="#layout-attributes-and-parameters" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Attributes</span></strong> define the properties of <code><span style="color:#2ACA7C;">ViewGroup</span></code> objects. For example, the width, height, size, etc. of a <code><span style="color:#2ACA7C;">ViewGroup</span></code> object are all its attributes.</p>
+<p><strong><span class="highlight-cyan">Parameters</span></strong> are properties for <code><span style="color:#2ACA7C;">View </span></code>objects. For example, the width, height, size, etc. of a <code><span style="color:#2ACA7C;">View</span></code> object are all its parameters.</p>
+<p>The attributes that a <code><span style="color:#2ACA7C;">ViewGroup</span></code> object has depends on the type of <code><span style="color:#2ACA7C;">ViewGroup</span></code> object it is. The parameters that a <code><span style="color:#2ACA7C;">View</span></code> object can use are defined by the <code><span style="color:#2ACA7C;">ViewGroup</span></code> object under which it resides. There are some common parameters, such as width and height, which apply to nearly every type of <code><span style="color:#2ACA7C;">ViewGroup</span></code> object, so every <code><span style="color:#2ACA7C;">View</span></code> object can be expected to be able to use those. However, there are also special parameters, such as <code><span style="color:#2ACA7C;">layout_alignParentTop</span></code>, which can only be used by a <code><span style="color:#2ACA7C;">View</span></code> object if it happens to be residing under a specific <code><span style="color:#2ACA7C;">ViewGroup</span></code> object, a Relative Layout in this case.</p>
+<p>Note that the same property can be considered an attribute or a property, depending on whether it is being applied to a <code><span style="color:#2ACA7C;">ViewGroup</span></code> object or a <code><span style="color:#2ACA7C;">View</span></code> object. For example, <code><span style="color:#2ACA7C;">layout_width</span></code> applies to both. The difference between an attribute and a property is thus (mostly) theoretical.</p>
+<p>Properties that are used by a child object are also considered to be the attributes of the parent <code><span style="color:#2ACA7C;">ViewGroup</span></code> object, even if those properties are not used by the <code><span style="color:#2ACA7C;">ViewGroup</span></code> object itself. For example, the <code><span style="color:#2ACA7C;">weight</span></code> property is a parameter for child <code><span style="color:#2ACA7C;">View</span></code> objects for a Linear Layout. It is not used by the linear layout itself, but it is still considered one of its attributes, since it allows its children to use the property.</p>
+<p>Some common attributes and parameters are:</p>
+
+<ul class="note-list">
+  <li><code><span style="color:#2ACA7C;">id</span></code> - This is the ID which uniquely identifies the <code><span style="color:#2ACA7C;">View</span></code> object inside its parent <code><span style="color:#2ACA7C;">ViewGroup</span></code> object.
+  </li>
+  <li><code><span style="color:#2ACA7C;">layout_width</span></code> - This is the width of the layout.
+  </li>
+  <li><code><span style="color:#2ACA7C;">layout_height</span></code> - This is the height of the layout
+  </li>
+  <li><code><span style="color:#2ACA7C;">layout_marginTop</span></code> - This is the extra space on the top side of the layout.
+  </li>
+  <li><code><span style="color:#2ACA7C;">layout_marginBottom</span></code> - This is the extra space on the bottom side of the layout.
+  </li>
+  <li><code><span style="color:#2ACA7C;">layout_marginLeft</span></code> - This is the extra space on the left side of the layout.&nbsp;&nbsp;&nbsp;&nbsp;
+  </li>
+  <li><code><span style="color:#2ACA7C;">layout_marginRight</span></code> - This is the extra space on the right side of the layout.
+  </li>
+  <li><code><span style="color:#2ACA7C;">layout_gravity</span></code> - This is an attribute that specifies how child <code><span style="color:#2ACA7C;">View</span></code> objects are positioned.
+  </li>
+  <li><code><span style="color:#2ACA7C;">layout_weight</span></code> - This specifies how much of the extra space in the layout should be allocated to the <code><span style="color:#2ACA7C;">View</span></code> object.
+  </li>
+</ul>
+<p><br></p>
+
+<h3 id="size" class="note-heading">Size <a href="#size" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <code><span style="color:#2ACA7C;">layout_width</span></code> property, the <code><span style="color:#2ACA7C;">layout_height</span></code> property and many other properties take <strong><span class="highlight-cyan">sizes</span></strong> as arguments. Sizes can be of three types:</p>
+
+<ul class="note-list">
+  <li>A specific, hard-coded value in <code><span style="color:#2ACA7C;">dp</span></code> (density independent pixels), <code><span style="color:#2ACA7C;">sp</span></code> (scale indepdent pixel), etc.
+  </li>
+  <li><code><span style="color:#2ACA7C;">wrap_content</span></code>, which tells the object to re-size itself to fit its content exactly.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-06/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="150" height="281" style="width: min(100%, 150px); aspect-ratio: 150 / 281;" /></figure>
+
+<ul class="note-list">
+  <li><code><span style="color:#2ACA7C;">match_parent</span></code>, which tells the object to re-size itself to fill its parent.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-06/image8.svg" alt="Picture 9" loading="lazy" class="note-img" width="142" height="265" style="width: min(100%, 142px); aspect-ratio: 142 / 265;" /></figure>
+<p>Thus, for example, we can set <code><span style="color:#2ACA7C;">layout_</span><span style="color:#2ACA7C;">width</span><span style="color:#2ACA7C;">=&quot;</span><span style="color:#2ACA7C;">match_parent</span><span style="color:#2ACA7C;">&quot;</span></code> and the object will fill its parent <code><span style="color:#2ACA7C;">ViewGroup</span></code> object’s width.</p>
+
+<h3 id="margins-and-padding" class="note-heading">Margins and Padding <a href="#margins-and-padding" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can set <strong><span class="highlight-cyan">margins</span></strong> using the <code><span style="color:#2ACA7C;">layout_margin</span></code> property. This puts extra space around the border of the object.</p>
+<p>We can set <strong><span class="highlight-cyan">padding</span></strong> using the <code><span style="color:#2ACA7C;">padding</span></code> property. This puts extra space between the object’s borders and the object’s content.</p>
+<p><br></p>
+
+<h2 id="linear-layout" class="note-heading">Linear Layout <a href="#linear-layout" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Linear layouts</span></strong> can behave either horizontally, placing its child <code><span style="color:#2ACA7C;">View</span></code> and <code><span style="color:#2ACA7C;">ViewGroup</span></code> objects side-by-side, or vertically, placing its child <code><span style="color:#2ACA7C;">View</span></code> and <code><span style="color:#2ACA7C;">ViewGroup</span></code> objects beneath each other.</p>
+<p>The <strong><span class="highlight-cyan">attributes</span></strong> of a linear layout include:</p>
+
+<ul class="note-list">
+  <li><code><span style="color:#2ACA7C;">orientation</span></code> – This can be either horizontal or vertical.
+  </li>
+  <li><code><span style="color:#2ACA7C;">layout_width</span><span style="color:#2ACA7C;">, </span><span style="color:#2ACA7C;">layout_height</span></code>
+  </li>
+  <li><code><span style="color:#2ACA7C;">weight</span></code> – This is a property used by the child objects to define how much of the extra space in the layout will be allocated to that object.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-06/image10.svg" alt="Picture 12" loading="lazy" class="note-img" width="151" height="281" style="width: min(100%, 151px); aspect-ratio: 151 / 281;" /></figure>
+<p>Default Weights</p>
+<figure class="note-figure"><img src="../images/note-06/image12.svg" alt="Picture 13" loading="lazy" class="note-img" width="151" height="281" style="width: min(100%, 151px); aspect-ratio: 151 / 281;" /></figure>
+<p>Weights – 1, 1, 0</p>
+<figure class="note-figure"><img src="../images/note-06/image14.svg" alt="Picture 15" loading="lazy" class="note-img" width="151" height="281" style="width: min(100%, 151px); aspect-ratio: 151 / 281;" /></figure>
+<p>Weights – 1, 1, 2</p>
+
+<ul class="note-list">
+  <li><code><span style="color:#2ACA7C;">gravity</span></code> – This defines where in the layout the child objects should be placed, top, bottom, centre, left, right, etc.
+  </li>
+  <li><code><span style="color:#2ACA7C;">padding</span></code>
+  </li>
+  <li><code><span style="color:#2ACA7C;">margin</span></code>
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="relative-layout" class="note-heading">Relative Layout <a href="#relative-layout" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In a <strong><span class="highlight-cyan">relative layout</span></strong>, the <code><span style="color:#2ACA7C;">View</span></code> objects are placed at positions that are relative to other <code><span style="color:#2ACA7C;">View</span></code> objects in the layout or to the parent <code><span style="color:#2ACA7C;">ViewGroup</span></code> object.</p>
+<figure class="note-figure"><img src="../images/note-06/image16.svg" alt="Picture 3" loading="lazy" class="note-img" width="200" height="112" style="width: min(100%, 200px); aspect-ratio: 200 / 112;" /></figure>
+<p>In the example above, the object A is placed at the top of the parent container, the object C is placed below A, to the right of the parent container and the object B is placed below B, to the left of C.</p>
+<p>The <strong><span class="highlight-cyan">attributes</span></strong> of a relative layout include:</p>
+
+<ul class="note-list">
+  <li><code><span style="color:#2ACA7C;">layout_alignParentTop</span></code>, <code><span style="color:#2ACA7C;">layout_alignParentBottom</span></code>, <code><span style="color:#2ACA7C;">layout_alignParentLeft</span></code>, <code><span style="color:#2ACA7C;">layout_alignParentRight</span></code> – If set to true, the <code><span style="color:#2ACA7C;">View</span></code> object will be placed along the corresponding edge of the container.
+  </li>
+  <li><code><span style="color:#2ACA7C;">layout_centerInParent</span></code> – If set to true, the <code><span style="color:#2ACA7C;">View</span></code> object will be centred both vertically and horizontally in the parent container.
+  </li>
+  <li><code><span style="color:#2ACA7C;">layout_centerHorizontal</span></code>, <code><span style="color:#2ACA7C;">layout_centerVertical</span></code> – If set to true, the <code><span style="color:#2ACA7C;">View</span></code> object will be centred horizontally or vertically in the parent container respectively.
+  </li>
+  <li><code><span style="color:#2ACA7C;">layout_above</span></code>, <code><span style="color:#2ACA7C;">layout_below</span></code>, <code><span style="color:#2ACA7C;">layout_toLeftOf</span></code>, <code><span style="color:#2ACA7C;">layout_toRightOf</span></code> – If set to true, the <code><span style="color:#2ACA7C;">View</span></code> object will be placed above, below, to the left of or to the right of another specified <code><span style="color:#2ACA7C;">View</span></code> object inside the same container respectively.
+  </li>
+  <li><code><span style="color:#2ACA7C;">layout_toStartOf</span></code>, <code><span style="color:#2ACA7C;">layout_toEndOf</span></code> – If set to true, the <code><span style="color:#2ACA7C;">View</span></code> object will be placed to the start or end of another specified <code><span style="color:#2ACA7C;">View</span></code> object inside the same container respectively. This is different from the previous set of attributes since in some cases, the start might not be the top or the left and the end might not be the bottom or the right.
+  </li>
+</ul>
+
+<h2 id="constraint-layout" class="note-heading">Constraint Layout <a href="#constraint-layout" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">constraint layout</span></strong> is similar to the relative layout in the sense that we are again placing <code><span style="color:#2ACA7C;">View</span></code> object with respect to the position of other <code><span style="color:#2ACA7C;">View</span></code> objects. However, the constraint layout is more flexible and easier to use in the layout editor of Android Studio.</p>
+<p>In a constraint layout, the distance of the edges of a <code><span style="color:#2ACA7C;">View</span></code> object from other <code><span style="color:#2ACA7C;">View</span></code> objects or the parent container is specified. For example, we can specify that the left edge should be 10px from another <code><span style="color:#2ACA7C;">View</span></code> object’s right edge. We must specify at least one horizontal (either left or right edge) and one vertical (either top or bottom edge) constraint for every <code><span style="color:#2ACA7C;">View</span></code> object.</p>
+<p>Note however, that we cannot place other <code><strong><span style="color:#2ACA7C;">ViewGroup</span></strong></code><strong><span class="highlight-cyan"> objects</span></strong> inside a constraint layout.</p>
+<p><br></p>
+
+<h3 id="differences-with-relative-layouts" class="note-heading">Differences with Relative Layouts <a href="#differences-with-relative-layouts" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li>Constraint layouts do not allow <strong><span class="highlight-cyan">nested </span></strong><code><strong><span style="color:#2ACA7C;">ViewGroup</span></strong></code><strong><span class="highlight-cyan"> objects</span></strong>. It is said to have a <strong><span class="highlight-cyan">flat-view hierarchy</span></strong>.
+  </li>
+  <li>Having a flat-view hierarchy gives constraint layouts <strong><span class="highlight-cyan">better performance</span></strong>, since it only needs to look out for changes in size for its immediate children, unlike the relative layouts, which need to consider the changes in size for nested children as well. Essentially, constraint layouts never need to <strong><span class="highlight-cyan">re-compute</span></strong> sizes.
+  </li>
+  <li>We can place <code><span style="color:#2ACA7C;">View</span></code> objects inside a constraint layout by using <strong><span class="highlight-cyan">drag and drop</span></strong> in the layout editor, whereas for relative layouts, we frequently have to hard code things to get it to work exactly the way we want.
+  </li>
+</ul>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-05-activities-and-intents.html" class="prev">&larr; 05. Activities and Intents</a>
+  <a href="note-07-android-permissions.html" class="next">07. Android Permissions &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

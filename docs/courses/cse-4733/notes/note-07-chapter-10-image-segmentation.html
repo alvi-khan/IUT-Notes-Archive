@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07. Chapter 10: Image Segmentation - CSE 4733 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4733</a><span>/</span><span class="current">07. Chapter 10: Image Segmentation</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4733: Digital Image Processing</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-digital-image-fundamentals.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 02 – Digital Image Fundamentals</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-intensity-transformations-and-spatial-filtering.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 03 - Intensity Transformations and Spatial Filtering</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-06-colour-image-processing.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 06: Colour Image Processing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-09-image-morphology.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 09: Image Morphology</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-04-image-enhancement-in-the-frequency-domain.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 04: Image Enhancement in the Frequency Domain</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-10-image-segmentation.html" class="nav-link active">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 10: Image Segmentation</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 07</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4733</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204733%20%28Digital%20Image%20Processing%29/Notes/07.%20Chapter%2010%20-%20Image%20Segmentation.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 10: Image Segmentation</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (14 sections)</summary>
+  <ul>
+    <li ><a href="#detection-of-discontinuities">Detection of Discontinuities</a></li>
+<li style="padding-left: 1rem;"><a href="#point-detection">Point Detection</a></li>
+<li style="padding-left: 1rem;"><a href="#line-detection">Line Detection</a></li>
+<li style="padding-left: 1rem;"><a href="#edge-detection">Edge Detection</a></li>
+<li style="padding-left: 1rem;"><a href="#noisy-edges">Noisy Edges</a></li>
+<li style="padding-left: 1rem;"><a href="#diagonal-edges">Diagonal Edges</a></li>
+<li style="padding-left: 1rem;"><a href="#smoothing-filters">Smoothing Filters</a></li>
+<li ><a href="#hough-transformation">Hough Transformation</a></li>
+<li style="padding-left: 1rem;"><a href="#plane">ρθ-Plane</a></li>
+<li ><a href="#edge-linking-and-boundary-detection">Edge Linking and Boundary Detection</a></li>
+<li style="padding-left: 1rem;"><a href="#local-processing">Local Processing</a></li>
+<li style="padding-left: 1rem;"><a href="#global-processing-via-hough-transformation">Global Processing via Hough Transformation</a></li>
+<li style="padding-left: 1rem;"><a href="#generalized-hough-transformation">Generalized Hough Transformation</a></li>
+<li style="padding-left: 1rem;"><a href="#global-processing-via-graph-theoretic-techniques">Global Processing via Graph Theoretic Techniques</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><strong><span style="color:#79B8FF;">Segmentation</span></strong> is the process of dividing an image into its constituent regions or objects. The process should stop when the objects of interest have been isolated. Segmentation algorithms are generally based on one of two properties:</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Discontinuity</span></strong> – The image is partitioned when there is an abrupt change in intensity, such as at edges.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Similarity</span></strong> – The image is partitioned into sections that are similar according to a set of predefined criteria.
+  </li>
+</ul>
+
+<h2 id="detection-of-discontinuities" class="note-heading">Detection of Discontinuities <a href="#detection-of-discontinuities" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are three types of discontinuities in gray-scale images, points, lines and edges. The most common way of detecting such discontinuities is to use a <strong><span style="color:#79B8FF;">mask</span></strong>.</p>
+
+<h3 id="point-detection" class="note-heading">Point Detection <a href="#point-detection" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When applying a mask on top of an image, a <strong><span style="color:#79B8FF;">point</span></strong> is said to be detected if, at the center of the mask, <span class="math-inline">|R|≥T</span>, where <span class="math-inline">R</span> is the response from the application of the mask and <span class="math-inline">T</span> is the non-negative threshold. It is possible that will get multiple points from a single mask depending on the threshold. One possible mask that can be used in this scenario is a <strong><span style="color:#79B8FF;">Laplacian mask</span></strong>.</p>
+
+<h3 id="line-detection" class="note-heading">Line Detection <a href="#line-detection" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Several different masks can be used for line detection depending on the direction in which the line is.</p>
+<figure class="note-figure"><img src="../images/note-07/image2.svg" alt="Google Shape;90;p6" loading="lazy" class="note-img" width="538" height="155" style="width: min(100%, 538px); aspect-ratio: 538 / 155;" /></figure>
+<p>To detect all the lines in a specific direction, we run the mask over the image and threshold the response.</p>
+
+<h3 id="edge-detection" class="note-heading">Edge Detection <a href="#edge-detection" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We have previously seen that edges can be detected using <strong><span style="color:#79B8FF;">gradient masks</span></strong> and <strong><span style="color:#79B8FF;">Laplacian masks</span></strong>. There are actually several types of edges which makes this process a little more complicated.</p>
+<p>An <strong><span style="color:#79B8FF;">ideal edge</span></strong> is one which has a single sharp cutoff. This is opposed to a <strong><span style="color:#79B8FF;">ramp edge</span></strong> which has a more gradual change.</p>
+<figure class="note-figure"><img src="../images/note-07/image4.svg" alt="Google Shape;117;p10" loading="lazy" class="note-img" width="452" height="151" style="width: min(100%, 452px); aspect-ratio: 452 / 151;" /></figure>
+<p>Generally, we will never have an ideal edge. Even if an edge seems to be ideal, if we zoom in far enough, we will see a ramp.</p>
+<p>We have previously seen that the ramp edge causes two responses when using a Laplacian mask.</p>
+<figure class="note-figure"><img src="../images/note-07/image6.svg" alt="Google Shape;130;p12" loading="lazy" class="note-img" width="448" height="334" style="width: min(100%, 448px); aspect-ratio: 448 / 334;" /></figure>
+<p>The response from the Laplacian mask will not be so clean generally. Instead, we will have a curve.</p>
+<figure class="note-figure"><img src="../images/note-07/image7.png" alt="Picture 1" loading="lazy" class="note-img" width="252" height="100" style="width: min(100%, 252px); aspect-ratio: 252 / 100;" /></figure>
+<p>For such a curve, to get the exact point of the response, we draw a line from the top of the highest point to the bottom of the lowest point. The point at which this line crosses the horizontal axis is considered to be the point at which we have an edge. This is called the <strong><span style="color:#79B8FF;">Zero Crossing Property</span></strong>.</p>
+
+<h3 id="noisy-edges" class="note-heading">Noisy Edges <a href="#noisy-edges" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The amount of noise we have in our image has a huge effect on how well we will be able to detect edges. The image below shows the effect of adding increasing amounts of Gaussian noise on the results of the first and second order derivatives.</p>
+<figure class="note-figure"><img src="../images/note-07/image8.png" alt="Google Shape;145;p14" loading="lazy" class="note-img" width="362" height="639" style="width: min(100%, 362px); aspect-ratio: 362 / 639;" /></figure>
+<p>Notice that the second order derivative is <strong><span style="color:#79B8FF;">more noise sensitive</span></strong> than the first order one. This is due to the fact that the original image is being differentiated twice to obtain this line. Suppose we have a point <span class="math-inline">f(x)</span> with a 10% chance of being corrupted by noise. Thus, <span class="math-inline">f<sup>&#39;</sup>(x)=f(x+1)-f(x)</span> has a 20% chance and <span class="math-inline">f<sup>&#39;&#39;</sup>(x)=f(x+1)+f(x-1)-2f(x)</span> has a 40% chance.</p>
+
+<h3 id="diagonal-edges" class="note-heading">Diagonal Edges <a href="#diagonal-edges" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The images below show the response of <strong><span style="color:#79B8FF;">diagonal edge detection</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-07/image10.svg" alt="Google Shape;199;p22" loading="lazy" class="note-img" width="447" height="164" style="width: min(100%, 447px); aspect-ratio: 447 / 164;" /></figure>
+<p>Notice that when we are detecting edges at <span class="math-inline">45&#176;</span>, we have no responses in the opposite edge, i.e. <span class="math-inline">-45&#176;</span>, and vice versa. However, in both cases, we do have a response in the horizontal and vertical directions. These responses are less strong, but they do exist. This happens because diagonal edges have components in the vertical and horizontal directions, which cause these response. Similarly, for horizontal and vertical edges, we will in fact have some response in the diagonal directions.</p>
+<p><br></p>
+
+<h3 id="smoothing-filters" class="note-heading">Smoothing Filters <a href="#smoothing-filters" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In the image shown above, notice that we have some response coming from the walls of the building as well. This occurs because there are some small variations in the intensity values there as well. The region is not perfectly smooth. To get rid of these, we can use a <strong><span style="color:#79B8FF;">smoothing filter</span></strong>. We are essentially removing noise from the results of the gradient mask.</p>
+<p>The same applies for Laplacian masks. To apply smoothing, we can use <strong><span style="color:#79B8FF;">Gaussian smoothing</span></strong>. The Laplacian mask and the Gaussian smoothing mask are both linear operations, so they can be combined.</p>
+<div class="math-block"><span class="math-inline">h(r)=-e<sup><span class="math-frac"><span class="math-num">-r<sup>2</sup></span><span class="math-den">2σ<sup>2</sup></span></span></sup></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">∇</span><sup>2</sup>h(r)=-[<span class="math-frac"><span class="math-num">r<sup>2</sup>-σ<sup>2</sup></span><span class="math-den">σ<sup>4</sup></span></span>]e<sup><span class="math-frac"><span class="math-num">-r<sup>2</sup></span><span class="math-den">2σ<sup>2</sup></span></span></sup></span></div>
+<p>This combination results in a mask with a very distinctive shape, which is why it is also called the <strong><span style="color:#79B8FF;">Mexian</span><span style="color:#79B8FF;"> hat</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-07/image11.png" alt="Google Shape;221;p25" loading="lazy" class="note-img" width="439" height="277" style="width: min(100%, 439px); aspect-ratio: 439 / 277;" /></figure>
+
+<h2 id="hough-transformation" class="note-heading">Hough Transformation <a href="#hough-transformation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Hough Transformation</span></strong> is a very old and very simple method of detecting <strong><span style="color:#79B8FF;">lines</span></strong> in images. A line in the image will follow the equation <span class="math-inline">y=ax+b</span>. If we pick some point on the line, <span class="math-inline">(x,y)</span>, there are an infinite number of possible values of <span class="math-inline">a</span> and <span class="math-inline">b</span> that will create lines that contain that point. Since it is not possible to keep track of all of these points, we can instead move to the <strong><span style="color:#79B8FF;">parameter space</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-07/image12.png" alt="Google Shape;277;p34" loading="lazy" class="note-img" width="465" height="167" style="width: min(100%, 465px); aspect-ratio: 465 / 167;" /></figure>
+<p>In the parameter space, each line represents the possible values of <span class="math-inline">a</span> and <span class="math-inline">b</span> which will result in a line in the <span class="math-inline">xy</span> plane that crosses our chosen point.</p>
+<p>We can repeat this process multiple times for different points in the original line in the image space. This will result in multiple lines in the parameter space. These lines will intersect, perhaps in multiple places due to noise. This means we need a mechanism to decide which of those intersections is the correct one.</p>
+<p>To do this, we can increment the value of each point in the parameter space by 1 when a line is drawn over those points. Thus, the intersection points will have higher values. If there are more than <span class="math-inline">N</span> intersections at a particular point, we choose the values of <span class="math-inline">a</span> and <span class="math-inline">b</span> at that point as the final result.</p>
+<p>Since we are counting the number of intersections at different points, the parameter space is also called the <strong><span style="color:#79B8FF;">Accumulator space</span></strong>.</p>
+<p>The neat part about Hough Transformation is that it will work even if there are obstructions in the path of the line in the original image. It will even work for other shapes, such as circles. We just need to modify the equation. For example, if we use the equation <span class="math-inline">(x-a)<sup>2</sup>+(y-b)<sup>2</sup>=r<sup>2</sup></span>, we will have a 3D parameter space in which we will have intersecting spheres. We can use the same process outlined above to find the correct intersection point.</p>
+
+<h3 id="plane" class="note-heading"><span class="math-inline">ρθ</span>-Plane <a href="#plane" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The problem with the parameter space as described above is that each line we draw on it is <strong><span style="color:#79B8FF;">infinite</span></strong>. To avoid this issue, we can instead use the equation <span class="math-inline">x<span class="math-func"><span class="math-run math-style-p">cos</span></span> θ+y<span class="math-func"><span class="math-run math-style-p">sin</span></span> θ=ρ</span> to represent lines in the image space. The parameter space in this case is <strong><span style="color:#79B8FF;">finite</span></strong>.</p>
+<p>The lines in the parameter space in this case will not be straight lines, but rather curves. Regardless, the process of finding the correct parameter values remains the same.</p>
+<figure class="note-figure"><img src="../images/note-07/image13.png" alt="Google Shape;298;p37" loading="lazy" class="note-img" width="468" height="345" style="width: min(100%, 468px); aspect-ratio: 468 / 345;" /></figure>
+
+<h2 id="edge-linking-and-boundary-detection" class="note-heading">Edge Linking and Boundary Detection <a href="#edge-linking-and-boundary-detection" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The edge detection algorithms we have seen can be followed by <strong><span style="color:#79B8FF;">linking algorithms</span></strong> which exists to link edges together. There are three approaches to doing this, local processing, global processing via Hough Transformation and global processing via graph-theoretic techniques.</p>
+
+<h3 id="local-processing" class="note-heading">Local Processing <a href="#local-processing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In <strong><span style="color:#79B8FF;">Local Processing</span></strong>, we analyze the behaviour of pixels in a small neighbourhood around each detected edge. We will be linking edges together if they satisfy two criteria:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The response from some pixel <span class="math-inline">(x,y)</span> is similar to the response from the chosen pixel <span class="math-inline">(x<sub>0</sub>,y<sub>0</sub>)</span>, i.e., <span class="math-inline">|<span class="math-run math-style-p">∇</span>f(x,y)-<span class="math-run math-style-p">∇</span>f(x<sub>0</sub>,y<sub>0</sub>)|≤E</span>, where <span class="math-inline">E</span> is a tunable threshold.
+  </li>
+  <li>The direction of the gradient vector is similar to that of the chosen pixel, i.e., <span class="math-inline">|α(x,y)-α(x<sub>0</sub>,y<sub>0</sub>)|&lt;A</span>, where <span class="math-inline">A</span> is a tunable threshold.
+  </li>
+</ol>
+<p>The issue with this process is that it does not work for <strong><span style="color:#79B8FF;">broken edges</span></strong>.</p>
+
+<h3 id="global-processing-via-hough-transformation" class="note-heading">Global Processing via Hough Transformation <a href="#global-processing-via-hough-transformation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We have already seen the process of Hough Transform. Similar to how there was some degree of error in local processing for edge linking, there is also some error here. This error appears as a <strong><span style="color:#79B8FF;">non-overlapping lines</span></strong> in the accumulator space. Essentially, two points on the same edge might result in lines that do not overlap at exactly the same point, but are still close enough that they are basically the same line. We can fix this issue by applying <strong><span style="color:#79B8FF;">smoothing</span></strong> to the image beforehand, which will make the lines overlap.</p>
+
+<h3 id="generalized-hough-transformation" class="note-heading">Generalized Hough Transformation <a href="#generalized-hough-transformation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We have previously discussed that we can theoretically detect any shape using Hough Transformation. However, the shape we want to detect must still follow an equation, so that we can plot something in the accumulator space. For complicated shapes, this becomes practically infeasible. What we need is a <strong><span style="color:#79B8FF;">Generalized Hough Transformation</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-07/image14.png" alt="Picture 6" loading="lazy" class="note-img" width="225" height="142" style="width: min(100%, 225px); aspect-ratio: 225 / 142;" /></figure>
+<p>Suppose we have a shape such as the one shown above, and we take a <strong><span style="color:#79B8FF;">reference point</span></strong> somewhere inside the shape, denoted by <span class="math-inline">(x<sub>c</sub>,y<sub>c</sub>)</span>. Next, we sample several points on the boundary of the shape. From each point, we calculate two values. The first value is <span class="math-inline">ϕ</span>, the angle of the perpendicular at that point with the <span class="math-inline">x</span>-axis. The second value is <span class="math-inline">r</span>, the distance between the point and the reference point. We can store these values in a table. If we use the <span class="math-inline">ϕ</span> values as the keys of the table, we can have several values of <span class="math-inline">r</span> for the same value of <span class="math-inline">ϕ</span>.</p>
+<figure class="note-figure"><img src="../images/note-07/image15.png" alt="Picture 2" loading="lazy" class="note-img" width="218" height="127" style="width: min(100%, 218px); aspect-ratio: 218 / 127;" /></figure>
+<p>When trying to detect the shape, each point will give us a specific <span class="math-inline">ϕ</span> value. For this <span class="math-inline">ϕ</span> value, we will take all the possible <span class="math-inline">r</span> values from our table and mark the positions we end up in with a vote. If we do this for large number of points, given that the shape is similar, we will end up with a large vote at a specific point. This is how we will know that it is the same shape.</p>
+<figure class="note-figure"><img src="../images/note-07/image16.png" alt="Picture 3" loading="lazy" class="note-img" width="179" height="154" style="width: min(100%, 179px); aspect-ratio: 179 / 154;" /></figure>
+<p>The above image for example, is a different shape. As a result, we end up with a low vote, with the highest value being <span class="math-inline">3</span>.</p>
+<p>The drawback of this process is that the size of the shape must also match the original shape. The same shape in a different size will not work.</p>
+
+<h3 id="global-processing-via-graph-theoretic-techniques" class="note-heading">Global Processing via Graph Theoretic Techniques <a href="#global-processing-via-graph-theoretic-techniques" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-07/image17.png" alt="Picture 4" loading="lazy" class="note-img" width="169" height="171" style="width: min(100%, 169px); aspect-ratio: 169 / 171;" /></figure>
+<p>Suppose we have a setup such as the one shown above, where each dot represents a pixel and there is an edge that goes between pixels. We need to detect this edge.</p>
+<p>Let <span class="math-inline">H</span> be the maximum intensity in the entire image and <span class="math-inline">f(p)</span> and <span class="math-inline">f(q)</span> be the intensities of two pixels. The cost between the two pixels is given by</p>
+<div class="math-block"><span class="math-inline">c(p,q)=H-[f(p)-f(q)]</span></div>
+<p>A <strong><span style="color:#79B8FF;">large difference</span></strong> between the intensity values of two pixels indicates that there is an edge between them. In such a case, the resulting <strong><span style="color:#79B8FF;">cost</span></strong> will be <strong><span style="color:#79B8FF;">small</span></strong>.</p>
+<p>Depending on the direction in which we are calculating, we will end up with different cost values. This can be used to create a <strong><span style="color:#79B8FF;">graph</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-07/image18.png" alt="Picture 5" loading="lazy" class="note-img" width="418" height="344" style="width: min(100%, 418px); aspect-ratio: 418 / 344;" /></figure>
+<p>The edge is the path with the lowest cost.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-06-chapter-04-image-enhancement-in-the-frequency-domain.html" class="prev">&larr; 06. Chapter 04: Image Enhancement in the Frequency Domain</a>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

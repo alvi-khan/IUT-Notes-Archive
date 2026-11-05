@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07. Greedy Algorithms - CSE 4403 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4403</a><span>/</span><span class="current">07. Greedy Algorithms</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4403: Algorithms</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-advanced-dynamic-programming.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Advanced Dynamic Programming</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-complexity-classes.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Complexity Classes</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-disjoint-set-union.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Disjoint-Set Union</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-divide-and-conquer.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Divide and Conquer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-dynamic-programming.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Dynamic Programming</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-graph-traversal-algorithms.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Graph Traversal Algorithms</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-greedy-algorithms.html" class="nav-link active">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Greedy Algorithms</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-incremental-improvement-algorithms.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Incremental Improvement</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-randomized-algorithms.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Randomized Algorithms</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-recursion-trees.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Recursion Trees</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 07</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4403</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2004/CSE%204403%20%28Algorithms%29/Notes/Greedy%20Algorithms.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Greedy Algorithms</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (12 sections)</summary>
+  <ul>
+    <li ><a href="#minimum-spanning-tree">Minimum Spanning Tree</a></li>
+<li style="padding-left: 1rem;"><a href="#na-ve-approach">Na&#239;ve Approach</a></li>
+<li style="padding-left: 1rem;"><a href="#greedy-approach">Greedy Approach</a></li>
+<li style="padding-left: 1rem;"><a href="#greedy-properties">Greedy Properties</a></li>
+<li style="padding-left: 1rem;"><a href="#optimal-substructure-of-minimum-spanning-tree">Optimal Substructure of Minimum Spanning Tree</a></li>
+<li style="padding-left: 1rem;"><a href="#dynamic-programming-solution">Dynamic Programming Solution</a></li>
+<li style="padding-left: 1rem;"><a href="#greedy-choice-property-of-minimum-spanning-tree">Greedy Choice Property of Minimum Spanning Tree</a></li>
+<li style="padding-left: 1rem;"><a href="#prim-s-algorithm">Prim’s Algorithm</a></li>
+<li style="padding-left: 1rem;"><a href="#formal-definition">Formal Definition</a></li>
+<li style="padding-left: 1rem;"><a href="#time-complexity">Time Complexity</a></li>
+<li style="padding-left: 1rem;"><a href="#kruskal-s-algorithm">Kruskal’s Algorithm</a></li>
+<li style="padding-left: 1rem;"><a href="#time-complexity-1">Time Complexity</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>In a greedy approach, we take the best local solution and we expect that it will lead us to the best global solution. In contrast to dynamic programming, where we try all possible choices, in the greedy approach, we make our choices intelligently.</p>
+<p><br></p>
+
+<h2 id="minimum-spanning-tree" class="note-heading">Minimum Spanning Tree <a href="#minimum-spanning-tree" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Formally, a tree is a connected acyclic graph, meaning there are no cycles and all the vertices are reachable from all other vertices. For <span class="math-inline"><span class="math-run math-style-p">N</span></span> vertices, there are exactly <span class="math-inline"><span class="math-run math-style-p">N-1</span></span> edges.</p>
+<p>The spanning tree for a graph <span class="math-inline"><span class="math-run math-style-p">G</span></span> is a subset of the edges of <span class="math-inline"><span class="math-run math-style-p">G</span></span> such that a tree is formed. It must include all the vertices of <span class="math-inline"><span class="math-run math-style-p">G</span></span>. Since it is a tree, for <span class="math-inline"><span class="math-run math-style-p">N</span></span> vertices, we will be taking <span class="math-inline"><span class="math-run math-style-p">N-1</span></span> edges. Spanning trees can be formed for either undirected or directed graphs, but we will not be considering the directed cases.</p>
+<p>In a weighted graph, <span class="math-inline"><span class="math-run math-style-p">G</span>(<span class="math-run math-style-p">V, E</span>)</span>, every edge has some weight <span class="math-inline"><span class="math-run math-style-p">w</span></span>. The weight of a tree, <span class="math-inline"><span class="math-run math-style-p">T</span></span>, can be defined as the sum of the weights of all the edges, i.e. <span class="math-inline"><span class="math-run math-style-p">W</span>(<span class="math-run math-style-p">T</span>)<span class="math-run math-style-p">=</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">e∈T</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">w</span>(<span class="math-run math-style-p">e</span>)</span></span></span>.</p>
+<p>We can create multiple spanning trees from a single graph. The minimum spanning tree is the one which has the minimum weight.</p>
+<p>Consider the example below:</p>
+<figure class="note-figure"><img src="../images/note-07/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="356" height="159" style="width: min(100%, 356px); aspect-ratio: 356 / 159;" /></figure>
+<p>Both of these are spanning trees for the same graph. All the vertices are reached, and the edges used never form a cycle. However, the tree on the left has a total weight of <span class="math-inline"><span class="math-run math-style-p">69</span></span> and the tree on the right has a total weight of <span class="math-inline"><span class="math-run math-style-p">53</span></span>. There could of course be many more spanning trees for the same graph, but we will find that that tree formed on the right is actually the one with the least weight. There could be more spanning trees with the same weight though. Thus, this is (one of) the minimum spanning tree(s) for this graph.</p>
+<p>Now we just need to figure out how to find the minimum spanning tree.</p>
+
+<h3 id="na-ve-approach" class="note-heading">Na&#239;ve Approach <a href="#na-ve-approach" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The na&#239;ve approach is the brute force approach. We check all the possible spanning trees and take the one with the minimum weight. The problem is, this has an exponential runtime.</p>
+<p>Consider this graph:</p>
+<figure class="note-figure"><img src="../images/note-07/image4.svg" alt="Picture 8" loading="lazy" class="note-img" width="163" height="179" style="width: min(100%, 163px); aspect-ratio: 163 / 179;" /></figure>
+<p>Say we take the central edge first, the one marked in red. There are <span class="math-inline"><span class="math-run math-style-p">4</span></span> other vertices, each of which are connected to both of the vertices we have already taken with one edge each. Thus, we only need to consider one of the two edges for each of those <span class="math-inline"><span class="math-run math-style-p">4</span></span> vertices. We have to make a choice between two options. For these <span class="math-inline"><span class="math-run math-style-p">4</span></span> vertices, we can make <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">4</span></sup></span> combinations of choices.</p>
+<p>If we had <span class="math-inline"><span class="math-run math-style-p">n</span></span> such vertices, each connected to both of the original vertices in the same way, we would have <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">n</span></sup></span> choices. Thus, there would be <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">n</span></sup></span> different trees here, which means we have an exponential time complexity.</p>
+
+<h3 id="greedy-approach" class="note-heading">Greedy Approach <a href="#greedy-approach" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Now for the one we will actually use. Before we dive into this, we need to understand how Greedy algorithms work</p>
+
+<h4 id="greedy-properties" class="note-heading">Greedy Properties <a href="#greedy-properties" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The first property is the Optimal Substructure property. This means that if we divide the problem into subproblems, the optimal solution to the entire problem will consist of the optimal solutions for all the subproblems. This is essentially what we did in dynamic programming.</p>
+<p>The second property is the Greedy-Choice property. This means that locally optimal solutions will lead to a globally optimal solution. Unlike dynamic programming, we do not try all the possible choices from a given state. Instead, we only take the optimal solution at that state. We make the decision for this local solution based on some rule, which ensures that the global optimal solution will be reached.</p>
+<p><br></p>
+
+<h4 id="optimal-substructure-of-minimum-spanning-tree" class="note-heading">Optimal Substructure of Minimum Spanning Tree <a href="#optimal-substructure-of-minimum-spanning-tree" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>To be able to create a Greedy algorithm to solve the Minimum Spanning Tree (MST) problem, we need to prove that an MST has these properties. To do this, we will use the graph below:</p>
+<figure class="note-figure"><img src="../images/note-07/image6.svg" alt="Picture 9" loading="lazy" class="note-img" width="319" height="174" style="width: min(100%, 319px); aspect-ratio: 319 / 174;" /></figure>
+<p>Remember that the optimal substructure property will be held if we can show that the globally optimal solution consists of the locally optimal solutions. Say the locally optimal solution is to take the edge <span class="math-inline"><span class="math-run math-style-p">e</span></span> between <span class="math-inline"><span class="math-run math-style-p">u</span></span> and <span class="math-inline"><span class="math-run math-style-p">v</span></span>. Once we have found this, we can contract that edge, merging <span class="math-inline"><span class="math-run math-style-p">u</span></span> and <span class="math-inline"><span class="math-run math-style-p">v</span></span>. This will give us the graph below:</p>
+<figure class="note-figure"><img src="../images/note-07/image8.svg" alt="Picture 11" loading="lazy" class="note-img" width="204" height="189" style="width: min(100%, 204px); aspect-ratio: 204 / 189;" /></figure>
+<p>In the original graph, there was a vertex that was joint to both <span class="math-inline"><span class="math-run math-style-p">u</span></span> and <span class="math-inline"><span class="math-run math-style-p">v</span></span> via separate edges. In the merged graph, we can only have one edge from the merged vertex <span class="math-inline"><span class="math-run math-style-p">uv</span></span> to that vertex. This edge should be the one that was smaller between the two edges from the original graph, seeing as though we want to minimize the weight. All other edges remain the same.</p>
+<p>Notice that we managed to create a smaller subproblem, <span class="math-inline"><span class="math-run math-style-p">G&#39;</span></span>. <span class="math-inline"><span class="math-run math-style-p">G&#39;</span></span> can also be denoted as <span class="math-inline"><span class="math-run math-style-p">G/e</span></span>, literally <span class="math-inline"><span class="math-run math-style-p">G</span></span> without <span class="math-inline"><span class="math-run math-style-p">e</span></span>.</p>
+<p>Now we need to repeat the process on this smaller substructure. We keep going until we have found all the edges that are part of the MST. Once this is done, we come back, unmerging all the merged vertices. Doing this will return all the edges that we found, which will give us the MST.</p>
+<p>Say we did the whole process and unmerged nodes and got back to <span class="math-inline"><span class="math-run math-style-p">G&#39;</span></span>. We now have the MST for <span class="math-inline"><span class="math-run math-style-p">G&#39;</span></span>. Let’s denote this as <span class="math-inline"><span class="math-run math-style-p">T&#39;</span></span>. All we have left to do is unmerge the vertex <span class="math-inline"><span class="math-run math-style-p">uv</span></span>. Once we do this, we will just be adding <span class="math-inline"><span class="math-run math-style-p">e</span></span> to <span class="math-inline"><span class="math-run math-style-p">T&#39;</span></span>. Then we can say that we have the MST for <span class="math-inline"><span class="math-run math-style-p">G</span></span>, <span class="math-inline"><span class="math-run math-style-p">T</span></span>, where <span class="math-inline"><span class="math-run math-style-p">T=</span><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">&#39;</span></sup><span class="math-run math-style-p">∪</span>{<span class="math-run math-style-p">e</span>}</span>.</p>
+<p>We can prove this. Let’s say <span class="math-inline"><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup></span> is the MST for <span class="math-inline"><span class="math-run math-style-p">G</span></span> and <span class="math-inline"><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup><span class="math-run math-style-p">∋e</span></span>. <span class="math-inline"><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup><span class="math-run math-style-p">/e</span></span> will give us <span class="math-inline"><span class="math-run math-style-p">G&#39;</span></span>, with the two vertices connected by <span class="math-inline"><span class="math-run math-style-p">e</span></span> merged together. Remember that a tree must be acyclic, so there cannot be any more paths connecting the vertices that <span class="math-inline"><span class="math-run math-style-p">e</span></span> connected. Thus, <span class="math-inline"><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup><span class="math-run math-style-p">/e</span></span> must be a spanning tree for <span class="math-inline"><span class="math-run math-style-p">G&#39;</span></span>. We do not know for sure yet that this is the MST.</p>
+<p>We do know that <span class="math-inline"><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">&#39;</span></sup></span> is the MST for <span class="math-inline"><span class="math-run math-style-p">G&#39;</span></span>. For <span class="math-inline"><span class="math-run math-style-p">T&#39;</span></span> to be the MST, <span class="math-inline"><span class="math-run math-style-p">W</span>(<span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">&#39;</span></sup>)<span class="math-run math-style-p">≤W(</span><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup><span class="math-run math-style-p">/e)</span></span> must be true. If it were not, then <span class="math-inline"><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">&#39;</span></sup></span> could not be the MST.</p>
+<p>We previously defined</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">W</span>(<span class="math-run math-style-p">T</span>)<span class="math-run math-style-p">=W</span>(<span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">&#39;</span></sup>)<span class="math-run math-style-p">+w</span>(<span class="math-run math-style-p">e</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">W</span>(<span class="math-run math-style-p">T</span>)<span class="math-run math-style-p">≤W(</span><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup><span class="math-run math-style-p">/e)+w(e)</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">W</span>(<span class="math-run math-style-p">T</span>)<span class="math-run math-style-p">≤W</span>(<span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup>)</span></div>
+<p>Since <span class="math-inline"><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup></span> is an MST, <span class="math-inline"><span class="math-run math-style-p">T</span></span> cannot have a weight less than <span class="math-inline"><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup></span>. Thus, their weights must be equal. As such, <span class="math-inline"><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup></span> must be an MST.</p>
+
+<h4 id="dynamic-programming-solution" class="note-heading">Dynamic Programming Solution <a href="#dynamic-programming-solution" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>We just proved that the optimal substructure property holds. Thus, we can use dynamic programming. The only difference in this approach is that we are not going to be smart about picking edges. We just try everything.</p>
+<p>We guess an edge <span class="math-inline"><span class="math-run math-style-p">e</span></span>. We contract the edge. We get a new graph. We recursively repeat our steps for this new graph. We find the MST in the remaining graph. We decontract (not a word) the edge we contracted from the original graph. We repeat for all edges and find the minimum weight.</p>
+<p>We will be memoizing repeated edges here, so that part is all good. However, the subproblems are all possible sets of edges, of which there are <span class="math-inline"><span class="math-run math-style-p">2</span><sup>|<span class="math-run math-style-p">E</span>|<span class="math-run math-style-p">-1</span></sup></span>. Thus, no matter how fast we solve each subproblem, the time complexity will be <span class="math-inline"><span class="math-run math-style-p">O</span>(<span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">N</span></sup>)</span>.</p>
+<p>Now, we will find a Greedy solution which has a polynomial runtime. Achieving this polynomial runtime is the entire reason why we are trying to find a Greedy solution, because a Dynamic Programming approach cannot give us this runtime.</p>
+<p><br></p>
+
+<h4 id="greedy-choice-property-of-minimum-spanning-tree" class="note-heading">Greedy Choice Property of Minimum Spanning Tree <a href="#greedy-choice-property-of-minimum-spanning-tree" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Consider this graph:</p>
+<figure class="note-figure"><img src="../images/note-07/image10.svg" alt="Picture 3" loading="lazy" class="note-img" width="284" height="192" style="width: min(100%, 284px); aspect-ratio: 284 / 192;" /></figure>
+<p>The nodes and edges have been divided into two distinct groups. Say we make a cut, separating the groups into two subgroups, one containing a set of vertices <span class="math-inline"><span class="math-run math-style-p">S</span></span>, and another containing a set of vertices <span class="math-inline"><span class="math-run math-style-p">V/S</span></span> (<span class="math-inline"><span class="math-run math-style-p">V</span></span> without <span class="math-inline"><span class="math-run math-style-p">S</span></span>). The edges that are cut are called the crossing edges.</p>
+<p>Let <span class="math-inline"><span class="math-run math-style-p">e</span></span> be the least-weight crossing edge such that <span class="math-inline"><span class="math-run math-style-p">e=</span>{<span class="math-run math-style-p">u, v</span>}</span>, where <span class="math-inline"><span class="math-run math-style-p">u</span></span> is a vertex from <span class="math-inline"><span class="math-run math-style-p">S</span></span> and <span class="math-inline"><span class="math-run math-style-p">v</span></span> is a vertex from <span class="math-inline"><span class="math-run math-style-p">V/S</span></span>. This edge, <span class="math-inline"><span class="math-run math-style-p">e</span></span>, will be part of the minimum spanning tree. This is the greedy choice property.</p>
+<p><br></p>
+<p>We can prove this property. Consider this graph:</p>
+<figure class="note-figure"><img src="../images/note-07/image12.svg" alt="Picture 2" loading="lazy" class="note-img" width="352" height="210" style="width: min(100%, 352px); aspect-ratio: 352 / 210;" /></figure>
+<p>Here, the blue lines make up the MST, <span class="math-inline"><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup></span>. We are considering that the least-weight edge, <span class="math-inline"><span class="math-run math-style-p">e</span></span>, is not a part of the MST. If <span class="math-inline"><span class="math-run math-style-p">e</span></span> not a part of the MST, there has to be some crossing edge that is part of the MST, since otherwise there would be unconnected vertices. Let this crossing edge that is part of the MST be <span class="math-inline"><span class="math-run math-style-p">e&#39;</span></span>.</p>
+<p>Our argument is that we can use the Cut and Paste method, i.e. we can replace <span class="math-inline"><span class="math-run math-style-p">e&#39;</span></span> with <span class="math-inline"><span class="math-run math-style-p">e</span></span> and still get an MST. In that case, it would be justified to take <span class="math-inline"><span class="math-run math-style-p">e</span></span>. We can do this replacement since the entire point of a spanning tree is that there is exactly one path connecting any pair of vertices, meaning <span class="math-inline"><span class="math-run math-style-p">u</span></span> and <span class="math-inline"><span class="math-run math-style-p">v</span></span> were connected before through another path. We are just using a different path now. The result will still be a spanning tree. Let this spanning tee be <span class="math-inline"><span class="math-run math-style-p">T&#39;</span></span>, i.e.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">&#39;</span></sup><span class="math-run math-style-p">=</span><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup><span class="math-run math-style-p">-</span><span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">&#39;</span></sup><span class="math-run math-style-p">∪</span>{<span class="math-run math-style-p">e</span>}</span></div>
+<figure class="note-figure"><img src="../images/note-07/image14.svg" alt="Picture 5" loading="lazy" class="note-img" width="313" height="187" style="width: min(100%, 313px); aspect-ratio: 313 / 187;" /></figure>
+<p>For <span class="math-inline"><span class="math-run math-style-p">T&#39;</span></span>, the weight can be calculated as follow:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">W</span>(<span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">&#39;</span></sup>)<span class="math-run math-style-p">=W</span>(<span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup>)<span class="math-run math-style-p">-w</span>(<span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">&#39;</span></sup>)<span class="math-run math-style-p">+w</span>(<span class="math-run math-style-p">e</span>)</span></div>
+<p>Since the only difference in weight between <span class="math-inline"><span class="math-run math-style-p">T&#39;</span></span> and <span class="math-inline"><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup></span> is that we removed one edge and added another, we only need to be concerned with these two edges. Since <span class="math-inline"><span class="math-run math-style-p">w</span>(<span class="math-run math-style-p">e</span>)<span class="math-run math-style-p">≤w</span>(<span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">&#39;</span></sup>)</span>, <span class="math-inline"><span class="math-run math-style-p">W</span>(<span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">&#39;</span></sup>)<span class="math-run math-style-p">≤W</span>(<span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup>)</span>.</p>
+<p>If <span class="math-inline"><span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup></span> is a minimum spanning tree, we cannot have another spanning tree that has a lesser weight, thus, <span class="math-inline"><span class="math-run math-style-p">W</span>(<span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">&#39;</span></sup>)<span class="math-run math-style-p">=W</span>(<span class="math-run math-style-p">T</span><sup><span class="math-run math-style-p">*</span></sup>)</span>, meaning <span class="math-inline"><span class="math-run math-style-p">T&#39;</span></span> is also a minimum spanning tree.</p>
+
+<h3 id="prim-s-algorithm" class="note-heading">Prim’s Algorithm <a href="#prim-s-algorithm" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Prim’s algorithm is one of the algorithms that uses the Greedy properties we just saw to solve the minimum spanning tree problem. It will take subgroups, take the edge with the least weight amongst the crossing edges and continue repeating the process on the subgroups.</p>
+<p>Prim’s algorithm uses a priority queue, <span class="math-inline"><span class="math-run math-style-p">Q</span></span>. The priority queue will store the group of vertices that we previously labelled <span class="math-inline"><span class="math-run math-style-p">V/S</span></span>.</p>
+<p>Initially, we will have one group, <span class="math-inline"><span class="math-run math-style-p">S</span></span>, that is empty. We will pick a single vertex and place it into <span class="math-inline"><span class="math-run math-style-p">S</span></span>. All the other vertices will thus be part of <span class="math-inline"><span class="math-run math-style-p">V/S</span></span> and will go to the priority queue.</p>
+<p>All the outgoing edges from the single vertex in <span class="math-inline"><span class="math-run math-style-p">S</span></span> are now crossing edges. The priority queue will store the vertices in <span class="math-inline"><span class="math-run math-style-p">V/S</span></span> based on the weight of their crossing edges. Thus, we will be able to pick out the vertex that has the crossing edge with the least weight. We will add this vertex to <span class="math-inline"><span class="math-run math-style-p">S</span></span> and repeat the process, making the cut along the outgoing edges of the new vertex.</p>
+<p>For every vertex, we will also store the ‘parent’. Thus, once we have chosen the first vertex, made a cut and found the second vertex, the parent of the second vertex will be the first one.</p>
+
+<h4 id="formal-definition" class="note-heading">Formal Definition <a href="#formal-definition" class="heading-anchor" aria-label="Anchor">#</a></h4>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Initially, <span class="math-inline"><span class="math-run math-style-p">Q=V</span></span> and <span class="math-inline"><span class="math-run math-style-p">S=∅</span></span>.
+  </li>
+  <li>Now, we set <span class="math-inline"><span class="math-run math-style-p">s.key=0</span></span> for some arbitrary <span class="math-inline"><span class="math-run math-style-p">s∈V</span></span>.
+  </li>
+  <li>For every <span class="math-inline"><span class="math-run math-style-p">v∈V/</span>{<span class="math-run math-style-p">s</span>}</span>, that is every other vertex except <span class="math-inline"><span class="math-run math-style-p">s</span></span>, we set <span class="math-inline"><span class="math-run math-style-p">v.key=∞</span></span>.
+  </li>
+  <li>Next, we extract the minimum value vertex, <span class="math-inline"><span class="math-run math-style-p">u</span></span>, from <span class="math-inline"><span class="math-run math-style-p">Q</span></span>. The first time we do this, <span class="math-inline"><span class="math-run math-style-p">u=s</span></span>.
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">u</span></span> is placed in <span class="math-inline"><span class="math-run math-style-p">S</span></span>. We can keep track of the fact that <span class="math-inline"><span class="math-run math-style-p">u</span></span> has been added to <span class="math-inline"><span class="math-run math-style-p">S</span></span> using a Boolean array.
+  </li>
+  <li>For every <span class="math-inline"><span class="math-run math-style-p">v∈Adj</span>[<span class="math-run math-style-p">u</span>]</span>, that is every vertex that is a neighbour of <span class="math-inline"><span class="math-run math-style-p">u</span></span>, we need to now check two conditions:
+  <ol class="note-list" style="list-style-type: lower-alpha;">
+    <li>Is <span class="math-inline"><span class="math-run math-style-p">v∈Q</span></span>, that is, is <span class="math-inline"><span class="math-run math-style-p">v∉S</span></span>?
+    </li>
+    <li>Is <span class="math-inline"><span class="math-run math-style-p">w</span>(<span class="math-run math-style-p">u, v</span>)</span>, the weight of the edge between <span class="math-inline"><span class="math-run math-style-p">u</span></span> and <span class="math-inline"><span class="math-run math-style-p">v</span></span>, less than <span class="math-inline"><span class="math-run math-style-p">v.key</span></span>.
+    </li>
+  </ol>
+  </li>
+</ol>
+<p>If both of these conditions are met, it means we must decrease the key value of <span class="math-inline"><span class="math-run math-style-p">v</span></span> from the existing value to <span class="math-inline"><span class="math-run math-style-p">w</span>(<span class="math-run math-style-p">u, v</span>)</span>. We will also set the parent of <span class="math-inline"><span class="math-run math-style-p">v</span></span> to be <span class="math-inline"><span class="math-run math-style-p">u</span></span>.</p>
+
+<ol class="note-list" style="list-style-type: decimal;" start="7">
+  <li>Steps 4, 5 and 6 are repeated in a loop while <span class="math-inline"><span class="math-run math-style-p">Q</span></span> is not empty. Once this is done, we return <span class="math-inline">{{<span class="math-run math-style-p">v, v.parent</span>}∣<span class="math-run math-style-p">v∈V</span>}</span>, which is the set of pair values for every vertex from the MST and their parent.
+  </li>
+</ol>
+
+<h4 id="time-complexity" class="note-heading">Time Complexity <a href="#time-complexity" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>We inserted every vertex into the priority queue and extracted them one by one. If we use a Fibonacci heap, we will end up with a time complexity of <span class="math-inline"><span class="math-run math-style-p">O</span>(<span class="math-run math-style-p">V</span><span class="math-func"><span class="math-run math-style-p">log</span></span> <span class="math-run math-style-p">V</span>)</span> for that part. Additionally, we visited all the neighbours for each vertex. In total, this means <span class="math-inline"><span class="math-run math-style-p">2E</span></span> neighbours. Thus, the total time complexity is <span class="math-inline"><span class="math-run math-style-p">O</span>(<span class="math-run math-style-p">V</span><span class="math-func"><span class="math-run math-style-p">log</span></span> <span class="math-run math-style-p">V</span><span class="math-run math-style-p">+E</span>)</span>.</p>
+<p>Prim’s algorithm is similar to Dijkstra’s algorithm and also has the same time complexity.</p>
+<p>Example</p>
+<figure class="note-figure"><img src="../images/note-07/image16.svg" alt="Graphic 1174" loading="lazy" class="note-img" width="454" height="151" style="width: min(100%, 454px); aspect-ratio: 454 / 151;" /></figure>
+<p>Initially, everything is in the priority queue and <span class="math-inline"><span class="math-run math-style-p">S</span></span> is empty.</p>
+<p>Say we pick <span class="math-inline"><span class="math-run math-style-p">F</span></span> as the initial node. We set the key for <span class="math-inline"><span class="math-run math-style-p">F</span></span> to <span class="math-inline"><span class="math-run math-style-p">0</span></span> and everything else to <span class="math-inline"><span class="math-run math-style-p">∞</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-07/image18.svg" alt="Graphic 1175" loading="lazy" class="note-img" width="454" height="151" style="width: min(100%, 454px); aspect-ratio: 454 / 151;" /></figure>
+<p>Thus, we extract <span class="math-inline"><span class="math-run math-style-p">F</span></span>. We can safely set the parent of <span class="math-inline"><span class="math-run math-style-p">F</span></span> to be <span class="math-inline"><span class="math-run math-style-p">∅</span></span> now.</p>
+<p>For every neighbour of <span class="math-inline"><span class="math-run math-style-p">F</span></span>, we first check if it is in <span class="math-inline"><span class="math-run math-style-p">PQ</span></span> and if its current key value is less than the weight of the edge if makes with <span class="math-inline"><span class="math-run math-style-p">F</span></span>. The only neighbour of <span class="math-inline"><span class="math-run math-style-p">F</span></span> is <span class="math-inline"><span class="math-run math-style-p">E</span></span>, and it does meet these conditions. Thus, we change its key value and set its parent to <span class="math-inline"><span class="math-run math-style-p">F</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-07/image20.svg" alt="Graphic 1176" loading="lazy" class="note-img" width="454" height="151" style="width: min(100%, 454px); aspect-ratio: 454 / 151;" /></figure>
+<p>Now we extract <span class="math-inline"><span class="math-run math-style-p">E</span></span>. For every neighbour of <span class="math-inline"><span class="math-run math-style-p">E</span></span>, we again check the conditions and change key values and parents accordingly.</p>
+<figure class="note-figure"><img src="../images/note-07/image22.svg" alt="Graphic 1178" loading="lazy" class="note-img" width="454" height="151" style="width: min(100%, 454px); aspect-ratio: 454 / 151;" /></figure>
+<p>This process now continues.</p>
+<figure class="note-figure"><img src="../images/note-07/image24.svg" alt="Graphic 1179" loading="lazy" class="note-img" width="454" height="151" style="width: min(100%, 454px); aspect-ratio: 454 / 151;" /></figure>
+<figure class="note-figure"><img src="../images/note-07/image26.svg" alt="Graphic 1180" loading="lazy" class="note-img" width="454" height="151" style="width: min(100%, 454px); aspect-ratio: 454 / 151;" /></figure>
+<figure class="note-figure"><img src="../images/note-07/image26.svg" alt="Graphic 1181" loading="lazy" class="note-img" width="454" height="151" style="width: min(100%, 454px); aspect-ratio: 454 / 151;" /></figure>
+<figure class="note-figure"><img src="../images/note-07/image28.svg" alt="Graphic 1183" loading="lazy" class="note-img" width="454" height="151" style="width: min(100%, 454px); aspect-ratio: 454 / 151;" /></figure>
+<figure class="note-figure"><img src="../images/note-07/image30.svg" alt="Graphic 1184" loading="lazy" class="note-img" width="454" height="151" style="width: min(100%, 454px); aspect-ratio: 454 / 151;" /></figure>
+<figure class="note-figure"><img src="../images/note-07/image32.svg" alt="Graphic 1185" loading="lazy" class="note-img" width="454" height="151" style="width: min(100%, 454px); aspect-ratio: 454 / 151;" /></figure>
+<p>Thus, the MST is defined as:</p>
+<div class="math-block"><span class="math-inline">{{<span class="math-run math-style-p">A, B</span>}<span class="math-run math-style-p">, </span>{<span class="math-run math-style-p">B, H</span>}<span class="math-run math-style-p">, </span>{<span class="math-run math-style-p">C, D</span>}<span class="math-run math-style-p">, </span>{<span class="math-run math-style-p">D, B</span>}<span class="math-run math-style-p">, </span>{<span class="math-run math-style-p">E, F</span>}<span class="math-run math-style-p">, </span>{<span class="math-run math-style-p">F, ∅</span>}<span class="math-run math-style-p">, </span>{<span class="math-run math-style-p">G, H</span>}<span class="math-run math-style-p">, </span>{<span class="math-run math-style-p">H, E</span>}}</span></div>
+
+<h3 id="kruskal-s-algorithm" class="note-heading">Kruskal’s Algorithm <a href="#kruskal-s-algorithm" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In Kruskal’s algorithm, we will be using the DSU data structure to find minimum spanning trees. The actual process is very simple.</p>
+<p>Let <span class="math-inline"><span class="math-run math-style-p">T</span></span> be the set of edges in the MST so far.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Initially, we do not know any of the edges, so <span class="math-inline"><span class="math-run math-style-p">T=∅</span></span>.
+  </li>
+  <li>For every vertex, <span class="math-inline"><span class="math-run math-style-p">v∈V</span></span>, we call the <code>make_set<span class="highlight-magenta">(</span><span style="color:#AE81FF;">v</span><span class="highlight-magenta">)</span></code> function, which creates a set with the vertex as the representative.
+  </li>
+  <li>We sort <span class="math-inline"><span class="math-run math-style-p">E</span></span> in ascending order by weight.
+  </li>
+  <li>For every <span class="math-inline"><span class="math-run math-style-p">e=</span>{<span class="math-run math-style-p">u, v</span>}<span class="math-run math-style-p">∈E</span></span>, starting with the smallest one, if <code>find_set<span class="highlight-magenta">(</span><span style="color:#AE81FF;">u</span><span class="highlight-magenta">)</span> <span class="highlight-magenta">!=</span> find_set<span class="highlight-magenta">(</span><span style="color:#AE81FF;">v</span><span class="highlight-magenta">)</span></code>,
+  <ol class="note-list" style="list-style-type: lower-alpha;">
+    <li>We add the edge to the MST, i.e. <span class="math-inline"><span class="math-run math-style-p">T=T∪</span>{<span class="math-run math-style-p">e</span>}</span>.
+    </li>
+    <li>We put both the vertices in the same edge using <code>union_set<span class="highlight-magenta">(</span><span style="color:#AE81FF;">u</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">v</span><span class="highlight-magenta">)</span></code>
+    </li>
+  </ol>
+  </li>
+</ol>
+<p>The reason this works is because we are choosing which edges to add to the MST and ‘creating’ the tree as we go along.</p>
+
+<h4 id="time-complexity-1" class="note-heading">Time Complexity <a href="#time-complexity-1" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>We need to perform the <code>make_set</code> operation <span class="math-inline"><span class="math-run math-style-p">V</span></span> times, so we have a time complexity of <span class="math-inline"><span class="math-run math-style-p">O</span>(<span class="math-run math-style-p">V</span>)</span> there.</p>
+<p>We need to sort the edges. If the edge weights are integers, we can use radix sort to get a time complexity of <span class="math-inline"><span class="math-run math-style-p">O</span>(<span class="math-run math-style-p">E</span>)</span>. This is the best case. We will need to use slower sorting algorithms if the edge weights are not integers.</p>
+<p>For every edge, we have to perform the <code>find_set</code> operation, which has a constant time complexity, and the <code>union_set</code> operation, which has a time complexity of <span class="math-inline"><span class="math-run math-style-p">O</span>(<span class="math-run math-style-p">α</span>(<span class="math-run math-style-p">V</span>))</span>, making the total time complexity for this part <span class="math-inline"><span class="math-run math-style-p">O</span>(<span class="math-run math-style-p">E&#215;α</span>(<span class="math-run math-style-p">V</span>))</span>.</p>
+<p>Thus, the total time complexity is <span class="math-inline"><span class="math-run math-style-p">O(V+E)</span></span> in the best case. This algorithm has a linear time complexity.</p>
+<p><br></p>
+<p>Example</p>
+<figure class="note-figure"><img src="../images/note-07/image34.svg" alt="Picture 18" loading="lazy" class="note-img" width="206" height="195" style="width: min(100%, 206px); aspect-ratio: 206 / 195;" /></figure>
+<p>The edges we will consider are, in order:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><span class="math-inline"><span style="color:#2ACA7C;"><span class="math-run math-style-p">C</span></span></span><span style="color:#2ACA7C;"> and </span><span class="math-inline"><span style="color:#2ACA7C;"><span class="math-run math-style-p">D</span></span></span><span style="color:#2ACA7C;"> are connected.</span>
+  </li>
+  <li><span class="math-inline"><span style="color:#2ACA7C;"><span class="math-run math-style-p">B</span></span></span><span style="color:#2ACA7C;"> and </span><span class="math-inline"><span style="color:#2ACA7C;"><span class="math-run math-style-p">H</span></span></span><span style="color:#2ACA7C;"> are connected.</span>
+  </li>
+  <li><span class="math-inline"><span style="color:#2ACA7C;"><span class="math-run math-style-p">B</span></span></span><span style="color:#2ACA7C;"> and </span><span class="math-inline"><span style="color:#2ACA7C;"><span class="math-run math-style-p">A</span></span></span><span style="color:#2ACA7C;"> are connected.</span>
+  </li>
+  <li><span class="math-inline"><span style="color:#2ACA7C;"><span class="math-run math-style-p">H</span></span></span><span style="color:#2ACA7C;"> and </span><span class="math-inline"><span style="color:#2ACA7C;"><span class="math-run math-style-p">E</span></span></span><span style="color:#2ACA7C;"> are connected.</span>
+  </li>
+  <li><span class="math-inline"><span style="color:#2ACA7C;"><span class="math-run math-style-p">B</span></span></span><span style="color:#2ACA7C;"> and </span><span class="math-inline"><span style="color:#2ACA7C;"><span class="math-run math-style-p">D</span></span></span><span style="color:#2ACA7C;"> are connected.</span>
+  </li>
+  <li><span class="math-inline"><span style="color:#2ACA7C;"><span class="math-run math-style-p">H</span></span></span><span style="color:#2ACA7C;"> and </span><span class="math-inline"><span style="color:#2ACA7C;"><span class="math-run math-style-p">G</span></span></span><span style="color:#2ACA7C;"> are connected.</span>
+  </li>
+  <li><span class="math-inline"><span style="color:#F03A47;"><span class="math-run math-style-p">D</span></span></span><span style="color:#F03A47;"> and </span><span class="math-inline"><span style="color:#F03A47;"><span class="math-run math-style-p">E</span></span></span><span style="color:#F03A47;"> are not connected, since they are from the same set.</span>
+  </li>
+  <li><span class="math-inline"><span style="color:#F03A47;"><span class="math-run math-style-p">A</span></span></span><span style="color:#F03A47;"> and </span><span class="math-inline"><span style="color:#F03A47;"><span class="math-run math-style-p">H</span></span></span><span style="color:#F03A47;"> are not connected, since they are from the same set.</span>
+  </li>
+  <li><span class="math-inline"><span style="color:#F03A47;"><span class="math-run math-style-p">B</span></span></span><span style="color:#F03A47;"> and </span><span class="math-inline"><span style="color:#F03A47;"><span class="math-run math-style-p">C</span></span></span><span style="color:#F03A47;"> are not connected, since they are from the same set.</span>
+  </li>
+  <li><span class="math-inline"><span style="color:#2ACA7C;"><span class="math-run math-style-p">E</span></span></span><span style="color:#2ACA7C;"> and </span><span class="math-inline"><span style="color:#2ACA7C;"><span class="math-run math-style-p">F</span></span></span><span style="color:#2ACA7C;"> are connected.</span>
+  </li>
+</ol>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-06-graph-traversal-algorithms.html" class="prev">&larr; 06. Graph Traversal Algorithms</a>
+  <a href="note-08-incremental-improvement-algorithms.html" class="next">08. Incremental Improvement &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

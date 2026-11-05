@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Trees - CSE 4803 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4803</a><span>/</span><span class="current">03. Trees</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4803: Graph Theory</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-00-pre-introduction-discarded-materials.html" class="nav-link ">
+    <span class="nav-num">00.</span>
+    <span class="nav-text">Pre-Introduction (Discarded Materials)</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-paths-and-circuits.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Paths and Circuits</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-trees.html" class="nav-link active">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-cut-sets-and-cut-vertices.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 04: Cut-Sets and Cut-Vertices</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-planar-and-dual-graphs.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 05: Planar and Dual Graphs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-08-coloring-covering-and-partitioning.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 08: Coloring, Covering and Partitioning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-09-directed-graphs.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 09: Directed Graphs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-de-bruijn-sequences.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">De Bruijn Sequences</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-graph-traversal-algorithms.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Graph Traversal Algorithms</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 03</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4803</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2008/CSE%204803%20%28Graph%20Theory%29/Notes/03.%20Trees.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Trees</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (14 sections)</summary>
+  <ul>
+    <li ><a href="#minimally-connected-graphs">Minimally Connected Graphs</a></li>
+<li ><a href="#pendant-vertices">Pendant Vertices</a></li>
+<li ><a href="#subsequences">Subsequences</a></li>
+<li ><a href="#distances-and-centers">Distances and Centers</a></li>
+<li ><a href="#rooted-trees">Rooted Trees</a></li>
+<li ><a href="#binary-trees">Binary Trees</a></li>
+<li style="padding-left: 1rem;"><a href="#pendant-and-internal-vertices">Pendant and Internal Vertices</a></li>
+<li style="padding-left: 1rem;"><a href="#level-of-a-vertex">Level of a Vertex</a></li>
+<li ><a href="#counting-trees">Counting Trees</a></li>
+<li ><a href="#spanning-trees">Spanning Trees</a></li>
+<li style="padding-left: 1rem;"><a href="#fundamental-circuits">Fundamental Circuits</a></li>
+<li style="padding-left: 1rem;"><a href="#finding-all-spanning-trees">Finding All Spanning Trees</a></li>
+<li style="padding-left: 1rem;"><a href="#tree-graph">Tree Graph</a></li>
+<li style="padding-left: 1rem;"><a href="#spanning-tree-in-a-weighted-graph">Spanning Tree in a Weighted Graph</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>A <strong><span style="color:#79B8FF;">tree</span></strong> is a <strong><span style="color:#79B8FF;">connected graph</span></strong> with <strong><span style="color:#79B8FF;">no circuits</span></strong>. As such, it is also a <strong><span style="color:#79B8FF;">simple graph</span></strong> with no self-loops or parallel edges.</p>
+<figure class="note-figure"><img src="../images/note-03/image1.png" alt="Picture 7" loading="lazy" class="note-img" width="285" height="283" style="width: min(100%, 285px); aspect-ratio: 285 / 283;" /></figure>
+<p>Trees are useful in many practical applications. Suppose we have a post office that must divide letters into paths based on the zip code of the delivery address. We can organize this system by having one post office send letters to a certain area (branch) based on the first digit of the zip code, then another post office repeat the process based on the second digit and so on. This creates a <strong><span style="color:#79B8FF;">decision tree</span></strong> or <strong><span style="color:#79B8FF;">sorting tree</span></strong> as shown below.</p>
+<figure class="note-figure"><img src="../images/note-03/image2.png" alt="Picture 6" loading="lazy" class="note-img" width="309" height="174" style="width: min(100%, 309px); aspect-ratio: 309 / 174;" /></figure>
+<p>Theorem 3.1 There is one and only one path between every pair of vertices in a tree.</p>
+<p>Proof:</p>
+<p>Suppose there are 2 paths between two vertices <span class="math-inline">a</span> and <span class="math-inline">b</span>. In this case, we can use one path to go from <span class="math-inline">a</span> to <span class="math-inline">b</span> and another to go from <span class="math-inline">b</span> to <span class="math-inline">a</span>. This creates a circuit, and by definition, trees cannot have circuits. Thus, this situation is not possible for a tree.</p>
+<p>Theorem 3.2: If a graph <span class="math-inline">G</span> has one and only one path between every pair of vertices, then <span class="math-inline">G</span> is a tree.</p>
+<p>Proof:</p>
+<p>Since a path exists between all the vertices, the graph is <strong><span style="color:#79B8FF;">connected</span></strong>. Since there is only one path, there cannot be a <strong><span style="color:#79B8FF;">circuit</span></strong>. A connected graph with no circuits is a tree.</p>
+<p>Theorem 3.3: A tree with <span class="math-inline">n</span> vertices has <span class="math-inline">n-1</span> edges.</p>
+<p>Proof:</p>
+<figure class="note-figure"><img src="../images/note-03/image3.png" alt="Picture 5" loading="lazy" class="note-img" width="321" height="97" style="width: min(100%, 321px); aspect-ratio: 321 / 97;" /></figure>
+<p>Let the theorem be true for a tree with less than <span class="math-inline">n</span> vertices. We can see in the diagrams above that it is true for <span class="math-inline">n=1</span> and <span class="math-inline">n=2</span>.</p>
+<p>For a tree with <span class="math-inline">n</span> edges, let there be an edge <span class="math-inline">e<sub>k</sub></span> between two vertices <span class="math-inline">a</span> and <span class="math-inline">b</span>, where <span class="math-inline">a</span> and <span class="math-inline">b</span> are connected by only this path. Removing this edge thus results in the creation of two components with <span class="math-inline">x</span> vertices and <span class="math-inline">y</span> vertices respectively, and <span class="math-inline">x+y=n</span>. We can see that <span class="math-inline">x&lt;n</span> and <span class="math-inline">y&lt;n</span>.</p>
+<p>If <span class="math-inline">n=3</span>, the above proof shows that there must be <span class="math-inline">x-1</span> and <span class="math-inline">y-1</span> edges in each of the two components, which gives a total of <span class="math-inline">x+y-2=n-2</span> edges. If we add back the edge we removed, there are <span class="math-inline">n-1</span> edges in the original tree. Thus, the theorem is also true for <span class="math-inline">n=3</span>. Recursively continuing this process for larger values of <span class="math-inline">n</span> proves that the theorem is true for any arbitrary value of <span class="math-inline">n</span>.</p>
+<p>Theorem 3.4: Any connected graph with <span class="math-inline">n</span> vertices and <span class="math-inline">n-1</span> edges is a tree.</p>
+
+<h2 id="minimally-connected-graphs" class="note-heading">Minimally Connected Graphs <a href="#minimally-connected-graphs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A graph where removing any edge causes it to become disconnected is called a <strong><span style="color:#79B8FF;">minimally connected graph</span></strong>.</p>
+<p>Theorem 3.5: A graph is a tree if and only if it is minimally connected.</p>
+<p>Theorem 3.6: A graph <span class="math-inline">G</span> with <span class="math-inline">n</span> vertices and <span class="math-inline">n-1</span> edges and no circuits is connected.</p>
+<p>Proof: Suppose <span class="math-inline">G</span> has <span class="math-inline">n</span> vertices, <span class="math-inline">n-1</span> edges and no circuits but is disconnected. If we pick two vertices <span class="math-inline">V<sub>1</sub></span> and <span class="math-inline">V<sub>2</sub></span> from the two disconnected components and connect them via an edge, we have <span class="math-inline">n</span> edges in total but the graph still does not have a circuit. A graph that is connected but has no circuits forms a tree, but a tree must have <span class="math-inline">n-1</span> edges. Thus, this case is not possible.</p>
+<p>Similar to the above, we also have a few more scenarios:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>A graph <span class="math-inline">G</span> that is connected and circuitless is a tree.
+  </li>
+  <li>A graph <span class="math-inline">G</span> that is connected and has <span class="math-inline">n-1</span> edges is a tree.
+  </li>
+  <li>A graph <span class="math-inline">G</span> that is circuitless and has <span class="math-inline">n-1</span> edges is a tree.
+  </li>
+  <li>A graph <span class="math-inline">G</span> with a path between every pair of vertices is a tree.
+  </li>
+  <li>A graph <span class="math-inline">G</span> that is minimally connected is a tree.
+  </li>
+</ol>
+
+<h2 id="pendant-vertices" class="note-heading">Pendant Vertices <a href="#pendant-vertices" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For a tree with <span class="math-inline">n</span> vertices and <span class="math-inline">n-1</span> edges, there should be a total degree of <span class="math-inline">2(n-1)</span>.</p>
+<p>Suppose <span class="math-inline">n=5</span>, meaning there are <span class="math-inline">5</span> vertices, <span class="math-inline">4</span> edges and a total degree of <span class="math-inline">8</span>. On average, every vertex should have a degree of <span class="math-inline"><span class="math-frac"><span class="math-num">8</span><span class="math-den">5</span></span></span>. This means every vertex cannot have a degree of <span class="math-inline">2</span>. There are also no vertices with a degree of <span class="math-inline">0</span>, since a tree is connected. This means that there are <strong><span style="color:#79B8FF;">pendant vertices</span></strong> in a tree. Additionally, it also means that there are at least 2 pendant vertices, since the number of vertices with odd degree must be even.</p>
+<p>Theorem 3.7: In a tree with <span class="math-inline">n≥2</span> vertices, there are at least 2 pendant vertices.</p>
+
+<h2 id="subsequences" class="note-heading">Subsequences <a href="#subsequences" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">subsequence</span></strong> of a sequence is a subset that maintains the order of the sequence while removing 0 or more elements from the sequence. For example, in the sequence 4, 1, 13, 7, 0, 2, 8, 11, 3, possible subsequences include 1, 2, 8, 11 or 4, 7, 8, 11 or 1, 7, 8, 11.</p>
+<p>To find the <strong><span style="color:#79B8FF;">largest monotonically increasing subsequence</span></strong> of a sequence, we can construct a tree. First, we create a staring node to which every value is connected as a vertex. To each vertex, we connect the values that are larger. The largest branch formed is the largest monotonically connected subsequence.</p>
+<figure class="note-figure"><img src="../images/note-03/image4.png" alt="Picture 4" loading="lazy" class="note-img" width="352" height="199" style="width: min(100%, 352px); aspect-ratio: 352 / 199;" /></figure>
+
+<h2 id="distances-and-centers" class="note-heading">Distances and Centers <a href="#distances-and-centers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-03/image5.png" alt="Picture 3" loading="lazy" class="note-img" width="183" height="146" style="width: min(100%, 183px); aspect-ratio: 183 / 146;" /></figure>
+<p>Intuitively, we know that the center of the graph above is <span class="math-inline">a</span>. This is easy to find for small graphs like this one, but it becomes difficult for complicated graphs.</p>
+<p>Formally, the center of a graph is the vertex which has the <strong><span style="color:#79B8FF;">least overall distance</span></strong> to the other vertices.</p>
+<p>For a connected graph, the <strong><span style="color:#79B8FF;">distance</span></strong> between two vertices, <span class="math-inline">d(v<sub>i</sub>,v<sub>j</sub>)</span>, is the length of the <strong><span style="color:#79B8FF;">shortest path</span></strong> between them.</p>
+<p>There are a few rules to calculating the distance:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The distance must be <strong><span style="color:#79B8FF;">non-negative</span></strong> and can be 0 if and only if <span class="math-inline">v<sub>i</sub>=v<sub>j</sub></span>.
+  </li>
+  <li>The distance must be <strong><span style="color:#79B8FF;">symmetric</span></strong>, i.e., <span class="math-inline">d(v<sub>i</sub>,v<sub>j</sub>)=d(v<sub>j</sub>,v<sub>i</sub>)</span>.
+  </li>
+  <li>The distance must maintain the <strong><span style="color:#79B8FF;">triangle inequality</span></strong>, <span class="math-inline">d(v<sub>i</sub>,v<sub>j</sub>)≤d(v<sub>i</sub>,v<sub>k</sub>)+d(v<sub>k</sub>,v<sub>j</sub>)</span>.
+  </li>
+</ol>
+<p>A function which satisfies all of these rules is called a <strong><span style="color:#79B8FF;">metric</span></strong>.</p>
+<p>The shortest distance between two vertices meets all of these criteria.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Since the length of the path is determined by the number of edges, it cannot be negative. The only way it can be 0 is if there are no edges between the vertices, i.e., <span class="math-inline">v<sub>i</sub>=v<sub>j</sub></span>.
+  </li>
+  <li>Since the graph is undirected, symmetry is maintained.
+  </li>
+  <li>The triangle inequality is maintained since if <span class="math-inline">d(v<sub>i</sub>,v<sub>k</sub>)+d(v<sub>k</sub>,v<sub>j</sub>)</span> was a smaller value than <span class="math-inline">d(v<sub>i</sub>,v<sub>j</sub>)</span>, then that would be the shortest path.
+  </li>
+</ol>
+<p>Theorem 3.8: The distance between two vertices is a metric.</p>
+<p>The maximum distance between one vertex and any other vertex in the graph is called the <strong><span style="color:#79B8FF;">eccentricity</span></strong> of the vertex, <span class="math-inline">E(v)=<span class="math-func"><span class="math-run math-style-p">max</span></span> d(v,v<sub>i</sub>)∀v<sub>i</sub>∈V</span>.</p>
+<p>The <strong><span style="color:#79B8FF;">centre</span></strong> of a graph is thus the vertex which has the <strong><span style="color:#79B8FF;">minimum eccentricity</span></strong>. The eccentricity of the centre is called the <strong><span style="color:#79B8FF;">radius</span></strong> of the graph. The maximum eccentricity in the graph is called the <strong><span style="color:#79B8FF;">diameter</span></strong>.</p>
+<p>It is possible for a graph to have multiple centres, but not a tree.</p>
+<figure class="note-figure"><img src="../images/note-03/image6.png" alt="Picture 2" loading="lazy" class="note-img" width="109" height="134" style="width: min(100%, 109px); aspect-ratio: 109 / 134;" /></figure>
+<p>Konig’s Theorem: The number of centres in a tree is either one or two.</p>
+<p>Proof: Suppose we have a tree from which we are repeatedly removing pendent vertices, as shown below.</p>
+<figure class="note-figure"><img src="../images/note-03/image7.png" alt="Picture 1" loading="lazy" class="note-img" width="381" height="258" style="width: min(100%, 381px); aspect-ratio: 381 / 258;" /></figure>
+<p>At each removal, <span class="math-inline">E(v)</span> for every vertex remaining decreases by one. This means that the order of eccentricities remains the same, meaning the centre remains the same. As shown above, we can remove pendants repeatedly until we have either one or two vertices remaining. This means there can only be one or two centers.</p>
+
+<h2 id="rooted-trees" class="note-heading">Rooted Trees <a href="#rooted-trees" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">rooted tree</span></strong> is a tree where one of the vertices has been distinguished and labeled as the root.</p>
+<figure class="note-figure"><img src="../images/note-03/image8.png" alt="Picture 10" loading="lazy" class="note-img" width="187" height="230" style="width: min(100%, 187px); aspect-ratio: 187 / 230;" /></figure>
+<p>We should assume that a tree is non-rooted unless otherwise specified.</p>
+<p>Rooted trees have a variety of applications which we will be exploring.</p>
+
+<h2 id="binary-trees" class="note-heading">Binary Trees <a href="#binary-trees" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">binary tree</span></strong> is a tree with exactly one vertex with a degree of two and every other vertex with a degree of one or three.</p>
+<figure class="note-figure"><img src="../images/note-03/image9.png" alt="Picture 11" loading="lazy" class="note-img" width="408" height="297" style="width: min(100%, 408px); aspect-ratio: 408 / 297;" /></figure>
+<p>For a tree with <span class="math-inline">n</span> vertices, this means that there are <span class="math-inline">n-1</span> vertices with an odd degree. According to theorem 1.1, <span class="math-inline">n-1</span> must be even. This means <span class="math-inline">n</span> must be odd.</p>
+
+<h3 id="pendant-and-internal-vertices" class="note-heading">Pendant and Internal Vertices <a href="#pendant-and-internal-vertices" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Let the number of <strong><span style="color:#79B8FF;">pendant vertices </span></strong>be <span class="math-inline">p</span>.</p>
+<div class="math-block"><span class="math-inline">∴2+p+3(n-1-p)=2(n-1)</span></div>
+<div class="math-block"><span class="math-inline">p=<span class="math-frac"><span class="math-num">n+1</span><span class="math-den">2</span></span></span></div>
+<p>In a binary tree, the non-pendant vertices are called <strong><span style="color:#79B8FF;">internal vertices</span></strong>. The number of internal vertices is given by <span class="math-inline">n-p=<span class="math-frac"><span class="math-num">n-1</span><span class="math-den">2</span></span></span>. Thus, the number of pendant vertices is one more than the number of internal vertices.</p>
+
+<h3 id="level-of-a-vertex" class="note-heading">Level of a Vertex <a href="#level-of-a-vertex" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span style="color:#79B8FF;">level</span></strong> of a vertex, <span class="math-inline">l<sub>i</sub></span>, is the distance of the vertex from the root. The level of the root is <span class="math-inline">0</span>.</p>
+<p>The further the pendant vertices are, the longer an algorithm will take to work with the tree. Thus, the height of the tree, which is the <strong><span style="color:#79B8FF;">maximum level</span></strong>, <span class="math-inline">l<sub>max</sub></span>, is an important value.</p>
+<p>Suppose we have a <span class="math-inline">k</span>-level binary tree. The minimum value of <span class="math-inline">k</span> occurs when all of the vertices are packed.</p>
+<figure class="note-figure"><img src="../images/note-03/image10.png" alt="Picture 12" loading="lazy" class="note-img" width="329" height="168" style="width: min(100%, 329px); aspect-ratio: 329 / 168;" /></figure>
+<p>The total number of vertices is <span class="math-inline">2<sup>0</sup>+2<sup>1</sup>+2<sup>2</sup>+…+2<sup>k</sup>=n=2<sup>k+1</sup>-1</span>. Since this is minimum value of <span class="math-inline">k</span>, the inequality is actually <span class="math-inline">2<sup>k+1</sup>-1≥n</span> since this is the maximum number of vertices that will fit in <span class="math-inline">k</span> levels. Thus, <span class="math-inline">k≥<span class="math-func"><span class="math-run math-style-p">log</span><sub>2</sub></span> (n+1)-1</span>.</p>
+<p>We can also have a situation where the height is the minimum possible one but the vertices are not fully packed. This occurs for <span class="math-inline">n=9</span>, where <span class="math-inline">k=2.32</span>. Thus, <span class="math-inline">k≥⌈<span class="math-func"><span class="math-run math-style-p">log</span><sub>2</sub></span> (n+1)-1⌉</span>.</p>
+<figure class="note-figure"><img src="../images/note-03/image11.png" alt="Picture 13" loading="lazy" class="note-img" width="287" height="264" style="width: min(100%, 287px); aspect-ratio: 287 / 264;" /></figure>
+<p>The above shape will result in the maximum possible height while still being a binary tree. There are 2 nodes per level, so <span class="math-inline">k=<span class="math-frac"><span class="math-num">n-1</span><span class="math-den">2</span></span></span>.</p>
+<figure class="note-figure"><img src="../images/note-03/image9.png" alt="Picture 14" loading="lazy" class="note-img" width="362" height="263" style="width: min(100%, 362px); aspect-ratio: 362 / 263;" /></figure>
+<p>The sum of the levels of the pendant vertices is called the <strong><span style="color:#79B8FF;">path length</span></strong>. For the diagram above, the path length is <span class="math-inline">1+(2&#215;3)+(4&#215;4)=23</span>. The lower the path length, the faster an algorithm will be able to work with the tree. The minimum path length occurs are the minimum value of <span class="math-inline">k</span>.</p>
+<p>The concept of a <strong><span style="color:#79B8FF;">weighted path length</span></strong> is also useful in practical applications, where the levels of each pendant vertex also have a weight. Suppose we have a vending machine that accepts coins of 0.5p, 1p, 2p and 5p. The machine needs to determine which type of coin has been inserted.</p>
+<figure class="note-figure"><img src="../images/note-03/image12.png" alt="Picture 9" loading="lazy" class="note-img" width="337" height="180" style="width: min(100%, 337px); aspect-ratio: 337 / 180;" /></figure>
+<p>Normally, the decision tree for this would be like the one shown above. To make any decisions, there will always be 2 experiments. However, what if we also know that the probabilities of each type of coin being inserted are 0.5, 0.3, 0.15 and 0.05 respectively. This information allows us to use the probabilities as weights. In this case, the tree with the minimum weighted path length will have the vertices that have a higher probability of occurring at the top, as shown below.</p>
+<figure class="note-figure"><img src="../images/note-03/image13.png" alt="Picture 8" loading="lazy" class="note-img" width="263" height="196" style="width: min(100%, 263px); aspect-ratio: 263 / 196;" /></figure>
+<p>This tree minimizes the number of experiments the machine needs to perform in the long term, 1.7 on average.</p>
+
+<h2 id="counting-trees" class="note-heading">Counting Trees <a href="#counting-trees" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Counting Trees</span></strong> were originally used to calculate the number of structured isomers a paraffin can have. Paraffins have the chemical composition of <span class="math-inline">C<sub>k</sub>H<sub>2K+2</sub></span>. If each <span class="math-inline">C</span> and each <span class="math-inline">H</span> is a vertex, there are <span class="math-inline">3k+2=n</span> nodes and <span class="math-inline">3k+1=n-1</span> edges. Since there are <span class="math-inline">n</span> vertices and <span class="math-inline">n-1</span> edges, this forms a tree. The problem is to find the number of ways in which we can represent a tree.</p>
+<p>Suppose <span class="math-inline">n=4</span>. Possible setups for the tree are shown below.</p>
+<figure class="note-figure"><img src="../images/note-03/image14.png" alt="Picture 15" loading="lazy" class="note-img" width="395" height="229" style="width: min(100%, 395px); aspect-ratio: 395 / 229;" /></figure>
+<p>There are a total of 16 possible trees for <span class="math-inline">n=4</span>. As can be seen, some of them are actually isomers and are only being differentiated based on the label.</p>
+<p>Theorem 3.10: The number of labeled trees with <span class="math-inline">n</span> vertices, where <span class="math-inline">n≥2</span>, is <span class="math-inline">n<sup>n-2</sup></span>.</p>
+<p>The proof for this theorem is quite complicated and is thus not presented here.</p>
+<p>However, the original problem of finding the number of structured isomers does not use labels. It was noticed that the <span class="math-inline">H</span> nodes are always pendants and do not contribute to the number of structures. This means we only need to calculate the number of ways the <span class="math-inline">C</span> nodes can be connected. This was also verified by the fact that <span class="math-inline">k=4</span> results in exactly <span class="math-inline">2</span> possible ways for the structures to be formed, and Butane (with 4 Carbons) has exactly 2 isomers.</p>
+
+<h2 id="spanning-trees" class="note-heading">Spanning Trees <a href="#spanning-trees" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">number of subgraphs</span></strong> that can be generated from a single graph <span class="math-inline">G</span> with <span class="math-inline">e</span> edges is <span class="math-inline">2<sup>e</sup></span>. This is because for each edge, we have two options, either keeping it or removing it.</p>
+<figure class="note-figure"><img src="../images/note-03/image15.png" alt="Picture 16" loading="lazy" class="note-img" width="392" height="97" style="width: min(100%, 392px); aspect-ratio: 392 / 97;" /></figure>
+<p>Some of the subgraphs created from a graph are <strong><span style="color:#79B8FF;">trees</span></strong>. If the subgraph also happens to be an <strong><span style="color:#79B8FF;">induced subgraph</span></strong>, i.e., it has all of the vertices of the original graph, the subgraph is called a <strong><span style="color:#79B8FF;">spanning tree</span></strong>, <span class="math-inline">T</span>.</p>
+<p>Due to the way spanning trees are defined, they are the <strong><span style="color:#79B8FF;">largest trees</span></strong> that can be created from the graph. Since there are no more edges to add, we cannot create a larger tree. As such, spanning trees are also called <strong><span style="color:#79B8FF;">maximum tree subgraphs</span></strong>.</p>
+<p>If a graph is <strong><span style="color:#79B8FF;">disconnected</span></strong>, it is not possible to create a spanning tree from it. However, each component of the graph can be used to create a spanning tree as though they were an individual graph. For <span class="math-inline">k</span> components, we will thus have <span class="math-inline">k</span> spanning trees. This setup is called a <strong><span style="color:#79B8FF;">spanning forest</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-03/image16.png" alt="Picture 17" loading="lazy" class="note-img" width="307" height="156" style="width: min(100%, 307px); aspect-ratio: 307 / 156;" /></figure>
+<p>If a <strong><span style="color:#79B8FF;">connected graph</span></strong> has <strong><span style="color:#79B8FF;">no circuits</span></strong>, the graph itself is a spanning tree.</p>
+<figure class="note-figure"><img src="../images/note-03/image17.png" alt="Picture 18" loading="lazy" class="note-img" width="56" height="52" style="width: min(100%, 56px); aspect-ratio: 56 / 52;" /></figure>
+<p>Otherwise, we need to create a subgraph. We do this by <strong><span style="color:#79B8FF;">identifying circuits</span></strong> in the graph one by one and <strong><span style="color:#79B8FF;">removing edges</span></strong> form the circuits until none remain. The resulting tree will be a spanning tree.</p>
+<figure class="note-figure"><img src="../images/note-03/image18.png" alt="Picture 19" loading="lazy" class="note-img" width="149" height="170" style="width: min(100%, 149px); aspect-ratio: 149 / 170;" /></figure>
+<p>Theorem 3.11: Every connected graph has at least one spanning tree.</p>
+<figure class="note-figure"><img src="../images/note-03/image19.png" alt="Picture 20" loading="lazy" class="note-img" width="185" height="157" style="width: min(100%, 185px); aspect-ratio: 185 / 157;" /></figure>
+<p>In the diagram above, the solid edges are not part of the spanning tree and the dotted edges are. The edges that are part of the spanning tree are called the <strong><span style="color:#79B8FF;">branches</span></strong> while those that are not, are called the <strong><span style="color:#79B8FF;">chords</span></strong>. Thus, <span class="math-inline">G=T∪T<sup>&#39;</sup></span>. Here, both <span class="math-inline">T</span> and <span class="math-inline">T<sup>&#39;</sup></span> contain all of the vertices of the graph. <span class="math-inline">T</span> contains all of the branches, while <span class="math-inline">T<sup>&#39;</sup></span> contains all of the chords. The set of chords is called the <strong><span style="color:#79B8FF;">chord set</span></strong>.</p>
+<p>Notice that which edges are branches and which edges are chords depends entirely on how we decide to create the spanning tree. If we choose to remove different edges from the circuits, we will end up with a different spanning tree with different branches and different chords.</p>
+<p>Theorem 3.12: With respect to a spanning tree, a connected graph with <span class="math-inline">n</span> vertices and <span class="math-inline">e</span> edges has <span class="math-inline">n-1</span> branches and <span class="math-inline">e-(n-1)</span> chords.</p>
+<figure class="note-figure"><img src="../images/note-03/image20.png" alt="Picture 21" loading="lazy" class="note-img" width="197" height="194" style="width: min(100%, 197px); aspect-ratio: 197 / 194;" /></figure>
+<p>Consider that the graph above represents a farmland that has been completely flooded. The edges represent walls here. We need to find the <strong><span style="color:#79B8FF;">minimum number of edges</span></strong> that need to be broken for the farmland to be unflooded. The crossed edges show one possible set of walls that can be broken to achieve this. Again, we are just removing edges from circuits until there are none left, meaning we are creating a spanning tree. The edges we remove are the chords, so the minimum number of walls to break is the number of chords in the spanning tree.</p>
+<p>In the graph above, we originally had <span class="math-inline">n=10</span> vertices and <span class="math-inline">e=15</span> edges. We broke <span class="math-inline">n-(e-1)=15-(10-1)=6</span> edges.</p>
+<p>Suppose a graph has <span class="math-inline">k</span> components. To even be a component, there needs to be at least one vertex in the component. Thus, we know that <span class="math-inline">n≥k</span>.</p>
+<p>If the <span class="math-inline">i</span>th component has <span class="math-inline">v<sub>i</sub></span> vertices, the minimum number of edges is <span class="math-inline">v<sub>i</sub>-1</span>. Thus, <span class="math-inline">e<sub>i</sub>≥v<sub>i</sub>-1</span>. For all of the components, <span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">i</span></span><span class="math-nary-body">e<sub>i</sub></span></span>≥<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">i</span></span><span class="math-nary-body">v<sub>i</sub>-1</span></span></span>. <span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">i</span></span><span class="math-nary-body">v<sub>i</sub></span></span>=n</span> and there are <span class="math-inline">k</span> components, so <span class="math-inline">e≥n-k</span>.</p>
+<p>The two values we have just found can be re-written as <span class="math-inline">n-k=0</span> and <span class="math-inline">e-n+k=0</span>. <span class="math-inline">n-k</span> is called the <strong><span style="color:#79B8FF;">rank</span></strong>, <span class="math-inline">r</span>, of the graph. <span class="math-inline">e-n+k</span> is called the <strong><span style="color:#79B8FF;">nullity</span></strong>, <span class="math-inline">μ</span>, of the graph. Thus, <span class="math-inline">r≥0</span> and <span class="math-inline">μ≥0</span>.</p>
+<p>For a spanning tree, <span class="math-inline">r=n-1</span>, the number of branches, and <span class="math-inline">μ=e-(n-1)</span>, the number of chords. Thus, <span class="math-inline">r+μ=e</span>.</p>
+
+<h3 id="fundamental-circuits" class="note-heading">Fundamental Circuits <a href="#fundamental-circuits" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If we have an existing tree and add any edge to it, we end up with a circuit in the tree.</p>
+<p>Theorem 3.13: A connected graph <span class="math-inline">G</span> is a tree if and only if adding an edge between adding an edge between any two vertices in <span class="math-inline">G</span> creates a circuit.</p>
+<p>For a spanning tree, the circuit that we create is created by adding a chord. The circuit itself is called a <strong><span style="color:#79B8FF;">fundamental circuit</span></strong>. Since there are <span class="math-inline">μ</span> chords, there are <span class="math-inline">μ</span> possible fundamental circuits. Again, since the chord set can change depending on how we create the spanning tree, the fundamental circuits also change.</p>
+
+<h3 id="finding-all-spanning-trees" class="note-heading">Finding All Spanning Trees <a href="#finding-all-spanning-trees" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-03/image21.png" alt="Picture 22" loading="lazy" class="note-img" width="415" height="163" style="width: min(100%, 415px); aspect-ratio: 415 / 163;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-03/image22.png" alt="Picture 23" loading="lazy" class="note-img" width="126" height="91" style="width: min(100%, 126px); aspect-ratio: 126 / 91;" /></figure>
+<p>The diagrams above show a few possible spanning trees for the graph <span class="math-inline">G</span>. Suppose we have one spanning tree, <span class="math-inline">T<sub>1</sub></span>. To get to the another spanning tree, we add a chord, thus creating a circuit, and remove a different edge from the circuit. This creates a new spanning tree. By repeating this process, we can create all of the spanning trees. This process is called <strong><span style="color:#79B8FF;">cycling interchange</span></strong>.</p>
+<p>The number of edges that are present in one spanning tree <span class="math-inline">T<sub>i</sub></span> but not in another spanning tree <span class="math-inline">T<sub>j</sub></span> is called the <strong><span style="color:#79B8FF;">distance</span></strong>, <span class="math-inline">d(T<sub>i</sub>,T<sub>j</sub>)</span>, of those spanning trees. For the spanning trees shown above, <span class="math-inline">d(T<sub>1</sub>,T<sub>2</sub>)=1</span> while <span class="math-inline">d(T<sub>1</sub>,T<sub>3</sub>)=4</span>.</p>
+<p>An alternative way of defining the distance is in reference to the <strong><span style="color:#79B8FF;">ring sum</span></strong>. The ring sum of two spanning trees <span class="math-inline">T<sub>i</sub><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">⨁</span></span><span class="math-nary-body">T<sub>j</sub></span></span></span>, is the number of uncommon edges between the trees. The distance is half of this value.</p>
+<p>Theorem 3.14: The distance of between two spanning trees is a metric.</p>
+<p>Proof: Too complicated. Skip.</p>
+<p>Theorem: 3.15: Starting from any spanning tree, we can obtain every other spanning tree by performing successive cyclic interchanges.</p>
+<p>Proof: Too complicated. Skip.</p>
+<p>The <strong><span style="color:#79B8FF;">maximum distance</span></strong> between two spanning trees is equal to the maximum number of cyclic interchanges. This occurs when all of the edges from the original spanning tree have been replaced, meaning the value is <span class="math-inline">n-1=r</span>. Thus, <span class="math-inline"><span class="math-func"><span class="math-run math-style-p">max</span></span> d(T<sub>i</sub>,T<sub>j</sub>)≤r</span>. Another way of looking at this is that all of the branches are removed and all the chords have been added, meaning <span class="math-inline"><span class="math-func"><span class="math-run math-style-p">max</span></span> d(T<sub>i</sub>,T<sub>j</sub>)≤μ</span>. It is not guaranteed that we will be able to remove all of the branches or be able to add all of the chords, so the maximum value is <span class="math-inline"><span class="math-func"><span class="math-run math-style-p">max</span></span> d(T<sub>i</sub>,T<sub>j</sub>)≤<span class="math-func"><span class="math-run math-style-p">min</span></span> (r,μ)</span>.</p>
+
+<h3 id="tree-graph" class="note-heading">Tree Graph <a href="#tree-graph" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If we consider each spanning tree that can be created from a single graph as a node and connect the nodes that have a distance of 1, we end up with a graph. This graph is called a <strong><span style="color:#79B8FF;">tree graph</span></strong>. The centre of the graph is called a <strong><span style="color:#79B8FF;">central tree</span></strong>.</p>
+
+<h3 id="spanning-tree-in-a-weighted-graph" class="note-heading">Spanning Tree in a Weighted Graph <a href="#spanning-tree-in-a-weighted-graph" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Consider that we are tasked with constructing roads between cities with the condition that all of the cities must be connected. The cost of constructing roads between different pairs of cities varies and we must find the minimum cost with which the project can be completed.</p>
+<p>Essentially, the above requirement is to create a spanning tree with the minimum cost, called a <strong><span style="color:#79B8FF;">minimal spanning tree</span></strong>. It can be created using one of two algorithms, Kruskal’s algorithm and Prim’s algorithm.</p>
+<p>In <strong><span style="color:#79B8FF;">Kruskal’s algorithm</span></strong>, we first sort the edges based on their cost. Next, we selected edges one by one in an ascending manner such that the edges do not create circuits. We will end up with exactly <span class="math-inline">n-1</span> edges that create a minimal spanning tree.</p>
+<p>In <strong><span style="color:#79B8FF;">Prim’s algorithm</span></strong>, we work with the vertices instead. We select any vertex randomly and then create a set of edges that are incident from that vertex. Next, we select the edge from this set which has the minimum cost. This edge takes us to another vertex, so we now have two vertices. We recreate the set of edges using the edges incident with the two vertices and repeat the process. This continues until we have <span class="math-inline">n-1</span> edges, which gives us a minimal spanning tee.</p>
+<p>In addition to the problem above, we can add another constraint for the <strong><span style="color:#79B8FF;">maximum degree</span></strong> any one of the nodes has. If we set the maximum degree to 2, then the resulting spanning tree will have exactly one edge entering each node and one edge leaving it. Thus, we have created a <strong><span style="color:#79B8FF;">Hamiltonian Path</span></strong>.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-02-paths-and-circuits.html" class="prev">&larr; 02. Paths and Circuits</a>
+  <a href="note-04-chapter-04-cut-sets-and-cut-vertices.html" class="next">04. Chapter 04: Cut-Sets and Cut-Vertices &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Single Server Queuing System - CSE 4549 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4549</a><span>/</span><span class="current">02. Single Server Queuing System</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4549: Simulation and Modelling</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-basic-simulation-modeling.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 01: Basic Simulation Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-single-server-queuing-system.html" class="nav-link active">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Single Server Queuing System</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-inventory-system-analysis.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Inventory System Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-analytical-modelling.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Analytical Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multiple-server-queueing-systems.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multiple Server Queuing Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-random-number-generation.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 07: Random Number Generation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-generating-random-variates.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 08: Generating Random Variates</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-input-data-modelling.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Input Data Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-output-data-analysis.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Output Data Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-modelling-complex-systems.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 02: Modelling Complex Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-variance-reduction-techniques.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Variance-Reduction Techniques</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-experimental-design-and-optimization.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Experimental Design and Optimization</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 02</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4549</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204549%20%28Simulation%20and%20Modelling%29/Notes/02.%20Single%20Server%20Queuing%20System.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Single Server Queuing System</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (31 sections)</summary>
+  <ul>
+    <li ><a href="#step-01-goals-and-objectives">Step 01: Goals and Objectives</a></li>
+<li ><a href="#step-02-conceptual-model">Step 02: Conceptual Model</a></li>
+<li style="padding-left: 1rem;"><a href="#system-diagram">System Diagram</a></li>
+<li style="padding-left: 1rem;"><a href="#system-state-and-state-variable">System State and State Variable</a></li>
+<li style="padding-left: 1rem;"><a href="#events">Events</a></li>
+<li style="padding-left: 1rem;"><a href="#input-variables">Input Variables</a></li>
+<li style="padding-left: 1rem;"><a href="#output-variables">Output Variables</a></li>
+<li ><a href="#step-03-specification-model">Step 03: Specification Model</a></li>
+<li style="padding-left: 1rem;"><a href="#state-equations">State Equations</a></li>
+<li style="padding-left: 1rem;"><a href="#state-space">State Space</a></li>
+<li style="padding-left: 1rem;"><a href="#feasible-states">Feasible States</a></li>
+<li style="padding-left: 1rem;"><a href="#output-equation">Output Equation</a></li>
+<li style="padding-left: 1rem;"><a href="#output-statistics">Output Statistics</a></li>
+<li style="padding-left: 1rem;"><a href="#little-s-formula">Little’s Formula</a></li>
+<li style="padding-left: 1rem;"><a href="#input-data-modelling">Input Data Modelling</a></li>
+<li style="padding-left: 1rem;"><a href="#sample-data-vs-randomly-generated-data">Sample Data vs Randomly Generated Data</a></li>
+<li style="padding-left: 1rem;"><a href="#absolute-vs-relative-timing">Absolute vs Relative Timing</a></li>
+<li style="padding-left: 1rem;"><a href="#generating-random-data">Generating Random Data</a></li>
+<li ><a href="#step-04-computational-model">Step 04: Computational Model</a></li>
+<li style="padding-left: 1rem;"><a href="#components">Components</a></li>
+<li style="padding-left: 1rem;"><a href="#simulation-clock">Simulation Clock</a></li>
+<li style="padding-left: 1rem;"><a href="#time-advancement-mechanism">Time-Advancement Mechanism</a></li>
+<li style="padding-left: 1rem;"><a href="#event-list">Event List</a></li>
+<li style="padding-left: 1rem;"><a href="#event-scheduling">Event Scheduling</a></li>
+<li style="padding-left: 1rem;"><a href="#other-objects">Other Objects</a></li>
+<li ><a href="#flowcharts">Flowcharts</a></li>
+<li style="padding-left: 1rem;"><a href="#main-program">Main Program</a></li>
+<li style="padding-left: 1rem;"><a href="#arrival-events">Arrival Events</a></li>
+<li style="padding-left: 1rem;"><a href="#departure-events">Departure Events</a></li>
+<li ><a href="#visualizing-changes">Visualizing Changes</a></li>
+<li ><a href="#actual-program">Actual Program</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>A <strong><span class="highlight-cyan">Single Server Queuing System</span></strong> is one where the main service is being provided by a single source. For example, if there is a single cashier in a bank, that system would be a Single Server Queuing System. The simulation of a Single-Server Queuing System begins with a <strong><span class="highlight-cyan">problem statement</span></strong>, which is provided by the people running the simulation.</p>
+<p>Consider that customers are arriving at <strong><span class="highlight-cyan">random time-points</span></strong> and seeking services that require <strong><span class="highlight-cyan">random amounts of time</span></strong>. These times follow some <strong><span class="highlight-cyan">probability distribution</span></strong>. If a customer finds the server <strong><span class="highlight-cyan">idle</span></strong>, they are immediately served. Otherwise, they enter the <strong><span class="highlight-cyan">queue</span></strong>. When a customer <strong><span class="highlight-cyan">departs</span></strong>, and the queue is <strong><span class="highlight-cyan">not empty</span></strong>, a customer from the queue is served.</p>
+<p>For our evaluation, we are interested in:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Service quality</span></strong> improvement
+  </li>
+  <li>Customer <strong><span class="highlight-cyan">satisfaction</span></strong>
+  </li>
+  <li>Effective use of <strong><span class="highlight-cyan">system resources</span></strong>
+  </li>
+</ul>
+<p>The points we are interested in will be provided.</p>
+<p><strong><span class="highlight-cyan"><br></span></strong></p>
+
+<h2 id="step-01-goals-and-objectives" class="note-heading">Step 01: Goals and Objectives <a href="#step-01-goals-and-objectives" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We need to ask a few <strong><span class="highlight-cyan">questions</span></strong> about what we are trying to achieve before we get started. The questions might be Boolean, numeric or qualitative.</p>
+
+<ul class="note-list">
+  <li>Boolean: Do we need an additional server?
+  </li>
+  <li>Numeric: How many parallel servers do we need?
+  </li>
+  <li>Qualitative: Do we need to decrease the customer waiting time? Do we need to increase it (in case we have idle servers)?
+  </li>
+</ul>
+<p>By answering these questions, it may be possible to find the <strong><span class="highlight-cyan">output variables</span></strong>, such as waiting time, or server utilization.</p>
+<p><strong><span class="highlight-cyan"><br></span></strong></p>
+
+<h2 id="step-02-conceptual-model" class="note-heading">Step 02: Conceptual Model <a href="#step-02-conceptual-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The Conceptual Model helps us find the details of the simulation. There are actually several parts to this.</p>
+
+<h3 id="system-diagram" class="note-heading">System Diagram <a href="#system-diagram" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-02/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="347" height="85" style="width: min(100%, 347px); aspect-ratio: 347 / 85;" /></figure>
+<p>In the diagram above, each server is represented by a <strong><span class="highlight-cyan">circle</span></strong> and the queue is represented by an <strong><span class="highlight-cyan">open-ended rectangle</span></strong>. The open-end implies that the queue has no limit. If there was a limit to the queue size, it would be <strong><span class="highlight-cyan">closed-ended</span></strong>. In that case, customers who arrive once the queue is full would have to be denied service.</p>
+<p>Right from the start, we can see that the service time will be dependent on the arrival rate <span class="math-inline"><span class="math-run math-style-p">λ</span></span> and the departure rate <span class="math-inline"><span class="math-run math-style-p">μ</span></span>.</p>
+
+<h3 id="system-state-and-state-variable" class="note-heading">System State and State Variable <a href="#system-state-and-state-variable" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">state</span></strong> should tell us the complete characterization of the system at an instance of time. In our case, this could be things like how many customers are in the <strong><span class="highlight-cyan">queue</span></strong> or whether or not the server is <strong><span class="highlight-cyan">idle</span></strong>.</p>
+<p>The <strong><span class="highlight-cyan">state variables</span></strong> are quantitative, which assigns a numerical value to a <strong><span class="highlight-cyan">system state</span></strong>. The set of state variables is the system state.</p>
+<p>For this system, we can use the state variables to answer a few questions. For example, what does a new customer find when they arrive? Is the server idle or busy? How long is the queue if the server is busy?</p>
+<p>Thus, we need <strong><span class="highlight-cyan">two</span></strong> state variables, <strong><span class="highlight-cyan">server status</span></strong> and <strong><span class="highlight-cyan">queue length</span></strong>. There is also a <strong><span class="highlight-cyan">relationship</span></strong> between these state variables. If the queue length is <strong><span class="highlight-cyan">non-zero</span></strong>, the server must be <strong><span class="highlight-cyan">busy</span></strong>. If the server is <strong><span class="highlight-cyan">idle</span></strong>, the queue length must be <strong><span class="highlight-cyan">zero</span></strong>.</p>
+<p>There is an alternative way we could have represented the system using just <strong><span class="highlight-cyan">one</span></strong> state variable, the <strong><span class="highlight-cyan">total customers</span></strong> in the system. The two state variables we mentioned earlier can be derived from this. If there are no customers, the server must be idle and the queue must be empty. If the number of customers is non-zero, the server must be busy and the queue length must be one less than the number of customers.</p>
+<p>Queue Length <span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-func"><span class="math-run math-style-p">max</span></span> (<span class="math-run math-style-p">0, total customers - 1</span>)</span></p>
+<p>Server Status <span class="math-inline"><span class="math-run math-style-p">=total customers &gt; 0 ? 1 :0</span></span></p>
+
+<h3 id="events" class="note-heading">Events <a href="#events" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>An <strong><span class="highlight-cyan">event</span></strong> is the occurrence of <strong><span class="highlight-cyan">actions</span></strong> that may change the <strong><span class="highlight-cyan">system state</span></strong>. An event does not necessarily change the system state, but the system state cannot change without an event.</p>
+<p>In our case, a <strong><span class="highlight-cyan">customer arrival or departure</span></strong> are events. These events potentially cause the <strong><span class="highlight-cyan">server status</span></strong> to change from idle to busy or vice versa or change the <strong><span class="highlight-cyan">queue length</span></strong>. The <strong><span class="highlight-cyan">total customer</span></strong> count also changes.</p>
+
+<h3 id="input-variables" class="note-heading">Input Variables <a href="#input-variables" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In our example, the input variables are:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Arrival times</span></strong> of customers
+  </li>
+  <li><strong><span class="highlight-cyan">Departure times</span></strong> of customers
+  </li>
+</ul>
+<p>The departure time will depend on how long the customer had to wait plus how long the actual service took, i.e. the total <strong><span class="highlight-cyan">system time</span></strong>, or sojourn time, for the customer.</p>
+<p>The arrival and departure times could be provided as <strong><span class="highlight-cyan">absolute</span></strong> times or <strong><span class="highlight-cyan">relative</span></strong> times. If we use relative times, then we only need to keep track of when a particular customer will arrive once the customer before them has arrived, i.e. once one customer arrives, then we start worrying about when the next one will arrive. This is easier than having to track exactly when each customer will arrive right from the beginning.</p>
+
+<h3 id="output-variables" class="note-heading">Output Variables <a href="#output-variables" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">output variables</span></strong> we will need are:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>To judge <strong><span class="highlight-cyan">customer satisfaction</span></strong>: 
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Average waiting time
+    </li>
+    <li>Average queue length
+    </li>
+    <li>Maximum queue length
+    </li>
+  </ul>
+  </li>
+  <li>For <strong><span class="highlight-cyan">management decisions</span></strong>: 
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Server utilization
+    </li>
+    <li>Optimum number of servers
+    </li>
+    <li>Optimum queue length
+    </li>
+  </ul>
+  </li>
+</ol>
+
+<h2 id="step-03-specification-model" class="note-heading">Step 03: Specification Model <a href="#step-03-specification-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="state-equations" class="note-heading">State Equations <a href="#state-equations" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The first step of creating the specification model is defining the <strong><span class="highlight-cyan">state equations</span></strong>. We will be directly using these equations when writing the algorithm.</p>
+<p>As discussed, before, we can do this using</p>
+
+<ul class="note-list">
+  <li>Two variables, <span class="math-inline"><span class="math-run math-style-p">x(t)</span></span>, the <strong><span class="highlight-cyan">status of the server</span></strong>, and <span class="math-inline"><span class="math-run math-style-p">q(t)</span></span>, the <strong><span class="highlight-cyan">length of the queue</span></strong>
+  </li>
+  <li>One variable, <span class="math-inline"><span class="math-run math-style-p">l(t)</span></span>, representing the <strong><span class="highlight-cyan">number of customers</span></strong> in the system
+  </li>
+</ul>
+<p>In the first case,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span><sup><span class="math-run math-style-p">+</span></sup>)<span class="math-run math-style-p">=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">==0 ?1 :x(t)</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">if an arrival occurs at time t</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">q</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">&gt;0 ?x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p"> :0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">if a departure occurs at time t</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">x(t)</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">otherwise</span></span></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">q</span>(<span class="math-run math-style-p">t</span><sup><span class="math-run math-style-p">+</span></sup>)<span class="math-run math-style-p">=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">&gt;0 ?q</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">+1 :q(t)</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">if an arrival occurs at time t</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">max</span>(<span class="math-run math-style-p">0, q</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">-1</span>)</span><span class="math-matrix-cell"><span class="math-run math-style-p">if a departure occurs at time t</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">q(t)</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">otherwise</span></span></span></span></span></div>
+<p>In the second case,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">l</span>(<span class="math-run math-style-p">t</span><sup><span class="math-run math-style-p">+</span></sup>)<span class="math-run math-style-p">=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">l(t)+1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">if an arrival occurs at time t</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">l</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">-1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">if a departure occurs at time t</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">l(t)</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">otherwise</span></span></span></span></span></div>
+<p>Note that the equation <span class="math-inline"><span class="math-run math-style-p">l(t)-1</span></span> would not apply if <span class="math-inline"><span class="math-run math-style-p">l(t)=0</span></span>, since a <strong><span class="highlight-cyan">departure cannot occur</span></strong> under that circumstance. This is not a feasible event.</p>
+
+<h3 id="state-space" class="note-heading">State Space <a href="#state-space" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">state space</span></strong>, <span class="math-inline"><span class="math-run math-style-p">X</span></span>, defines the set of all possible values of the state variables.</p>
+<p>When the state variables are <span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)</span> and <span class="math-inline"><span class="math-run math-style-p">q</span>(<span class="math-run math-style-p">t</span>)</span>, <span class="math-inline"><span class="math-run math-style-p">X=</span>{(<span class="math-run math-style-p">0, 0</span>)<span class="math-run math-style-p">, </span>(<span class="math-run math-style-p">1, 0</span>)<span class="math-run math-style-p">, </span>(<span class="math-run math-style-p">1, 1</span>)<span class="math-run math-style-p">, </span>(<span class="math-run math-style-p">1, 2</span>)<span class="math-run math-style-p">, </span>(<span class="math-run math-style-p">1, 3</span>)<span class="math-run math-style-p">…</span>}</span>. Notice that if <span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=0</span></span>, the only possible value of <span class="math-inline"><span class="math-run math-style-p">q</span>(<span class="math-run math-style-p">t</span>)</span> is <span class="math-inline"><span class="math-run math-style-p">0</span></span>.</p>
+<p>When the state variable is <span class="math-inline"><span class="math-run math-style-p">l</span>(<span class="math-run math-style-p">t</span>)</span>, <span class="math-inline"><span class="math-run math-style-p">X=</span>{<span class="math-run math-style-p">0, 1, 2,…</span>}</span>.</p>
+
+<h3 id="feasible-states" class="note-heading">Feasible States <a href="#feasible-states" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If we are considering <span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)</span> and <span class="math-inline"><span class="math-run math-style-p">q</span>(<span class="math-run math-style-p">t</span>)</span>, at <span class="math-inline">(<span class="math-run math-style-p">0, 0</span>)</span> the only feasible event is a <strong><span class="highlight-cyan">customer arriving</span></strong>, while at every other state both <strong><span class="highlight-cyan">arrivals and departures</span></strong> are feasible.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">arrival</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=0</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">arrival, departure</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">&gt;0</span></span></span></span></span></div>
+<p>If we are considering <span class="math-inline"><span class="math-run math-style-p">l</span>(<span class="math-run math-style-p">t</span>)</span>, the only feasible event at <span class="math-inline"><span class="math-run math-style-p">l</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=0</span></span> is an <strong><span class="highlight-cyan">arrival</span></strong>, while at every other state, both <strong><span class="highlight-cyan">arrivals and departures</span></strong> are feasible.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">arrival</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">l</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=0</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">arrival, departure</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">l</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">&gt;0</span></span></span></span></span></div>
+
+<h3 id="output-equation" class="note-heading">Output Equation <a href="#output-equation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">output equation</span></strong> depends on several variables:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The <strong><span class="highlight-cyan">arrival time</span></strong>, <span class="math-inline"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub></span>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">delay</span></strong> in the queue, <span class="math-inline"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">i</span></sub></span>, where <span class="math-inline"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">≥0</span></span>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">service start time</span></strong>, <span class="math-inline"><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">i</span></sub></span>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">service time</span></strong>, <span class="math-inline"><span class="math-run math-style-p">s</span><sub><span class="math-run math-style-p">i</span></sub></span>, where <span class="math-inline"><span class="math-run math-style-p">s</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">&gt;0</span></span>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">system time</span></strong>, <span class="math-inline"><span class="math-run math-style-p">w</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">s</span><sub><span class="math-run math-style-p">i</span></sub></span>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">departure time</span></strong>, <span class="math-inline"><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">w</span><sub><span class="math-run math-style-p">i</span></sub></span>.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-02/image4.svg" alt="Picture 1" loading="lazy" class="note-img" width="469" height="89" style="width: min(100%, 469px); aspect-ratio: 469 / 89;" /></figure>
+<p>As previously discussed, the <strong><span class="highlight-cyan">arrival times</span></strong> can be given as <strong><span class="highlight-cyan">absolute times</span></strong>, (<span class="math-inline"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">,</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">,…</span></span>) or as <strong><span class="highlight-cyan">interarrival times</span></strong> (<span class="math-inline"><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">,</span><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">,…</span></span>). If the interarrival times are given, then</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">a</span><sub>(<span class="math-run math-style-p">i-1</span>)</sub></span></div>
+<p>Assuming <span class="math-inline"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">=0</span></span>,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">+…+</span><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">i</span></sub></span></div>
+<p>The <strong><span class="highlight-cyan">delay</span></strong> in the queue will be given as a set of <strong><span class="highlight-cyan">arrival times</span></strong> (or interarrival times) and <strong><span class="highlight-cyan">service times</span></strong>. From this information, we can calculate the delay.</p>
+<p>The way we do this depends on the <strong><span class="highlight-cyan">queuing discipline</span></strong> we decide to apply. For simplicity, let us consider it is FIFO.</p>
+<p>For a FIFO queue, there can be two cases.</p>
+<p>First, if the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th job arrives <strong><span class="highlight-cyan">before</span></strong> the <span class="math-inline">(<span class="math-run math-style-p">i-1</span>)</span>th job departs, i.e. <span class="math-inline"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">&lt;</span><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">i-1</span></sub></span>, then</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">i-1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub></span></div>
+<p>Second, if the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th job arrives <strong><span class="highlight-cyan">after</span></strong> the <span class="math-inline">(<span class="math-run math-style-p">i-1</span>)</span>th job departs, i.e. <span class="math-inline"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">≥</span><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">i-1</span></sub></span>, then</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=0</span></span></div>
+<p>A simple program to calculate this delay (using some pseudocode) is given below:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">c[0] = 0.0f;
+i = 0;
+
+while (remainingJobs &gt; 0)
+{
+    i++;
+    a[i] = GetArrival();
+&#32;&#32;&#32;&#32;
+    if (a[i] &lt; c[i-1])  d[i] = c[i-1] - a[i];
+    else                d[i] = 0.0f;
+&#32;&#32;&#32;&#32;
+    s[i] = GetService();
+    c[i] = a[i] + d[i] + s[i];
+}
+n = i;
+return d[1], d[2], …, d[n];</code></pre>
+</div>
+<p>The program above is <strong><span class="highlight-cyan">trace driven</span></strong>, meaning the input data will be <strong><span class="highlight-cyan">provided</span></strong>. If this were not the case, then the input data, arrival times and the service times in this case, would need to be randomly generated. If we are using randomly generated input data, then we need to ensure that we change the <strong><span class="highlight-cyan">seed</span></strong> value every time we run the program. Otherwise, we will end up using the same set of random values every time we run the program. Generally, the <strong><span class="highlight-cyan">system time</span></strong> is used as the seed value. The mathematics behind this will be covered later.</p>
+<p>The data below can be used as sample data to test the program above.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">i</span></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">2</span></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">3</span></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">4</span></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">5</span></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">6</span></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">7</span></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">8</span></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">9</span></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">10</span></span></div></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">15</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">47</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">71</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">111</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">123</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">152</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">166</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">226</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">310</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">320</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">i</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">11</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">23</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">17</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">35</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">44</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">70</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">41</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">26</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">s</span><sub><span class="math-run math-style-p">i</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">43</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">36</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">34</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">30</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">38</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">40</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">31</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">29</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">36</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">30</span></span></div></td></tr></tbody></table></div><p>In the above example, the completion time of the last event, <span class="math-inline"><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">10</span></sub></span>, is <span class="math-inline"><span class="math-run math-style-p">320+26+30=376</span></span>.</p>
+
+<h3 id="output-statistics" class="note-heading">Output Statistics <a href="#output-statistics" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Output statistics</span></strong> are statistics based on the output data we get. What statistics we are interested in depends on who we are. From the customer’s perspective, the <strong><span class="highlight-cyan">average delay</span></strong> is the most important factor. For them, the best-case scenario is to never have to wait. From the management’s perspective, the <strong><span class="highlight-cyan">resource utilization</span></strong> is the most important factor. For them, the best-case scenario is for the server to never be idle. These two scenarios cannot co-exist, and so a compromise must be made. The <strong><span class="highlight-cyan">optimal case</span></strong> is that the system is busy for most of the time and the delay is very short.</p>
+<p>There are two ways in which we can average our data, <strong><span class="highlight-cyan">job-average</span></strong> and <strong><span class="highlight-cyan">time-average</span></strong>. Job-average is a simple arithmetic average over the total number of jobs. Time average uses the total time, but is a little more complicated.</p>
+<p>For <strong><span class="highlight-cyan">job-average</span></strong> statistics, the possible average values are:</p>
+
+<ul class="note-list">
+  <li>Average <strong><span class="highlight-cyan">inter-arrival</span></strong> time:
+  </li>
+</ul>
+<div class="math-block"><span class="math-inline"><span class="math-bar math-bar-top"><span class="math-run math-style-p">r</span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">i</span></sub></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">n</span></sub></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span></div>
+
+<ul class="note-list">
+  <li>Average <strong><span class="highlight-cyan">service</span></strong> time:
+  </li>
+</ul>
+<div class="math-block"><span class="math-inline"><span class="math-bar math-bar-top"><span class="math-run math-style-p">s</span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">s</span><sub><span class="math-run math-style-p">i</span></sub></span></span></span></div>
+
+<ul class="note-list">
+  <li>Average <strong><span class="highlight-cyan">delay</span></strong>:
+  </li>
+</ul>
+<div class="math-block"><span class="math-inline"><span class="math-bar math-bar-top"><span class="math-run math-style-p">d</span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">i</span></sub></span></span></span></div>
+
+<ul class="note-list">
+  <li>Average <strong><span class="highlight-cyan">system </span></strong>time:
+  </li>
+</ul>
+<div class="math-block"><span class="math-inline"><span class="math-bar math-bar-top"><span class="math-run math-style-p">w</span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">w</span><sub><span class="math-run math-style-p">i</span></sub></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">s</span><sub><span class="math-run math-style-p">i</span></sub>)</span></span><span class="math-run math-style-p">=</span><span class="math-bar math-bar-top"><span class="math-run math-style-p">d</span></span><span class="math-run math-style-p">+</span><span class="math-bar math-bar-top"><span class="math-run math-style-p">s</span></span></span></div>
+<p>We know that the number of jobs in the system at time <span class="math-inline"><span class="math-run math-style-p">t</span></span> is given by <span class="math-inline"><span class="math-run math-style-p">l</span>(<span class="math-run math-style-p">t</span>)</span>, the number of jobs in the queue at time <span class="math-inline"><span class="math-run math-style-p">t</span></span> is <span class="math-inline"><span class="math-run math-style-p">q</span>(<span class="math-run math-style-p">t</span>)</span> and the number of jobs in service at time <span class="math-inline"><span class="math-run math-style-p">t</span></span> is <span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)</span>. Logically, <span class="math-inline"><span class="math-run math-style-p">l</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=q</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">+x</span>(<span class="math-run math-style-p">t</span>)</span>. Since these are functions of time, we can find the <strong><span class="highlight-cyan">time-average</span></strong> for these variables.</p>
+<p>For example, if we find the time average of the total number of jobs in the system, then we will find the expected number of jobs at any given moment in time. If the system is running for <span class="math-inline"><span class="math-run math-style-p">10</span></span> time units, and there are <span class="math-inline"><span class="math-run math-style-p">3</span></span> customers for the first <span class="math-inline"><span class="math-run math-style-p">5</span></span> time units and <span class="math-inline"><span class="math-run math-style-p">2</span></span> customers for the last <span class="math-inline"><span class="math-run math-style-p">5</span></span> time units, then the average is <span class="math-inline"><span class="math-frac"><span class="math-num">(<span class="math-run math-style-p">5&#215;3</span>)<span class="math-run math-style-p">+</span>(<span class="math-run math-style-p">5&#215;2</span>)</span><span class="math-den"><span class="math-run math-style-p">10</span></span></span><span class="math-run math-style-p">=2.5</span></span>.</p>
+<p>However, time is <strong><span class="highlight-cyan">continuous</span></strong>, so we cannot simply average it over time units. Instead, we find the time-average number of jobs in the system for the period <span class="math-inline">(<span class="math-run math-style-p">0, τ</span>)</span> using integration:</p>
+<div class="math-block"><span class="math-inline"><span class="math-bar math-bar-top"><span class="math-run math-style-p">l</span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">τ</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">τ</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">l</span>(<span class="math-run math-style-p">t</span>)</span></span><span class="math-run math-style-p">dt</span></span></div>
+<p>Similarly, we can also find the time-average number of jobs in the queue and the time-average number of jobs in service. The latter quantity is also called the <strong><span class="highlight-cyan">server utilization</span></strong>, or the portion of time for which the server is busy.</p>
+<p>Since <span class="math-inline"><span class="math-run math-style-p">l</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=q</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">+x</span>(<span class="math-run math-style-p">t</span>)</span>, for all <span class="math-inline"><span class="math-run math-style-p">t&gt;0</span></span>, <span class="math-inline"><span class="math-bar math-bar-top"><span class="math-run math-style-p">l</span></span><span class="math-run math-style-p">=</span><span class="math-bar math-bar-top"><span class="math-run math-style-p">q</span></span><span class="math-run math-style-p">+</span><span class="math-bar math-bar-top"><span class="math-run math-style-p">x</span></span></span>.</p>
+
+<h4 id="little-s-formula" class="note-heading">Little’s Formula <a href="#little-s-formula" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p><strong><span class="highlight-cyan">Little’s Formula</span></strong> describes how job-average quantities are related to time-average quantities.</p>
+<figure class="note-figure"><img src="../images/note-02/image6.svg" alt="Picture 1" loading="lazy" class="note-img" width="424" height="298" style="width: min(100%, 424px); aspect-ratio: 424 / 298;" /></figure>
+<p>Consider the diagram above. The upper curve tells us the <strong><span class="highlight-cyan">cumulative number of arrivals</span></strong> at a given point of time while the lower curve tells us the <strong><span class="highlight-cyan">cumulative number of departures</span></strong>. At any given moment of time, the difference between these two values will tell us the <strong><span class="highlight-cyan">total number of customers</span></strong> in the system.</p>
+<p>For the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th customer, <span class="math-inline"><span class="math-run math-style-p">w</span><sub><span class="math-run math-style-p">i</span></sub></span> tells us the service time. We could also use the <strong><span class="highlight-cyan">area</span></strong> of the rectangle containing <span class="math-inline"><span class="math-run math-style-p">w</span><sub><span class="math-run math-style-p">i</span></sub></span>, since the height is <span class="math-inline"><span class="math-run math-style-p">1</span></span>. Using this, if we find the area between the upper and lower curves, we will find the <strong><span class="highlight-cyan">total delay</span></strong>, i.e. <span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">w</span><sub><span class="math-run math-style-p">i</span></sub></span></span></span>.</p>
+<p>Above, we essentially drew a few horizontal lines to divide the smaller rectangles and find the area. We can also find the area using vertical lines to divide the smaller rectangles. This is similar to what we did earlier, using time units to find the time average.</p>
+<p>If we make the distance between the vertical lines infinitely small, we can approximately say that the area of a rectangle that starts near time <span class="math-inline"><span class="math-run math-style-p">t</span></span> will give us the total number of customers in the system at time <span class="math-inline"><span class="math-run math-style-p">t</span></span>, i.e. <span class="math-inline"><span class="math-run math-style-p">l</span>(<span class="math-run math-style-p">t</span>)</span>. Since the rectangles in this case are infinitely narrow, we need to perform <strong><span class="highlight-cyan">integration</span></strong> to sum them up. Thus, the total number of customers in the system for a time period <span class="math-inline">(<span class="math-run math-style-p">0, τ</span>)</span> can be found by <span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">τ</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">l</span>(<span class="math-run math-style-p">t</span>)</span></span><span class="math-run math-style-p">dt</span></span>.</p>
+<p>However, the actual area that we found using both approaches should still be the same. This suggests that,</p>
+<div class="math-block"><span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">τ</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">l</span>(<span class="math-run math-style-p">t</span>)</span></span><span class="math-run math-style-p">dt=</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">w</span><sub><span class="math-run math-style-p">i</span></sub></span></span></span></div>
+<p>Similarly, we can also derive two more relationships:</p>
+<div class="math-block"><span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">τ</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">q</span>(<span class="math-run math-style-p">t</span>)</span></span><span class="math-run math-style-p">dt</span><span class="math-run math-style-p">=</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">i</span></sub></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">τ</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)</span></span><span class="math-run math-style-p">dt</span><span class="math-run math-style-p">=</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">s</span><sub><span class="math-run math-style-p">i</span></sub></span></span></span></div>
+<p>From this, Little’s Formula derives that:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">τ&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">τ</span></span></span><span class="math-run math-style-p">&#215;</span><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">τ</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">l</span>(<span class="math-run math-style-p">t</span>)</span></span><span class="math-run math-style-p">dt=</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">w</span><sub><span class="math-run math-style-p">i</span></sub></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">τ&#215;</span><span class="math-bar math-bar-top"><span class="math-run math-style-p">l</span></span><span class="math-run math-style-p">=n&#215;</span><span class="math-bar math-bar-top"><span class="math-run math-style-p">w</span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-bar math-bar-top"><span class="math-run math-style-p">l</span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span></span><span class="math-den"><span class="math-run math-style-p">τ</span></span></span><span class="math-run math-style-p">&#215;</span><span class="math-bar math-bar-top"><span class="math-run math-style-p">w</span></span><span class="math-run math-style-p">=λ</span><span class="math-bar math-bar-top"><span class="math-run math-style-p">w</span></span></span></div>
+<p>Here, <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span></span><span class="math-den"><span class="math-run math-style-p">τ</span></span></span></span> is the <strong><span class="highlight-cyan">average arrival rate</span></strong>.</p>
+<p>Similarly,</p>
+<div class="math-block"><span class="math-inline"><span class="math-bar math-bar-top"><span class="math-run math-style-p">q</span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span></span><span class="math-den"><span class="math-run math-style-p">τ</span></span></span><span class="math-bar math-bar-top"><span class="math-run math-style-p">d</span></span><span class="math-run math-style-p">=λ</span><span class="math-bar math-bar-top"><span class="math-run math-style-p">d</span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-bar math-bar-top"><span class="math-run math-style-p">u</span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span></span><span class="math-den"><span class="math-run math-style-p">τ</span></span></span><span class="math-bar math-bar-top"><span class="math-run math-style-p">s</span></span><span class="math-run math-style-p">=λ</span><span class="math-bar math-bar-top"><span class="math-run math-style-p">s</span></span></span></div>
+
+<h3 id="input-data-modelling" class="note-heading">Input Data Modelling <a href="#input-data-modelling" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Whenever we are running a simulation, we need to provide it some <strong><span class="highlight-cyan">input data</span></strong>. In our case, this would be things like the arrival times, the departure times and the service times. As discussed before, there are two ways in which we could do this, using <strong><span class="highlight-cyan">absolute time</span></strong> or <strong><span class="highlight-cyan">relative time</span></strong>.</p>
+<p>Another question is how exactly is the data being provided? Is the data from a <strong><span class="highlight-cyan">sample data collection</span></strong>, or is it being <strong><span class="highlight-cyan">randomly generated</span></strong>?</p>
+
+<h4 id="sample-data-vs-randomly-generated-data" class="note-heading">Sample Data vs Randomly Generated Data <a href="#sample-data-vs-randomly-generated-data" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>What methods we use will actually vary from situation to situation. It may be tempting while creating a simulation to just use random values, but random values are generated by default as a uniform distribution. We need to consider that our data may not actually be uniformly distributed.</p>
+<p>This in turn brings up the question of how we are even supposed to know how our data is meant to be distributed. In reality, we need to <strong><span class="highlight-cyan">collect random sample data</span></strong> from the real system to determine this. We also need to find the parameter values for the distribution we identify, which can be achieved using <strong><span class="highlight-cyan">MLE</span></strong>.</p>
+<p>Once all of this is done, then we can generate random data. Alternatively, we could have just collected all the data we needed from the real system. That process is more difficult though, since sample data is not always easy to collect. Also, it restricts us to using absolute timing.</p>
+
+<h4 id="absolute-vs-relative-timing" class="note-heading">Absolute vs Relative Timing <a href="#absolute-vs-relative-timing" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>If we choose to use <strong><span class="highlight-cyan">absolute timing</span></strong>, every timestamp will be provided with respect to the simulation start time, as opposed to <strong><span class="highlight-cyan">relative timing</span></strong>, where each timestamp is provided with respect to the timestamp before it.</p>
+<p>All of the timing information must be available before the simulation starts. It is not possible to generate timing information during the simulation if we are using absolute timing, since we could end up with a timestamp that is before the current time. Thus, we need to randomly generate data at the beginning. We also need to <strong><span class="highlight-cyan">sort</span></strong> the data we receive so that we do not end up randomly jumping around.</p>
+<p>Again, this is opposed to relative timing, where we simply randomly generate how long we need to wait before the next event instead of having all the timestamps available right from the start. This helps in many cases where we do not know how much data we will need. Clearly, using relative timing is far more beneficial. However, there are some cases where it is better to use absolute timing.</p>
+
+<h4 id="generating-random-data" class="note-heading">Generating Random Data <a href="#generating-random-data" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Consider that we have been provided job interarrival times that are <strong><span class="highlight-cyan">exponentially distributed</span></strong> with parameter <span class="math-inline"><span class="math-run math-style-p">λ=1/minute</span></span>. This means that a new customer arrives every minute on average. For this distribution, the PDF is</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">f</span><sub><span class="math-run math-style-p">R</span></sub>(<span class="math-run math-style-p">r</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">λ</span></span></span><span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">r</span></span><span class="math-den"><span class="math-run math-style-p">λ</span></span></span></sup></span></div>
+<p>If we take a <strong><span class="highlight-cyan">random number</span></strong>, <span class="math-inline"><span class="math-run math-style-p">U</span></span>, in the range <span class="math-inline">(<span class="math-run math-style-p">0, 1</span>)</span>, the <strong><span class="highlight-cyan">random value</span></strong> we need can be generated using the formula:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">R=-λ</span><span class="math-func"><span class="math-run math-style-p">ln</span></span> <span class="math-run math-style-p">U</span></span></div>
+<p>This formula is applicable for exponential distributions only. We will be studying how to derive the formulae for all the different distributions later on.</p>
+<p>We can now add the random value that we get to the previous absolute time to get a new, random arrival time. In this way, if we run the program <strong><span class="highlight-cyan">multiple times</span></strong>, each time with a different <strong><span class="highlight-cyan">seed value</span></strong>, we will get a set of results that we can then find the arithmetic average of.</p>
+<p>Next, consider that <strong><span class="highlight-cyan">service times</span></strong> are also <strong><span class="highlight-cyan">exponentially distributed</span></strong> with the parameter <span class="math-inline"><span class="math-run math-style-p">β=0.5 minutes</span></span>. Thus,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">R=-β</span><span class="math-func"><span class="math-run math-style-p">ln</span></span> <span class="math-run math-style-p">U</span></span></div>
+<p>Now that we have a way to generate both arrival times and service times, we can integrate these changes to the simple program we saw earlier that allowed us to calculate the delays. Instead of using provided values, we can now use randomly generated values. Once we have the different delay values, we can use <strong><span class="highlight-cyan">Little’s Formula</span></strong> to find the average values we need.</p>
+<p>The ratio <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">β</span></span><span class="math-den"><span class="math-run math-style-p">λ</span></span></span></span> is more commonly called the <strong><span class="highlight-cyan">traffic intensity</span></strong>. If we vary the values of the two variables, we will find that the closer this ratio gets to <span class="math-inline"><span class="math-run math-style-p">1</span></span>, the more impossible the situation becomes. We will essentially be heading towards a point where we will never be able to serve all our customers. If the ratio ever crosses <span class="math-inline"><span class="math-run math-style-p">1</span></span>, the queue size will eventually become infinite. Thus, we can derive that this ratio needs to be far less than <span class="math-inline"><span class="math-run math-style-p">1</span></span> to be a sustainable system.</p>
+<p><br></p>
+
+<h2 id="step-04-computational-model" class="note-heading">Step 04: Computational Model <a href="#step-04-computational-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">Computational Model</span></strong> converts the Specification Model into a computer algorithm. Initially, we will be using <strong><span class="highlight-cyan">pseudocode</span></strong>, and once we have the program in hand, we will convert it into an actual <strong><span class="highlight-cyan">computer program</span></strong> using a language of our choice. It is best to use an object-oriented language, since big programs are easier to handle. However, we will begin with a structured programming language.</p>
+
+<h3 id="components" class="note-heading">Components <a href="#components" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<h4 id="simulation-clock" class="note-heading">Simulation Clock <a href="#simulation-clock" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>For <strong><span class="highlight-cyan">discrete-event systems</span></strong>, one of the features is that the system has events that occur randomly over time. This means we need to keep track of time. We do this using a <strong><span class="highlight-cyan">simulation clock</span></strong>. This is a variable that will keep track of the simulated time, which starts at <span class="math-inline"><span class="math-run math-style-p">0</span></span> when the simulation starts. The unit is irrelevant.</p>
+<p>The clock allows us to synchronize the different events. An interesting thing here is, it is easier to use absolute times in this case. Once we have generated a random time for the next event to occur relative from the previous event, if we do not convert this to an absolute time, we would need to repeatedly calculate how much time is remaining. With an absolute time, we would just need to check if the simulation clock has the same time.</p>
+<p><br></p>
+
+<h4 id="time-advancement-mechanism" class="note-heading">Time-Advancement Mechanism <a href="#time-advancement-mechanism" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Related to the simulation clock is a <strong><span class="highlight-cyan">time-advancement mechanism</span></strong>, which will increment time at fixed intervals. Time will be changed from one event’s occurrence time to the next feasible event’s occurrence time. This is done because anything in between is of no consequence to the simulation. This approach is called the <strong><span class="highlight-cyan">next event time advancement</span></strong>. Time advancement is dependent on the event list and vice versa.</p>
+<p>Another approach could be <strong><span class="highlight-cyan">fixed increment time advancement</span></strong>, where time is repeatedly incremented a fixed amount and it is checked whether an event should occur at that time. This approach results in unnecessary time wasted in between events, especially if the simulation needs to simulate a large amount of time. Time advancement has nothing to do with events occurring.</p>
+<p>The two concepts above should become a little clearer with the diagram below.</p>
+<figure class="note-figure"><img src="../images/note-02/image8.svg" alt="Picture 1" loading="lazy" class="note-img" width="480" height="147" style="width: min(100%, 480px); aspect-ratio: 480 / 147;" /></figure>
+<p><span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">i</span></sub></span> indicates the interarrival time of the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th event. These are the values that we generate randomly relative to the previous event. <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">i</span></sub></span> is the absolute arrival time of the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th event. We will convert <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">i</span></sub></span> to <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">i</span></sub></span> once <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">i</span></sub></span> is generated.</p>
+<p><br></p>
+<p>Similarly, we have <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">i</span></sub></span>, the service time of the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th customer, which we will convert to <span class="math-inline"><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">i</span></sub></span>, the absolute time at which service for the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th customer is complete.</p>
+<p>The time in the program will change from <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">i</span></sub></span> to <span class="math-inline"><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">i</span></sub></span> if the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th customer leaves before the <span class="math-inline"><span class="math-run math-style-p">i+1</span></span>th customer arrives, or from <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">i</span></sub></span> to <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">i+1</span></sub></span> if the <span class="math-inline"><span class="math-run math-style-p">(i+1)</span></span>th customer arrives before the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th customer leaves. Thus, the time is changing from one event to the next, from <span class="math-inline"><span class="math-run math-style-p">e</span><sub><span class="math-run math-style-p">i</span></sub></span> to <span class="math-inline"><span class="math-run math-style-p">e</span><sub><span class="math-run math-style-p">i+1</span></sub></span>.</p>
+
+<h4 id="event-list" class="note-heading">Event List <a href="#event-list" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The above points also mean we need to have an <strong><span class="highlight-cyan">event list</span></strong>, which contains the discrete times at which every event occurs. This also requires a <strong><span class="highlight-cyan">list maintenance mechanism</span></strong> to exist, which will figure out which events are feasible at the given state. In most cases, events are sorted based on time.</p>
+
+<h4 id="event-scheduling" class="note-heading">Event Scheduling <a href="#event-scheduling" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>We also need <strong><span class="highlight-cyan">event scheduling</span></strong>, which essentially causes the next event to occur. All actions related to an event are handled by the scheduler. It inserts the events into the event list and specifies when each event will occur.</p>
+<p>Note that, when specifying the time of occurrence, even though we prefer to generate the time randomly relative to the previous event, it is easier to store the time as an absolute time. This is because if we store it as an absolute time, we can just check that the simulation clock has reached that time and fire the event.</p>
+<p>Once the time has arrived, the event handler is started by the scheduler. The event handler changes state variables as required.</p>
+
+<h4 id="other-objects" class="note-heading">Other Objects <a href="#other-objects" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Finally, we have several <strong><span class="highlight-cyan">objects of the system</span></strong> that we need to keep track of such as:</p>
+
+<ul class="note-list">
+  <li>State variables
+  </li>
+  <li>Set of events
+  </li>
+  <li>Output variables
+  </li>
+  <li>Input variables
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="flowcharts" class="note-heading">Flowcharts <a href="#flowcharts" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="main-program" class="note-heading">Main Program <a href="#main-program" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-02/image10.svg" alt="Picture 2" loading="lazy" class="note-img" width="505" height="467" style="width: min(100%, 505px); aspect-ratio: 505 / 467;" /></figure>
+<p>The flowchart above shows how a possible simulation program might work.</p>
+<p>First, the <strong><span class="highlight-cyan">main program</span></strong> calls an <strong><span class="highlight-cyan">initialization routine</span></strong>. This routine essentially sets everything up. It sets the simulation clock to <span class="math-inline"><span class="math-run math-style-p">0</span></span>, initializes all the state variables and counters and initializes the event list. Then control is passed back to the main program. The initialization routine is aware of how long we want the simulation to run or how many events we want to simulate and it initializes everything based on that.</p>
+<p><br></p>
+<p>Next, we enter a loop. There are two routines, the <strong><span class="highlight-cyan">timing routine</span></strong> and the <strong><span class="highlight-cyan">event routine</span></strong>. The timing routine essentially takes us to the time of the next event, while the event routine executes the event. These two routines are alternately called until the program ends. Again, the ‘end’ of the program depends on how long we have told it to run or how many events we have told it to process.</p>
+<p>The <strong><span class="highlight-cyan">timing routine</span></strong> determines the type of the next event. It then advances the simulation clock to the time of that event. For every type of event (in our case there can only be two types, an arrival or a departure), a different event routine will be called.</p>
+<p>The <strong><span class="highlight-cyan">event routine</span></strong> updates the state variables and counters as required by an event. It is also possible that the event routine will need to generate more events in case we are randomly generating events as we go instead of all at once at the beginning. In this case, it will need to use <strong><span class="highlight-cyan">library routines</span></strong>.</p>
+<p>Once an event occurs, we need to check if the simulation has ended. If it has not, we go back to the main program. If it has, we generate a <strong><span class="highlight-cyan">report</span></strong>. In the report, we compute the estimates we are interested in. Finally, the program ends.</p>
+<p><br></p>
+
+<h3 id="arrival-events" class="note-heading">Arrival Events <a href="#arrival-events" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-02/image12.svg" alt="Picture 3" loading="lazy" class="note-img" width="380" height="523" style="width: min(100%, 380px); aspect-ratio: 380 / 523;" /></figure>
+<p>The first thing we do is set up the <strong><span class="highlight-cyan">next arrival event</span></strong>. The rest of our work depends on whether the server is busy or not.</p>
+<p>If the server is <strong><span class="highlight-cyan">busy</span></strong>, we increment the <strong><span class="highlight-cyan">queue length</span></strong>. If this causes the queue to become <strong><span class="highlight-cyan">full</span></strong>, we have to show an error and stop the program. Otherwise, we store the <strong><span class="highlight-cyan">arrival time</span></strong> of the current customer.</p>
+<p>If the server is <strong><span class="highlight-cyan">not busy</span></strong>, we set the <strong><span class="highlight-cyan">delay</span></strong> of this customer to <span class="math-inline"><span class="math-run math-style-p">0</span></span> and make the server busy. We also set up the <strong><span class="highlight-cyan">departure event</span></strong> for this customer.</p>
+
+<h3 id="departure-events" class="note-heading">Departure Events <a href="#departure-events" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-02/image14.svg" alt="Picture 4" loading="lazy" class="note-img" width="342" height="516" style="width: min(100%, 342px); aspect-ratio: 342 / 516;" /></figure>
+<p>If the queue is <strong><span class="highlight-cyan">empty</span></strong>, we mark the server as <strong><span class="highlight-cyan">idle</span></strong>.</p>
+<p>If the queue is <strong><span class="highlight-cyan">not empty</span></strong>, the queue length is <strong><span class="highlight-cyan">decremented</span></strong>, the <strong><span class="highlight-cyan">delay</span></strong> faced by the next customer is computed (based on their arrival time and the current departure time), the <strong><span class="highlight-cyan">departure event</span></strong> of the next customer is scheduled and every other customer in the queue is <strong><span class="highlight-cyan">moved up</span></strong> by one position.</p>
+<p><br></p>
+
+<h2 id="visualizing-changes" class="note-heading">Visualizing Changes <a href="#visualizing-changes" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Consider that we have the following set of arrival and departure times. Interarrival times will be generated on the go and the corresponding absolute times (shown in brackets) will be calculated and used in the program.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Interarrival Time</p></th><th><p>Service Time</p></th></tr></thead><tbody><tr><td><p><span class="math-inline"><span class="math-run math-style-p">0.4</span></span> (<span class="math-inline"><span class="math-run math-style-p">0.4</span></span>)</p></td><td><p><span class="math-inline"><span class="math-run math-style-p">2.0</span></span> (<span class="math-inline"><span class="math-run math-style-p">2.4</span></span>)</p></td></tr><tr><td><p><span class="math-inline"><span class="math-run math-style-p">1.2</span></span> (<span class="math-inline"><span class="math-run math-style-p">1.6</span></span>)</p></td><td><p><span class="math-inline"><span class="math-run math-style-p">0.7</span></span> (<span class="math-inline"><span class="math-run math-style-p">3.1</span></span>)</p></td></tr><tr><td><p><span class="math-inline"><span class="math-run math-style-p">0.5</span></span> (<span class="math-inline"><span class="math-run math-style-p">2.1</span></span>)</p></td><td><p><span class="math-inline"><span class="math-run math-style-p">0.2</span></span> (<span class="math-inline"><span class="math-run math-style-p">3.3</span></span>)</p></td></tr><tr><td><p><span class="math-inline"><span class="math-run math-style-p">1.7</span></span> (<span class="math-inline"><span class="math-run math-style-p">3.8</span></span>)</p></td><td><p><span class="math-inline"><span class="math-run math-style-p">1.6</span></span> (<span class="math-inline"><span class="math-run math-style-p">4.9</span></span>)</p></td></tr></tbody></table></div><p>The following diagrams should make it easier to visualize how the system changes as the program runs.</p>
+<figure class="note-figure"><img src="../images/note-02/image16.svg" alt="Picture 6" loading="lazy" class="note-img" width="567" height="214" style="width: min(100%, 560px); aspect-ratio: 567 / 214;" /></figure>
+<p>The list on the left is like a graphical representation of the queue, the rectangle being the server.</p>
+<p>The block of system states contains the variables that are used by the program, i.e. the server status, the queue length, the arrival times of customers in the queue and the time at which the last event occurred.</p>
+<p>The block on the top right simply has the simulation counter and the times for the next arrival and the next departure. Remember that we are generating the arrival and departure times as we go, so we only need to store one of each.</p>
+<p>The statistical counters tell us about values we may be interested in, such as how many customers were served, how much delay they faced in total, the area under queue length graph and the area under the server busy time graph.</p>
+<p>The first event that we know about is the arrival at <span class="math-inline"><span class="math-run math-style-p">0.4</span></span>, so the clock jumps to this time. We also schedule the next arrival time and the departure time for the current customer.</p>
+<p>Since the queue is empty and the server is idle, this customer is immediately served. The server status is set to busy.</p>
+<p>The number of customers served is incremented. The total delay does not change, since this customer did not experience any delay. </p>
+<figure class="note-figure"><img src="../images/note-02/image18.svg" alt="Picture 7" loading="lazy" class="note-img" width="567" height="214" style="width: min(100%, 560px); aspect-ratio: 567 / 214;" /></figure>
+<p>The next event occurs at <span class="math-inline"><span class="math-run math-style-p">1.6</span></span>. The previous departure event has not yet occurred, so we only generate a new arrival time.</p>
+<p>This customer finds that the server is busy, so the queue length is incremented. The arrival time for the customer is also stored.</p>
+<p>Notice that, in the diagram, the area under <span class="math-inline"><span class="math-run math-style-p">B</span>(<span class="math-run math-style-p">t</span>)</span>, which tells us about server utilization, has increased since the server has been busy between <span class="math-inline"><span class="math-run math-style-p">0.4</span></span> and <span class="math-inline"><span class="math-run math-style-p">1.6</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-02/image20.svg" alt="Picture 8" loading="lazy" class="note-img" width="567" height="214" style="width: min(100%, 560px); aspect-ratio: 567 / 214;" /></figure>
+<p>The next event is also an arrival, at <span class="math-inline"><span class="math-run math-style-p">2.1</span></span>. Again, we generate another arrival event time.</p>
+<p>The queue length is incremented and the arrival time of the current customer is stored.</p>
+<p>Again, the area under <span class="math-inline"><span class="math-run math-style-p">B</span>(<span class="math-run math-style-p">t</span>)</span> has increased since the server was busy between <span class="math-inline"><span class="math-run math-style-p">1.6</span></span> and <span class="math-inline"><span class="math-run math-style-p">2.7</span></span>. The area under <span class="math-inline"><span class="math-run math-style-p">Q</span>(<span class="math-run math-style-p">t</span>)</span> has also increased, since the queue length was <span class="math-inline"><span class="math-run math-style-p">1</span></span> between <span class="math-inline"><span class="math-run math-style-p">1.6</span></span> and <span class="math-inline"><span class="math-run math-style-p">2.7</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-02/image22.svg" alt="Picture 9" loading="lazy" class="note-img" width="567" height="214" style="width: min(100%, 560px); aspect-ratio: 567 / 214;" /></figure>
+<p>The next event is a departure at <span class="math-inline"><span class="math-run math-style-p">2.4</span></span>. This means we need to generate a new departure event time.</p>
+<p>This event causes the queue length to be decremented. The arrival time of the customer that is to be served is also removed from the list, since we no longer need it.</p>
+<p>The number of customers served becomes <span class="math-inline"><span class="math-run math-style-p">2</span></span>. This customer arrived at <span class="math-inline"><span class="math-run math-style-p">1.6</span></span> and is being served at <span class="math-inline"><span class="math-run math-style-p">2.4</span></span>, so the total delay increases to <span class="math-inline"><span class="math-run math-style-p">0.8</span></span>. The area under <span class="math-inline"><span class="math-run math-style-p">Q</span>(<span class="math-run math-style-p">t</span>)</span> has increased to <span class="math-inline"><span class="math-run math-style-p">1.1</span></span>, since the queue length was <span class="math-inline"><span class="math-run math-style-p">2</span></span> between <span class="math-inline"><span class="math-run math-style-p">2.1</span></span> and <span class="math-inline"><span class="math-run math-style-p">2.4</span></span>. The area under <span class="math-inline"><span class="math-run math-style-p">B</span>(<span class="math-run math-style-p">t</span>)</span> has increased to <span class="math-inline"><span class="math-run math-style-p">2</span></span>, since the server was busy between <span class="math-inline"><span class="math-run math-style-p">2.1</span></span> and <span class="math-inline"><span class="math-run math-style-p">2.4</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-02/image24.svg" alt="Picture 10" loading="lazy" class="note-img" width="567" height="214" style="width: min(100%, 560px); aspect-ratio: 567 / 214;" /></figure>
+<p>The next event is another departure, at <span class="math-inline"><span class="math-run math-style-p">3.1</span></span>. Thus, we generate another departure event time.</p>
+<p>The queue length is decremented again and the arrival time of the next customer is removed from the list.</p>
+<p>The number of customers served is incremented. The total delay increases, since the current customer arrived at <span class="math-inline"><span class="math-run math-style-p">2.1</span></span> and is being served at <span class="math-inline"><span class="math-run math-style-p">3.1</span></span>. The area under <span class="math-inline"><span class="math-run math-style-p">Q</span>(<span class="math-run math-style-p">t</span>)</span> increases, since the queue length was <span class="math-inline"><span class="math-run math-style-p">1</span></span> between <span class="math-inline"><span class="math-run math-style-p">2.4</span></span> and <span class="math-inline"><span class="math-run math-style-p">3.1</span></span>. The area under <span class="math-inline"><span class="math-run math-style-p">B</span>(<span class="math-run math-style-p">t</span>)</span> increases since the server was busy between <span class="math-inline"><span class="math-run math-style-p">2.4</span></span> and <span class="math-inline"><span class="math-run math-style-p">3.1</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-02/image26.svg" alt="Picture 11" loading="lazy" class="note-img" width="567" height="214" style="width: min(100%, 560px); aspect-ratio: 567 / 214;" /></figure>
+<p>The next event is another departure at <span class="math-inline"><span class="math-run math-style-p">3.3</span></span>. Since the queue is empty now, we do not generate another departure event time, since yet another departure cannot occur.</p>
+<p>The server status is set to idle.</p>
+<p>The area under <span class="math-inline"><span class="math-run math-style-p">B</span>(<span class="math-run math-style-p">t</span>)</span> is the only counter to change, since the server was busy between <span class="math-inline"><span class="math-run math-style-p">3.1</span></span> and <span class="math-inline"><span class="math-run math-style-p">3.3</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-02/image28.svg" alt="Picture 12" loading="lazy" class="note-img" width="567" height="214" style="width: min(100%, 560px); aspect-ratio: 567 / 214;" /></figure>
+<p>At this point, every possible situation in the system has been analysed. Starting with the next arrival at <span class="math-inline"><span class="math-run math-style-p">3.8</span></span>, the system will continue to run in the same manner, so it is pointless to analyse each of those events in depth.</p>
+<p><br></p>
+
+<h2 id="actual-program" class="note-heading">Actual Program <a href="#actual-program" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In the actual program, we will have several classes.</p>
+<figure class="note-figure"><img src="../images/note-02/image30.svg" alt="Picture 15" loading="lazy" class="note-img" width="573" height="509" style="width: min(100%, 560px); aspect-ratio: 573 / 509;" /></figure>
+<p>This class diagram is huge, but we do not need to worry about all of it at once. Essentially, we have an <code>Event</code> class, from which the <code>ArrivalEvent</code> and <code>DepartureEvent</code> classes derive. We also have a <code>Scheduler</code> class, which schedules events, and a <code>Server</code> class, which acts as the server.</p>
+<p>Whenever we create a new event, we add it to the <code>eventList</code> in the <code>Scheduler</code>. The <code>run</code> function in the <code>Scheduler</code> removes events from this list one by one. As long as the list is not empty, it will keep removing events. For each event, the clock is updated and the corresponding handler is called, which is in the <code>Server</code>.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-01-basic-simulation-modeling.html" class="prev">&larr; 01. Chapter 01: Basic Simulation Modelling</a>
+  <a href="note-03-inventory-system-analysis.html" class="next">03. Inventory System Analysis &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

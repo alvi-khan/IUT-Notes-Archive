@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11. Network Address Translation - CSE 4512 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4512</a><span>/</span><span class="current">11. Network Address Translation</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4512: Computer Networks Lab</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-basic-device-configuration.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Basic Device Configuration</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-remotely-configuring-a-router.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Remotely Configuring a Router</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-virtual-local-area-network.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Virtual Local Area Network</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-ipv6-configuration.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">IPv6 Configuration</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-static-routing.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Static Routing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-routing-information-protocol.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Routing Information Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-open-shortest-path-first.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Open Shortest Path First</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-switchport-security.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Switchport Security</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-switchport-analyzer.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Switchport Analyzer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-access-control-lists.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Access Control Lists</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-network-address-translation.html" class="nav-link active">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Network Address Translation</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 11</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4512</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204512%20%28Computer%20Networks%20Lab%29/Notes/11.%20Network%20Address%20Translation.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Network Address Translation</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (3 sections)</summary>
+  <ul>
+    <li ><a href="#static-nat">Static NAT</a></li>
+<li ><a href="#dynamic-nat">Dynamic NAT</a></li>
+<li ><a href="#port-address-translation">Port Address Translation</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>The basic idea of <strong><span class="highlight-cyan">Network Address Translation</span></strong> (NAT) is that a set of IP addresses for hosts in an <strong><span class="highlight-cyan">internal network</span></strong> are translated to a different set of IP addresses that are exposed to the <strong><span class="highlight-cyan">global internet</span></strong>. This allows us to use a small number of IP addresses, exposed globally, while still allowing a much larger number of IP addresses to be used internally. The mapping from local to global IPs is done using a <strong><span class="highlight-cyan">table</span></strong> maintained by the router. Additionally, the global internet only ever becomes aware of the IP addresses that are exposed to it, not the ones used internally, which provides some security.</p>
+<p>An example is the devices we use at home. We have several dozen devices connected to a Wi-Fi network at home, but our ISP only assigns us a single IP address. The router in our home uses NAT to internally assigned IP addresses for each of the devices we use and distribute different messages, which all arrive at the single, exposed IP address, to whichever internally assigned IP address the message belongs.</p>
+<p>There are three types of NAT in Cisco devices, Static, Dynamic and Overloaded or Port Address Translation (PAT).</p>
+<p><br></p>
+
+<h2 id="static-nat" class="note-heading">Static NAT <a href="#static-nat" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-11/image2.svg" alt="Graphic 1" loading="lazy" class="note-img" width="341" height="64" style="width: min(100%, 341px); aspect-ratio: 341 / 64;" /></figure>
+<p>In <strong><span class="highlight-cyan">Static NAT</span></strong>, we use <strong><span class="highlight-cyan">one-to-one mapping</span></strong> between a local and a global address. This basically just provides us with some security by hiding the private IP. It does not help with reducing the number of global IPs required.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">Router(config)# ip nat inside source static local_ip global_ip
+CLI</code></pre>
+</div>
+<p>Once this is setup, we still need to specify an <strong><span class="highlight-cyan">inside</span></strong> and an <strong><span class="highlight-cyan">outside interface</span></strong>. Whatever host is connected to the inside interface will have their IP address translated to the global one and the resulting data will be sent out via the outside interface. We can have multiple inside and outside interfaces.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">Router(config-if)# ip nat inside
+CLI
+
+
+Router(config-if)# ip nat outside
+CLI</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="dynamic-nat" class="note-heading">Dynamic NAT <a href="#dynamic-nat" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-11/image4.svg" alt="Graphic 2" loading="lazy" class="note-img" width="390" height="232" style="width: min(100%, 390px); aspect-ratio: 390 / 232;" /></figure>
+<p>In <strong><span class="highlight-cyan">Dynamic NAT</span></strong>, a <strong><span class="highlight-cyan">pool</span></strong> of global addresses is available. Whenever a local address requires a connection to the internet, one of the IP addresses from the pool is selected. When not in use, the global IP addresses is released into the pool again.</p>
+<p>To configure Dynamic NAT, we first to need to create an <strong><span class="highlight-cyan">access list</span></strong> which permits the local addresses to be translated.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">R1(config)# access-list access_list_num permit local_network_addr subnet_mask
+CLI</code></pre>
+</div>
+<p>Next, we specify the pool of global addresses. This must be a <strong><span class="highlight-cyan">continuous range</span></strong>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">Router(config)# ip nat pool pool_name start_ip end_ip netmask subnet_mask
+CLI</code></pre>
+</div>
+<p>Next, we connect the pool to the access list.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">Router(config)# ip nat inside source list access_list_num pool pool_name
+CLI</code></pre>
+</div>
+<p>Finally, we specify the inside and outside interfaces, as above.</p>
+
+<h2 id="port-address-translation" class="note-heading">Port Address Translation <a href="#port-address-translation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-11/image6.svg" alt="Graphic 3" loading="lazy" class="note-img" width="390" height="232" style="width: min(100%, 390px); aspect-ratio: 390 / 232;" /></figure>
+<p>In Dynamic NAT, in the worst case, we may need as may global IP addresses as we have local ones, which makes the thing pointless. In <strong><span class="highlight-cyan">Port Address Translation</span></strong> (PAT), <strong><span class="highlight-cyan">multiple local addresses</span></strong> are mapped to a <strong><span class="highlight-cyan">single global one</span></strong>. TCP or UDP port information is used to separate out which data comes from or goes to which internal host. Note that we still have multiple global addresses available, but we keep using the same one until it is no longer possible to assign a different port number for each device using the global address. Although this can theoretically happen, practically, it does not.</p>
+<p>The configuration of PAT is the same as Dynamic NAT, except for a small change in the command connecting the pool and the access list.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">Router(config)# ip nat inside source list acc_list_num pool pool_name overload
+CLI</code></pre>
+</div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-10-access-control-lists.html" class="prev">&larr; 10. Access Control Lists</a>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

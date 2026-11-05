@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { inspectDocuments } from './pandoc_dom.mjs';
+const browser = await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHANNEL?{channel:process.env.PLAYWRIGHT_CHANNEL}:{})});
+try {
+  const page = await browser.newPage();
+  await page.route('**/*',route=>route.abort());
+  const sourceXml = '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>Title</w:t></w:r></w:p><w:tbl><w:tr><w:tc><w:p><w:pPr><w:pStyle w:val="HTMLPreformatted"/></w:pPr><w:r><w:t>first</w:t><w:br/><w:tab/><w:t>second</w:t></w:r></w:p></w:tc></w:tr></w:tbl></w:body></w:document>';
+  const currentHtml = '<h1 class="note-title">Title</h1><article class="note-body"><p>Intro</p><pre><code>first\n\tsecond</code></pre><span class="math-inline"><span class="math-frac"><span class="math-num">x<sup>2</sup></span><span class="math-den">y</span></span></span></article>';
+  const referenceHtml = '<p>Title</p><div data-custom-style="TOC Heading"><p>Table of Contents</p></div><div data-custom-style="toc 1"><p>Intro 4</p></div><p>Intro</p><pre>first\n\tsecond</pre><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi></mfrac></math>';
+  const inspect = data=>page.evaluate(inspectDocuments,{currentHtml,referenceHtml,sourceXml,...data});
+  const matched = await inspect();
+  assert.equal(matched.prose.current,matched.prose.pandoc);
+  assert.equal(matched.math.matching,1);
+  assert.equal(matched.code.sourceCount,1);
+  assert.equal(matched.code.differences.length,0);
+  assert.equal((await inspect({currentHtml:currentHtml.replace('\n\tsecond','\n second')})).code.differences.length,1,'Exact code comparison flattened a tab.');
+  assert.equal((await inspect({referenceHtml:referenceHtml.replace('<mn>2</mn>','<mn>3</mn>')})).math.differences.length,1,'Changed exponent was missed.');
+  assert.equal((await inspect({referenceHtml:referenceHtml.replace('mfrac','mrow').replace('</mfrac>','</mrow>')})).math.differences.length,1,'Lost division structure was missed.');
+  assert.equal((await inspect({currentHtml:currentHtml.replace('Intro','Missing text')})).prose.current===matched.prose.pandoc,false);
+  const unsupported = await inspect({referenceHtml:referenceHtml.replace('<msup>','<mphantom><msup>').replace('</msup>','</msup></mphantom>')});
+  assert.equal(unsupported.math.matching,0,'Unsupported structures must not count as verified matches.');
+  assert.equal(unsupported.math.unsupported,1);
+  const tocClass = await inspect({referenceHtml:referenceHtml.replace('<div data-custom-style="TOC Heading"><p>Table of Contents</p></div>','<h1 class="TOC-Heading">Table of Contents</h1>')});
+  assert.equal(tocClass.prose.current,tocClass.prose.pandoc);
+  const fallback = await inspect({referenceHtml:'<span class="math display">bad TeX</span>'+referenceHtml});
+  assert.equal(fallback.math.pandocCount,2,'A Pandoc math fallback disappeared and shifted subsequent equation indexes.');
+  const degree = await inspect({currentHtml:currentHtml.replace(/<span class="math-frac">[\s\S]*?<\/span><\/span>/,'90°'),referenceHtml:'<p>Title</p><p>Intro</p><pre>first\n\tsecond</pre><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>90</mn><msup><mi/><mo>∘</mo></msup></math>'});
+  assert.equal(degree.math.matching,1,'Equivalent degree notation did not normalize.');
+  const lostPattern = await inspect({sourceXml:sourceXml.replace('<w:t>Title</w:t>','<w:t>*</w:t><w:tab/><w:t>*</w:t>'),currentHtml:currentHtml.replace('Title','**'),referenceHtml:'<p>* * *</p>'+referenceHtml});
+  assert.notEqual(lostPattern.prose.current,lostPattern.prose.pandoc,'A pattern row was incorrectly waived as a duplicate title.');
+  const boundedRoot = await inspect({currentHtml:'<article class="note-body"><span class="math-inline"><span class="math-nary"><span class="math-nary-operator"><span class="math-nary-symbol">∫</span><span class="math-nary-lower">0</span><span class="math-nary-upper">2</span></span><span class="math-nary-body">√(x)</span></span></span></article>',referenceHtml:'<math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><msqrt><mi>x</mi></msqrt></math>'});
+  assert.equal(boundedRoot.math.matching,1,'An integral upper bound was misread as a radical degree.');
+  console.log('Independent Pandoc DOM fixtures passed: title/TOC exclusions, table code tabs, fractions, exponents, and prose omissions.');
+} finally { await browser.close(); }

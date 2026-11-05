@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. Synonyms and Cardinality - CSE 4508 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4508</a><span>/</span><span class="current">01. Synonyms and Cardinality</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4508: RDBMS Programming Lab</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-synonyms-and-cardinality.html" class="nav-link active">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Synonyms and Cardinality</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 01</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4508</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204508%20%28RDBMS%20Programming%20Lab%29/Notes/Synonyms%20and%20Cardinality.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Synonyms and Cardinality</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (5 sections)</summary>
+  <ul>
+    <li ><a href="#synonyms">Synonyms</a></li>
+<li ><a href="#cardinality">Cardinality</a></li>
+<li style="padding-left: 1rem;"><a href="#one-to-one-relationships">One-to-One Relationships</a></li>
+<li style="padding-left: 1rem;"><a href="#one-to-many-relationships">One-to-Many Relationships</a></li>
+<li style="padding-left: 1rem;"><a href="#many-to-many-relationship">Many-to-Many Relationship</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="synonyms" class="note-heading">Synonyms <a href="#synonyms" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Synonyms</span></strong> are layers in a database that create <strong><span class="highlight-cyan">abstraction</span></strong>. This allows us to use <strong><span class="highlight-cyan">local names</span></strong> for a whole bunch of things.</p>
+<p>Image we have a server, <code>server1</code>, where we have a schema, <code>abc</code>, in which we have a table, <code>employee</code>. If we wanted to refer to this table from a remote location, such as from <code>system</code>, we would have to write a command like <code>server1<span class="highlight-magenta">.</span>abc<span class="highlight-magenta">.</span>employee</code>. We had to expose all the names to the end-user.</p>
+<p>Instead, we can create a synonym that can be used to refer to the same table remotely.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">CREATE PUBLIC SYNONYM employee_table FOR server1.abc.employee;</code></pre>
+</div>
+<p>Anything and everything that we could have done with the actual server or schema or table, we can do with this synonym.</p>
+<p><br></p>
+
+<h2 id="cardinality" class="note-heading">Cardinality <a href="#cardinality" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Cardinality</span></strong> defines the <strong><span class="highlight-cyan">degree</span></strong> of the relationship between two tables. These can be:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">1 :1</span></span></span>, where each entry from the first table is related to exactly one entry from the other table,
+  </li>
+  <li><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">1 :many</span></span></span>, where each entry from the first table is related to multiple entries from the other table or
+  </li>
+  <li><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">many :many</span></span></span>, where multiple entries from the first table are related to multiple entries from the other table.
+  </li>
+</ol>
+
+<h3 id="one-to-one-relationships" class="note-heading">One-to-One Relationships <a href="#one-to-one-relationships" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>To establish a <span class="math-inline"><span class="math-run math-style-p">1 :1</span></span> relationship, we need to create a <strong><span class="highlight-cyan">foreign key</span></strong> from one table to the <strong><span class="highlight-cyan">primary key</span></strong> of the other, with the additional constraint that the foreign key be <strong><span class="highlight-cyan">unique</span></strong>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">CREATE TABLE t1 (
+    t1_id NUMBER(9, 0),
+    CONSTRAINT pk_t1 PRIMARY KEY (t1_id)
+);
+
+CREATE TABLE t2 (
+    t2_id NUMBER(9, 0),
+    t1_id NUMBER(9, 0),
+    CONSTRAINT pk_t2 PRIMARY KEY (t2_id),
+    CONSTRAINT unique_t1 UNIQUE (t1_id),
+    CONSTRAINT fk_t1 FOREIGN KEY (t1_id) REFERENCES t1 (t1_id)
+);</code></pre>
+</div>
+
+<h3 id="one-to-many-relationships" class="note-heading">One-to-Many Relationships <a href="#one-to-many-relationships" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <span class="math-inline"><span class="math-run math-style-p">1 :many</span></span> relationship is easier to establish than an <span class="math-inline"><span class="math-run math-style-p">1 :1</span></span> relationship, since it is done in the exact same way, except the <strong><span class="highlight-cyan">unique</span></strong> constraint is not placed.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">CREATE TABLE t1 (
+    t1_id NUMBER(9, 0),
+    CONSTRAINT pk_t1 PRIMARY KEY (t1_id)
+);
+
+CREATE TABLE t2 (
+    t2_id NUMBER(9, 0),
+    t1_id NUMBER(9, 0),
+    CONSTRAINT pk_t2 PRIMARY KEY (t2_id),
+    CONSTRAINT fk_t1 FOREIGN KEY (t1_id) REFERENCES t1 (t1_id)
+);</code></pre>
+</div>
+<p><br></p>
+
+<h3 id="many-to-many-relationship" class="note-heading">Many-to-Many Relationship <a href="#many-to-many-relationship" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Establishing a <span class="math-inline"><span class="math-run math-style-p">many :many</span></span> relationship requires using a junction table that contains the <strong><span class="highlight-cyan">primary keys</span></strong> of both the tables being related. Both of these are also <strong><span class="highlight-cyan">foreign keys</span></strong>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">CREATE TABLE t1 (
+    t1_id NUMBER(9, 0),
+    CONSTRAINT pk_t1 PRIMARY KEY (t1_id)
+);
+
+CREATE TABLE t2 (
+    t2_id NUMBER(9, 0),
+    CONSTRAINT pk_t2 PRIMARY KEY (t2_id),&#32;
+);
+
+CREATE TABLE junction (
+    t1_id NUMBER(9, 0),
+    t2_id NUMBER(9, 0),
+    CONSTRAINT pk_junction PRIMARY KEY (t1_id, t2_id),
+    CONSTRAINT fk_t1 FOREIGN KEY (t1_id) REFERENCES t1 (t1_id),
+    CONSTRAINT fk_t2 FOREIGN KEY (t2_id) REFERENCES t2 (t2_id)
+);</code></pre>
+</div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <span></span>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

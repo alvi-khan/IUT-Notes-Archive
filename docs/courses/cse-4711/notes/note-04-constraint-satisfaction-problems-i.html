@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Constraint Satisfaction Problems - CSE 4711 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4711</a><span>/</span><span class="current">04. Constraint Satisfaction Problems</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4711: Artificial Intelligence</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-uninformed-search.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Uninformed Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-informed-search.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Informed Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-constraint-satisfaction-problems-i.html" class="nav-link active">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Constraint Satisfaction Problems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-constraint-satisfaction-problems-ii.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Constraint Satisfaction Problems II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-adversarial-search.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Adversarial Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-uncertainty-and-utilities.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Uncertainty and Utilities</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-markov-decision-processes-i.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Markov Decision Processes I</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-markov-decision-processes-ii.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Markov Decision Processes II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-reinforcement-learning-i.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Reinforcement Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-reinforcement-learning-ii.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Reinforcement Learning II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-probability.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Probability</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 04</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4711</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204711%20%28Artificial%20Intelligence%29/Notes/04.%20Constraint%20Satisfaction%20Problems%20I.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Constraint Satisfaction Problems</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (14 sections)</summary>
+  <ul>
+    <li ><a href="#examples">Examples</a></li>
+<li style="padding-left: 1rem;"><a href="#map-coloring">Map Coloring</a></li>
+<li ><a href="#n-queens-problem">N Queens Problem</a></li>
+<li ><a href="#constraint-graphs">Constraint Graphs</a></li>
+<li ><a href="#examples-1">Examples</a></li>
+<li style="padding-left: 1rem;"><a href="#cryptoarithmetic">Cryptoarithmetic</a></li>
+<li ><a href="#sudoku">Sudoku</a></li>
+<li ><a href="#varieties-of-csps-and-constraints">Varieties of CSPs and Constraints</a></li>
+<li ><a href="#csps-in-the-real-world">CSPs in the Real World</a></li>
+<li ><a href="#solving-csps">Solving CSPs</a></li>
+<li ><a href="#backtracking-search">Backtracking Search</a></li>
+<li ><a href="#improving-backtracking">Improving Backtracking</a></li>
+<li style="padding-left: 1rem;"><a href="#filtering">Filtering</a></li>
+<li style="padding-left: 1rem;"><a href="#ordering">Ordering</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>So far, we have been looking into <strong><span style="color:#79B8FF;">search problems</span></strong>. These problems make a few assumptions:</p>
+
+<ul class="note-list">
+  <li>There is only <strong><span style="color:#79B8FF;">one agent</span></strong>, i.e., only Pac-Man exists, no ghosts.
+  </li>
+  <li>Actions are <strong><span style="color:#79B8FF;">deterministic</span></strong>, meaning there is no probability involved.
+  </li>
+  <li>The entire state space is <strong><span style="color:#79B8FF;">known beforehand</span></strong>.
+  </li>
+  <li>The states are <strong><span style="color:#79B8FF;">discrete</span></strong>, not continuous.
+  </li>
+</ul>
+<p>Making these assumptions allow us to make <strong><span style="color:#79B8FF;">plans</span></strong>, which are the sequence of actions we take to reach our goal. The thing we were concentrating on was the path, which could involve different costs, depths or heuristics. Once we decided on the path, we executed the actions in the exact same way.</p>
+<p>In <strong><span style="color:#79B8FF;">Constraint Satisfaction Problems</span></strong> (CSPs), the important thing is the goal itself, not the path used to reach the goal. It is a subset of a larger class of problems called <strong><span style="color:#79B8FF;">identification problems</span></strong>, which involved assigning values to variables.</p>
+<p>In search problems, we treated the contents of each state as a <strong><span style="color:#79B8FF;">black box</span></strong>, only testing the goal function without concerning ourselves with the state. The successor function could also be anything, since we only cared about the output of the function. In CSPs, which are also a special subset of search problems, we will be using additional information from the states.</p>
+<p>Each state is defined by some <strong><span style="color:#79B8FF;">variable</span></strong> <span class="math-inline">X<sub>i</sub></span>, which can take values from the <strong><span style="color:#79B8FF;">domain</span></strong> <span class="math-inline">D</span>, where <span class="math-inline">D</span> may or may not depend on <span class="math-inline">i</span>. The goal test is a <strong><span style="color:#79B8FF;">set of constraints</span></strong> which specify the allowable values for the variables. The algorithm will assign values to the variables and check if the constraints are being met. This is an improvement over search problems, since we can gain a sense of whether we are heading in the correct direction by checking how many of the constraints are met in the current state, unlike the search problem goal test which was a yes or no answer only.</p>
+<p>CSPs are a simple representation of <strong><span style="color:#79B8FF;">formal representation languages</span></strong> and allow us to create useful general-purpose algorithms that are more powerful than standard search algorithms.</p>
+
+<h2 id="examples" class="note-heading">Examples <a href="#examples" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="map-coloring" class="note-heading">Map Coloring <a href="#map-coloring" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span style="color:#79B8FF;">Map Colouring</span></strong> problem specifies that, given a map of different states, we need to assign colours to the states from a specified list such that no adjacent states have the same colour.</p>
+<figure class="note-figure"><img src="../images/note-04/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="318" height="264" style="width: min(100%, 318px); aspect-ratio: 318 / 264;" /></figure>
+<p>We can formulate the problem as follows:</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Variables</span></strong> – The different states, <span class="math-inline">WA</span>, <span class="math-inline">NT</span>, <span class="math-inline">Q</span>, <span class="math-inline">NSW</span>, <span class="math-inline">V</span>, <span class="math-inline">SA</span>, <span class="math-inline">T</span>
+  </li>
+  <li><strong><span style="color:#79B8FF;">Domain</span></strong> - <span class="math-inline">D={red, green blue}</span>
+  </li>
+  <li><strong><span style="color:#79B8FF;">Constraints</span></strong> – Adjacent regions must have different colours.
+  </li>
+</ul>
+<p>The constraints can be of two types, implicit and explicit. <strong><span style="color:#79B8FF;">Implicit constraints</span></strong> are defined in terms of only the variables. E.g., <span class="math-inline">WA≠NT</span> is an implicit constraint, since they are adjacent states and cannot have the same colour. Generally, implicit constraints are specified by the problem definition itself. <strong><span style="color:#79B8FF;">Explicit constraints</span></strong> are defined in terms of both the variables and their values. For example, if for some reason we had a constraint that said <span class="math-inline">WT=blue</span>, this would be an explicit constraint.</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Solutions</span></strong> – These are assignments that satisfy all the constraints. For example, <span class="math-inline">{WA=red,  NT=green,  Q=red,  NSW=green,  SA=blue,  T=green}</span> is a possible solution.
+  </li>
+</ul>
+
+<h2 id="n-queens-problem" class="note-heading">N Queens Problem <a href="#n-queens-problem" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">N Queens Problem</span></strong> states that we have an <span class="math-inline">n&#215;n</span> board on which we have to place <span class="math-inline">n</span> queens (the chess pieces) such that none of them are in a position to be able to attack each other.</p>
+<figure class="note-figure"><img src="../images/note-04/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="142" height="135" style="width: min(100%, 142px); aspect-ratio: 142 / 135;" /></figure>
+<p>Every CSP can be formulated in multiple ways, but some formulations are better than others. We will explore two formulations for this problem to contrast the differences between them.</p>
+<p>The first formulation is as follows:</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Variables</span></strong> - <span class="math-inline">X<sub>ij</sub></span>, the board positions
+  </li>
+  <li><strong><span style="color:#79B8FF;">Domain</span></strong> – {<span class="math-inline">{0, 1}</span>, used to indicate whether the position is occupied or not
+  </li>
+  <li><strong><span style="color:#79B8FF;">Constraints</span></strong> – 
+  <ul class="note-list" style="list-style-type: circle;">
+    <li><span class="math-inline">∀i,j,k(X<sub>ij</sub>,X<sub>ik</sub>)∈{(0,0),(0,1),(1,0)}</span>, meaning two cells in the same row cannot be occupied
+    </li>
+    <li><span class="math-inline">∀i,j,k(X<sub>ij</sub>,X<sub>kj</sub>)∈{(0,0),(0,1),(1,0)}</span>, meaning two cells in the same column cannot be occupied
+    </li>
+    <li><span class="math-inline">∀i,j,k(X<sub>ij</sub>,X<sub>i+k,j+k</sub>)∈{(0,0),(0,1),(1,0)}</span>, meaning two cells in the same diagonal cannot be occupied.
+    </li>
+    <li><span class="math-inline">∀i,j,k(X<sub>ij</sub>,X<sub>i+k,j-k</sub>)∈{(0,0),(0,1),(1,0)}</span>, which means the same as the above, just in the other diagonal direction.
+    </li>
+    <li><span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">i,j</span></span><span class="math-nary-body">X<sub>ij</sub></span></span>=N</span>, meaning the board must have <span class="math-inline">N</span> queens on it
+    </li>
+  </ul>
+  </li>
+</ul>
+<p>The second formulation is as follows:</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Variables</span></strong> – <span class="math-inline">Q<sub>k</sub></span>, the row numbers
+  </li>
+  <li><strong><span style="color:#79B8FF;">Domain</span></strong> - <span class="math-inline">{1,2,3,…,N}</span>, the cell number in a row occupied by a Queen
+  </li>
+  <li><strong><span style="color:#79B8FF;">Constraints</span></strong> – 
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>All of the constraints from the previous formulation (implicit constraints)
+    </li>
+    <li><span class="math-inline">(Q<sub>i</sub>,Q<sub>j</sub>)∈{(1,3),(1,4),…}</span>, specify the valid combinations (explicit constraints)
+    </li>
+  </ul>
+  </li>
+</ul>
+<p>The second formulation is actually better than the first. This is because the first formulation has <span class="math-inline">n<sup>2</sup></span> variables which the second has <span class="math-inline">n</span> variables. The more variables we have, the more complex our problem will become.</p>
+
+<h2 id="constraint-graphs" class="note-heading">Constraint Graphs <a href="#constraint-graphs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Constraint Graphs</span></strong> allow us to visualize the relationship between the variables in a CSP. The different variables are represented by nodes and each constraint is shown as an edge. For example, the graph below has an edge between states that share a border.</p>
+<figure class="note-figure"><img src="../images/note-04/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="245" height="256" style="width: min(100%, 245px); aspect-ratio: 245 / 256;" /></figure>
+<p>General purpose CSP algorithms use constraint graphs to speed up their search. For example, the graph above tells us that <span class="math-inline">T</span> is independent, so we can assign any colour to it and be done with it.</p>
+<p><br></p>
+
+<h2 id="examples-1" class="note-heading">Examples <a href="#examples-1" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="cryptoarithmetic" class="note-heading">Cryptoarithmetic <a href="#cryptoarithmetic" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-04/image4.png" alt="Picture 5" loading="lazy" class="note-img" width="109" height="81" style="width: min(100%, 109px); aspect-ratio: 109 / 81;" /></figure>
+<p>The <strong><span style="color:#79B8FF;">Cryptoarithmetic</span></strong> problem states that alphabets are used in place of digits in a math problem and the correct values for each alphabet must be found so that the math problem is correct.</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Variables</span></strong> – <span class="math-inline">F</span>, <span class="math-inline">T</span>, <span class="math-inline">U</span>, <span class="math-inline">W</span>, <span class="math-inline">R</span>, <span class="math-inline">O</span>, <span class="math-inline">X<sub>1</sub></span>, <span class="math-inline">X<sub>2</sub></span>, <span class="math-inline">X<sub>3</sub></span>, where the last three variables are for the carry bits of the lower three digit positions.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Domains</span></strong> - <span class="math-inline">{0,1,2,3,4,5,6,7,8,9}</span>
+  </li>
+  <li><strong><span style="color:#79B8FF;">Constraints</span></strong> – 
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>All variables values must be different
+    </li>
+    <li><span class="math-inline">O+O=R+10&#215;X<sub>1</sub></span>
+    </li>
+    <li><span class="math-inline">…</span>
+    </li>
+  </ul>
+  </li>
+</ul>
+<p>The constraint graph for this problem looks like this:</p>
+<figure class="note-figure"><img src="../images/note-04/image5.png" alt="Picture 6" loading="lazy" class="note-img" width="222" height="147" style="width: min(100%, 222px); aspect-ratio: 222 / 147;" /></figure>
+<p>Notice the square blocks used in the graph. When a large number of variables are involved in a single constraint, we can use these blocks as a joining point.</p>
+
+<h2 id="sudoku" class="note-heading">Sudoku <a href="#sudoku" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-04/image6.png" alt="Picture 7" loading="lazy" class="note-img" width="221" height="221" style="width: min(100%, 221px); aspect-ratio: 221 / 221;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Variables</span></strong> – Each open square
+  </li>
+  <li><strong><span style="color:#79B8FF;">Domain</span></strong> – <span class="math-inline">{0,1,2,…,9}</span>
+  </li>
+  <li><strong><span style="color:#79B8FF;">Constraints</span></strong> – 
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Each column must not repeat any digits
+    </li>
+    <li>Each row must not repeat any digits
+    </li>
+    <li>Each region must not repeat any digits
+    </li>
+    <li>Pairwise inequalities (explicit constraints)
+    </li>
+  </ul>
+  </li>
+</ul>
+
+<h2 id="varieties-of-csps-and-constraints" class="note-heading">Varieties of CSPs and Constraints <a href="#varieties-of-csps-and-constraints" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>CSPs and their constraints can be of several types.</p>
+<p>The <strong><span style="color:#79B8FF;">variables</span></strong> can be either discrete or continuous. <strong><span style="color:#79B8FF;">Discrete variables</span></strong> have either a finite or infinite domain. For a finite domain, there are a fixed number of possible values. For <span class="math-inline">n</span> variables with <span class="math-inline">d</span> possible values, there can be <span class="math-inline">O(d<sup>n</sup>)</span> assignments. For example, Boolean CSPs have discrete variables with a finite domain. For an infinite domain, we have things like job scheduling, where the variables are the start and end times of each job. These problems are solvable for linear constraints, but undecidable for non-linear constraints.</p>
+<p><strong><span style="color:#79B8FF;">Continuous variables</span></strong> are used with things such as observations for the Hubble telescope. These problems are solvable in polynomial time if the constraints are linear.</p>
+<p>The <strong><span style="color:#79B8FF;">constraints</span></strong> can be <strong><span style="color:#79B8FF;">unary</span></strong>, which involved a single variable, <strong><span style="color:#79B8FF;">binary</span></strong>, which involve two variables, or <strong><span style="color:#79B8FF;">higher-order</span></strong>, which involve more variables. There is also a special type of constraint called a <strong><span style="color:#79B8FF;">soft constraint</span></strong>, which are things that are preferable but not required to solve the problem. For example, we can prefer for a state to be given a certain colour in the map colouring problem.</p>
+
+<h2 id="csps-in-the-real-world" class="note-heading">CSPs in the Real World <a href="#csps-in-the-real-world" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ul class="note-list">
+  <li>Scheduling problem
+  </li>
+  <li>Timetabling problem
+  </li>
+  <li>Assignment problem
+  </li>
+  <li>Hardware configuration
+  </li>
+  <li>Transportation scheduling
+  </li>
+  <li>Factory scheduling
+  </li>
+  <li>Circuit layout
+  </li>
+  <li>Fault diagnosis
+  </li>
+</ul>
+
+<h2 id="solving-csps" class="note-heading">Solving CSPs <a href="#solving-csps" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>To solve CSPs, we will be using traditional search algorithms. This requires converting the CSP problem to a search problem. The <strong><span style="color:#79B8FF;">states</span></strong> will be defined by the values that have been assigned so far, the <strong><span style="color:#79B8FF;">initial state</span></strong> will be the one with no assigned values, the <strong><span style="color:#79B8FF;">successor function</span></strong> will involve assigning a value to an unassigned variable and the <strong><span style="color:#79B8FF;">goal test</span></strong> will involve checking if the current assignments are complete and satisfy all the constraints.</p>
+<p>Let’s start by using BFS and DFS. If we apply <strong><span style="color:#79B8FF;">BFS</span></strong> to the map colouring problem, it will assign values to variables layer by layer. The first layer will be empty assignments, the second layer will contain a separate node for each possible variable and value combination, the second layer will be the same minus the node already assigned and so on.</p>
+<figure class="note-figure"><img src="../images/note-04/image7.png" alt="Picture 4" loading="lazy" class="note-img" width="373" height="132" style="width: min(100%, 373px); aspect-ratio: 373 / 132;" /></figure>
+<p>Once the last layer is reached, BFS will check against the constraints. This takes a huge amount of time.</p>
+<p><strong><span style="color:#79B8FF;">DFS</span></strong> on the other hand will explore each branch to its full length instead of going layer by layer. As such, it will get to the point of being able to check against the constraints faster. Overall, this makes DFS better for this problem.</p>
+<p>However, both solutions are still slow. This is because they are both checking against the constraints only when all possible variables have been assigned some value. The entire point of a CSP is that we can check against constraints individually and detect invalid assignments way before we assign all the values. These methods are not taking advantage of this.</p>
+
+<h2 id="backtracking-search" class="note-heading">Backtracking Search <a href="#backtracking-search" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Backtracking Search</span></strong> is an implementation of <strong><span style="color:#79B8FF;">DFS</span></strong> with two additional ideas implemented. The first is that the variables are assigned values one at a time. At each step, we are only dealing with a single variable. The second is that constraints are checked on the go. When assigning a value to a variable, only those values are considered that do not conflict with previous assignments. One issue here is that there are some resources being used to check for conflicts.</p>
+<p>For example, in the search tree below, backtracking search checks for two values instead of three in the second layer. This is because the third value (green) is not valid at this point.</p>
+<figure class="note-figure"><img src="../images/note-04/image8.png" alt="Picture 8" loading="lazy" class="note-img" width="424" height="213" style="width: min(100%, 424px); aspect-ratio: 424 / 213;" /></figure>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">function BACKTRACKING-SEARCH(csp) returns a solution, or failure
+    return RECURSIVE-BACKTRACKING({}, csp)
+
+function RECURSIVE-BACKTRACKING(assignment, csp) returns a solution, or failure
+    if assignment is complete then return assignment
+    var ← SELECT-UNASSIGNED-VARIABLE(VARIABLES[csp], assignment, csp)
+    for each value in ORDER-DOMAIN-VALUE(var, assignment, csp) do
+        if value is consistent with assignment given CONSTRAINTS[csp] then
+            add {var = value} to assignment
+            result ← RECURSIVE-BACKTRACKING(assignment, csp)
+            if result ̸= failure then return result
+            remove {var = value} from assignment
+    return failure</code></pre>
+</div>
+
+<h2 id="improving-backtracking" class="note-heading">Improving Backtracking <a href="#improving-backtracking" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>It is possible to improve the backtracking algorithm using three more ideas, filtering, ordering and scheduling. In <strong><span style="color:#79B8FF;">filtering</span></strong>, we try to detect inevitable failures early on, before we even assign values to all the variables. In <strong><span style="color:#79B8FF;">ordering</span></strong>, we adjust which variables we assign in what order and also the order of choosing values to assign. In <strong><span style="color:#79B8FF;">scheduling</span></strong>, we attempt to exploit the problem structure.</p>
+
+<h3 id="filtering" class="note-heading">Filtering <a href="#filtering" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The first filtering mechanism is called <strong><span style="color:#79B8FF;">forward checking</span></strong>. Here, we assign some valid value to one variable, and for every other variable that has a constraint relationship with the current variable, we remove any invalid values from their domains. If a variable has an empty domain, we immediately know that the path we are heading down will not lead to a solution.</p>
+<figure class="note-figure"><img src="../images/note-04/image9.png" alt="Picture 11" loading="lazy" class="note-img" width="491" height="138" style="width: min(100%, 491px); aspect-ratio: 491 / 138;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image10.png" alt="Picture 12" loading="lazy" class="note-img" width="491" height="137" style="width: min(100%, 491px); aspect-ratio: 491 / 137;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image11.png" alt="Picture 13" loading="lazy" class="note-img" width="491" height="176" style="width: min(100%, 491px); aspect-ratio: 491 / 176;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image12.png" alt="Picture 14" loading="lazy" class="note-img" width="491" height="178" style="width: min(100%, 491px); aspect-ratio: 491 / 178;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image13.png" alt="Picture 15" loading="lazy" class="note-img" width="491" height="216" style="width: min(100%, 491px); aspect-ratio: 491 / 216;" /></figure>
+<p>One major issue with forward checking is that it only checks the domains of the immediate neighbours of the variable being assigned a value. However, we can have situations where there are conflicts between other variables due to the new assignments. Analysing these conflicts can allow us to detect failures even earlier.</p>
+<p>For example, at the point we stopped the algorithm in the images above, the only remaining value in the domains of both NT and SA is ‘blue’. However, these two states are neighbours, so the remaining value breaks a constraint. If we checked for this now, we would be able to know before getting to those variables that the current path will fail. This is called <strong><span style="color:#79B8FF;">constraint propagation</span></strong>.</p>
+<p>For every pair of variables participating in a constraint, we create an arc from one variable, called the <strong><span style="color:#79B8FF;">tail</span></strong>, to the other variable, called the <strong><span style="color:#79B8FF;">head</span></strong>. For every value in the tail, there must be some value in the head that does not violate the constraint. If there is no such value, the value must be deleted <strong><span style="color:#79B8FF;">from the tail</span></strong>. This process is called checking for <strong><span style="color:#79B8FF;">arc consistency</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-04/image14.png" alt="Picture 16" loading="lazy" class="note-img" width="602" height="119" style="width: min(100%, 560px); aspect-ratio: 602 / 119;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image15.png" alt="Picture 17" loading="lazy" class="note-img" width="602" height="111" style="width: min(100%, 560px); aspect-ratio: 602 / 111;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image16.png" alt="Picture 18" loading="lazy" class="note-img" width="602" height="116" style="width: min(100%, 560px); aspect-ratio: 602 / 116;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image17.png" alt="Picture 9" loading="lazy" class="note-img" width="602" height="116" style="width: min(100%, 560px); aspect-ratio: 602 / 116;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image18.png" alt="Picture 10" loading="lazy" class="note-img" width="602" height="116" style="width: min(100%, 560px); aspect-ratio: 602 / 116;" /></figure>
+<p>At this point, we see that there are no values in NT that can be used if SA uses blue. Thus, we need to <strong><span style="color:#79B8FF;">remove blue</span></strong> from SA. However, this makes the domain of SA empty, which means we cannot find a solution.</p>
+<p>Remember that every arc must be rechecked if we remove a value from any variable. This is because that removal could have affected the other constraints.</p>
+<p>The downside to this is of course the <strong><span style="color:#79B8FF;">overhead</span></strong> added by this process. Still, for larger problems, the overall algorithm is sped up significantly as a result. We can even run an arc consistency check before we make the first assignment, removing any values that are invalid by default.</p>
+<p>Constraint propagation does not guarantee that we will immediately find the solution. We might have one, more or no solutions left and not be aware of the situation. Additionally, we still need backtracking search. This is not a standalone method to solve CSP.</p>
+
+<h3 id="ordering" class="note-heading">Ordering <a href="#ordering" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can order based on the variables or the constraints. For variables, it is a smart choice to pick the variable with the <strong><span style="color:#79B8FF;">minimum remaining values</span></strong>. This allows us to quickly discover if the path fails. If our current series of actions does not lead to a solution, we will fail quickly.</p>
+<p>For values, we should choose the <strong><span style="color:#79B8FF;">least constraining value</span></strong>, meaning we pick the value for a variable that cause the least number of values to be removed from other variables. Note that calculating this is resource intensive because we have to rerun filtering. Choosing the least constraining value ensures that the other variables have more options and thus have a higher chance of successfully finding a solution.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-03-informed-search.html" class="prev">&larr; 03. Informed Search</a>
+  <a href="note-05-constraint-satisfaction-problems-ii.html" class="next">05. Constraint Satisfaction Problems II &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

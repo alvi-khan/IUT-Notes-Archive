@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14. Debugging and Unit Testing - CSE 4513 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4513</a><span>/</span><span class="current">14. Debugging and Unit Testing</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4513: Software Engineering and Object-Oriented Design</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-software-engineering.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Software Engineering</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-software-development-life-cycle.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Software Development Life Cycle</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-software-size-estimation.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Software Size Estimation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-sdlc-models.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">SDLC Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-scrum.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Scrum</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-requirement-analysis-and-specification.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Requirement Analysis and Specifications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-user-interface-design.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">User Interface Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-software-design.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Software Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-solid.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">SOLID</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-component-principles.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Component Principles</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-object-oriented-design-with-uml.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Object-Oriented Design with UML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-design-patterns.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-clean-coding.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Clean Coding</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-debugging-and-unit-testing.html" class="nav-link active">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Debugging and Unit Testing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-version-control-system.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Version Control System</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-sofware-testing.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Software Testing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-open-source-compliance.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Open-Source Compliance</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-software-release-management.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Software Release Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-software-maintenance.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Software Maintenance</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 14</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4513</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204513%20%28Software%20Engineering%20and%20Object-Oriented%20Design%29/Notes/14.%20Debugging%20and%20Unit%20Testing.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Debugging and Unit Testing</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (20 sections)</summary>
+  <ul>
+    <li ><a href="#debugging">Debugging</a></li>
+<li style="padding-left: 1rem;"><a href="#debugging-process">Debugging Process</a></li>
+<li style="padding-left: 1rem;"><a href="#debugging-rules">Debugging Rules</a></li>
+<li ><a href="#debugging-strategies">Debugging Strategies</a></li>
+<li style="padding-left: 1rem;"><a href="#debug-with-purpose">01. Debug with Purpose</a></li>
+<li style="padding-left: 1rem;"><a href="#explain-it-to-someone-else">02. Explain it to Someone Else</a></li>
+<li style="padding-left: 1rem;"><a href="#focus-on-recent-changes">03. Focus on Recent Changes</a></li>
+<li style="padding-left: 1rem;"><a href="#dump-state">04. Dump State</a></li>
+<li style="padding-left: 1rem;"><a href="#rest">05. Rest</a></li>
+<li style="padding-left: 1rem;"><a href="#use-tools">06. Use Tools</a></li>
+<li style="padding-left: 1rem;"><a href="#think-ahead">07. Think Ahead</a></li>
+<li ><a href="#unit-testing">Unit Testing</a></li>
+<li style="padding-left: 1rem;"><a href="#drivers">Drivers</a></li>
+<li style="padding-left: 1rem;"><a href="#stubs">Stubs</a></li>
+<li style="padding-left: 1rem;"><a href="#properties-of-good-unit-tests">Properties of Good Unit Tests</a></li>
+<li style="padding-left: 1rem;"><a href="#writing-good-tests">Writing Good Tests</a></li>
+<li style="padding-left: 1rem;"><a href="#excuses">Excuses</a></li>
+<li style="padding-left: 1rem;"><a href="#writing-a-unit-test">Writing a Unit Test</a></li>
+<li style="padding-left: 1rem;"><a href="#best-practices">Best Practices</a></li>
+<li style="padding-left: 1rem;"><a href="#additional-resources">Additional Resources</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>A <strong><span class="highlight-cyan">bug</span></strong> is an error, fault or flaw in any computer program or hardware system. Bugs produce <strong><span class="highlight-cyan">unexpected results</span></strong> or cause a system to behave unexpectedly. From a developer’s perspective, bugs can be <strong><span class="highlight-cyan">syntax or logic errors</span></strong> within the source code of a program.</p>
+<p>Bugs can often be fixed using a development tool called a <strong><span class="highlight-cyan">debugger</span></strong>. Since bugs are common in large applications, debugging can save lots of money. Bugs <strong><span class="highlight-cyan">discovered by clients</span></strong> are far more <strong><span class="highlight-cyan">costly</span></strong> to fix.</p>
+<p><br></p>
+
+<h2 id="debugging" class="note-heading">Debugging <a href="#debugging" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>When debugging, we need to think about a few things:</p>
+
+<ul class="note-list">
+  <li>What <strong><span class="highlight-cyan">caused</span></strong> the bug?
+  </li>
+  <li>How was it <strong><span class="highlight-cyan">found</span></strong>?
+  </li>
+  <li>How could it have been <strong><span class="highlight-cyan">avoided</span></strong> in the first place?
+  </li>
+</ul>
+<p>Debugging is a <strong><span class="highlight-cyan">sanitization process</span></strong> consisting of:</p>
+
+<ul class="note-list">
+  <li>Preventing bugs in the first place
+  </li>
+  <li>Detecting bugs when they first arise
+  </li>
+  <li>Diagnosing and locating bugs
+  </li>
+  <li>Treating bugs
+  </li>
+</ul>
+
+<h3 id="debugging-process" class="note-heading">Debugging Process <a href="#debugging-process" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-14/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="500" height="191" style="width: min(100%, 500px); aspect-ratio: 500 / 191;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>To <strong><span class="highlight-cyan">locate</span></strong> the error, we depend on <strong><span class="highlight-cyan">test cases</span></strong>.
+  </li>
+  <li>Once an error is detected, we <strong><span class="highlight-cyan">design</span></strong> the repair. This can be done with the help of the <strong><span class="highlight-cyan">specifications</span></strong>. We need to check if we implemented the specifications exactly.
+  </li>
+  <li>Finally, we <strong><span class="highlight-cyan">repair</span></strong> the error based on our design and <strong><span class="highlight-cyan">retest</span></strong> the program.
+  </li>
+</ol>
+
+<h3 id="debugging-rules" class="note-heading">Debugging Rules <a href="#debugging-rules" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li>If lost or confused, randomly changing things in the code will not help.
+  </li>
+  <li>You cannot fix an error without knowing roughly where it is.
+  </li>
+  <li>Errors can only be caught and fixed by debugging in a systematic fashion.
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="debugging-strategies" class="note-heading">Debugging Strategies <a href="#debugging-strategies" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="debug-with-purpose" class="note-heading">01. Debug with Purpose <a href="#debug-with-purpose" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We should not just change some code and hope it will fix the problem. Instead, we should make the bug <strong><span class="highlight-cyan">reproducible</span></strong>. If the problem can be reproduced, we are already half-way towards the solution.</p>
+<p>Once the bug has been reproduced, we can use methodical <strong><span class="highlight-cyan">hypothesis testing</span></strong> to find the solution.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Identify the <strong><span class="highlight-cyan">simplest input</span></strong> that produces the bug.
+  </li>
+  <li>Identify <strong><span class="highlight-cyan">assumptions</span></strong> that have been made that could be incorrect.
+  </li>
+  <li>Identify how the outcome of a new <strong><span class="highlight-cyan">test or change</span></strong> guides you towards the solution.
+  </li>
+  <li>Use pen and paper to stay <strong><span class="highlight-cyan">organized</span></strong>.
+  </li>
+</ol>
+
+<h3 id="explain-it-to-someone-else" class="note-heading">02. Explain it to Someone Else <a href="#explain-it-to-someone-else" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Often, <strong><span class="highlight-cyan">explaining the bug</span></strong> to someone unfamiliar with the program will force us to look at it in a <strong><span class="highlight-cyan">different way</span></strong>.</p>
+
+<h3 id="focus-on-recent-changes" class="note-heading">03. Focus on Recent Changes <a href="#focus-on-recent-changes" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If a <strong><span class="highlight-cyan">new bug</span></strong> is found, we should examine <strong><span class="highlight-cyan">recent changes</span></strong> to our code. It is very likely that the recent changes introduced the bug. This involves writing and testing code <strong><span class="highlight-cyan">incrementally</span></strong>, using <strong><span class="highlight-cyan">git diff</span></strong> to see recent changes and <strong><span class="highlight-cyan">regression testing</span></strong>, the process of ensuring new changes do not break old code.</p>
+
+<h3 id="dump-state" class="note-heading">04. Dump State <a href="#dump-state" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In complicated programs, figuring out <strong><span class="highlight-cyan">where</span></strong> a bug is can be hard and stepping through a debugger may be <strong><span class="highlight-cyan">time consuming</span></strong>. Sometimes, it is easier to just <strong><span class="highlight-cyan">dump state</span></strong>, where some log information is produced and examined to find oddities.</p>
+
+<h3 id="rest" class="note-heading">05. Rest <a href="#rest" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Sometimes, we have simply been <strong><span class="highlight-cyan">working too long</span></strong> on our code. Taking a break and coming back to it may allow us to see issues that we were unable to identify before.</p>
+
+<h3 id="use-tools" class="note-heading">06. Use Tools <a href="#use-tools" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Sometimes, <strong><span class="highlight-cyan">error detecting tools</span></strong> make finding certain bugs easy. For example, there are runtime tools that detect memory errors.</p>
+
+<h3 id="think-ahead" class="note-heading">07. Think Ahead <a href="#think-ahead" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Bugs often represent <strong><span class="highlight-cyan">misunderstanding</span></strong> of a software interface. When one bug has been identified and resolved, we should:</p>
+
+<ul class="note-list">
+  <li>Think about whether the bug might <strong><span class="highlight-cyan">appear again</span></strong> somewhere else in the code.
+  </li>
+  <li>Think about how to <strong><span class="highlight-cyan">avoid</span></strong> the bug in the future.
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="unit-testing" class="note-heading">Unit Testing <a href="#unit-testing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The testing done by <strong><span class="highlight-cyan">programmers</span></strong> is generally called <strong><span class="highlight-cyan">unit testing</span></strong>, as opposed to those done by the testing team. More formally, a unit test is a <strong><span class="highlight-cyan">piece of code</span></strong> that invokes a <strong><span class="highlight-cyan">unit of work</span></strong> and <strong><span class="highlight-cyan">checks</span></strong> one specific <strong><span class="highlight-cyan">end result</span></strong> of that unit of work. If the assumptions of the end result turn out to be wrong, the unit test has failed. We are testing <strong><span class="highlight-cyan">small parts</span></strong> of the code in isolation.</p>
+<p>What exactly is a <strong><span class="highlight-cyan">unit</span></strong> though? That depends entirely on us. There are <strong><span class="highlight-cyan">no hard and fast rules</span></strong> for this. We can decide that a single function is a unit, or a group of functions is a unit. However, if a unit is <strong><span class="highlight-cyan">difficult to test</span></strong>, most likely it needs to be <strong><span class="highlight-cyan">broken down</span></strong> into smaller components.</p>
+
+<h3 id="drivers" class="note-heading">Drivers <a href="#drivers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Sometimes, the unit being tested may need input from <strong><span class="highlight-cyan">other units</span></strong> or modules that have not been implemented yet. In those cases, we need to <strong><span class="highlight-cyan">simulate</span></strong> the input. The module where the inputs are being simulated is called the <strong><span class="highlight-cyan">driver module</span></strong>.</p>
+<p>The inputs from the driver module may be hardcoded, taken as inputs from the user or read from a file.</p>
+
+<h3 id="stubs" class="note-heading">Stubs <a href="#stubs" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The module being tested could also <strong><span class="highlight-cyan">call</span></strong> some other module which has not yet been implemented. Such a module can also be <strong><span class="highlight-cyan">simulated</span></strong> using a dummy module called a <strong><span class="highlight-cyan">stub</span></strong>.</p>
+
+<h3 id="properties-of-good-unit-tests" class="note-heading">Properties of Good Unit Tests <a href="#properties-of-good-unit-tests" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li>Easy to implement
+  </li>
+  <li>Anyone can run
+  </li>
+  <li>Runs quickly
+  </li>
+  <li>Produces consistent results
+  </li>
+  <li>Has full control of the unit under test
+  </li>
+  <li>Is fully isolated from other units and tests
+  </li>
+  <li>When it fails, it should be easy to detect what the expected output was and determine how to pinpoint the problem
+  </li>
+</ul>
+
+<h3 id="writing-good-tests" class="note-heading">Writing Good Tests <a href="#writing-good-tests" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li>The goal is to <strong><span class="highlight-cyan">expose problems</span></strong>, so assume the role of the enemy. Managing to make the program fail is your success.
+  </li>
+  <li>Test <strong><span class="highlight-cyan">boundary conditions</span></strong>, such as <span class="math-inline">0</span> values, maximum values, empty arrays, etc.
+  </li>
+  <li>Test <strong><span class="highlight-cyan">different categories of inputs</span></strong>, such as positive and negative inputs.
+  </li>
+  <li>Test <strong><span class="highlight-cyan">different categories of behaviour</span></strong>, such as every menu option and every possible error message.
+  </li>
+  <li>Test <strong><span class="highlight-cyan">unexpected inputs</span></strong>, such as a space in a last name, or a null input, etc.
+  </li>
+  <li>Test <strong><span class="highlight-cyan">representative, normal values</span></strong>. Obviously, we need to test for random, reasonable values.
+  </li>
+</ul>
+
+<h3 id="excuses" class="note-heading">Excuses <a href="#excuses" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Common excuses for not running unit tests, none of which are valid by the way, include:</p>
+
+<ul class="note-list">
+  <li>It takes too long to run tests.
+  </li>
+  <li>It’s not my job.
+  </li>
+  <li>I don’t know how the code is supposed to behave.
+  </li>
+  <li>But it compiles!
+  </li>
+  <li>I’m being paid to write code, not test it.
+  </li>
+  <li>I feel guilty about putting the testing team out of work.
+  </li>
+  <li>My company won’t let me run unit tests on the live system.
+  </li>
+  <li>Tests are expensive.
+  </li>
+</ul>
+<p>Possibly the most understandable amongst these excuses is the last one. Tests can be extremely expensive to run. Consider the cost associated with testing air bags in a car! However, despite the cost and the extra effort, tests improve quality, bring quick feedback and provide secure knowledge for newcomers, all of which makes testing worth it.</p>
+
+<h3 id="writing-a-unit-test" class="note-heading">Writing a Unit Test <a href="#writing-a-unit-test" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>To check if code is behaving as expected, we use an <strong><span class="highlight-cyan">assertion</span></strong>, a simple method call that verifies that something is true. We could also use libraries like JUnit.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public void assertTrue (boolean condition)
+{
+    if (!condition)    abort();
+}</code></pre>
+</div>
+<p>The beautiful part here is, if a test fails, the program is <strong><span class="highlight-cyan">aborted</span></strong>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">int a = 2;
+assertTrue(a == 2);</code></pre>
+</div>
+<p>Similarly, we can have other methods, such as ones that check if two integers are equal.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public void assertEquals(int a, int b)
+{
+    assertTrue(a == b);
+}</code></pre>
+</div>
+<p><br></p>
+<p>Example</p>
+<p>Say we have a simple method that is meant to find the largest number in a list.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public class Largest
+{
+    /**
+    * Return the largest element in a list.
+    * @param list A list of integers
+    * @return The largest number in the given list
+    */
+    public static int largest(int[] list)
+    {
+        int index, max = Integer.MAX_VALUE;
+        for (index = 0; index &lt; list.length - 1; index++)
+            if (list[index] &gt; max) max = list[index];
+        return max;
+    }
+}</code></pre>
+</div>
+<p>Just this method can have several test cases:</p>
+
+<ul class="note-list">
+  <li>The largest number in the list should be the output.
+  </li>
+  <li>Changing the order of the list should produce the right result.
+  </li>
+  <li>Having duplicate values should still produce the right result.
+  </li>
+  <li>If there is just one number in the list, that should be the result.
+  </li>
+  <li>With negative numbers, the least negative number should be the result.
+  </li>
+  <li>An empty array should produce an error message.
+  </li>
+  <li>Passing a null value should produce an error message.
+  </li>
+</ul>
+<p><br></p>
+<p>All these test cases can be tested with a series of assertions.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public void testSimple()
+{
+    assertEquals(9, Largest.largest(new int[] {7, 8, 9}));
+}</code></pre>
+</div>
+<p>This test will cause an error that the output was wrong. In fact, it will say that the output was some huge value. The mistake we made in our original code was that we initialized a variable to the maximum possible value. Let’s say we fix this by initializing this value to <span class="math-inline">0</span>.</p>
+<p>Next, we can change the order. Eventually we will get an error for that as well, since the for loop in the code ends at the wrong index.</p>
+<p>Similarly, we will also get an error for negative numbers, since the variable value was changed to initialize at <span class="math-inline">0</span>, but to accommodate negative values, we need to initialize it to the least possible value.</p>
+<p>In this way, by running assertions repeatedly, we can test all possible test cases.</p>
+
+<h3 id="best-practices" class="note-heading">Best Practices <a href="#best-practices" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li>Unit test cases should be <strong><span class="highlight-cyan">independent</span></strong>. Enhancements and changes in requirements should not affect unit tests.
+  </li>
+  <li>Test <strong><span class="highlight-cyan">one code</span></strong> at a time.
+  </li>
+  <li>Follow clear and consistent <strong><span class="highlight-cyan">naming conventions</span></strong> for unit tests.
+  </li>
+  <li>In case of <strong><span class="highlight-cyan">changes</span></strong> to code for the module, ensure there is a <strong><span class="highlight-cyan">corresponding unit test case</span></strong> and that the module passes the test before changing the implementation.
+  </li>
+  <li><strong><span class="highlight-cyan">Bugs</span></strong> identified in unit tests must be <strong><span class="highlight-cyan">fixed</span></strong> before proceeding to the next phase of the SDLC.
+  </li>
+  <li><strong><span class="highlight-cyan">Test as you code</span></strong>. The more code that is written without testing, the more paths appear that need to be checked for errors.
+  </li>
+</ul>
+
+<h3 id="additional-resources" class="note-heading">Additional Resources <a href="#additional-resources" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><a href="https://mtlynch.io/good-developers-bad-tests/" target="_blank" rel="noopener" class="doc-link">Why Good Developers Write Bad Unit Tests</a></p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-13-clean-coding.html" class="prev">&larr; 13. Clean Coding</a>
+  <a href="note-15-version-control-system.html" class="next">15. Version Control System &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

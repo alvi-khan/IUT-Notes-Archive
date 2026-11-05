@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05. Chapter 5: Internal Memory - CSE 4305 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4305</a><span>/</span><span class="current">05. Chapter 5: Internal Memory</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4305: Computer Organization and Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 01</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-performance-issues.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Performance Issues</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-top-level-view-of-computer.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Top-Level View of Computer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-cache-memory.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Cache Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-internal-memory.html" class="nav-link active">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Internal Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-external-memory.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6: External Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-input-output.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7: Input/Output</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-operation-system-support.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 8: Operation System Support</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-09-number-systems.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 9: Number Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-10-computer-arithmetic.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 10: Computer Arithmetic</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-11-digital-logic.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Digital Logic</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-12-characteristics-and-functions-of-instruction-sets.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Instruction Sets – Characteristics and Functions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-chapter-13-addressing-modes-and-formats-of-instruction-sets.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Chapter 13: Instruction Sets – Addressing Modes and Formats</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-chapter-14-processor-structure-and-function.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Chapter 14: Processor Structure and Function</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-chapter-20-control-unit-operation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Chapter 20: Control Unit Operation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-introduction-to-computer-organization-and-architecture.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Introduction to Computer Organization and Architecture</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 05</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4305</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204305%20%28Computer%20Organization%20and%20Architecture%29/Notes/Chapter%2005%20-%20Internal%20Memory.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 5: Internal Memory</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (8 sections)</summary>
+  <ul>
+    <li ><a href="#1-semiconductor-main-memory">5.1 Semiconductor Main Memory</a></li>
+<li style="padding-left: 1rem;"><a href="#ram">RAM</a></li>
+<li style="padding-left: 1rem;"><a href="#rom">ROM</a></li>
+<li style="padding-left: 1rem;"><a href="#chip-logic">Chip Logic</a></li>
+<li style="padding-left: 1rem;"><a href="#chip-packaging">Chip Packaging</a></li>
+<li style="padding-left: 1rem;"><a href="#module-organization">Module Organization</a></li>
+<li style="padding-left: 1rem;"><a href="#interleaved-memory">Interleaved Memory</a></li>
+<li ><a href="#2-error-correction">5.2 Error Correction</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><strong><br></strong></p>
+
+<h2 id="1-semiconductor-main-memory" class="note-heading">5.1 Semiconductor Main Memory <a href="#1-semiconductor-main-memory" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In earlier computers, the most common form of random-access storage for computer main memory used doughnut shaped ferromagnetic loops, called cores. Today, we use semiconductor chips, and this is what will be discussed in this section.</p>
+<p>The basic element of a semiconductor memory is the memory cell. There are differences in electronic technology, but all semiconductor memory cells have the following properties:</p>
+
+<ul class="note-list">
+  <li>They have two stable, or semi-stable states, used to represent binary 0 or 1
+  </li>
+  <li>We can write onto them, at least once, to set the state
+  </li>
+  <li>We can read from them, to retrieve the state
+  </li>
+</ul>
+<p>This is essentially how a single memory cell is set up:</p>
+<figure class="note-figure"><img src="../images/note-05/image2.svg" alt="Picture 8" loading="lazy" class="note-img" width="365" height="124" style="width: min(100%, 365px); aspect-ratio: 365 / 124;" /></figure>
+<p>There are thee terminals that carry electric signals. The select terminal is used to select a cell for a read or write operation. The control terminal indicates whether the operation is a read or a write. The third terminal either sets the state for a write operation, or outputs the state for a read operation. There are of course, more complicated details of internal organization, functions and timing that depend on which integrated circuit technology is being used with the memory cells, but for now we will assume that individual cells can be selected for reading or writing.</p>
+<p>The table below lists different types of semiconductor memory:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Memory Type</strong></p></th><th><p><strong>Category</strong></p></th><th><p><strong>Erasure</strong></p></th><th><p><strong>Write Mechanism</strong></p></th><th><p><strong>Volatility</strong></p></th></tr></thead><tbody><tr><td><p>Random-access memory (RAM)</p></td><td><p>Read-write memory</p></td><td><p>Electrically, byte-level</p></td><td><p>Electrically</p></td><td><p>Volatile</p></td></tr><tr><td><p>Read-only memory (ROM)</p></td><td rowspan="2"><p>Read-only memory</p></td><td rowspan="2"><p>Not possible</p></td><td><p>Masks</p></td><td rowspan="5"><p>Non-volatile</p></td></tr><tr><td><p>Programmable ROM (PROM)</p></td><td rowspan="4"><p>Electrically</p></td></tr><tr><td><p>Erasable PROM (EPROM)</p></td><td rowspan="3"><p>Read-mostly memory</p></td><td><p>UV light, chip-level</p></td></tr><tr><td><p>Electrically Erasable PROM (EEPROM)</p></td><td><p>Electrically, byte-level</p></td></tr><tr><td><p>Flash Memory</p></td><td><p>Electrically, block-level</p></td></tr></tbody></table></div>
+<h3 id="ram" class="note-heading">RAM <a href="#ram" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The most common type of memory is random-access memory (RAM). In reality, every type of memory listed in the table is random-access, meaning individual words of memory can be directly accessed through wired-in addressing logic. The distinguishing characteristic of RAM is that we can both read and write data using electrical signals, and we can do it very easily and quickly. RAM is also volatile, meaning that if it loses power, all the data on it is lost. Because of this, RAM can only be used temporary storage. Traditionally, computers use one of two forms of RAM, DRAM or SRAM. There are however, newer forms of RAM that are non-volatile.</p>
+<p>Dynamic RAM, or DRAM, is made of cells that store data as charge on capacitors. The presence or absence of charge is interpreted as a binary 1 or 0 respectively. Capacitors however, have a natural tendency to discharge, which means DRAM requires a periodic refreshing of charge to maintain data storage. The term dynamic, refers to this tendency of the stored charge to leak away, even with power continuously being supplied.</p>
+<figure class="note-figure"><img src="../images/note-05/image4.svg" alt="Picture 10" loading="lazy" class="note-img" width="204" height="203" style="width: min(100%, 204px); aspect-ratio: 204 / 203;" /></figure>
+<p>The above figure describes the typical structure for an individual cell for DRAM that stores a single bit. When we want to read or write a bit value, the address line is activated. The transistor acts like a switch. It is closed and allows current to flow if voltage is applied to the address line, and is open, preventing current flow, if no voltage is applied to the address line. During a write operation, the bit line is given either a high or low voltage, representing a 1 or 0. This, along with the transistor being switched on, allows charge to be transferred to the capacitor. For a read operation, when the transistor is switched on, the charge from the capacitor flows onto the bit line and onto a sense amplifier, which compares the voltage to a reference value to determine if the cell logic is 1 or 0. The readout discharges the capacitor, so it must be recharged before the operation is complete. We use DRAM to store a single bit, but it is essentially an analogue device. The capacitor could store any charge value within a range, and a threshold value is used to determine if the charge is to interpreted as a 1 or a 0.</p>
+<p>Static Ram, or SRAM, on the other hand, is a digital device and uses the same logic elements as a processor. Binary values are stores using traditional flop-flop logic-gate configuration. SRAM can hold its data for as long as power is supplied to it.</p>
+<figure class="note-figure"><img src="../images/note-05/image6.svg" alt="Picture 11" loading="lazy" class="note-img" width="286" height="267" style="width: min(100%, 286px); aspect-ratio: 286 / 267;" /></figure>
+<p>This is the figure for a typical SRAM structure for an individual cell. Four transistors, <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">1</span></sub></span> to <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">4</span></sub></span>, are cross-connected to produce a stable logic state. For logic 1, <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub></span> is high and <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">2</span></sub></span> is low. This causes <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">4</span></sub></span> to be off and <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">2</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">3</span></sub></span> to be on. For logic 0, the opposite happens. Both states are stable as long as the dc voltage is applied. Unlike DRAM, no refresh is needed to retain data. The address line is used to open or close a switch, just like in DRAM. The transistors <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">5</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">6</span></sub></span> are controlled using the address line. When a voltage is applied to the address line, these two transistors are switched on. For a write operation, the bit value is applied to line <span class="math-inline"><span class="math-run math-style-p">B</span></span>, while its complement is applied to line <span class="math-inline"><span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body"><span class="math-run math-style-p">B</span></span></span></span>. This forces the four transistors <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">1</span></sub></span> to <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">4</span></sub></span> into the proper state. For a read operation, the bit value is read from line <span class="math-inline"><span class="math-run math-style-p">B</span></span>.</p>
+<p>Both SRAM and DRAM are volatile, so power must continuously be supplied to preserve the bit values. DRAM is simpler and smaller, which means it is denser (more memory cells can be packed into the same area) and less expensive. However, it also needs supporting refresh circuitry. For larger memories, the fixed cost of this circuitry is compensated by the small cost of DRAM cells, making DRAM favourable. SRAM however, is somewhat faster. Thus, DRAM is used for main memory, while SRAM is used for cache memory.</p>
+
+<h3 id="rom" class="note-heading">ROM <a href="#rom" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Read-Only Memory, or ROM, contains a permanent pattern of data that cannot be changed. ROM is non-volatile, meaning no power source is required to maintain the bit values in memory. It is possible to read from ROM, but not write onto it. The advantage of ROM is that data is permanently stored in main memory and never needs to be loaded from a secondary storage device. Applications of ROM include:</p>
+
+<ul class="note-list">
+  <li>Micro-programming
+  </li>
+  <li>Library subroutines from frequently used functions
+  </li>
+  <li>System programs
+  </li>
+  <li>Function tables
+  </li>
+</ul>
+<p>ROM is created like any other integrated circuit chip, with the data wired into the chip as part of the fabrication process. This causes two problems:</p>
+
+<ul class="note-list">
+  <li>Data insertion has a large fixed cost, whether one copy of a particular ROM is created, or a thousand
+  </li>
+  <li>There can be no errors. If one bit is wrong, the entire batch of ROMs is wasted
+  </li>
+</ul>
+<p>When only a small number of ROMs with some particular memory content is needed, a less expensive alternative, programmable ROM or PROM, is used. PROM is also non-volatile and can be written into only once. The writing process is performed electrically, and can be performed by a supplier or customer after the original chip fabrication. Special equipment is needed for this writing, or ‘programming’, process. PROM provides flexibility and convenience, while ROM is attractive for high-volume production.</p>
+<p>There is another type of read-only memory called read-mostly memory, which is used for applications where read operations are far more frequent than write operations, but for which non-volatile storage is required. The most common forms of read-mostly memory are EPROM, EEPROM and flash memory.</p>
+<p>Optically Erasable PROM, or EPROM, is read and written electrically. Before a write operation, all storage cells must be erased to the same initial state by exposing the packaged chip to UV radiation. This is done using a window designed into the memory chip. The erasure can be performed repeatedly, but takes up to 20 minutes. EPROM can be altered multiple times and holds its data virtually indefinitely. For similar amounts of storage, EPROM is more expensive than PROM, bit it has the advantage of multiple update capability.</p>
+<p>Electrically Erasable PROM (EEPROM) is more attractive than EPROM. It can be written into at any time without erasing prior contents, with only the byte or bytes addressed being updated. The write operation takes much longer than the read operation, up to several hundred microseconds per byte. EEPROM combines nonvolatility with the flexibility of being updatable in place, using ordinary bus control, address and data lines. EEPROM is more expensive than EPROM, and is also less dense.</p>
+<p>Flash memory is an intermediate between EPROM and EEPROM in terms of cost and functionality. It uses electrical erasing technology, making erasure very fast. An entire flash memory can be erased in a few seconds. It is also possible to erase individual blocks of memory. Flash memory gets its name due to the way the microchip is organized. A section of memory cells can be erased in a single action, or ‘flash’. However, flash memory does not allow byte-level erasure. Like EPROM, flash memory uses only one transistor per bit, thus achieving high levels of density.</p>
+<p><strong><br></strong></p>
+
+<h3 id="chip-logic" class="note-heading">Chip Logic <a href="#chip-logic" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Like other integrated circuit products, semiconductor memory comes in packaged chips. Each chip contains an array of memory cells. The trade-offs we saw in memory hierarchy as a whole are also present in organization of memory cells and functional logic on a chip. One of the key design issues is how many bits can be read or written at a time. One way is an organization where the physical arrangement of cells in the array is the same as the logic arrangement, so the array is divided into <span class="math-inline"><span class="math-run math-style-p">W</span></span> words of <span class="math-inline"><span class="math-run math-style-p">B</span></span> bits each, where <span class="math-inline"><span class="math-run math-style-p">B</span></span> is the word size the system works with. The complete opposite method is to simply read or write data one bit at a time.</p>
+
+<h3 id="chip-packaging" class="note-heading">Chip Packaging <a href="#chip-packaging" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>An integrated circuit is mounted on a package that contains pins for connection. These pins support the following signal lines:</p>
+
+<ul class="note-list">
+  <li>Address of word being accessed (<span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">n</span></sub></span>)
+  </li>
+  <li>Data to be read out (<span class="math-inline"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">n</span></sub></span>)
+  </li>
+  <li>Power Supply (<span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">cc</span></sub></span>)
+  </li>
+  <li>Ground (<span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">ss</span></sub></span>)
+  </li>
+  <li>Chip Enable (<span class="math-inline"><span class="math-run math-style-p">CE</span></span>) pin – this indicates whether or this chip is being used
+  </li>
+  <li>Program Voltage (<span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">pp</span></sub></span>) supplied during programming (for EPROM)
+  </li>
+</ul>
+<p>RAM chips have a few differences such as data pins being used for input and output, and write enable (<span class="math-inline"><span class="math-run math-style-p">WE</span></span>) and output enable <span class="math-inline"><span class="math-run math-style-p">(OE</span></span>) pins to indicate whether it is a write or read operation. Ram is also organized differently, in rows and columns, so instead of the <span class="math-inline"><span class="math-run math-style-p">CE</span></span> pin, there are row address select (<span class="math-inline"><span class="math-run math-style-p">RAS</span></span>) and columns address select <span class="math-inline"><span class="math-run math-style-p">(CAS</span></span>) pins.</p>
+
+<h3 id="module-organization" class="note-heading">Module Organization <a href="#module-organization" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Module organization deals with how the memory chips are organized. For example, if we have a RAM chip that contains only one bit per word, then we will need at least a number of chips equal to the number of bits per word, since data is loaded a word at a time into RAM. If our memory module consists of 256,000 8-bit words, then we need an 18-bit address. This address is presented to the 8 separate sets of 256,000 1-bit chips, each of which provide the input or output of one bit.</p>
+<p>If the word size was larger, say 1M, then we would need to arrange he chips in an array, so that we can create 1M with 8-bits per word.</p>
+
+<h3 id="interleaved-memory" class="note-heading">Interleaved Memory <a href="#interleaved-memory" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Main memory is made of a collection of DRAM memory chips. A number of such chips can be grouped together to form a memory bank. It is possible to organize the memory banks in a way called interleaved memory. Each bank is able to independently service a memory read or write request, so a system with <span class="math-inline"><span class="math-run math-style-p">K</span></span> banks can service <span class="math-inline"><span class="math-run math-style-p">K</span></span> requests simultaneously, thus increasing memory read and write speeds by a factor of <span class="math-inline"><span class="math-run math-style-p">K</span></span>. If consecutive words of memory are stored in different banks, then the transfer of a block of memory is speeded up.</p>
+<p><strong><br></strong></p>
+
+<h2 id="2-error-correction" class="note-heading">5.2 Error Correction <a href="#2-error-correction" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A semiconductor memory system may sometimes get errors. These can be categorized into hard failures and soft errors. Hard failures are permanent physical defects in memory cells that prevent them from reliably storing data. They become stuck at 0 or 1 or switch frequently and erroneously between the two values. Hard errors are caused by harsh environmental abuse, manufacturing defects or normal wear over long periods of usage. Soft errors are random, non-destructive events that alter the contents of one or more memory cells without damaging the memory physically. These are caused by power supply problems or alpha particles, that arise from radioactive decay from nearly all materials. Most modern main memory systems include logic to detect and correct errors.</p>
+<figure class="note-figure"><img src="../images/note-05/image8.svg" alt="Picture 1" loading="lazy" class="note-img" width="438" height="221" style="width: min(100%, 438px); aspect-ratio: 438 / 221;" /></figure>
+<p>When an <span class="math-inline"><span class="math-run math-style-p">M</span></span> bit word of data is being stored, a function <span class="math-inline"><span class="math-run math-style-p">f</span></span> is performed on it to produce a code of <span class="math-inline"><span class="math-run math-style-p">K</span></span> bits which is stored with the word. When the word is read, a new code is generated by <span class="math-inline"><span class="math-run math-style-p">f</span></span> and is compared with the old code. If the codes are the same, then there are no errors. Otherwise, either the detected error is corrected or, if it is not possible to correct, the error is reported. If it can be corrected, then the word is passed to the corrector, along with error correction bits that give information about what type of error has occurred. Code that helps to correct erroneous data is called error correcting code.</p>
+<p>The simplest error correcting code is Hamming code. This can be described using the following Venn diagram:</p>
+<figure class="note-figure"><img src="../images/note-05/image10.svg" alt="Picture 2" loading="lazy" class="note-img" width="170" height="159" style="width: min(100%, 170px); aspect-ratio: 170 / 159;" /></figure>
+<p>For a 4-bit word, <span class="math-inline"><span class="math-run math-style-p">1110</span></span>, we put each bit in one of the inner compartments. In each circle, the outer compartment is <span class="math-inline"><span class="math-run math-style-p">1</span></span> if the number of <span class="math-inline"><span class="math-run math-style-p">1</span></span>s in the inner compartments related to it is odd, and <span class="math-inline"><span class="math-run math-style-p">0</span></span> if the number of <span class="math-inline"><span class="math-run math-style-p">1</span></span>s is even. The bits in the outer compartments are called parity bits. Now say an error occurs and a single bit in the 4-bit word changes. The Venn diagram becomes like this:</p>
+<figure class="note-figure"><img src="../images/note-05/image12.svg" alt="Picture 3" loading="lazy" class="note-img" width="161" height="150" style="width: min(100%, 161px); aspect-ratio: 161 / 150;" /></figure>
+<p>The top left outer compartment tells us that there should be an odd number of <span class="math-inline"><span class="math-run math-style-p">1</span></span>s in its connected inner compartments, but there are an even number. The top left outer compartment tells us that there should be an even number of <span class="math-inline"><span class="math-run math-style-p">1</span></span>s in its connected inner compartments, which we do have. The bottom outer compartment tells us that there should be an even number of <span class="math-inline"><span class="math-run math-style-p">1</span></span>s in its connected inner compartments, but we have an odd number. Since the top left and bottom compartments are showing errors, the erroneous bit must be shared between them. Since the top right compartment is showing no error, the erroneous bit must be outside its reach. There is only one bit that is like this, the highlighted one. We have detected the erroneous bit. Notice that we can only detect single bit errors in this way. If there were multiple errors, we would be unable to detect which bits had been changed.</p>
+<p>We know that to detect an error, we compare two codes of <span class="math-inline"><span class="math-run math-style-p">K</span></span> bits each. Each bit of the codes is compared and a result is generated. If the bits are the same, then the result for that bit is <span class="math-inline"><span class="math-run math-style-p">0</span></span>. If they are different, the result is <span class="math-inline"><span class="math-run math-style-p">1</span></span>. We will thus get a resulting code of <span class="math-inline"><span class="math-run math-style-p">K</span></span> bits. This code is called the syndrome word and indicates the position of the error.</p>
+<p>Notice that the syndrome word will thus have a range between <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">k</span></sup><span class="math-run math-style-p">-1</span></span>. The error could occur in any of the <span class="math-inline"><span class="math-run math-style-p">M</span></span> data bits or the <span class="math-inline"><span class="math-run math-style-p">K</span></span> check bits. Thus, <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">k</span></sup><span class="math-run math-style-p">-1≥M+K</span></span>. From here, we can find the size of <span class="math-inline"><span class="math-run math-style-p">K</span></span> needed. For an 8-bit code, if <span class="math-inline"><span class="math-run math-style-p">K=3</span></span>, <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">k</span></sup><span class="math-run math-style-p">-1=7</span></span> and <span class="math-inline"><span class="math-run math-style-p">M+K=8+3=11</span></span>. Since <span class="math-inline"><span class="math-run math-style-p">7&lt;11</span></span>, <span class="math-inline"><span class="math-run math-style-p">K</span></span> must be larger. If <span class="math-inline"><span class="math-run math-style-p">K=4</span></span>, <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">k</span></sup><span class="math-run math-style-p">-1=15</span></span> and <span class="math-inline"><span class="math-run math-style-p">M+K=8+4=12</span></span>. Thus, <span class="math-inline"><span class="math-run math-style-p">K=4</span></span>.</p>
+<p>We now need to concentrate on how our bits are arranged. If an error occurs in the check bits, we can just ignore that after all, since the check bits don’t actually matter. In general, the 4-bit syndrome word must follow these conditions:</p>
+
+<ul class="note-list">
+  <li>If it contains all <span class="math-inline"><span class="math-run math-style-p">0</span></span>s, no error has occurred
+  </li>
+  <li>If it contains a single <span class="math-inline"><span class="math-run math-style-p">1</span></span>, the error is in one of the four check bits
+  </li>
+  <li>If it contains multiple <span class="math-inline"><span class="math-run math-style-p">1</span></span>s, the error is in the data bits. In this case, the numerical value of the syndrome indicates the position of the erroneous data bit, and that data bit is simple inverted to correct it.
+  </li>
+</ul>
+<p><br></p>
+<p>To achieve these characteristics, the data and check bits are arranged in the following manner:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Bit position</p></th><th><p>12</p></th><th><p>11</p></th><th><p>10</p></th><th><p>9</p></th><th><p>8</p></th><th><p>7</p></th><th><p>6</p></th><th><p>5</p></th><th><p>4</p></th><th><p>3</p></th><th><p>2</p></th><th><p>1</p></th></tr></thead><tbody><tr><td><p>Position number</p></td><td><p>1100</p></td><td><p>1011</p></td><td><p>1010</p></td><td><p>1001</p></td><td><p>1000</p></td><td><p>0111</p></td><td><p>0110</p></td><td><p>0101</p></td><td><p>0100</p></td><td><p>0011</p></td><td><p>0010</p></td><td><p>0001</p></td></tr><tr><td><p>Data bit</p></td><td><p>D8</p></td><td><p>D7</p></td><td><p>D6</p></td><td><p>D5</p></td><td style="background-color:#262626;"></td><td><p>D4</p></td><td><p>D3</p></td><td><p>D2</p></td><td style="background-color:#262626;"></td><td><p>D1</p></td><td style="background-color:#262626;"></td><td style="background-color:#262626;"></td></tr><tr><td><p>Check bit</p></td><td style="background-color:#262626;"></td><td style="background-color:#262626;"></td><td style="background-color:#262626;"></td><td style="background-color:#262626;"></td><td><p>C8</p></td><td style="background-color:#262626;"></td><td style="background-color:#262626;"></td><td style="background-color:#262626;"></td><td><p>C4</p></td><td style="background-color:#262626;"></td><td><p>C2</p></td><td><p>C1</p></td></tr></tbody></table></div><p>The bit positions that are powers of 2 are assigned to the check bits. The check bits are labelled based on their bit position, thus <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">2</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">4</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">8</span></sub></span>. The rest of the bits are assigned to the data bits.</p>
+<p>The value of each data bit is found by performing the XOR function on each of the data bits that have a 1 in the same position as the check bit does. For example, <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">2</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">4</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">5</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">7</span></sub></span> all have a 1 in the least significant bit position. Thus,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">⨁</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">⨁</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">⨁</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">5</span></sub><span class="math-run math-style-p">⨁</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">7</span></sub></span></div>
+<p>Similarly,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">⨁</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">⨁</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">⨁</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">6</span></sub><span class="math-run math-style-p">⨁</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">7</span></sub></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">⨁</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">⨁</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">⨁</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">8</span></sub></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">8</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">5</span></sub><span class="math-run math-style-p">⨁</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">6</span></sub><span class="math-run math-style-p">⨁</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">7</span></sub><span class="math-run math-style-p">⨁</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">8</span></sub></span></div>
+<p>Let’s look at an example. For the 8-bit data <span class="math-inline"><span class="math-run math-style-p">00111001</span></span>, using the table above, <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=1</span></span>, <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=1</span></span>, <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">=1</span></span> and <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">8</span></sub><span class="math-run math-style-p">=0</span></span>. Now say the third bit has an error and is changed to <span class="math-inline"><span class="math-run math-style-p">1</span></span>. Now, the values become <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=1</span></span>, <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=0</span></span>, <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">=0</span></span> and <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">8</span></sub><span class="math-run math-style-p">=0</span></span>. Comparing the hamming codes, <span class="math-inline"><span class="math-run math-style-p">0111</span></span> and <span class="math-inline"><span class="math-run math-style-p">0001</span></span>, if we XOR the bits in each position, the resulting syndrome word is <span class="math-inline"><span class="math-run math-style-p">0110</span></span>. Again, using the table above, we can see that position number <span class="math-inline"><span class="math-run math-style-p">0110</span></span> is for <span class="math-inline"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">3</span></sub></span>, the third data bit. Thus, we need to invert the third bit. Visually, the entire process was:</p>
+<p><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=1⨁0⨁1⨁1⨁0=1</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=1⨁0⨁1⨁1⨁0=1</span></span></p>
+<p><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=1⨁0⨁1⨁1⨁0=1</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=1⨁0⨁1⨁1⨁0=1</span></span></p>
+<p><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">=0⨁0⨁1⨁0=1</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">=0⨁0⨁1⨁0=1</span></span></p>
+<p><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">8</span></sub><span class="math-run math-style-p">=1⨁1⨁0⨁0=0</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">8</span></sub><span class="math-run math-style-p">=1⨁1⨁0⨁0=0</span></span></p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">8</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">4</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">2</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">1</span></sub></span></div></th></tr></thead><tbody><tr><td></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">⨁</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td></tr><tr><td></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td></tr></tbody></table></div><p>The code we just described is called a single-error-correcting (SEC) code (<a href="https://www.youtube.com/watch?v=Q8xO29WZcXE" target="_blank" rel="noopener" class="doc-link"><span class="highlight-cyan">here’s another Indian dude explain everything simply</span></a>). More commonly, semiconductor memory is equipped with single-error-correcting, double-error-detecting (SEC-DED) code (<a href="https://www.youtube.com/watch?v=Qnr_6ytX0Mw" target="_blank" rel="noopener" class="doc-link"><span class="highlight-cyan">v</span><span class="highlight-cyan">ideo</span></a>).</p>
+<p>In SEC-DED code, there is one extra bit, called the General Parity Bit (GPB). The GPB is based on the overall number of 1s in the data bits. For example, for the data bits <span class="math-inline"><span class="math-run math-style-p">00111001</span></span>, GBP = 0 since there are an even number of 1s. If there had been an odd number of 1s, GBP would be 1.</p>
+<p>Regardless of whether there is a single error or a double error, we would still get a syndrome code. In the case of a double error however, the syndrome code would be worthless. This is where the GBP comes in. If there is one error, the erroneous code would have a different GBP. For example, if one of the zeroes in <span class="math-inline"><span class="math-run math-style-p">00111001</span></span> became a 1, then there would be an odd number of 1s in the data bits, which give us a GBP of 1, different from the original GBP. However, if there are 2 errors, then we would still have an even number of 1s. Even if a zero became a one and a one became a zero, we would still get a syndrome code and we would still get the same GBP, since the number of 1s is still even. Thus, when the there is no change in the syndrome code or the GBP, then there are no errors. If the GBP and syndrome code both change, there must be a single error, at the position indicated by the GBP. If however, there are two errors, we will get a syndrome code but the GBP will remain the same. In this case, there are two errors.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-04-chapter-04-cache-memory.html" class="prev">&larr; 04. Chapter 4: Cache Memory</a>
+  <a href="note-06-chapter-06-external-memory.html" class="next">06. Chapter 6: External Memory &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

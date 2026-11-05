@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Chapter 3: Introduction to SQL - CSE 4307 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4307</a><span>/</span><span class="current">03. Chapter 3: Introduction to SQL</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4307: Database Management Systems</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-database-management-systems.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-introduction-to-the-relational-model.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Introduction to the Relational Model</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-introduction-to-sql.html" class="nav-link active">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Introduction to SQL</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-intermediate-sql.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Intermediate SQL</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-advanced-sql.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Advanced SQL</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-database-design-and-the-e-r-model.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 7: Database Design and the E-R Model</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-relational-database-design.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 8: Relational Database Design</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 03</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4307</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204307%20%28Database%20Management%20Systems%29/Notes/03.%20Introduction%20to%20SQL.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 3: Introduction to SQL</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (11 sections)</summary>
+  <ul>
+    <li ><a href="#create-table-construct">Create Table Construct</a></li>
+<li ><a href="#updates-to-relations">Updates to Relations</a></li>
+<li ><a href="#basic-query-structure">Basic Query Structure</a></li>
+<li ><a href="#the-rename-operation">The Rename Operation</a></li>
+<li ><a href="#string-operations">String Operations</a></li>
+<li ><a href="#ordering-display-of-tuples">Ordering Display of Tuples</a></li>
+<li ><a href="#where-clause-predicates">Where Clause Predicates</a></li>
+<li ><a href="#set-operations">Set Operations</a></li>
+<li ><a href="#null-values">NULL Values</a></li>
+<li ><a href="#aggregate-functions">Aggregate Functions</a></li>
+<li ><a href="#nested-subqueries">Nested Subqueries</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>IBM first invented the Sequel language, which was later renamed the Structured Query Language, or SQL. SQL became widely used and it became necessary to follow some standard. Thus, we have several ANSI and ISO standards for SQL including SQL 86, SQL 89, SQL 92, SQL 1999 and SQL 2003. Commercial systems tend to follow the SQL 92 standard.</p>
+<p>The SQL data definition language (DDL) allows specification of information about relations including the schema for relations, the domain of values associated with each attribute, integrity constraints and more.</p>
+<p>Domain Types:</p>
+
+<ul class="note-list">
+  <li>char (n) – Character string of fixed length n.
+  </li>
+  <li>varchar (n) – Character string of variable length, with a maximum length of n.
+  </li>
+  <li>int – Integers
+  </li>
+  <li>smallint – Small integers
+  </li>
+  <li>numeric (p, d) – Numbers of length p, with d decimal places.
+  </li>
+  <li>real, double precision – Floating point and double precision floating point numbers with machine dependant precision
+  </li>
+  <li>float (n) – Floating point number with user specified precision of at least n digits.
+  </li>
+</ul>
+<p><strong><br></strong></p>
+
+<h2 id="create-table-construct" class="note-heading">Create Table Construct <a href="#create-table-construct" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>SQL relations are defined using the create table command:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">CREATE TABLE instructor(
+ID CHAR(5),
+name VARCHAR(20) NOT NULL,
+dept_name VARCHAR(20),
+salary NUMERIC(8, 2),
+PRIMARY KEY (ID),
+FOREIGN KEY (dept_name) REFERENCES department);</code></pre>
+</div>
+<p>Integrity Constraints:</p>
+
+<ul class="note-list">
+  <li><code><span class="highlight-magenta">NOT NULL</span></code> – ensures value cannot be null
+  </li>
+  <li><code><span class="highlight-magenta">PRIMARY KEY</span></code> – declares a primary key (automatically assigns <code><span class="highlight-magenta">NOT NULL</span></code>)
+  </li>
+  <li><code><span class="highlight-magenta">FOREIGN KEY</span></code> – declares a foreign key referencing another relation
+  </li>
+</ul>
+<p><strong><br></strong></p>
+
+<h2 id="updates-to-relations" class="note-heading">Updates to Relations <a href="#updates-to-relations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ul class="note-list">
+  <li>Insert record into a relation (notice single quotes around strings and not double quotes)
+  </li>
+</ul>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">INSERT INTO instructor VALUES (&#39;10211&#39;, &#39;Smith&#39;, &#39;Biology&#39;, 66000);</code></pre>
+</div>
+
+<ul class="note-list">
+  <li>Delete all records from a relation
+  </li>
+</ul>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">DELETE FROM student;</code></pre>
+</div>
+
+<ul class="note-list">
+  <li>Drop entire table
+  </li>
+</ul>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">DROP TABLE r;</code></pre>
+</div>
+
+<ul class="note-list">
+  <li>Add attributes to a relation (all existing records have null in place of new attribute)
+  </li>
+</ul>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">ALTER TABLE r ADD name CHAR(20);</code></pre>
+</div>
+
+<ul class="note-list">
+  <li>Remove attribute from a relation (not supported by many databases)
+  </li>
+</ul>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">ALTER TABLE r DROP name;</code></pre>
+</div>
+<p><strong><br></strong></p>
+
+<h2 id="basic-query-structure" class="note-heading">Basic Query Structure <a href="#basic-query-structure" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT ID FROM students WHERE CGPA = 4.0;</code></pre>
+</div>
+<p>The result of an SQL query is a relation. This is very important to remember.</p>
+<p>The <code><span class="highlight-magenta">SELECT</span></code> keyword returns a relation that has only the attributes selected. For example,</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT name FROM students;</code></pre>
+</div>
+<p>will return all the names from all the records in the <code>students</code> relation. Remember that the code is case insensitive so writing <code>name</code> is the same as writing <code>NAME</code> or <code>Name</code>. The values however, are case sensitive.</p>
+<p>SQL will allow duplicate values to exist in a relation as well as in query results. To eliminate duplicates, we use the <code><span class="highlight-magenta">DISTINCT</span></code> keyword.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT DISTINCT dept_name FROM instructor;</code></pre>
+</div>
+<p>The keyword <code><span class="highlight-magenta">ALL</span></code> on the other hand, ensures duplicates are kept.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT ALL dept_name FROM instructor;</code></pre>
+</div>
+<p><br></p>
+<p>If we use <code><span class="highlight-magenta">SELECT</span><span style="color:#15BB50;"> </span><span class="highlight-magenta">*</span></code>, it means all attributes from a certain relation. If we use <code><span class="highlight-magenta">SELECT</span></code> <code><span style="color:#2ACA7C;">&#39;437</span><span style="color:#2ACA7C;">&#39;</span></code>, it will select that particular value and no other attributes or records, and will not need a <code><span class="highlight-magenta">FROM</span></code> clause. We can also give the column a name like <code><span class="highlight-magenta">SELECT </span><span style="color:#2ACA7C;">&#39;437&#39;</span></code> <code><span class="highlight-magenta">AS</span><span style="color:#15BB50;"> </span>FOO</code>. We can also select a literal with the <code><span class="highlight-magenta">FROM</span></code><span class="highlight-magenta"> </span>clause, like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT &#39;A&#39; FROM instructors;</code></pre>
+</div>
+<p>which will return a relation with the number of rows that <code>instructor</code> had, with each cell having a value ‘A’.</p>
+<p>We can also perform arithmetic operations with the select clause. Using this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT ID, name, salary/12 AS monthly_salary FROM instructor;</code></pre>
+</div>
+<p>will return a relation containing the particular attributes, except the values of the <code>salary</code> attributes will be divided by 12 and the attribute itself will be renamed to <code>monthly_salary</code>.</p>
+<p>The <code><span class="highlight-magenta">WHERE</span></code><span class="highlight-magenta"> </span>clause specifies conditions. Only records matching the condition will be returned. We can also combine conditions using <code><span class="highlight-magenta">AND</span></code>, <code><span class="highlight-magenta">OR</span></code> and <code><span class="highlight-magenta">NOT</span></code> logical operators.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT * FROM instructors WHERE dept_name = &#39;CSE&#39; AND salary &gt; 8000;</code></pre>
+</div>
+<p><br></p>
+<p>The <code><span class="highlight-magenta">FROM</span></code> clause lists relations involved in a query. It essentially gets the cartesian product of the relations, while <code><span class="highlight-magenta">SELECT</span></code> and <code><span class="highlight-magenta">WHERE</span></code> do the searching.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT * FROM instructor, teaches;</code></pre>
+</div>
+<p>will return the cartesian product of the two relations <code>instructor</code> and <code>teaches</code> with all attributes from both. If there are common attributes, like <code>ID</code>, they are renamed using the relation name like <code>instructor.ID</code>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT name, course_id FROM instructor, teaches
+WHERE instructor.ID = teaches.ID;</code></pre>
+</div>
+<p>For every instructor in the <code>instructor</code> relation, for records that have the same <code>ID</code> in the <code>teaches</code> relation, the <code>name</code> and <code>course_id</code> for that instructor is the resulting relation.</p>
+<p>The bit where we checked whether <code>ID</code> under <code>instructor</code> had the same value as <code>ID </code>under <code>teaches </code>using the <code><span class="highlight-magenta">WHERE</span></code><span class="highlight-magenta"> </span>clause is called joining. To make life easier, we can do something called a natural join like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT name, course_id FROM instructor NATURAL JOIN teaches;</code></pre>
+</div>
+<p>This will do the same thing. However, we need to make sure that the matching attribute has the same name in both relations.</p>
+<p><strong><br></strong></p>
+
+<h2 id="the-rename-operation" class="note-heading">The Rename Operation <a href="#the-rename-operation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>As seen before, the <code><span class="highlight-magenta">AS</span></code> keyword can be used to rename things in our resulting query. So, this makes perfect sense.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT DISTINCT T.name
+FROM instructor AS T, instructor AS S
+WHERE T.salary &gt; S.salary AND s.dept_name = &#39;CSE&#39;</code></pre>
+</div>
+<p>This returns the names of all instructors that have a salary more than even one instructor in the CSE department.</p>
+<p>The keyword <code><span class="highlight-magenta">AS</span></code> can in fact be omitted. <code>instructor T</code> would work just fine.</p>
+<p><br></p>
+
+<h2 id="string-operations" class="note-heading">String Operations <a href="#string-operations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The operator <code><span class="highlight-magenta">LIKE</span></code> can be used to match patterns in strings.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT name FROM instructor WHERE name LIKE &#39;%dar%&#39;;</code></pre>
+</div>
+<p>This returns any names that have “dar” in any part.</p>
+<p>If we wanted to use the % character itself, it would have to be escaped like “100\%”.</p>
+<p>Underscores indicate character. <code>&#39;_ _ _&#39;</code> would return any string with exactly 3 characters.</p>
+<p>There are other operations too like concatenation (using “||”), conversion to upper or lower case (using <code>UPPER</code> and <code>LOWER</code> respectively), finding string length, extracting substrings etc.</p>
+<p><br></p>
+
+<h2 id="ordering-display-of-tuples" class="note-heading">Ordering Display of Tuples <a href="#ordering-display-of-tuples" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We can set whether tuples will appear in ascending or descending order like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT DISTINCT name FROM instructor ORDER BY name DESC;</code></pre>
+</div>
+<p>If nothing was stated after <code>name</code>, the default <code><span class="highlight-magenta">ASC</span></code> would be used.</p>
+<p>We can also sort on multiple attributes, separating each with a comma.</p>
+<p><br></p>
+
+<h2 id="where-clause-predicates" class="note-heading">Where Clause Predicates <a href="#where-clause-predicates" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <code><span class="highlight-magenta">BETWEEN</span></code> operator allows us to search for data lying within a range.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT name FROM instructor WHERE salary BETWEEN 90000 AND 100000;</code></pre>
+</div>
+<p>Tuple Comparisons can also be done.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">WHERE (instructor.ID, dept_name) = (teaches.ID, &#39;Biology&#39;);</code></pre>
+</div>
+<p><strong><br></strong></p>
+
+<h2 id="set-operations" class="note-heading">Set Operations <a href="#set-operations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We can use <code><span class="highlight-magenta">UNION</span></code>, <code><span class="highlight-magenta">INTERSECT</span><span class="highlight-magenta">S</span></code><span class="highlight-magenta"> </span>and <code><span class="highlight-magenta">EXCEPT</span></code><span class="highlight-magenta"> </span>in queries like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">(SELECT course_id FROM section WHERE sem = &#39;Fall&#39;)
+UNION
+(SELECT course_id FROM section WHERE sem = &#39;Spring&#39;);</code></pre>
+</div>
+<p>This will return courses that are present in either Fall or Spring semesters. Note that it is not possible to perform a union on relations with no common attributes. Using <code><span class="highlight-magenta">INTERSECTS</span></code><span class="highlight-magenta"> </span>would return courses only present in both, and <code><span class="highlight-magenta">EXCEPT</span></code><span class="highlight-magenta"> </span>would return courses present in Fall, but not in Spring. Each of these operations automatically eliminates duplicates. To retain duplicates, we can use <code><span class="highlight-magenta">UNION ALL</span></code>, <code><span class="highlight-magenta">INTERSECT ALL</span></code> and <code><span class="highlight-magenta">EXCEPT ALL</span></code>.</p>
+<p><br></p>
+
+<h2 id="null-values" class="note-heading">NULL Values <a href="#null-values" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Tuples can have NULL values, which indicate that the value is unknown or does not exist. Any arithmetic operations involving a NULL value results in NULL. The predicate <code><span class="highlight-magenta">IS NULL</span></code> can be used to check for null values.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT name FROM instructor WHERE salary IS NULL;</code></pre>
+</div>
+<p>There is another possible value called UNKNOWN. Comparisons with NULL values returns UNKNOWN. Logic operations with UNKNOWN depend on what is used (<code><span class="highlight-magenta">UNKNOWN</span></code><span class="highlight-magenta"> </span><code><span class="highlight-magenta">OR</span></code><span class="highlight-magenta"> </span><code><span class="highlight-magenta">TRUE</span></code> will give true for example). ‘<code>P</code> <code><span class="highlight-magenta">IS UNKNOWN</span></code>’ checks for UNKNOWN values. Results of a <code><span class="highlight-magenta">WHERE</span></code> clause that evaluate to UNKNOWN are treated as false.</p>
+<p><strong><br></strong></p>
+
+<h2 id="aggregate-functions" class="note-heading">Aggregate Functions <a href="#aggregate-functions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Aggregate functions go over multiple tuples and return a single value. <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>SUM</code> and <code>COUNT</code> are all aggregate values.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT AVG (salary) FROM instructor WHERE dept_name = &#39;CSE&#39;;</code></pre>
+</div>
+<p>The <code>COUNT</code> operator can be a bit misleading. It returns how many records there are that match the condition.</p>
+<p>Remember that the <code><span class="highlight-magenta">WHERE</span></code> clause is executed before any aggregate functions, so the query gets all instructors of the CSE department, before calculating the average salary over them.</p>
+<p>The <code><span class="highlight-magenta">GROUP BY</span><span style="color:#15BB50;"> </span></code>operator can be used alongside aggregate functions to group results.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT dept_name, AVG (salary) AS avg_salary FROM instructor
+GROUP BY dept_name;</code></pre>
+</div>
+<p>This gives us the names and average salaries for each department. Attributes that appear under the <code><span class="highlight-magenta">SELECT</span></code><span class="highlight-magenta"> </span>clause alongside aggregate functions must be in the <code><span class="highlight-magenta">GROUP BY</span></code><span class="highlight-magenta"> </span>list. Otherwise, there will be an error.</p>
+<p>The <code><span class="highlight-magenta">HAVING</span></code><span class="highlight-magenta"> </span>clause can be used to further reduce results.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT dept_name, AVG (salary) AS avg_salary FROM instructor
+GROUP BY dept_name HAVING AVG (salary) &gt; 42000;</code></pre>
+</div>
+<p>This returns names and average salaries of all departments for which the average salary is greater than 42000.</p>
+<p>The <code><span class="highlight-magenta">HAVING </span></code>clause is applied after the aggregate functions are executed (obviously) whereas the <code><span class="highlight-magenta">WHERE</span></code><span class="highlight-magenta"> </span>clause is executed before aggregate functions.</p>
+<p>Note that we cannot use the alias we created for the average salary, <code>avg_salary</code>, in the <code><span class="highlight-magenta">HAVING</span></code><span class="highlight-magenta"> </span>clause. We must use the original name, i.e. <code>AVG <span class="highlight-magenta">(</span>salary<span class="highlight-magenta">)</span></code>.</p>
+<p>All aggregate functions except <code>COUNT</code> ignores tuples with NULL values. The only exception is when the collection has only NULL values, in which case <code>COUNT</code> returns 0 whereas the other functions return NULL.</p>
+<p>Example 1:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT Dept, AVG(CGPA) FROM Students GROUP BY Dept;</code></pre>
+</div>
+<p>This will retrieve all the values under the <code>CGPA</code> attribute from the <code>Students</code> relations, find the average of each department, and show us the average CGPA for each department.</p>
+<p>Example 2:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT Dept, DeptSize, AVG(CGPA) AResult
+FROM Students S, Department D
+WHERE S.Dept = D.Name GROUP BY Dept;</code></pre>
+</div>
+<p>This query should go to the <code>Students</code> relations, renamed <code>S</code>, and the <code>Department</code> relation, renamed <code>D</code>, find all records for which <code>S.Dept</code> is the same as <code>D.Name</code>, calculate the average CGPA, renamed <code>AResult</code>, for each department and show us a relation that holds this information, grouped by department. This is similar to the previous example, only that this uses two different relations and does a natural join. However, this query will cause an error. We have included the attribute <code>DeptSize</code> in the <code><span class="highlight-magenta">SELECT</span></code> clause because we want that in our query result, but the resulting relation is not being grouped by this clause. SQL does not know what to do with this attribute. Fortunately, for this particular situation, we have a workaround. Since the value of <code>DeptSize</code> will be the same for every record of a single department, we can use the maximum or minimum value for this attribute and still get the same value. Since we are performing an aggregate function on that attribute, there will be no error.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT Dept, MAX(DeptSize), AVG(CGPA) AResult
+FROM Students S, Department D
+WHERE S.Dept = D.Name GROUP BY Dept;</code></pre>
+</div>
+<p>Example 3:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT Dept, MAX(DeptSize), AVG(CGPA) AResult
+FROM Students S, Department D
+WHERE S.Dept = D.Name
+GROUP BY Dept HAVING AVG(CGPA) &gt;= 3.75;</code></pre>
+</div>
+<p>This is the same as example 2, except that we have added an extra <code><span class="highlight-magenta">HAVING</span></code> clause. Thus, after everything else is done, the final results will simply not include the records for which the average CGPA is below the stated value. Notice that we cannot use the alias <code>AResult</code> we created here.</p>
+
+<h2 id="nested-subqueries" class="note-heading">Nested Subqueries <a href="#nested-subqueries" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We previously stated that the result of every query in SQL is a relation itself, and we can perform further queries on those relations. This can be done under 2 positions.</p>
+<p>1. The <code><span class="highlight-magenta">WHERE</span></code> Clause</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT ID, Name, CGPA, FROM Students
+WHERE CGPA &gt;= (SELECT AVG(CGPA) FROM Students);</code></pre>
+</div>
+<p>This query attempts to show the <code>ID</code>, <code>Name</code> and <code>CGPA</code> attributes from the <code>Students</code> relation, but only those records that have a CGPA above a certain value. To find this certain value, the query must perform another query, which returns the average value of the <code>CGPA</code> attribute from all the records in the <code>Students</code> relation. The result is of course a single value, so this is valid.</p>
+<p>2. The <code><span class="highlight-magenta">FROM</span></code> Clause</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">SQL</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-sql">SELECT ROWNUM, ID, Name
+FROM (SELECT ID, Name, CGPA FROM Students ORDER BY CGPA DESC)
+WHERE ROWNUM &lt;= 3;</code></pre>
+</div>
+<p>This is a little more complicated. Inside the nested subquery, we are creating a relation that gets the attributes <code>ID</code>, <code>Name</code> and <code>CGPA</code> from the <code>Students</code> relation, and arranges them in descending order based on the CGPA. We had to include the <code><span class="highlight-magenta">DESC</span></code> keyword because the order would be ascending by default. From this query result, we had to select the <code>ID</code> and <code>Name</code> attributes and find just the top 3 records. Since the relation from the nested query was in descending order, we thus got the 3 records with the highest CGPA.</p>
+<p>Notice that we had to include more attributes in the nested query here than we had to in the example we did with the <code><span class="highlight-magenta">WHERE</span></code> clause. This is because we are telling SQL to find these attributes from the result of the nested subquery. If the nested subquery does not even have these attributes, we cannot find them there. The structure of our query is dependent on the nested subquery. The example with the <code><span class="highlight-magenta">WHERE</span></code> clause was asking something different. It was creating its own relation, and deciding which records to display based on the results of the nested subquery. Thus, we do not need to get the extra attributes (I hope you kind of got that &#129320;).</p>
+<p>Also notice that we have used an attribute called <code><span style="color:#F42069;">ROWNUM</span></code>. This is a built-in attribute for every relation and is literally the row number. It is not some value we can edit. If we were to sort some relation, the row numbers would still start from 1. It would not change. We do not normally need to display this, but we had to select it here since our <code><span class="highlight-magenta">WHERE</span></code> clause is getting the top 3 rows.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-02-introduction-to-the-relational-model.html" class="prev">&larr; 02. Chapter 2: Introduction to the Relational Model</a>
+  <a href="note-04-intermediate-sql.html" class="next">04. Chapter 4: Intermediate SQL &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13. Chapter 12: Stream and Files - CSE 4301 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4301</a><span>/</span><span class="current">13. Chapter 12: Stream and Files</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4301: Object-Oriented Programming</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction-to-object-oriented-programming.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Object-Oriented Programming</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 2</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 3</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 5</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-objects-and-classes.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-arrays-and-strings.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-07-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 7</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-08-operator-overloading.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 8</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-09-inheritence.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 9: Inheritance</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-10-pointers.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 10: Pointers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-11-virtual-functions.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 11: Virtual Functions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-chapter-12-streams-and-files.html" class="nav-link active">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Chapter 12: Stream and Files</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-chapter-13-multifile-programs.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Chapter 13: Multifile Programs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-chapter-14-templates-and-exceptions.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Chapter 14: Templates and Exceptions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-chapter-15-the-standard-template-library.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Chapter 15: The Standard Template Library</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 13</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4301</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204301%20%28Object-Oriented%20Programming%29/Notes/Chapter%2012%20-%20Streams%20and%20Files.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 12: Stream and Files</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (26 sections)</summary>
+  <ul>
+    <li ><a href="#stream-class">Stream Class</a></li>
+<li style="padding-left: 1rem;"><a href="#the-stream-class-hierarchy">The Stream Class Hierarchy</a></li>
+<li style="padding-left: 1rem;"><a href="#the-ios-class">The ios Class</a></li>
+<li style="padding-left: 1rem;"><a href="#formatting-flags">Formatting Flags</a></li>
+<li style="padding-left: 1rem;"><a href="#manipulators">Manipulators</a></li>
+<li style="padding-left: 1rem;"><a href="#ios-functions">ios Functions</a></li>
+<li style="padding-left: 1rem;"><a href="#the-istream-class">The istream Class</a></li>
+<li style="padding-left: 1rem;"><a href="#the-ostream-class">The ostream Class</a></li>
+<li style="padding-left: 1rem;"><a href="#predefined-stream-objects">Predefined Stream Objects</a></li>
+<li ><a href="#stream-errors">Stream Errors</a></li>
+<li style="padding-left: 1rem;"><a href="#error-status-bits">Error-Status Bits</a></li>
+<li style="padding-left: 1rem;"><a href="#inputting-numbers">Inputting Numbers</a></li>
+<li style="padding-left: 1rem;"><a href="#too-many-characters">Too Many Characters</a></li>
+<li style="padding-left: 1rem;"><a href="#no-input-input">No-Input Input</a></li>
+<li style="padding-left: 1rem;"><a href="#inputting-strings-and-characters">Inputting Strings and Characters</a></li>
+<li ><a href="#disk-file-i-o-with-streams">Disk File I/O with Streams</a></li>
+<li style="padding-left: 1rem;"><a href="#formatted-file-i-o">Formatted File I/O</a></li>
+<li style="padding-left: 1rem;"><a href="#writing-data">Writing Data</a></li>
+<li style="padding-left: 1rem;"><a href="#reading-data">Reading Data</a></li>
+<li style="padding-left: 1rem;"><a href="#strings-with-embedded-blanks">Strings with Embedded Blanks</a></li>
+<li style="padding-left: 1rem;"><a href="#detecting-end-of-file">Detecting End-of-File</a></li>
+<li style="padding-left: 1rem;"><a href="#character-i-o">Character I/O</a></li>
+<li style="padding-left: 1rem;"><a href="#binary-i-o">Binary I/O</a></li>
+<li style="padding-left: 1rem;"><a href="#closing-files">Closing Files</a></li>
+<li style="padding-left: 1rem;"><a href="#writing-and-reading-objects">Writing and Reading Objects</a></li>
+<li style="padding-left: 1rem;"><a href="#the-mode-bits">The Mode Bits</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><strong><br></strong></p>
+
+<h2 id="stream-class" class="note-heading">Stream Class <a href="#stream-class" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A stream is a general name given to a flow of data. Everything related to the flow of data, how the data will be taken as input, how it will be processed, how it will be outputted is all managed by this stream class. Note that there are multiple kinds of stream classes, each dealing with different kinds of data flow. We have already used the <code><span class="highlight-cyan">cin</span></code> and <code><span class="highlight-cyan">cout</span></code> objects of the stream class. They are part of the <code>iostream</code> header file and in the standard namespace (and are hidden from other namespaces).</p>
+<p>The advantages of using stream class objects instead of C style file functions is that they are simpler to use since they do not require format specifiers, the ability to overload and use the insertion (<code><span class="highlight-magenta">&lt;&lt;</span></code>) and extraction (<code><span class="highlight-magenta">&gt;&gt;</span></code>) operators allow user created classes to work the same way as built-in types and they make the process of writing data to files or formatting data in memory very easy.</p>
+
+<h3 id="the-stream-class-hierarchy" class="note-heading">The Stream Class Hierarchy <a href="#the-stream-class-hierarchy" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-13/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="399" height="327" style="width: min(100%, 399px); aspect-ratio: 399 / 327;" /></figure>
+<p>Above, we can see the hierarchy of the most important stream classes. We have already used the <code><span class="highlight-magenta">&gt;&gt;</span></code> operator, which is a member of the <code>istream</code> class and the <code><span class="highlight-magenta">&lt;&lt;</span></code> operator, which is a member of the <code>ostream</code> class. Both of these classes in turn are derived from the <code>ios</code> class. The <code><span class="highlight-cyan">cout</span></code> object is a predefined object of the <code>ostream</code> class, and the <code><span class="highlight-cyan">cin</span></code> object is a predefined object of the <code>istream</code> class.</p>
+<p>The classes used for input and output to the video display and keyboard respectively are part of the <code>iostream</code> header file. The classes used specifically for disk file I/O are part of the <code>fstream</code> header file.</p>
+<p>The <code>ios</code> class is the base class for the hierarchy. It contains many constants and member functions common to input and output operations of all kinds, including formatting flags. It also contains a pointer to the <code>streambuff</code> class which contains the actual memory buffer into which data is read or written, and low-level routines for handling this data. We do not normally need to worry about the <code>streambuff</code> class, since it is referenced automatically by other classes.</p>
+<p>The <code>istream</code> and <code>ostream</code> classes are derived from the <code>ios</code> class and are dedicated to input and output respectively, using functions such as <code>get<span class="highlight-magenta">()</span></code>, <code>getline<span class="highlight-magenta">()</span></code>, <code>read<span class="highlight-magenta">()</span></code>, <code>put<span class="highlight-magenta">()</span></code>, <code>write<span class="highlight-magenta">()</span></code> and the overloaded <code><span class="highlight-magenta">&lt;&lt;</span></code> and <code><span class="highlight-magenta">&gt;&gt;</span></code> operators.</p>
+<p>The <code>iostream</code> class is derived from the <code>istream</code> and <code>ostream</code> classes. It allows any classes that derived from it to use devices like disk files, which can be opened for both input and output at the same time. The <code>istream_withassign</code>, <code>ostream_withassign</code> and <code>iostream_withassign</code> classes are inherited from the <code>istream</code>, <code>ostream</code> and <code>iostream</code> classes respectively, and add assignment operators to the classes. They have been removed from later versions of C++.</p>
+
+<h3 id="the-ios-class" class="note-heading">The <code>ios</code> Class <a href="#the-ios-class" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <code>ios</code> class is the base of the stream class hierarchy and contains the major features needed to operate C++ streams. The three most important features are formatting flags, error-status flags and the file operation mode, which will be discussed a little later, under the topic of disk files.</p>
+
+<h3 id="formatting-flags" class="note-heading">Formatting Flags <a href="#formatting-flags" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Formatting flags are a set of <code>enum</code> definitions in <code>ios</code>. They act like switches that specify choices for various aspects of input and output format and operation.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Flag</strong></p></th><th><p><strong>Meaning</strong></p></th></tr></thead><tbody><tr><td><p><code>skipws</code></p></td><td><p>Skip whitespaces on input.</p></td></tr><tr><td><p><code>left</code></p></td><td><p>Left-align</p></td></tr><tr><td><p><code>right</code></p></td><td><p>Right-align</p></td></tr><tr><td><p><code>internal</code></p></td><td><p>Use padding between sign or base indicator and number</p></td></tr><tr><td><p><code>dec</code></p></td><td><p>Convert to decimal</p></td></tr><tr><td><p><code>oct</code></p></td><td><p>Convert to octal</p></td></tr><tr><td><p><code>hex</code></p></td><td><p>Convert to hexadecimal</p></td></tr><tr><td><p><code>boolalpha</code></p></td><td><p>Convert bool to ‘true’ or ‘false’ strings</p></td></tr><tr><td><p><code>showbase</code></p></td><td><p>Use base indicator on output</p></td></tr><tr><td><p><code>showpoint</code></p></td><td><p>Show decimal point on output</p></td></tr><tr><td><p><code>uppercase</code></p></td><td><p>Use uppercase <code>X</code>, <code>E</code> and hex output letters (default is lowercase)</p></td></tr><tr><td><p><code>showpos</code></p></td><td><p>Display <code><span class="highlight-magenta">+</span></code> before positive integers</p></td></tr><tr><td><p><code>scientific</code></p></td><td><p>Use exponential format on floating point output</p></td></tr><tr><td><p><code>fixed</code></p></td><td><p>Use fixed format on floating-point output</p></td></tr><tr><td><p><code>unitbuf</code></p></td><td><p>Flush all streams after insertion</p></td></tr><tr><td><p><code>stdio</code></p></td><td><p>Flush <code>stdout</code>, <code>stderror</code> after insertion</p></td></tr></tbody></table></div><p>There are many ways to set formatting flags, and different ones are set in different ways. Since they are part of the <code>ios</code> class, they are usually preceded by the name <code>ios</code> along with the scope resolution operator. All the flags can be set using the <code>setf<span class="highlight-magenta">()</span></code> and <code>unsetf<span class="highlight-magenta">()</span></code> member functions of the <code>ios</code> class.</p>
+<p><br></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">cout.setf(ios::left);   // left align output text
+cout&gt;&gt;&quot;This text is left-justified.&quot;;
+cout.unsetf(ios::left);    // return to default (right align)</code></pre>
+</div>
+<p>Many formatting flags can also be set using manipulators, which we will discuss next.</p>
+<p>We can check whether a certain flag is on or off using a bitwise <code><span class="highlight-magenta">&amp;</span></code> operation. Each flag has a separate binary value of 2<sup>n</sup>. For example, say the value for <code>left</code> is <code>0010</code>. This would be its value if it were switched on. Thus, we can perform a bitwise <code><span class="highlight-magenta">&amp;</span></code> operation between the flag and this value to check its status. If it is on, we will get a non-zero result. If it is off, we will get a zero result. This is essentially what is done in the program below.</p>
+<p><br></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">#include &lt;bitset&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+void showflags();   // function to print state of flags
+
+int main()
+{
+    showflags();    // print default state
+    cout.setf(ios::oct | ios::showbase | ios::fixed);   // switch on flags
+    showflags();    // print new state
+}
+
+// checks status of individual flag against default and prints
+void printFlagStatus(ios::fmtflags check, ios::fmtflags flag, string flagName)
+{
+    cout&lt;&lt;bitset&lt;16&gt;(flag)&lt;&lt;&quot;   &quot;;      // prints flags value
+    // checks if flag on or off
+    if(check &amp; flag)    cout&lt;&lt;flagName&lt;&lt;&quot; on\n&quot;;
+    else                cout&lt;&lt;flagName&lt;&lt;&quot; off\n&quot;;
+}
+
+void showflags()
+{
+    ios::fmtflags f;
+    f = cout.flags();  // get flag settings
+    cout&lt;&lt;bitset&lt;16&gt;(f)&lt;&lt;&quot;   fmtflag value\n&quot;;  // 1s for flags on by default
+
+    printFlagStatus(f, ios::boolalpha, &quot;boolalpha&quot;);
+    printFlagStatus(f, ios::dec, &quot;dec&quot;);
+    printFlagStatus(f, ios::fixed, &quot;fixed&quot;);
+    printFlagStatus(f, ios::hex, &quot;hex&quot;);
+    printFlagStatus(f, ios::internal, &quot;internal&quot;);
+    printFlagStatus(f, ios::left, &quot;left&quot;);
+    printFlagStatus(f, ios::oct, &quot;oct&quot;);
+    printFlagStatus(f, ios::right, &quot;right&quot;);
+    printFlagStatus(f, ios::scientific, &quot;scientific&quot;);
+    printFlagStatus(f, ios::showbase, &quot;showbase&quot;);
+    printFlagStatus(f, ios::showpoint, &quot;showpoint&quot;);
+    printFlagStatus(f, ios::showpos, &quot;showpos&quot;);
+    printFlagStatus(f, ios::skipws, &quot;skipws&quot;);
+    printFlagStatus(f, ios::unitbuf, &quot;unitbuf&quot;);
+    printFlagStatus(f, ios::uppercase, &quot;uppercase&quot;);
+    cout&lt;&lt;&quot;\n&quot;;
+}</code></pre>
+</div>
+<p>We can use similar thinking to turn on a flag, by using the bitwise <code><span class="highlight-magenta">|</span></code> (or) operator. This is done in the <code>main</code> function above.</p>
+
+<h3 id="manipulators" class="note-heading">Manipulators <a href="#manipulators" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Manipulators are formatting instructions inserted directly into a stream. We have extensively used one such manipulator, <code>endl</code>, which sends a newline to the stream and flushes it. There are also manipulators that take arguments, such as <code>setiosflags<span class="highlight-magenta">()</span></code>, which is used to set flags from the <code>ios</code> class. These require the <code>iomanip</code> header file.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Manipulator</strong></p></th><th><p><strong>Purpose</strong></p></th><th><p><strong>Argument</strong></p></th></tr></thead><tbody><tr><td><p><code>ws</code></p></td><td><p>Turn on whitespace skipping on input</p></td><td><p>-</p></td></tr><tr><td><p><code>dec</code></p></td><td><p>Convert to decimal</p></td><td><p>-</p></td></tr><tr><td><p><code>oct</code></p></td><td><p>Convert to octal</p></td><td><p>-</p></td></tr><tr><td><p><code>hex</code></p></td><td><p>Convert to hexadecimal</p></td><td><p>-</p></td></tr><tr><td><p><code>endl</code></p></td><td><p>Insert newline and flush the output stream</p></td><td><p>-</p></td></tr><tr><td><p><code>ends</code></p></td><td><p>Insert null character and terminate an output string</p></td><td><p>-</p></td></tr><tr><td><p><code>flush</code></p></td><td><p>Flush the output stream</p></td><td><p>-</p></td></tr><tr><td><p><code>lock</code></p></td><td><p>Lock file handle</p></td><td><p>-</p></td></tr><tr><td><p><code>unlock</code></p></td><td><p>Unlock file handle</p></td><td><p>-</p></td></tr><tr><td><p><code>setw<span class="highlight-magenta">()</span></code></p></td><td><p>Set field width for output</p></td><td><p>field width (<code><span class="highlight-magenta">int</span></code>)</p></td></tr><tr><td><p><code>setfill<span class="highlight-magenta">()</span></code></p></td><td><p>Set fill character for output (default is space)</p></td><td><p>fill characters (<code><span class="highlight-magenta">int</span></code>)</p></td></tr><tr><td><p><code>setprecision<span class="highlight-magenta">()</span></code></p></td><td><p>Set precision (number of digits displayed)</p></td><td><p>precision (<code><span class="highlight-magenta">int</span></code>)</p></td></tr><tr><td><p><code>setiosflags<span class="highlight-magenta">()</span></code></p></td><td><p>Set specified flags</p></td><td><p>formatting flags (<code><span class="highlight-magenta">long</span></code>)</p></td></tr><tr><td><p><code>resetiosflags<span class="highlight-magenta">()</span></code></p></td><td><p>Clear specified flags</p></td><td><p>formatting flags (<code><span class="highlight-magenta">long</span></code>)</p></td></tr></tbody></table></div><p>The manipulators are inserted directly into the stream. Note that they only affect the data that follows them in the stream, not the data that precedes them.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">cout&lt;&lt;hex&lt;&lt;someVariable;</code></pre>
+</div>
+
+<h3 id="ios-functions" class="note-heading"><code>ios</code> Functions <a href="#ios-functions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <code>ios</code> class contains some functions that are used to set formatting flags and perform other tasks.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Function</strong></p></th><th><p><strong>Purpose</strong></p></th></tr></thead><tbody><tr><td><p><code>ch<span class="highlight-magenta"> = </span>fill<span class="highlight-magenta">();</span></code></p></td><td><p>Returns the fill character</p></td></tr><tr><td><p><code>fill<span class="highlight-magenta">(</span><span style="color:#FE9720;">ch</span><span class="highlight-magenta">);</span></code></p></td><td><p>Sets the fill character</p></td></tr><tr><td><p><code>p<span class="highlight-magenta"> = </span>precision<span class="highlight-magenta">();</span></code></p></td><td><p>Get the precision</p></td></tr><tr><td><p><code>precision<span class="highlight-magenta">(</span><span style="color:#FE9720;">p</span><span class="highlight-magenta">);</span></code></p></td><td><p>Set the precision</p></td></tr><tr><td><p><code>w<span class="highlight-magenta"> = </span>width<span class="highlight-magenta">();</span></code></p></td><td><p>Get the current field width (in characters)</p></td></tr><tr><td><p><code>width<span class="highlight-magenta">(</span><span style="color:#FE9720;">w</span><span class="highlight-magenta">);</span></code></p></td><td><p>Set the current field width</p></td></tr><tr><td><p><code>setf<span class="highlight-magenta">(</span><span style="color:#FE9720;">f</span><span style="color:#FE9720;">lags</span><span class="highlight-magenta">);</span></code></p></td><td><p>Set specified formatting flags</p></td></tr><tr><td><p><code>unsetf<span class="highlight-magenta">(</span><span style="color:#FE9720;">f</span><span style="color:#FE9720;">lags</span><span class="highlight-magenta">);</span></code></p></td><td><p>Unset specified formatting flags</p></td></tr><tr><td><p><code>setf<span class="highlight-magenta">(</span><span style="color:#FE9720;">f</span><span style="color:#FE9720;">lags</span><span class="highlight-magenta">, </span><span style="color:#FE9720;">f</span><span style="color:#FE9720;">ield</span><span class="highlight-magenta">);</span></code></p></td><td><p>First clear field, then set flags</p></td></tr></tbody></table></div><p>These functions are used with specific stream objects using the normal dot operator.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">cout.width(14); // sets field width to 14 characters
+cout.fill(*);  // make the fill character *</code></pre>
+</div>
+<p>The two-argument version of <code>setf<span class="highlight-magenta">()</span></code> uses the second argument to reset all the flags of a particular type, or field, and then set the flag specified in the first argument.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">cout.setf(ios::left, ios::adjustfield);
+// clears any flags dealing with text justification
+// and then sets text to left-justified</code></pre>
+</div>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Flag</strong></p></th><th><p><strong>Field</strong></p></th></tr></thead><tbody><tr><td><p><code>dec</code>, <code>oct</code>, <code>hex</code></p></td><td><p><code>basefield</code></p></td></tr><tr><td><p><code>left</code>, <code>right</code>, <code>internal</code></p></td><td><p><code>adjustfield</code></p></td></tr><tr><td><p><code>scientific</code>, <code>fixed</code></p></td><td><p><code>floatfield</code></p></td></tr></tbody></table></div><p><br></p>
+
+<h3 id="the-istream-class" class="note-heading">The <code>istream</code> Class <a href="#the-istream-class" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <code>istream</code> class performs input-specific activities. Some functions commonly used from the <code>istream</code> class are:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Function</strong></p></th><th><p><strong>Purpose</strong></p></th></tr></thead><tbody><tr><td><p><code><span class="highlight-magenta">&gt;&gt;</span></code></p></td><td><p>Formatted extraction for all basic (and overloaded) types</p></td></tr><tr><td><p><code>get<span class="highlight-magenta">(</span><span style="color:#FE9720;">ch</span><span class="highlight-magenta">);</span></code></p></td><td><p>Extract one character into <code><span style="color:#FE9720;">ch</span></code></p></td></tr><tr><td><p><code>get<span class="highlight-magenta">(</span><span style="color:#FE9720;">str</span><span class="highlight-magenta">)</span></code></p></td><td><p>Extract characters into array <code><span style="color:#FE9720;">str</span></code> until ‘<code><span style="color:#2ACA7C;">\n</span></code>’ is detected</p></td></tr><tr><td><p><code>get<span class="highlight-magenta">(</span><span style="color:#FE9720;">str</span><span class="highlight-magenta">, </span><strong><span style="color:#2ACA7C;">MAX</span></strong><span class="highlight-magenta">)</span></code></p></td><td><p>Extract up to <code><strong><span style="color:#2ACA7C;">MAX</span></strong></code> characters into array</p></td></tr><tr><td><p><code>get<span class="highlight-magenta">(</span><span style="color:#FE9720;">str</span><span class="highlight-magenta">, </span><strong><span style="color:#2ACA7C;">DELIM</span></strong><span class="highlight-magenta">)</span></code></p></td><td><p>Extract characters into array <code><span style="color:#FE9720;">str</span></code> until specified delimiter (‘<code><span style="color:#2ACA7C;">\n</span></code>’ by default). Leave delimiting character in stream.</p></td></tr><tr><td><p><code>get<span class="highlight-magenta">(</span><span style="color:#FE9720;">str</span><span class="highlight-magenta">, </span><strong><span style="color:#2ACA7C;">MAX</span></strong><span class="highlight-magenta">, </span><strong><span style="color:#2ACA7C;">DELIM</span></strong><span class="highlight-magenta">)</span></code></p></td><td><p>Extract characters into array <code><span style="color:#FE9720;">str</span></code> until <code><strong><span style="color:#2ACA7C;">MAX</span></strong></code> characters or the <code><strong><span style="color:#2ACA7C;">DELIM</span></strong></code> character. Leave delimiting character in stream.</p></td></tr><tr><td><p><code>getline<span class="highlight-magenta">(</span><span style="color:#FE9720;">str</span><span class="highlight-magenta">, </span><strong><span style="color:#2ACA7C;">MAX</span></strong><span class="highlight-magenta">, </span><strong><span style="color:#2ACA7C;">DELIM</span></strong><span class="highlight-magenta">)</span></code></p></td><td><p>Extract characters into array <code><span style="color:#FE9720;">str</span></code> until <code><strong><span style="color:#2ACA7C;">MAX</span></strong></code> characters or the <code><strong><span style="color:#2ACA7C;">DELIM</span></strong></code> character. Extract delimiting character.</p></td></tr><tr><td><p><code>putback<span class="highlight-magenta">(</span><span style="color:#FE9720;">ch</span><span class="highlight-magenta">)</span></code></p></td><td><p>Insert last character read back into input stream</p></td></tr><tr><td><p><code>ignore<span class="highlight-magenta">(</span><strong><span style="color:#2ACA7C;">MAX</span></strong><span class="highlight-magenta">, </span><strong><span style="color:#2ACA7C;">DELIM</span></strong><span class="highlight-magenta">)</span></code></p></td><td><p>Extract and discard up to <code><strong><span style="color:#2ACA7C;">MAX</span></strong></code> characters until and including the specified delimiter (‘<code><span style="color:#2ACA7C;">\n</span></code>’ by default)</p></td></tr><tr><td><p><code>peek<span class="highlight-magenta">(</span><span style="color:#FE9720;">ch</span><span class="highlight-magenta">)</span></code></p></td><td><p>Read one character. Leave it in stream.</p></td></tr><tr><td><p><code>count<span class="highlight-magenta"> = </span>gcount<span class="highlight-magenta">()</span></code></p></td><td><p>Return number of characters read by a (immediately preceding) call to <code>get<span class="highlight-magenta">()</span></code>, <code>getline<span class="highlight-magenta">()</span></code> or <code>read<span class="highlight-magenta">()</span></code>.</p></td></tr><tr><td><p><code>read<span class="highlight-magenta">(</span><span style="color:#FE9720;">str</span><span class="highlight-magenta">, </span><strong><span style="color:#2ACA7C;">MAX</span></strong><span class="highlight-magenta">)</span></code></p></td><td><p>For files, extract up to <code><strong><span style="color:#2ACA7C;">MAX</span></strong></code> characters into <code><span style="color:#FE9720;">str</span></code>, until <code>EOF</code>.</p></td></tr><tr><td><p><code>seekg<span class="highlight-magenta">()</span></code></p></td><td><p>Set distance (in bytes) of file pointer from start of file.</p></td></tr><tr><td><p><code>seekg<span class="highlight-magenta">(</span><span style="color:#FE9720;">pos</span><span class="highlight-magenta">, </span><span style="color:#FE9720;">seek_dir</span><span class="highlight-magenta">)</span></code></p></td><td><p>Set distance (in bytes) of file pointer from specified place in file. <code><span style="color:#FE9720;">seek_dir</span></code> can be <code><span class="highlight-magenta">ios::</span><span style="color:#AE81FF;">beg</span></code>, <code><span class="highlight-magenta">ios::</span><span style="color:#AE81FF;">cur</span></code>, <code><span class="highlight-magenta">ios::</span><span style="color:#AE81FF;">end</span></code>.</p></td></tr><tr><td><p><code>pos<span class="highlight-magenta"> = </span>tellg<span class="highlight-magenta">(</span><span style="color:#FE9720;">pos</span><span class="highlight-magenta">)</span></code></p></td><td><p>Return position (in bytes) of file pointer from start of file.</p></td></tr></tbody></table></div><p>Most of these functions deal with the <code><span class="highlight-cyan">cin</span></code> object, but the last four deal with disk files.</p>
+
+<h3 id="the-ostream-class" class="note-heading">The <code>ostream</code> Class <a href="#the-ostream-class" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <code>ostream</code> class handles output activities. Some of the most commonly used functions of this class are:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Function</strong></p></th><th><p><strong>Purpose</strong></p></th></tr></thead><tbody><tr><td><p><code><span class="highlight-magenta">&lt;&lt;</span></code></p></td><td><p>Formatted insertion for all basic (and overloaded) types.</p></td></tr><tr><td><p><code>put<span class="highlight-magenta">(</span><span style="color:#FE9720;">ch</span><span class="highlight-magenta">)</span></code></p></td><td><p>Insert character <code><span style="color:#FE9720;">ch</span></code> into stream.</p></td></tr><tr><td><p><code>flush<span class="highlight-magenta">()</span></code></p></td><td><p>Flush buffer contents and insert newline.</p></td></tr><tr><td><p><code>write<span class="highlight-magenta">(</span><span style="color:#FE9720;">str</span><span class="highlight-magenta">, </span><strong><span style="color:#2ACA7C;">SIZE</span></strong><span class="highlight-magenta">)</span></code></p></td><td><p>Insert <code><strong><span style="color:#2ACA7C;">SIZE</span></strong></code> characters from array str into file.</p></td></tr><tr><td><p><code>seekp<span class="highlight-magenta">(</span><span style="color:#FE9720;">position</span><span class="highlight-magenta">)</span></code></p></td><td><p>Set distance in bytes of file pointer from start of file.</p></td></tr><tr><td><p><code>seekp<span class="highlight-magenta">(</span><span style="color:#FE9720;">position</span><span class="highlight-magenta">, </span><span style="color:#FE9720;">seek_dir</span><span class="highlight-magenta">)</span></code></p></td><td><p>Set distance in bytes of file pointer, from specified place in file.</p></td></tr><tr><td><p><code>pos<span class="highlight-magenta"> = </span>tellp<span class="highlight-magenta">()</span></code></p></td><td><p>Return position of file pointer, in bytes.</p></td></tr></tbody></table></div><p>The last four functions in the table deal with disk files.</p>
+
+<h3 id="predefined-stream-objects" class="note-heading">Predefined Stream Objects <a href="#predefined-stream-objects" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Standard streams are pre-connected input and output channels between a computer program and its environment, generally the text terminal, when it begins execution. In C, there are three I/O connections, standard input (<code>stdin</code>), standard output (<code>stdout</code>) and standard error (<code>stderr</code>). In C++, there are four I/O connections, standard input (<code><span class="highlight-cyan">cin</span></code>), standard output (<code><span class="highlight-cyan">cout</span></code>), standard error (<code><span class="highlight-cyan">cerr</span></code>) and the buffered version of standard error (<code><span class="highlight-cyan">clog</span></code>). The standard input uses the keyboard as the default device, while the other three use the screen as the default device.</p>
+<p><br></p>
+
+<h2 id="stream-errors" class="note-heading">Stream Errors <a href="#stream-errors" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The process for input and output we have used so far was very straightforward in that we assumed nothing would go wrong during the I/O process. Stream errors are not usually a problem with smaller programs, but they can be with more sophisticated ones, where we need input to be of a specific format. Stream errors may also occur due to hardware failure.</p>
+
+<h3 id="error-status-bits" class="note-heading">Error-Status Bits <a href="#error-status-bits" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The stream error-status flags have an <code>ios enum</code> member that reports errors that occur during input and output operations.</p>
+<figure class="note-figure"><img src="../images/note-13/legacy-35d401e0f5f3249fb1a25ab8cf02151add173ce4a3f1bf20b9e4c6a902ec3e1c.png" alt="Unused eofbit 0x01 failbit 0x02 badbit 0x04 hardfail 0x08" loading="lazy" class="note-img" width="418" height="140" style="width: min(100%, 365px); aspect-ratio: 418 / 140;" /></figure>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Name</strong></p></th><th><p><strong>Meaning</strong></p></th></tr></thead><tbody><tr><td><p><code>goodbit</code></p></td><td><p>No errors</p></td></tr><tr><td><p><code>eofbit</code></p></td><td><p>End of file reached</p></td></tr><tr><td><p><code>failbit</code></p></td><td><p>Operation failed (due to user error or premature EOF</p></td></tr><tr><td><p><code>badbit</code></p></td><td><p>Invalid operation</p></td></tr><tr><td><p><code>hardfail</code></p></td><td><p>Unrecoverable error</p></td></tr></tbody></table></div><p>These flags can be read (and even set) with various <code>ios</code> functions.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Function</strong></p></th><th><p><strong>Purpose</strong></p></th></tr></thead><tbody><tr><td><p><code>int<span class="highlight-magenta"> = </span>eof<span class="highlight-magenta">();</span></code></p></td><td><p>Returns true if EOF flag set</p></td></tr><tr><td><p><code>int<span class="highlight-magenta"> = </span>fail<span class="highlight-magenta">();</span></code></p></td><td><p>Returns true if <code>failbit</code> or <code>badbit</code> or <code>hardfail</code> flag set</p></td></tr><tr><td><p><code>int<span class="highlight-magenta"> = </span>bad<span class="highlight-magenta">();</span></code></p></td><td><p>Returns true if <code>badbit</code> or <code>hardbit</code> flag set</p></td></tr><tr><td><p><code>int<span class="highlight-magenta"> = </span>good<span class="highlight-magenta">();</span></code></p></td><td><p>Returns true if everything is alright and no flags are set</p></td></tr><tr><td><p><code>clear<span class="highlight-magenta">(</span>int<span class="highlight-magenta"> = </span><span style="color:#AE81FF;">0</span><span class="highlight-magenta">);</span></code></p></td><td><p>With no argument, clears all error bits; otherwise sets specific flags (e.g. <code>clear<span class="highlight-magenta">(</span><span class="highlight-magenta">ios::</span><span style="color:#AE81FF;">failbit</span><span class="highlight-magenta">)</span></code>)</p></td></tr></tbody></table></div>
+<h3 id="inputting-numbers" class="note-heading">Inputting Numbers <a href="#inputting-numbers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">while(true) // cycle until input OK
+{
+    cout &lt;&lt; &quot;\nEnter an integer: &quot;;
+    cin &gt;&gt; i;
+    if(cin.good() ) // if no errors
+    {
+        cin.ignore(10, &#39;\n&#39;); // remove newline
+        break; // exit loop
+    }
+    cin.clear(); // clear the error bits
+    cout &lt;&lt; &quot;Incorrect input&quot;;
+    cin.ignore(10, &#39;\n&#39;); // remove newline
+}
+cout &lt;&lt; &quot;integer is &quot; &lt;&lt; i; // error-free integer</code></pre>
+</div>
+<p>This code commonly detects errors such as non-integer inputs but it can also detect system-related failures more commonly seen with disk files. Other data types can be analysed in the same way.</p>
+
+<h3 id="too-many-characters" class="note-heading">Too Many Characters <a href="#too-many-characters" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Some errors may cause extra characters to be left in the input stream after the input is supposedly complete. This causes them to be passed along to the next input operation.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">cin.ignore(10, &#39;\n&#39;);</code></pre>
+</div>
+<p>The above line will throw away up to 10 characters including the specified character.</p>
+
+<h3 id="no-input-input" class="note-heading">No-Input Input <a href="#no-input-input" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There may be situations where the user gives no input, i.e. presses the Enter key or Space key where an input is required, causing the program to continue waiting for an input. This can cause the user to become confused if they do not know what to expect and may even cause problems with graphical interfaces. In these situations, it is important to tell the input stream not to ignore whitespace characters.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">cout &lt;&lt; &quot;\nEnter an integer: &quot;;
+cin.unsetf(ios::skipws); // don’t ignore whitespace
+cin &gt;&gt; i;
+if( cin.good() )    // no error
+{}
+// error</code></pre>
+</div>
+
+<h3 id="inputting-strings-and-characters" class="note-heading">Inputting Strings and Characters <a href="#inputting-strings-and-characters" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>It is not really possible to cause errors when taking input from the user as strings since everything is taken in. However, with disk files, an EOF or something worse may occur. These need to be checked.</p>
+<p><br></p>
+
+<h2 id="disk-file-i-o-with-streams" class="note-heading">Disk File I/O with Streams <a href="#disk-file-i-o-with-streams" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Working with disk files requires the <code>ifstream</code>, <code>fstream</code> and <code>ofstream</code> classes. Objects of these classes can be associated with disk files and be used to read and write to files.</p>
+<p><code>ifstream</code> is derived from <code>istream</code>, <code>fstream</code> is derived from <code>iostream</code> and <code>oftream</code> is derived from <code>ostream</code>. The file-oriented classes are also derived from the <code>fstreambase</code> class. This contains an object of class <code>filebuf</code>, which is the file-oriented buffer. The three main classes are part of the <code>fstream</code> header file.</p>
+<p>Functions like <code>fread<span class="highlight-magenta">()</span></code> and <code>fwrite<span class="highlight-magenta">()</span></code> from the C language still work in C++, but they are less well suited. The C++ approach is cleaner and easier. C and C++ functions should not be mixed since they may cause problems.</p>
+
+<h3 id="formatted-file-i-o" class="note-heading">Formatted File I/O <a href="#formatted-file-i-o" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In formatted I/O, numbers are stored as a series of characters. Thus, <code><span style="color:#AE81FF;">6.02</span></code> will literally be stored as ‘<code><span style="color:#2ACA7C;">6</span></code>’, ‘<code><span style="color:#2ACA7C;">.</span></code>’, ‘<code><span style="color:#2ACA7C;">0</span></code>’ and ‘<code><span style="color:#2ACA7C;">2</span></code>’. Characters and strings are stored normally. This can be inefficient for numbers with many digits but there are situations where it is appropriate and easy to implement.</p>
+<p><br></p>
+
+<h3 id="writing-data" class="note-heading">Writing Data <a href="#writing-data" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">ofstream outfile(&quot;fdata.txt&quot;); //create ofstream object
+outfile &lt;&lt; str1 &lt;&lt; &#39; &#39; &lt;&lt; str2;</code></pre>
+</div>
+<p>The <code>outfile</code> object of the <code>ofstream</code> class was initialized to a file. If the file did not exist, it was created and opened. If it did exist, it is truncated and the new data replaced the old data. Alternatively, we could have created the object and opened the file separately.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">ofstream outfile;
+outfile.open(&quot;fdata.txt&quot;);</code></pre>
+</div>
+<p>This is useful when opening the file has potential to fail.</p>
+<p>Notice that the insertion operator is appropriately overloaded for us to use. When the program terminates, the <code>outfile</code> object’s destructor is automatically called which closes the file for us. Note that numbers will be stored as formatted text, i.e. characters.</p>
+<p><br></p>
+
+<h3 id="reading-data" class="note-heading">Reading Data <a href="#reading-data" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">ifstream infile(&quot;fdata.txt&quot;); //create ifstream object
+//extract (read) data from it
+infile &gt;&gt; str1 &gt;&gt; str2;</code></pre>
+</div>
+<p>Provided we formatted the data properly while writing the file, the <code>infile</code> object of the <code>ifstream</code> class should have no problem handling it. Numbers are converted back to their appropriate data type. They are not read as characters.</p>
+
+<h3 id="strings-with-embedded-blanks" class="note-heading">Strings with Embedded Blanks <a href="#strings-with-embedded-blanks" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We may run into some problems if we try to store strings that have blanks in them, since the blanks are used to identify the separation of two different strings. In these cases, we will need to use a special delimiter characters after each string. The newline character is commonly used. Then, we can use the <code>getline<span class="highlight-magenta">()</span></code> function rather than the normal extraction operator to read the data. The function can take two arguments, the first being the variable in which to store the line and the second being the maximum length to read.</p>
+<p><br></p>
+
+<h3 id="detecting-end-of-file" class="note-heading">Detecting End-of-File <a href="#detecting-end-of-file" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>EOF is a signal sent to the program by the OS when there is no more data to read. We can detect an EOF flag.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">while (!inFile.eof())   // until EOF encountered</code></pre>
+</div>
+<p>However, doing this will mean we do not detect other error flags, which may occur, albeit rarely. It is better to check for all errors instead.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">while (inFile.good())</code></pre>
+</div>
+<p>The stream can also be tested directly. Any stream objects have a value that can test for usual error conditions, which returns <code><span style="color:#AE81FF;">0</span></code> if an error occurs.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">while (inFile)</code></pre>
+</div>
+<p><br></p>
+
+<h3 id="character-i-o" class="note-heading">Character I/O <a href="#character-i-o" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can output and input single characters using the <code>put<span class="highlight-magenta">()</span></code> and <code>get<span class="highlight-magenta">()</span></code> functions of the <code>ostream</code> and <code>istream</code> classes respectively.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">outfile.put(ch); //write it to file
+infile.get(ch); //read character</code></pre>
+</div>
+<p>Another method is to use the <code>rdbuf<span class="highlight-magenta">()</span></code> function of the <code>ios</code> class, which returns a pointer to the <code>streambuf</code> object associated with the stream object. Since this object holds a buffer with the characters read from the stream, we can use the pointer as a data object in its own right.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">cout &lt;&lt; infile.rdbuf(); //send its buffer to cout</code></pre>
+</div>
+<p><br></p>
+
+<h3 id="binary-i-o" class="note-heading">Binary I/O <a href="#binary-i-o" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>It is more efficient than formatted I/O to use binary I/O when writing a large amount of numerical data to disk. In this way, numbers are stored as they are in the computers RAM rather than as characters. This means less space is wasted. The <code>write<span class="highlight-magenta">()</span></code> and <code>read<span class="highlight-magenta">()</span></code> functions from the <code>ofstream</code> and <code>ifstream</code> classes are used to deal with data in binary format, since they can be set to work with binary data using the <code><span style="color:#2ACA7C;">ios</span><span class="highlight-magenta">::</span><span style="color:#AE81FF;">binary</span></code> argument, which causes them to simply transfer a buffer full of bytes.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">int buff[MAX]; //buffer for integers
+int main()
+{
+    for(int j=0; j&lt;MAX; j++)    buff[j] = j; //(0, 1, 2, ...)
+    //create output stream
+    ofstream os(&quot;edata.dat&quot;, ios::binary);
+    //write to it
+    os.write( reinterpret_cast&lt;char*&gt;(buff), MAX*sizeof(int) );
+    os.close(); //must close it
+    for(j=0; j&lt;MAX; j++)    buff[j] = 0;
+    //create input stream
+    ifstream is(&quot;edata.dat&quot;, ios::binary);
+    //read from it
+    is.read( reinterpret_cast&lt;char*&gt;(buff), MAX*sizeof(int) );
+    return 0;
+}</code></pre>
+</div>
+<p>Notice that the <code>write<span class="highlight-magenta">()</span></code> and <code>read<span class="highlight-magenta">()</span></code> functions took two arguments, the latter of which was the length in bytes of the data. The first argument is the address of the data buffer. This is cast using <code><span class="highlight-magenta">reinterpret_cast</span></code> to type <code><span class="highlight-magenta">char*</span></code>. This casting caused the functions to look at the data as though they were characters. It changes the type of a section of memory without caring whether it makes sense. This can be dangerous, but is sometimes necessary.</p>
+
+<h3 id="closing-files" class="note-heading">Closing Files <a href="#closing-files" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We do not need to explicitly close a file when dealing with just one stream, since the destructor function automatically closes it for us. But when dealing with multiple streams, we may need to close files explicitly using the <code>close<span class="highlight-magenta">()</span></code> function. This is also a good practice to have in general.</p>
+
+<h3 id="writing-and-reading-objects" class="note-heading">Writing and Reading Objects <a href="#writing-and-reading-objects" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Writing objects is generally done in the binary mode. This ensures that numerical data contained in objects is handled properly.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">#include &lt;fstream&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+class person //class of persons
+{
+protected:
+    char name[80]; //person’s name
+    short age; //person’s age
+public:
+    void getData() //get person’s data
+    {
+        cout &lt;&lt; &quot;Enter name: &quot;;
+        cin &gt;&gt; name;
+        cout &lt;&lt; &quot;Enter age: &quot;;
+        cin &gt;&gt; age;
+    }
+    void showData() //display person’s data
+    {
+        cout &lt;&lt; &quot;Name: &quot; &lt;&lt; name &lt;&lt; endl;
+        cout &lt;&lt; &quot;Age: &quot; &lt;&lt; age &lt;&lt; endl;
+    }
+};
+
+
+
+
+int main()
+{
+    person pers; //create a person
+    pers.getData(); //get data for person
+    //create ofstream object
+    ofstream outfile(&quot;PERSON.DAT&quot;, ios::binary);
+    //write to it
+    outfile.write(reinterpret_cast&lt;char*&gt;(&amp;pers), sizeof(pers));
+    outfile.close();
+&#32;&#32;&#32;&#32;
+    ifstream infile(&quot;PERSON.DAT&quot;, ios::binary); //create stream
+    //read stream
+    infile.read( reinterpret_cast&lt;char*&gt;(&amp;pers), sizeof(pers) );
+    pers.showData(); //display person
+    return 0;
+}</code></pre>
+</div>
+<p>To work correctly, programs that read and write objects to files must use the same class of objects. If two programs thought that certain members of the object being written/read had different lengths, then neither could accurately work with the file. The functions in the object may be different since they are not written to disk, but the data needs to be the same.</p>
+<p>However, this is not true for derived classes. Derived classes have a number placed in front of the object’s data to help identify the object’s class when using virtual functions. If the functions change, this number changes too. Problems may also occur with objects that have pointer data members. Thus, it is best to make sure that objects are identical when reading or writing objects.</p>
+
+<h3 id="the-mode-bits" class="note-heading">The Mode Bits <a href="#the-mode-bits" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We have seen the <code><span style="color:#2ACA7C;">ios</span><span class="highlight-magenta">::</span><span style="color:#AE81FF;">binary</span></code> argument already. This is called a mode bit since it defines how the file should be opened. There are several more mode bits that can be used with the <code>open<span class="highlight-magenta">()</span></code> function.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Mode Bit</strong></p></th><th><p><strong>Result</strong></p></th></tr></thead><tbody><tr><td><p><code><span style="color:#AE81FF;">in</span></code></p></td><td><p>Open to read (default for <code>ifstream</code>)</p></td></tr><tr><td><p><code><span style="color:#AE81FF;">out</span></code></p></td><td><p>Open to write (default for <code>ofstream</code>)</p></td></tr><tr><td><p><code><span style="color:#AE81FF;">ate</span></code></p></td><td><p>Start reading/writing at end of file</p></td></tr><tr><td><p><code><span style="color:#AE81FF;">app</span></code></p></td><td><p>Start writing at end of file</p></td></tr><tr><td><p><code><span style="color:#AE81FF;">trunc</span></code></p></td><td><p>Truncate file to zero length if it exists</p></td></tr><tr><td><p><code><span style="color:#AE81FF;">nocreate</span></code></p></td><td><p>Error if file does not exist</p></td></tr><tr><td><p><code><span style="color:#AE81FF;">noreplace</span></code></p></td><td><p>Error if file already exists, unless <code><span style="color:#AE81FF;">ate</span></code> or <code><span style="color:#AE81FF;">app</span></code> is set.</p></td></tr><tr><td><p><code><span style="color:#AE81FF;">binary</span></code></p></td><td><p>Open in binary mode</p></td></tr></tbody></table></div>
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-12-chapter-11-virtual-functions.html" class="prev">&larr; 12. Chapter 11: Virtual Functions</a>
+  <a href="note-14-chapter-13-multifile-programs.html" class="next">14. Chapter 13: Multifile Programs &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

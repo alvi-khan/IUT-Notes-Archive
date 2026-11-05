@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Image Classification - CSE 4835 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4835</a><span>/</span><span class="current">03. Image Classification</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4835: Pattern Recognition</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-deep-learning-for-computer-vision.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Deep Learning for Computer Vision</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-image-classification.html" class="nav-link active">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Image Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-linear-classifiers.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Linear Classifiers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-optimization.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Optimization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-neural-networks.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-convolutional-networks.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Convolutional Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-backpropagation.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Backpropagation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-cnn-architectures.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">CNN Architectures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-training-neural-networks-part-1.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Training Neural Networks – Part 1</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-training-neural-networks-part-2.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Training Neural Networks – Part 2</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 03</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4835</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2008/CSE%204835%20%28Pattern%20Recognition%29/Notes/03.%20Image%20Classification.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Image Classification</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (4 sections)</summary>
+  <ul>
+    <li ><a href="#image-classifiers">Image Classifiers</a></li>
+<li ><a href="#nearest-neighbour-classifier">Nearest Neighbour Classifier</a></li>
+<li ><a href="#hyperparameters">Hyperparameters</a></li>
+<li ><a href="#data-splits">Data Splits</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>Once of the core computer vision tasks is <strong><span style="color:#79B8FF;">image classification</span></strong>, where we take an input image and assign one of a fixed set of labels to the image.</p>
+<figure class="note-figure"><img src="../images/note-03/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="405" height="208" style="width: min(100%, 405px); aspect-ratio: 405 / 208;" /></figure>
+<p>The main problem with this task is the <strong><span style="color:#79B8FF;">semantic gap</span></strong>. As humans, we can easily see that the picture is of a cat, but a computer does not process the image in the same manner that we do. The computer just sees a 2D matrix of numbers. This makes the task of identifying the cat difficult.</p>
+<p>There are a variety of additional challenges associated with the task such as:</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Viewpoint Variation</span></strong> – It could perhaps be argued that a computer can memorize the values of the image, but this does not help. Taking the same picture again from a different angle will result in completely different numbers.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Interclass Variation</span></strong> – Different cats can appear very different, resulting in a large number of completely different looking cats, which are all still cats nonetheless.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Fine-Grained Categories</span></strong> – If we decide to classify different species of cats then the task becomes even more challenging, since the model must learn far more subtle features than just the general shape of a cat.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-03/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="503" height="160" style="width: min(100%, 503px); aspect-ratio: 503 / 160;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Background Clutter</span></strong> – Background noise can make it far more difficult to identify the object.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-03/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="511" height="189" style="width: min(100%, 511px); aspect-ratio: 511 / 189;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Illumination Changes</span></strong> – Variations in illuminations make it more difficult to identify that two images belong to the same class.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Deformation</span></strong> – If the object is deformed, it can be difficult to identify the correct class.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-03/image4.png" alt="Picture 4" loading="lazy" class="note-img" width="549" height="150" style="width: min(100%, 549px); aspect-ratio: 549 / 150;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Occlusion</span></strong> – If the object is partially covered (occluded), it can be difficult to identify the object.
+  </li>
+</ul>
+<p>Despite these challenges, image classification is useful in a variety of tasks, such as medical imaging, galaxy classification or whale recognition. It is also used as a building block in other tasks like object detection, image captioning and even in games.</p>
+
+<h2 id="image-classifiers" class="note-heading">Image Classifiers <a href="#image-classifiers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>An <strong><span style="color:#79B8FF;">image classifier</span></strong> is an algorithm that takes an image as an input and returns a class label. Based on the challenges discussed above, it should be clear that there is no obvious way to hard code an algorithm to do this. One possibility, however, is to try detecting the edges and corners in the image. This is a method which has been traditionally used but is not very successful.</p>
+<figure class="note-figure"><img src="../images/note-03/image5.png" alt="Picture 5" loading="lazy" class="note-img" width="513" height="189" style="width: min(100%, 513px); aspect-ratio: 513 / 189;" /></figure>
+<p>Modern machine learning approaches are all <strong><span style="color:#79B8FF;">data-driven</span></strong>. We collect a dataset of images and their corresponding labels, train a classifier using machine learning and evaluate the classifier on new images.</p>
+<figure class="note-figure"><img src="../images/note-03/image6.png" alt="Picture 6" loading="lazy" class="note-img" width="363" height="142" style="width: min(100%, 363px); aspect-ratio: 363 / 142;" /></figure>
+<p>To this end, a variety of <strong><span style="color:#79B8FF;">image classification datasets</span></strong> have been created that are used as benchmarks:</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">MNIST</span></strong> – This is a relatively easy dataset of 50K training images and 10K test images. It consists of 28x28 grayscale images of handwritten digits from 0 to 9, meaning there are 10 classes. The results from these datasets are used as a starting point to evaluate new models. Their results are not representative of how the model will perform on more complex datasets.
+  </li>
+  <li><strong><span style="color:#79B8FF;">CIFAR10</span></strong> – This is a dataset of 32x32 RGB images of 10 classes. It has the same number of training and test images as MNIST. The additional challenge is that the images are slightly larger and are RGB instead of being grayscale.
+  </li>
+  <li><strong><span style="color:#79B8FF;">CIFAR100</span></strong> – This is the same as the CIFAR10 dataset except that there are 100 classes instead of 10. There are also 20 super-classes, each of which have 5 classes under them. Models can be evaluated on the 100 classes, which is a harder task, or the 20 super-classes, which is an easier task.
+  </li>
+  <li><strong><span style="color:#79B8FF;">ImageNet</span></strong> – This dataset consists of 1000 classes, 1.3 million training images, 50K validation images and 100K test images. Along with the normal evaluation metric of predicting the correct class, the dataset also allows for the ‘Top 5 Accuracy’, where the model is considered correct if one of its top 5 predictions for an image is correct. The images are of variable size but are usually resized to 256x256 during the training stage. There is also a variant of the dataset which has 22K categories.
+  </li>
+  <li><strong><span style="color:#79B8FF;">MIT Places</span></strong> – Unlike all the other datasets which concentrate on objects, this dataset has 365 classes of scenes. There are 8 million training images, 18.25K validation images and 328.5K test images. Like the ImageNet dataset, the images are of variable size and are often resized to 256x256 during training.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Omniglot</span></strong> – This is an odd dataset with 1623 categories representing characters from 50 different languages. There are only 20 images per category. The limited number of images is used for a specific category of learning called few-shot learning, where the model is expected to learn patterns without using too much training data.
+  </li>
+</ul>
+
+<h2 id="nearest-neighbour-classifier" class="note-heading">Nearest Neighbour Classifier <a href="#nearest-neighbour-classifier" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">Nearest Neighbour Classifier</span></strong> is the simplest possible classifier. During the training stage, the classifier simply memorizes all the input data. For images, this is done by storing the values of the pixels in memory. In fact, this is not even ‘training’, since nothing is being learnt. During the test stage, the classifier finds the image that has the closest values (using the L1 or Manhattan distance metric). The corresponding label is considered to be the true label.</p>
+<figure class="note-figure"><img src="../images/note-03/image7.png" alt="Picture 7" loading="lazy" class="note-img" width="472" height="146" style="width: min(100%, 472px); aspect-ratio: 472 / 146;" /></figure>
+<p>This classifier has a time complexity of O(1) during the training stage and O(N) during the test stage, N being the number of training images. This is the complete opposite of what we want from a classifier. It is essential that the testing stage take a very short amount of time for the classifier to be practical for use cases.</p>
+<p>There are methods of approximating the nearest neighbour which decreases the amount of time required during the test stage, but there are other issues which make this a bad classifier as well. Since the classifier is not learning features but is just memorizing, it fails frequently due to any number of minor changes. Shifting the image, using an image that looks similar but is for a different class and adding noise to the image will all cause the classifier to fail. This happens because the <strong><span style="color:#79B8FF;">decision boundaries</span></strong> the classifier draws are very tight, being affected by outliers.</p>
+<figure class="note-figure"><img src="../images/note-03/image8.png" alt="Picture 8" loading="lazy" class="note-img" width="519" height="271" style="width: min(100%, 519px); aspect-ratio: 519 / 271;" /></figure>
+<p>One way we can decrease this issue is to use multiple neighbours and take the majority vote. This mechanism is called the <strong><span style="color:#79B8FF;">K-Nearest Neighbour </span></strong>(KNN) algorithm. For just three neighbours, the issue becomes much less severe.</p>
+<figure class="note-figure"><img src="../images/note-03/image9.png" alt="Picture 9" loading="lazy" class="note-img" width="524" height="188" style="width: min(100%, 524px); aspect-ratio: 524 / 188;" /></figure>
+<p>The white regions in the graph on the right show areas where the number of votes for multiple classes were equal. We need to specify a mechanism for prioritizing classes in such cases.</p>
+<p>Notice that despite using the KNN algorithm, we have a staircase effect near the boundaries. Not having smooth boundaries can also cause issues with the incorrect class being chosen. To smooth these out, we can use a different distance metric, perhaps the L2 (Euclidean) distance metric.</p>
+<figure class="note-figure"><img src="../images/note-03/image10.png" alt="Picture 10" loading="lazy" class="note-img" width="503" height="243" style="width: min(100%, 503px); aspect-ratio: 503 / 243;" /></figure>
+<p>With the right choice of distance metric and value of <span class="math-inline">K</span>, the KNN algorithm can actually be applied to any type of data. This, however, depends on the number of training samples the algorithm is given. As the number of training samples increases, the chances that a test sample will be very close to one of the training samples also increases, which in turn increases the accuracy of the algorithm. However, this comes at the cost of increased training time. Additionally, it is not as easy as it seems to have ‘enough’ training data. For just 32x32 black and white images the number of possible images is <span class="math-inline">2<sup>38&#215;38</sup>=10<sup>38</sup></span>. This is more than number of particles in the visible universe, which basically means it is impossible to have enough training data to create a situation that we never see any new test data.</p>
+<p>Because of such reasons, KNN is never really used directly. Instead, it works with other networks. For example, a different model like a ConvNet can be used to extract features from the raw pixels. Feeding these features to a KNN works really well, since new test images of the same categories will result in the ConvNet model given the exact same features to the KNN.</p>
+
+<h2 id="hyperparameters" class="note-heading">Hyperparameters <a href="#hyperparameters" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The value of <span class="math-inline">K</span> and the distance metric are parameters that we choose rather than ones the model learns by itself. Such parameters are called <strong><span style="color:#79B8FF;">hyperparameters</span></strong>. The values of different hyperparameters depend on the problem and cannot be suggested beforehand. The only way to find the correct ones is to use trial and error and perhaps intuition from previous experience.</p>
+
+<h2 id="data-splits" class="note-heading">Data Splits <a href="#data-splits" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Simply training the model on the training data and giving the results as the final accuracy of the model is a poor way to judge the model because the model will always get 100% accuracy. To judge how well the model will do on new data, we need to have a separate <strong><span style="color:#79B8FF;">test set</span></strong> which the model never sees. The performance of the model on that set is how the model will do in the real world.</p>
+<p>However, even this is not enough. In reality, we will need to finetune a variety of hyperparameters to improve the performance of any model. We will change the hyperparameters based on how well the model is doing on the test set. By doing this, we are indirectly teaching the model about the features of the test set as well. This will again cause the model to not generalize to real life data. Instead, we should have yet another set of data called the <strong><span style="color:#79B8FF;">validation set</span></strong>. We train the model and adjust hyperparameters based on how well it is doing on the validation set. Finally, once we are done training our model and are satisfied with it, we run it once on the validation set and report the results.</p>
+<p>A variation of using a validation set is called <strong><span style="color:#79B8FF;">N-Fold Cross Validation</span></strong>. The training and validation sets are rotated in groups called ‘folds’, as shown below. The average results over all combinations is considered to be the final validation set result.</p>
+<figure class="note-figure"><img src="../images/note-03/image11.png" alt="Picture 11" loading="lazy" class="note-img" width="513" height="103" style="width: min(100%, 513px); aspect-ratio: 513 / 103;" /></figure>
+<p>This mechanism is useful when the amount of data we have is limited but is not usually used for deep-learning algorithms due to the increased computational cost of training the model multiple times.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-02-deep-learning-for-computer-vision.html" class="prev">&larr; 02. Deep Learning for Computer Vision</a>
+  <a href="note-04-linear-classifiers.html" class="next">04. Linear Classifiers &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

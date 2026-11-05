@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Pulse Width Modulation - EEE 4483 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">EEE 4483</a><span>/</span><span class="current">06. Pulse Width Modulation</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">EEE 4483: Digital Electronics and Pulse Techniques</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-basics-of-signals.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Basics of Signals</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-operational-amplifiers.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Operational Amplifiers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-oscillators.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Oscillators</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-analogue-to-digital-conversion.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Analogue to Digital Conversion</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-vhdl.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">VHDL</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-pulse-width-modulation.html" class="nav-link active">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Pulse Width Modulation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-programmable-logic-devices.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Programmable Logic Devices</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-digital-communication.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Digital Communication</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-memory-elements.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Memory Elements</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 06</span>
+            <span class="sep">&bull;</span>
+            <span>EEE 4483</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2004/EEE%204483%20%28Digital%20Electronics%20and%20Pulse%20Techniques%29/Notes/06.%20Pulse%20Width%20Modulation.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Pulse Width Modulation</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (4 sections)</summary>
+  <ul>
+    <li ><a href="#applications">Applications</a></li>
+<li ><a href="#types-of-pulse-width">Types of Pulse Width</a></li>
+<li ><a href="#servo-motors">Servo Motors</a></li>
+<li style="padding-left: 1rem;"><a href="#applications-1">Applications</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>In pulse width modulation (PWM), the output signal alternates between on and off within a specified period of time. We use the concept of duty cycles to control the power received by the device.</p>
+<p>A PWM signal consists of two components. Firstly, we have the frequency, which determines how long the signal will take to complete a cycle. Secondly, we have the duty cycle, which would determine the amount of time for which the signal is high, compared to the total time for the cycle.</p>
+<p><br></p>
+
+<h2 id="applications" class="note-heading">Applications <a href="#applications" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>If we were to use a DC voltage for all our devices, the costs would be extremely high. Instead, we use PWM signals. By doing this, the signal appears to be an AC signal. The changes from the on state to the off state happen so fast that we are unable to tell the difference. This also saves energy, since the device is technically only on for a shorter period of time.</p>
+<p>Say we have a fan that has a high voltage of <span class="math-inline"><span class="math-run math-style-p">24V</span></span>. If we run this fan at a <span class="math-inline"><span class="math-run math-style-p">50%</span></span> duty cycle, it would only be on for <span class="math-inline"><span class="math-run math-style-p">50%</span></span> of the time in each clock cycle. The voltage would begin to drop when the device is turned off and would increase again when it is turned on. The average voltage is given by</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Duty Cycle&#215;High Voltage Level=Average Voltage Level</span></span></div>
+<p>Thus, since the duty cycle is <span class="math-inline"><span class="math-run math-style-p">50%</span></span>, the average voltage is <span class="math-inline"><span class="math-run math-style-p">12V</span></span>. If we want to increase the average voltage, and thus make the fan spin faster, we would have to increase the duty cycle.</p>
+<figure class="note-figure"><img src="../images/note-06/image2.svg" alt="Graphic 6" loading="lazy" class="note-img" width="449" height="183" style="width: min(100%, 449px); aspect-ratio: 449 / 183;" /></figure>
+<p><br></p>
+
+<h2 id="types-of-pulse-width" class="note-heading">Types of Pulse Width <a href="#types-of-pulse-width" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Pulse width modulation signals can be of four types:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Pulse Centre Fixed, with the edges modulated
+  </li>
+  <li>Leading Edge Fixed, with the tailing edge modulated
+  </li>
+  <li>Tailing Edge Fixed, with the leading edge modulated
+  </li>
+  <li>Pulse Width Constant, with the period modulated
+  </li>
+</ol>
+<p>We do not need to know details about the differences between these types.</p>
+<p><br></p>
+
+<h2 id="servo-motors" class="note-heading">Servo Motors <a href="#servo-motors" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A servo motor is a special type of motor that uses PWM signals to provide precise angular control. It is not a normal motor that spins continuously, but rather something that can adjust its position to a certain angle and stay in that position. Generally, a servo motor can turn <span class="math-inline"><span class="math-run math-style-p">90&#176;</span></span> in either direction for a total of <span class="math-inline"><span class="math-run math-style-p">180&#176;</span></span> movement. The angle at which it will rest depends on the width of the pulses sent to it. Of course, the width of the pulses is determined by the duty cycle.</p>
+<figure class="note-figure"><img src="../images/note-06/image4.svg" alt="Graphic 7" loading="lazy" class="note-img" width="425" height="280" style="width: min(100%, 425px); aspect-ratio: 425 / 280;" /></figure>
+
+<h3 id="applications-1" class="note-heading">Applications <a href="#applications-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Servo motors have countless applications, some of which are:</p>
+
+<ul class="note-list">
+  <li>Robotics: Every joint of a robot requires a servo motors so that the different parts can be moved at precise angles.
+  </li>
+  <li>Camera Auto-Focus: A highly precise servo motor corrects the lens of the camera on our phones to automatically sharpen an out-of-focus image.
+  </li>
+  <li>Solar Tracking System: Servo motors are used to adjust the angle of solar panels throughout the day so that they continue to face the Sun.
+  </li>
+  <li>Automatic Door Openers: The position of the door is changed using servo motors connected to sensors.
+  </li>
+  <li>Arduino: Servo motors are even incorporated onto simple devices like Arduino devices where the motor can be attached to an output and a switch can be used to control the angle of the motor.
+  </li>
+</ul>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-05-vhdl.html" class="prev">&larr; 05. VHDL</a>
+  <a href="note-07-programmable-logic-devices.html" class="next">07. Programmable Logic Devices &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15. Chapter 15: Transmission Control Protocol - CSE 4511 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4511</a><span>/</span><span class="current">15. Chapter 15: Transmission Control Protocol</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4511: Computer Networks</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-data-communications-and-networking-multiple-access-412d4797bce1.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 12: Multiple Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-wired-lans-ethernet-ab62eb68a1a9.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 13: Wired LANs – Ethernet</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-wireless-lans-c29d899abded.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 14: Wireless LANs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-connecting-lans-backbone-networks-and-virtual-lans-b8d7c0fb0f33.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 15: Connecting LANs, Backbone Networks and Virtual LANs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-network-layer-3f61895a14c2.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 04: Introduction to Network Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv4-addressing-f0a90b4a071e.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 05: IPv4 Addressing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-delivery-and-forwarding-of-ip-packets-ed4e7afa6f1e.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 06: Delivery and Forwarding of IP Packets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-internet-protocol-version-4-5e560e6dd3a8.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 07: Internet Protocol Version 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-address-resolution-protocol-1cf9ece8f997.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 08: Address Resolution Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-internet-control-message-protocol-version-4-aed2452c5416.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 09: Internet Control Message Protocol Version 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-unicast-routing-protocols-50b1750a9f91.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 11: Unicast Routing Protocols</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-the-transport-layer-9174f8f2422f.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 13: Introduction to the Transport Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-transmission-control-protocol-28d483a22010.html" class="nav-link active">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 15: Transmission Control Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-stream-control-transmission-protocol-06f443a8a8fd.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 16: Stream Control Transmission Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv6-addressing-ef5030667dc7.html" class="nav-link ">
+    <span class="nav-num">26.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 26: IPv6 Addressing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv6-protocol-19ffa06b7a1b.html" class="nav-link ">
+    <span class="nav-num">27.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 27: IPv6 Protocol</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 15</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4511</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204511%20%28Computer%20Networks%29/Notes/TCP%20IP%20Protocol%20Suite/15.%20Transmission%20Control%20Protocol.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 15: Transmission Control Protocol</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (24 sections)</summary>
+  <ul>
+    <li ><a href="#1-tcp-services">15.1 TCP Services</a></li>
+<li ><a href="#2-tcp-features">15.2 TCP Features</a></li>
+<li style="padding-left: 1rem;"><a href="#numbering-system">Numbering System</a></li>
+<li ><a href="#3-segment">15.3 Segment</a></li>
+<li ><a href="#4-a-tcp-connection">15.4 A TCP Connection</a></li>
+<li style="padding-left: 1rem;"><a href="#connection-establishment">Connection Establishment</a></li>
+<li style="padding-left: 1rem;"><a href="#connection-termination">Connection Termination</a></li>
+<li style="padding-left: 1rem;"><a href="#syn-flooding-attacks">SYN Flooding Attacks</a></li>
+<li ><a href="#5-state-transition-diagram">15.5 State Transition Diagram</a></li>
+<li ><a href="#6-windows-in-tcp">15.6 Windows in TCP</a></li>
+<li ><a href="#7-flow-control">15.7 Flow Control</a></li>
+<li style="padding-left: 1rem;"><a href="#silly-window-syndrome">Silly Window Syndrome</a></li>
+<li ><a href="#8-error-control">15.8 Error Control</a></li>
+<li style="padding-left: 1rem;"><a href="#fast-retransmission">Fast Retransmission</a></li>
+<li style="padding-left: 1rem;"><a href="#deadlocks">Deadlocks</a></li>
+<li ><a href="#9-congestion-control">15.9 Congestion Control</a></li>
+<li style="padding-left: 1rem;"><a href="#exponential-increase">Exponential Increase</a></li>
+<li style="padding-left: 1rem;"><a href="#additive-increase">Additive Increase</a></li>
+<li style="padding-left: 1rem;"><a href="#multiplicative-decrease">Multiplicative Decrease</a></li>
+<li ><a href="#10-tcp-timers">15.10 TCP Timers</a></li>
+<li style="padding-left: 1rem;"><a href="#retransmission">Retransmission</a></li>
+<li style="padding-left: 1rem;"><a href="#persistence-timer">Persistence Timer</a></li>
+<li style="padding-left: 1rem;"><a href="#keepalive">Keepalive</a></li>
+<li style="padding-left: 1rem;"><a href="#time-wait">Time-Wait</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="1-tcp-services" class="note-heading">15.1 TCP Services <a href="#1-tcp-services" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>TCP provides several services, some of which have been discussed earlier.</p>
+
+<ul class="note-list">
+  <li>Process-to-Process Communication
+  </li>
+  <li>Stream Delivery Service
+  </li>
+  <li>Full-Duplex Communication
+  </li>
+  <li>Multiplexing and Demultiplexing
+  </li>
+  <li>Connection-Oriented Service
+  </li>
+  <li>Reliable Service
+  </li>
+</ul>
+<p>The Stream Delivery Service merits some extra discussion. TCP can transport a <strong><span class="highlight-cyan">stream of bytes</span></strong>. Even though the IP protocol that transports the data breaks up the data into smaller packets, the TCP layer can maintain the stream so that no data is <strong><span class="highlight-cyan">out of order</span></strong>. This makes use of a <strong><span class="highlight-cyan">buffer</span></strong> on the sender’s side and another on the receiver’s side, which maintains the order using a <strong><span class="highlight-cyan">sliding window</span></strong> mechanism.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="516" height="197" style="width: min(100%, 516px); aspect-ratio: 516 / 197;" /></figure>
+<p>TCP creates <strong><span class="highlight-cyan">segments</span></strong> of data, with some header, which it sends to the IP layer.</p>
+
+<h2 id="2-tcp-features" class="note-heading">15.2 TCP Features <a href="#2-tcp-features" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="numbering-system" class="note-heading">Numbering System <a href="#numbering-system" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>TCP is called a <strong><span class="highlight-cyan">byte-oriented</span></strong> protocol. This it because it <strong><span class="highlight-cyan">numbers every byte</span></strong> of data. The number for bytes starts at an <strong><span class="highlight-cyan">arbitrarily generated</span></strong> number, not at <span class="math-inline">0</span>.</p>
+<p>Note that, even though the bytes are the things being numbered, a <strong><span class="highlight-cyan">segment</span></strong> does not consist of just one byte. It can have <strong><span class="highlight-cyan">multiple bytes</span></strong>. Each segment is assigned a <strong><span class="highlight-cyan">sequence</span><span class="highlight-cyan"> number</span></strong>, which is the number of the <strong><span class="highlight-cyan">first byte</span></strong> in the segment. The segments themselves do not have their own number.</p>
+<p>Since TCP is <strong><span class="highlight-cyan">reliable</span></strong>, it also needs to send <strong><span class="highlight-cyan">acknowledgements</span></strong> for every segment.</p>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="3-segment" class="note-heading">15.3 Segment <a href="#3-segment" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image4.svg" alt="Picture 3" loading="lazy" class="note-img" width="413" height="68" style="width: min(100%, 413px); aspect-ratio: 413 / 68;" /></figure>
+<p>A TCP <strong><span class="highlight-cyan">segment</span></strong> consists of a <strong><span class="highlight-cyan">header</span></strong> of <strong><span class="highlight-cyan">20-60 bytes</span></strong> and some data. Just like the IPv4 header, the 20 bytes are the minimum requirement and the extra 40 bytes are for <strong><span class="highlight-cyan">options</span></strong>.</p>
+<p>The <strong><span class="highlight-cyan">header</span></strong> itself consists of several fields.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image6.svg" alt="Picture 4" loading="lazy" class="note-img" width="539" height="255" style="width: min(100%, 539px); aspect-ratio: 539 / 255;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Source Port Address</span></strong> (16 bits)
+  </li>
+  <li><strong><span class="highlight-cyan">Destination Port Address</span></strong> (16 bits)
+  </li>
+  <li><strong><span class="highlight-cyan">Sequence Number</span></strong> (32 bits) – This is required for flow control. Since there are 32 bits, a single segment can have a maximum of <span class="math-inline">2<sup>32</sup></span> bytes.
+  </li>
+  <li><strong><span class="highlight-cyan">Acknowledgement Number</span></strong> (32 bits) – This is the number of the <strong><span class="highlight-cyan">next byte</span></strong> which the receiver expects to receive.
+  </li>
+  <li><strong><span class="highlight-cyan">HLEN</span></strong> (4 bits) – This is the header length.
+  </li>
+  <li><strong><span class="highlight-cyan">Reserved</span></strong> (6 bits)
+  </li>
+  <li><strong><span class="highlight-cyan">Control</span></strong> (6 bits) – These are 6 <strong><span class="highlight-cyan">flags</span></strong> used by TCP for control purposes. These include:
+  <ul class="note-list" style="list-style-type: circle;">
+    <li><strong><span class="highlight-cyan">URG</span></strong> - The <strong><span class="highlight-cyan">Urgent Flag</span></strong> is set to indicate that there is some urgent data that must be sent out immediately, without following the typical order in which it would have been sent out. The actual data can be found using the <strong><span class="highlight-cyan">Urgent Pointer</span></strong> field.
+    </li>
+    <li><strong><span class="highlight-cyan">ACK</span></strong> – The <strong><span class="highlight-cyan">Acknowledgement Flag</span></strong> is related to connection establishment and teardown.
+    </li>
+    <li><strong><span class="highlight-cyan">PSH</span></strong> – The <strong><span class="highlight-cyan">Push Flag</span></strong> is used to push the data to the upper layer. Data is normally sent if the receiving TCP’s buffer is full. This can be overridden to send the data immediately by setting this flag.
+    </li>
+    <li><strong><span class="highlight-cyan">RST</span></strong> – The <strong><span class="highlight-cyan">Reset Flag</span></strong> is related to connection establishment and teardown.
+    </li>
+    <li><strong><span class="highlight-cyan">SYN</span></strong> – The <strong><span class="highlight-cyan">Synchronization Flag</span></strong> is related to connection establishment and teardown.
+    </li>
+    <li><strong><span class="highlight-cyan">FIN</span></strong> – The <strong><span class="highlight-cyan">Finished Flag</span></strong> is related to connection establishment and teardown.
+    </li>
+  </ul>
+  </li>
+  <li><strong><span class="highlight-cyan">Window Size</span></strong> (16 bits) – This is the remaining space in the receiver’s window so that the sender knows how much more data it can send.
+  </li>
+  <li><strong><span class="highlight-cyan">Checksum</span></strong> (16 bits)
+  </li>
+  <li><strong><span class="highlight-cyan">Urgent Pointer</span></strong> (16 bits) – This is related to the <strong><span class="highlight-cyan">URG flag</span></strong>. This points to the data that must be sent urgently.
+  </li>
+  <li><strong><span class="highlight-cyan">Options and Padding</span></strong>
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="4-a-tcp-connection" class="note-heading">15.4 A TCP Connection <a href="#4-a-tcp-connection" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The main thing that sets TCP apart is the fact that it is <strong><span class="highlight-cyan">connection oriented</span></strong>.</p>
+
+<h3 id="connection-establishment" class="note-heading">Connection Establishment <a href="#connection-establishment" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image8.svg" alt="Picture 1" loading="lazy" class="note-img" width="534" height="284" style="width: min(100%, 534px); aspect-ratio: 534 / 284;" /></figure>
+<p><strong><span class="highlight-cyan">Connection establishment</span></strong> involves just <strong><span class="highlight-cyan">three messages</span></strong> and the process is called a <strong><span class="highlight-cyan">three-way handshake</span></strong>.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">SYN</span></strong> - A message from the Client to the Server, informing the server that the client wants to establish a connection
+  </li>
+  <li><strong><span class="highlight-cyan">SYN + ACK</span></strong> - A reply from the server
+  </li>
+  <li><strong><span class="highlight-cyan">ACK</span></strong> - An acknowledgement from the client
+  </li>
+</ol>
+<p>The first thing to happen is <strong><span class="highlight-cyan">Passive Open</span></strong>. This is the Server’s process opening up a <strong><span class="highlight-cyan">socket</span></strong> and declaring that it is prepared to receive connections. Next, the <strong><span class="highlight-cyan">client’s process</span></strong> requests a connection to be made from its own device. This is called <strong><span class="highlight-cyan">Active Open</span></strong>. This is when the message exchanges start.</p>
+<p>The initial <strong><span class="highlight-cyan">SYN message</span></strong> includes a <strong><span class="highlight-cyan">sequence number</span></strong>, which is used to synchronize the starting point of the communication from the client. This is required since the starting sequence number is actually a <strong><span class="highlight-cyan">randomly selected value</span></strong> of 32-bits.</p>
+<p>If the SYN message has a value of <span class="math-inline"><span class="math-run math-style-p">x</span></span> for the sequence number, the <strong><span class="highlight-cyan">SYN + ACK message</span></strong> will have the value <span class="math-inline"><span class="math-run math-style-p">x+1</span></span> in the <strong><span class="highlight-cyan">ACK field</span></strong>, since the server expects that sequence next. However, the server is also sending a <strong><span class="highlight-cyan">sequence number</span></strong>, its own starting sequence number. This is so that the client can synchronize with communication from the server. Once the client receives this message, the connection is open from its side.</p>
+<p>Finally, the client sends an <strong><span class="highlight-cyan">ACK message</span></strong>. If the initial sequence number sent by the server was <span class="math-inline"><span class="math-run math-style-p">y</span></span>, the <strong><span class="highlight-cyan">ACK field</span></strong> for this message will have the value <span class="math-inline"><span class="math-run math-style-p">y+1</span></span>. Once the server receives this message, the connection is open from its side.</p>
+<p>Notice that the last <strong><span class="highlight-cyan">ACK message</span></strong> sent by the client still has the initial sequence number. This tells us that the ACK message <strong><span class="highlight-cyan">does not consume</span></strong> a sequence number. However, note that a <strong><span class="highlight-cyan">SYN message</span></strong>, either alone or combined with an ACK message, <strong><span class="highlight-cyan">does consume</span></strong> a sequence number.</p>
+<p>In both the SYN + ACK and the ACK messages, there is a field labelled <strong><span class="highlight-cyan">rwnd</span></strong>, which stands for <strong><span class="highlight-cyan">Receiving Window</span></strong>. This value indicates the <strong><span class="highlight-cyan">number of bytes</span></strong> the receiver (the one sending the ACK message) has free in its <strong><span class="highlight-cyan">buffer</span></strong>, so that the sender knows how much more data it can send.</p>
+<p><br></p>
+
+<h3 id="connection-termination" class="note-heading">Connection Termination <a href="#connection-termination" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Once a connection is established, <strong><span class="highlight-cyan">bi-directional data transfer</span></strong> can take place. Once all the data is transferred, we enter the <strong><span class="highlight-cyan">Connection Termination</span></strong> stage.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image10.svg" alt="Picture 2" loading="lazy" class="note-img" width="554" height="295" style="width: min(100%, 554px); aspect-ratio: 554 / 295;" /></figure>
+<p>Connection termination also involves <strong><span class="highlight-cyan">three messages</span></strong>:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">FIN</span></strong> – A FIN segment has the FIN flag set. This is sent from the client to the server, requesting that the connection be closed. It is sent when the client process requests its own machine to do so, a process called <strong><span class="highlight-cyan">Active Close</span></strong>. Like the SYN message, the FIN message also <strong><span class="highlight-cyan">consumes a sequence number</span></strong>.
+  </li>
+  <li><strong><span class="highlight-cyan">FIN + ACK</span></strong>- The server acknowledges the FIN request from the client and also sends its own FIN request. This involves the server’s process agreeing to close its own connection, called a <strong><span class="highlight-cyan">Passive Close</span></strong>. When the client receives this message, it closes the connection from its side.
+  </li>
+  <li><strong><span class="highlight-cyan">ACK</span></strong> – The client sends a final acknowledgement to the server, confirming that the connection on the server’s side can also be closed.
+  </li>
+</ol>
+<p>There are however, situations where a <strong><span class="highlight-cyan">three-way handshake</span></strong> is not appropriate for the connection termination stage. Perhaps the client is requesting that the connection be terminated, but the server is not ready to do so, i.e. it still has data to send. In this case, a <strong><span class="highlight-cyan">four-way handshake with half-close</span></strong> is used. The only difference is that the server sends an <strong><span class="highlight-cyan">ACK message</span></strong>, allowing the connection on the client end to be closed, but not a <strong><span class="highlight-cyan">FIN message</span></strong>. Instead, it sends the FIN message when it is ready to close the connection on the server side, at which point the client responds with its own ACK message. Notice that the <strong><span class="highlight-cyan">Passive Close</span></strong> occurs when the server sends its FIN message, not when it acknowledges the client’s FIN message.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image12.svg" alt="Picture 3" loading="lazy" class="note-img" width="540" height="456" style="width: min(100%, 540px); aspect-ratio: 540 / 456;" /></figure>
+<p>Once the connection on the client-side is closed, communication from the client can no longer occur, but communication from the server can.</p>
+
+<h3 id="syn-flooding-attacks" class="note-heading">SYN Flooding Attacks <a href="#syn-flooding-attacks" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">SYN Flooding Attack</span></strong> involves a <strong><span class="highlight-cyan">large number</span></strong> of <strong><span class="highlight-cyan">SYN messages</span></strong> being sent to the same server from <strong><span class="highlight-cyan">invalid clients</span></strong>. This causes the server to be unable to serve actual clients.</p>
+<p>This issue was solved by the <strong><span class="highlight-cyan">SCTP Protocol</span></strong>. We will look into how this was done when studying SCTP.</p>
+<p><br></p>
+
+<h2 id="5-state-transition-diagram" class="note-heading">15.5 State Transition Diagram <a href="#5-state-transition-diagram" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The entire process of connection establishment and termination that we saw in the previous section is managed in TCP with the help of the <strong><span class="highlight-cyan">Finite State Machine</span></strong> described in the State Transition Diagram below:</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image14.svg" alt="Picture 4" loading="lazy" class="note-img" width="507" height="414" style="width: min(100%, 507px); aspect-ratio: 507 / 414;" /></figure>
+<p>The edges in this diagram are in the format <strong><span class="highlight-cyan">input/output</span></strong>. Thus, if we consider a client device that is in the SYN-SENT state, the client receiving a SYN + ACK at this state will cause it to give an ACK as output and move to the ESTABLISHED state.</p>
+<p>The same diagram as above can be viewed as a <strong><span class="highlight-cyan">time-line</span></strong> diagram:</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image16.svg" alt="Picture 5" loading="lazy" class="note-img" width="528" height="660" style="width: min(100%, 528px); aspect-ratio: 528 / 660;" /></figure>
+<p>One important thing to notice is the <strong><span class="highlight-cyan">2MSL Timer</span></strong>. When the client receives a <strong><span class="highlight-cyan">FIN message</span></strong> from the server and sends back an <strong><span class="highlight-cyan">ACK message</span></strong>, it does not immediately go to the CLOSED state. This is because the ACK message might get <strong><span class="highlight-cyan">lost</span></strong>, which will cause <strong><span class="highlight-cyan">another FIN message</span></strong> to arrive.</p>
+<p><br></p>
+<p>The 2MSL timer has enough time to accommodate an ACK message being lost and another FIN message arriving. If the FIN message arrives, then another ACK is sent and the timer is <strong><span class="highlight-cyan">restarted</span></strong>. If one does not arrive, it means that it is safe to move to the CLOSED state. If this is not done, the server might not receive an ACK, which will cause it to <strong><span class="highlight-cyan">remain open forever</span></strong>.</p>
+<p><br></p>
+
+<h2 id="6-windows-in-tcp" class="note-heading">15.6 Windows in TCP <a href="#6-windows-in-tcp" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>TCP uses <strong><span class="highlight-cyan">send and receive windows</span></strong>. We have already discussed this in a previous course, so this section should serve as a reminder.</p>
+<p>Since there is <strong><span class="highlight-cyan">bi-directional communication</span></strong>, both the client and the server need to maintain a send and receive window, so there are <strong><span class="highlight-cyan">four windows</span></strong> in total. For simplicity, we will assume that the send window is on the client side and the receive window is on the server side.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image18.svg" alt="Picture 11" loading="lazy" class="note-img" width="565" height="160" style="width: min(100%, 560px); aspect-ratio: 565 / 160;" /></figure>
+<p>The <strong><span class="highlight-cyan">Send Window</span></strong> is a <strong><span class="highlight-cyan">buffer</span></strong> containing the <strong><span class="highlight-cyan">bytes to be sent</span></strong>. The <span class="math-inline"><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-b">S</span></span><sub><span style="color:#66D9EE;"><span class="math-run math-style-b">F</span></span></sub></span></span><strong><span class="highlight-cyan"> pointer</span></strong> marks the start of the section of bytes that <strong><span class="highlight-cyan">have been sent</span></strong> but have not received any <strong><span class="highlight-cyan">acknowledgement</span></strong>. For each acknowledgement, the <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">f</span></sub></span> pointer <strong><span class="highlight-cyan">moves forward</span></strong>, called <strong><span class="highlight-cyan">closing the window</span></strong>, and the bytes behind it are <strong><span class="highlight-cyan">removed</span></strong> from the buffer.</p>
+<p>The <span class="math-inline"><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-b">S</span></span><sub><span style="color:#66D9EE;"><span class="math-run math-style-b">n</span></span></sub></span></span><strong><span class="highlight-cyan"> pointer</span></strong> marks the start of the section of bytes that are <strong><span class="highlight-cyan">to be sent</span></strong> next. This continues to the <strong><span class="highlight-cyan">end of the window</span></strong>, with the bytes that <strong><span class="highlight-cyan">cannot be sent</span></strong> yet being <strong><span class="highlight-cyan">outside the window</span></strong>. As it becomes possible to send more bytes, the end of the window is <strong><span class="highlight-cyan">extended</span></strong>, called <strong><span class="highlight-cyan">opening the window</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image20.svg" alt="Picture 12" loading="lazy" class="note-img" width="558" height="92" style="width: min(100%, 558px); aspect-ratio: 558 / 92;" /></figure>
+<p>The number of bytes that can be sent is determined by the <strong><span class="highlight-cyan">rwnd value</span></strong> sent by the receiver. If the value sent is <strong><span class="highlight-cyan">larger</span></strong> than the current send window size, then the window will <strong><span class="highlight-cyan">open</span></strong>. If it is <strong><span class="highlight-cyan">smaller</span></strong>, then the window will <strong><span class="highlight-cyan">shrink</span></strong>, which is to say that the end of the window will move left. However, note that even though this last operation is <strong><span class="highlight-cyan">possible</span></strong>, it is not something that ever <strong><span class="highlight-cyan">happens</span></strong>. The receiver does not send rwnd values in a way that will cause shrinking.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image22.svg" alt="Graphic 9" loading="lazy" class="note-img" width="567" height="206" style="width: min(100%, 560px); aspect-ratio: 567 / 206;" /></figure>
+<p>The <strong><span class="highlight-cyan">Receive Window</span></strong> on the other hand, is a little simpler. There is a <strong><span class="highlight-cyan">buffer</span></strong>, and as it <strong><span class="highlight-cyan">receives bytes</span></strong>, it sends out acknowledgements. However, bytes are not immediately pushed to the process, but are rather <strong><span class="highlight-cyan">kept in the buffer</span></strong> until the process <strong><span class="highlight-cyan">pulls</span></strong> them, at which the window <strong><span class="highlight-cyan">closes</span></strong>. As more space becomes available in the buffer, the window <strong><span class="highlight-cyan">opens</span></strong>, which increases the <strong><span class="highlight-cyan">rwnd value</span></strong>.</p>
+<p><br></p>
+
+<h2 id="7-flow-control" class="note-heading">15.7 Flow Control <a href="#7-flow-control" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Flow Control</span></strong> follows directly from the previous section. As discussed, the <strong><span class="highlight-cyan">send window size</span></strong> varies depending on the <strong><span class="highlight-cyan">rwnd value</span></strong> sent by the receiver. This value is the remaining space in the buffer in the <strong><span class="highlight-cyan">receive window</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image24.svg" alt="Picture 10" loading="lazy" class="note-img" width="581" height="569" style="width: min(100%, 560px); aspect-ratio: 581 / 569;" /></figure>
+<p>Notice that <strong><span class="highlight-cyan">shrinking</span></strong> never takes place, even though the <strong><span class="highlight-cyan">send window</span></strong> does get <strong><span class="highlight-cyan">smaller</span></strong>. This only happens when an <strong><span class="highlight-cyan">ACK message</span></strong> has a <strong><span class="highlight-cyan">smaller rwnd value</span></strong>, which causes the send window to <strong><span class="highlight-cyan">close</span></strong>, but not <strong><span class="highlight-cyan">open</span></strong>, thus resulting in a smaller window.</p>
+<p>Also notice that towards the end the receiver sends <strong><span class="highlight-cyan">two acknowledgements</span></strong>, even though it did not receive any new data. The second acknowledgement is due to the fact that the <strong><span class="highlight-cyan">receive window opened</span></strong>. It has the <strong><span class="highlight-cyan">same ACK value</span></strong> but an <strong><span class="highlight-cyan">increased rwnd value</span></strong>.</p>
+<p>We mentioned earlier that to <strong><span class="highlight-cyan">avoid shrinking</span></strong>, the receiver must be careful with the <strong><span class="highlight-cyan">rwnd value</span></strong> it sends. To do this, an equation is followed:</p>
+<p><strong><span class="highlight-cyan">New ACK Number + New rwnd Value </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">≥</span></span></span><strong><span class="highlight-cyan"> Last ACK Number + Last rwnd Value</span></strong></p>
+
+<h3 id="silly-window-syndrome" class="note-heading">Silly Window Syndrome <a href="#silly-window-syndrome" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Say the sender is <strong><span class="highlight-cyan">producing data</span></strong> very <strong><span class="highlight-cyan">slowly</span></strong> or the receiver is <strong><span class="highlight-cyan">receiving data</span></strong> very slowly. The worst-case scenario could be that just 1 byte of data is being transferred with each packet. Even the headers would be much larger than the data in this case. This situation is called the <strong><span class="highlight-cyan">Silly Window Syndrome</span></strong>.</p>
+<p>If the <strong><span class="highlight-cyan">sender</span></strong> is causing the issue, then it can be solved with <strong><span class="highlight-cyan">Nagle’s Algorithm</span></strong>, which simply says to <strong><span class="highlight-cyan">accumulate data</span></strong> until the <strong><span class="highlight-cyan">maximum segment size</span></strong> as decided beforehand by both parties. Alternatively, the segment could be sent when an <strong><span class="highlight-cyan">acknowledgement</span></strong> for the previous segment is received. The first scenario occurs if the <strong><span class="highlight-cyan">application is faster</span></strong> than the network and the second scenario occurs if the <strong><span class="highlight-cyan">network is faster</span></strong> than the application.</p>
+<p><br></p>
+<p>If the <strong><span class="highlight-cyan">receiver</span></strong> is causing the issue, meaning the receiving process is consuming bytes from the buffer one by one, then <strong><span class="highlight-cyan">Clark’s Solution</span></strong> can be used. This dictates that the <strong><span class="highlight-cyan">rwnd value</span></strong> be advertised as <span class="math-inline"><span class="math-run math-style-p">0</span></span> until there is enough space to accommodate the <strong><span class="highlight-cyan">maximum segment size</span></strong> or until <strong><span class="highlight-cyan">half the buffer</span></strong> is empty. Alternatively, we could just <strong><span class="highlight-cyan">not send an acknowledgement</span></strong> until we have some space available. This could of course cause the sender to keep <strong><span class="highlight-cyan">retransmitting</span></strong>, and to avoid that, the maximum delay should not be more than <span class="math-inline"><span class="math-run math-style-p">500ms</span></span>.</p>
+<p><br></p>
+
+<h2 id="8-error-control" class="note-heading">15.8 Error Control <a href="#8-error-control" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span class="highlight-cyan">checksum</span></strong> is used to detect errors in a received packet. If there are errors, an <strong><span class="highlight-cyan">acknowledgement</span></strong> is not sent. Not receiving an acknowledgement within a certain time causes a <strong><span class="highlight-cyan">time-out</span></strong> to occur on the sender’s side, which triggers a <strong><span class="highlight-cyan">retransmission</span></strong>.</p>
+<p>There are some rules that need to be followed when generating acknowledgements:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>We should try to send the ACK for the previous received packet with an outgoing packet, i.e. not generating a separate packet for the ACK itself. This is called <strong><span class="highlight-cyan">Piggybacking</span></strong>.
+  </li>
+  <li><strong><span class="highlight-cyan">Delay sending</span></strong> an ACK until another segment arrives or 500ms have passed. This reduces extra traffic. If a new segment arrives, <strong><span class="highlight-cyan">two ACKs</span></strong> are sent together.
+  </li>
+  <li>There should never be more than <strong><span class="highlight-cyan">two unacknowledged</span></strong> segments, one after another.
+  </li>
+  <li>When an <strong><span class="highlight-cyan">out-of-order</span></strong> segment arrives, it should be accepted and an ACK with the <strong><span class="highlight-cyan">expected segment</span></strong> should be sent. This causes <strong><span class="highlight-cyan">fast retransmission</span></strong>, which we will discuss later.
+  </li>
+  <li>When a <strong><span class="highlight-cyan">missing segment</span></strong> arrives, it should be accepted and an ACK with the expected segment should be sent.
+  </li>
+  <li>If a <strong><span class="highlight-cyan">duplicate segment</span></strong> arrives, an ACK should be <strong><span class="highlight-cyan">immediately sent</span></strong>.
+  </li>
+</ol>
+
+<h3 id="fast-retransmission" class="note-heading">Fast Retransmission <a href="#fast-retransmission" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The sender has a timer, the <strong><span class="highlight-cyan">retransmission timer</span></strong>, which is related to packet retransmissions. If the sender does not get an ACK for the <strong><span class="highlight-cyan">first unacknowledged packet</span></strong> in the send window by the time this timer runs out, that packet is <strong><span class="highlight-cyan">retransmitted</span></strong>.</p>
+<p>Say packet 20 gets lost, but packet 21 is <strong><span class="highlight-cyan">successfully received</span></strong>. Normally, the sender would wait until the retransmission timer runs out to resend packet 20. However, since the receiver sends an ACK asking for packet 20 when it receives packet 21 (according to rule 4), <strong><span class="highlight-cyan">fast retransmission</span></strong> occurs, which causes packet 20 to be retransmitted <strong><span class="highlight-cyan">immediately</span></strong>.</p>
+<p>However, it is still possible that the ACK was sent by the receiver after it received packet 19. To avoid confusion, the sender waits until it receives the same ACK <strong><span class="highlight-cyan">three times</span></strong>, sent after three consecutive unexpected segments arrive, at which point it disregards the retransmission timer. When the receiver gets the missing packet 20, it sends the next ACK immediately, which asks for packet 24 (since 21, 22 and 23 have been received in those three transmissions).</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image26.svg" alt="Picture 10" loading="lazy" class="note-img" width="518" height="340" style="width: min(100%, 518px); aspect-ratio: 518 / 340;" /></figure>
+
+<h3 id="deadlocks" class="note-heading">Deadlocks <a href="#deadlocks" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Say the receiver sends a <strong><span class="highlight-cyan">rwnd value</span></strong> of 0, meaning the sender cannot send anything. After a while, another ACK is sent which has a positive rwnd value, but this ACK is lost. This will cause the sender to simply not send packets ever again. Such a situation is called a <strong><span class="highlight-cyan">deadlock</span></strong>.</p>
+<p>To get around this, the sender also has another timer, called the <strong><span class="highlight-cyan">persistence timer</span></strong>. At the end of this time, the sender checks with the receiver again.</p>
+<p><br></p>
+
+<h2 id="9-congestion-control" class="note-heading">15.9 Congestion Control <a href="#9-congestion-control" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Congestion</span></strong> occurs when a network is carrying <strong><span class="highlight-cyan">too much data</span></strong>, which causes reduced network quality in the form of things like <strong><span class="highlight-cyan">packet loss</span></strong>. To help prevent this from happening, <strong><span class="highlight-cyan">congestion control</span></strong> was introduced.</p>
+<p>For congestion control, the <strong><span class="highlight-cyan">sender</span></strong> maintains a new window, the <strong><span class="highlight-cyan">congestion window</span></strong>. The size of the <strong><span class="highlight-cyan">send window</span></strong> now depends on both the congestion window and the <strong><span class="highlight-cyan">receiv</span><span class="highlight-cyan">e</span><span class="highlight-cyan"> window</span></strong>. The size of the send window will be the <strong><span class="highlight-cyan">minimum</span></strong> of the two. For simplicity, we will assume that the congestion window is always smaller than the receive window.</p>
+
+<h3 id="exponential-increase" class="note-heading">Exponential Increase <a href="#exponential-increase" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Congestion control occurs is several <strong><span class="highlight-cyan">phases</span></strong>. The first phase is the <strong><span class="highlight-cyan">exponential increase phase</span></strong> or the <strong><span class="highlight-cyan">slow start phase</span></strong>. Here, the sender maintains a very <strong><span class="highlight-cyan">small congestion window</span></strong> to start with, with a size of <span class="math-inline"><span class="math-run math-style-p">1</span></span>. For every set of ACKs it receives, the window size is <strong><span class="highlight-cyan">doubled</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image28.svg" alt="Picture 1" loading="lazy" class="note-img" width="527" height="307" style="width: min(100%, 527px); aspect-ratio: 527 / 307;" /></figure>
+<p>Notice that when the window size is increased, the corresponding number of packets is being sent. Only when <strong><span class="highlight-cyan">all the packets</span></strong> are acknowledged does the window size double again.</p>
+
+<h3 id="additive-increase" class="note-heading">Additive Increase <a href="#additive-increase" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The above policy is maintained until the congestion window size becomes equal to a <strong><span class="highlight-cyan">threshold value</span></strong>, as defined by the network. At this point, we enter the second phase, the <strong><span class="highlight-cyan">congestion avoidance phase</span></strong> or the <strong><span class="highlight-cyan">additive increase phase</span></strong>. In this phase, for a <strong><span class="highlight-cyan">complete set of ACKs</span></strong>, the window size is <strong><span class="highlight-cyan">incremented by </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">1</span></span></span>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image30.svg" alt="Picture 2" loading="lazy" class="note-img" width="490" height="352" style="width: min(100%, 490px); aspect-ratio: 490 / 352;" /></figure>
+<p><br></p>
+
+<h3 id="multiplicative-decrease" class="note-heading">Multiplicative Decrease <a href="#multiplicative-decrease" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The above policy is maintained until a <strong><span class="highlight-cyan">congestion is detected</span></strong>. Once this happens, we enter the <strong><span class="highlight-cyan">congestion detection phase</span></strong> or the <strong><span class="highlight-cyan">multiplicative decrease phase</span></strong>.</p>
+<p>A congestion is detected when there is a need for a <strong><span class="highlight-cyan">retransmission</span></strong>. The fact that we are retransmitting a packet means that somewhere in the network, the <strong><span class="highlight-cyan">packet was lost</span></strong>. This can only have happened if there was a node along the path which had a <strong><span class="highlight-cyan">full buffer</span></strong>, which resulted in the packet being dropped.</p>
+<p>There are two ways in which a retransmission might occur. The first is if the <strong><span class="highlight-cyan">RTO timer runs out</span></strong>. This means that either the receiver never received the packet or the ACK for the packet was lost. In either case, this is the result of <strong><span class="highlight-cyan">serious congestion</span></strong> in the network. The second is if we receive <strong><span class="highlight-cyan">three duplicate ACKs</span></strong>. This is <strong><span class="highlight-cyan">less serious</span></strong>, since it means that there was a packet lost in between, but packets after that one were received properly.</p>
+<p>The congestion policy handles the two retransmission scenarios differently due to the different urgencies.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image32.svg" alt="Picture 3" loading="lazy" class="note-img" width="501" height="300" style="width: min(100%, 501px); aspect-ratio: 501 / 300;" /></figure>
+<p>Regardless of the retransmission reason, the <strong><span class="highlight-cyan">threshold value</span></strong> will immediately become <strong><span class="highlight-cyan">half the current window size</span></strong>.</p>
+<p>If the retransmission occurs due to an <strong><span class="highlight-cyan">RTO timeout</span></strong>, the window size is then set to <span class="math-inline"><span class="math-run math-style-p">1</span></span> and the <strong><span class="highlight-cyan">slow start phase</span></strong> starts over.</p>
+<p>If the retransmission occurs due to <strong><span class="highlight-cyan">three duplicate ACKs</span></strong>, the window size is set to the threshold value and the <strong><span class="highlight-cyan">congestion avoidance</span></strong> phase is started again.</p>
+<p>Example</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image34.svg" alt="Picture 4" loading="lazy" class="note-img" width="528" height="228" style="width: min(100%, 528px); aspect-ratio: 528 / 228;" /></figure>
+<p><br></p>
+
+<h2 id="10-tcp-timers" class="note-heading">15.10 TCP Timers <a href="#10-tcp-timers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In TCP, we have four different types of timers:</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image36.svg" alt="Picture 5" loading="lazy" class="note-img" width="444" height="64" style="width: min(100%, 444px); aspect-ratio: 444 / 64;" /></figure>
+
+<h3 id="retransmission" class="note-heading">Retransmission <a href="#retransmission" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Initially, a separate <strong><span class="highlight-cyan">retransmission timer</span></strong> was maintained for every segment, but in modern TCP only a <strong><span class="highlight-cyan">single timer</span></strong> is maintained. If the timer expires, all the <strong><span class="highlight-cyan">outstanding segments</span></strong> are retransmitted.</p>
+<p>The value of the retransmission timer is the same as the <strong><span class="highlight-cyan">round-trip time</span></strong> (RTT). However, the RTT value can vary depending on the amount of network traffic there is. Because of this, the RTT must be <strong><span class="highlight-cyan">calculated</span></strong>.</p>
+<p>In TCP, every segment might not receive an ACK. We can have a single ACK for multiple segments. Due to this, TCP has created a restriction that there can only be a <strong><span class="highlight-cyan">single RTT calculation</span></strong> at any given time.</p>
+<p>However, the measured RTT (<span class="math-inline"><span class="math-run math-style-p">RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">M</span></sub></span>) value is not directly used. From the RTT, we calculate the <strong><span class="highlight-cyan">smoothed RTT</span></strong> (<span class="math-inline"><span class="math-run math-style-p">RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">S</span></sub></span>) and the <strong><span class="highlight-cyan">RTT deviation</span></strong> (<span class="math-inline"><span class="math-run math-style-p">RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">D</span></sub></span>).</p>
+<p>After the <strong><span class="highlight-cyan">first measurement</span></strong>,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">S</span></sub><span class="math-run math-style-p">=RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">M</span></sub></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">D</span></sub><span class="math-run math-style-p">=0.5&#215;RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">M</span></sub></span></div>
+<p>For every measurement after that:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">S</span></sub><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">1-α</span>)<span class="math-run math-style-p">RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">S</span></sub><span class="math-run math-style-p">+α&#215;RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">M</span></sub></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">D</span></sub><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">1-β</span>)<span class="math-run math-style-p">RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">D</span></sub><span class="math-run math-style-p">+β</span>|<span class="math-run math-style-p">RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">S</span></sub><span class="math-run math-style-p">-RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">M</span></sub>|</span></div>
+<p>Here, <span class="math-inline"><span class="math-run math-style-p">α=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">8</span></span></span></span> and <span class="math-inline"><span class="math-run math-style-p">β=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">4</span></span></span></span></p>
+<p>Finally, the RTO value is calculated as</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">RTO=RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">S</span></sub><span class="math-run math-style-p">+4RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">D</span></sub></span></div>
+<p>Example</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image38.svg" alt="Picture 6" loading="lazy" class="note-img" width="511" height="306" style="width: min(100%, 511px); aspect-ratio: 511 / 306;" /></figure>
+<p>If we actually <strong><span class="highlight-cyan">face a retransmission</span></strong> however, the RTO value is <strong><span class="highlight-cyan">doubled</span></strong>. This is because, since the packet is lost, the exact required RTO taking into account the congestion cannot be calculated. Thus, this is used as a thumb rule. This is called <strong><span class="highlight-cyan">Karn’s Algorithm</span></strong>. Note that the <span class="math-inline"><span class="math-run math-style-p">RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">S</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">RT</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">D</span></sub></span> values <strong><span class="highlight-cyan">do not change</span></strong>.</p>
+<p>The new RTO value is maintained until <strong><span class="highlight-cyan">another measurement</span></strong> can be done.</p>
+<p>Example</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-28d483a22010/image40.svg" alt="Picture 7" loading="lazy" class="note-img" width="488" height="298" style="width: min(100%, 488px); aspect-ratio: 488 / 298;" /></figure>
+
+<h3 id="persistence-timer" class="note-heading">Persistence Timer <a href="#persistence-timer" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>As discussed previously, when the <strong><span class="highlight-cyan">receiver window size</span></strong> becomes <strong><span class="highlight-cyan">zero</span></strong>, the <strong><span class="highlight-cyan">sender</span></strong> starts a <strong><span class="highlight-cyan">persistence timer</span></strong>. When this timer runs out, the sender <strong><span class="highlight-cyan">probes</span></strong> the receiver to check if it is ready to receive more packets yet. This helps avoid a <strong><span class="highlight-cyan">deadlock</span></strong> scenario, where the receiver’s ACK updating the window size is lost and the sender keeps waiting forever.</p>
+<p>The persistence timer initially has a value which is the <strong><span class="highlight-cyan">same as the retransmission timer</span></strong>. For every <strong><span class="highlight-cyan">negative response</span></strong> from the receiver, the value is <strong><span class="highlight-cyan">doubled</span></strong> up to a maximum value of <strong><span class="highlight-cyan">60s</span></strong>.</p>
+
+<h3 id="keepalive" class="note-heading">Keepalive <a href="#keepalive" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">Keepalive Timer</span></strong> is used by the <strong><span class="highlight-cyan">server</span></strong> to check whether the client is still active. If there is <strong><span class="highlight-cyan">no communication</span></strong> by the time this timer runs out, we <strong><span class="highlight-cyan">probe</span></strong> the client to check if it is still active. Probes are sent every <strong><span class="highlight-cyan">75s</span></strong> for a total of <strong><span class="highlight-cyan">10 probes</span></strong>, meaning 750s. If there is still no response, the connection is <strong><span class="highlight-cyan">terminated</span></strong>.</p>
+<p>We might not get a response in a scenario where the client <strong><span class="highlight-cyan">crashed</span></strong>, which caused them to be unable to terminate the connection. If there is any communication at all, the timer is <strong><span class="highlight-cyan">reset</span></strong>. The value for this timer is <strong><span class="highlight-cyan">2 hours</span></strong>.</p>
+
+<h3 id="time-wait" class="note-heading">Time-Wait <a href="#time-wait" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We have discussed the <strong><span class="highlight-cyan">Time-Wait Timer</span></strong> earlier. It is used during TCP <strong><span class="highlight-cyan">connection termination</span></strong>, where the sender waits a while after sending the ACK to close the connection, which allows for enough time for the ACK to be lost and a retransmission to occur.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-the-transport-layer-9174f8f2422f.html" class="prev">&larr; 13. Chapter 13: Introduction to the Transport Layer</a>
+  <a href="note-tcp-ip-protocol-suite-stream-control-transmission-protocol-06f443a8a8fd.html" class="next">16. Chapter 16: Stream Control Transmission Protocol &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

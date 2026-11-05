@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Chapter 2: Network Models - CSE 4405 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4405</a><span>/</span><span class="current">02. Chapter 2: Network Models</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4405: Data and Telecommunications</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction-to-data-and-telecommunications.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1 - Introduction to Data and Telecommunications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-network-models.html" class="nav-link active">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Network Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-data-and-signals.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Data and Signals</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-digital-transmission.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Digital Transmission</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-analogue-transmission.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Analogue Transmission</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-bandwidth-utilization.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6: Bandwidth Utilization – Multiplexing and Spreading</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-transmission-media.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7: Transmission Media</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-switching.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 8: Switching</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-09-introduction-to-data-link-layer.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 9: Introduction to Data-Link Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-10-error-detection-and-correction.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 10: Error Detection and Correction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-11-data-link-control.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Data Link Control</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-12-multiple-access.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Multiple Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-gsm.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">GSM</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-the-cellular-concept.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">The Cellular Concept</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 02</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4405</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2004/CSE%204405%20%28Data%20and%20Telecommunications%29/Notes/Chapter%2002%20-%20Network%20Models.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 2: Network Models</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (21 sections)</summary>
+  <ul>
+    <li ><a href="#1-layered-tasks">2.1 Layered Tasks</a></li>
+<li ><a href="#2-the-osi-model">2.2 The OSI Model</a></li>
+<li ><a href="#3-layers-in-the-osi-model">2.3 Layers in the OSI Model</a></li>
+<li style="padding-left: 1rem;"><a href="#communication-between-layers">Communication Between Layers</a></li>
+<li style="padding-left: 1rem;"><a href="#physical-layer">Physical Layer</a></li>
+<li style="padding-left: 1rem;"><a href="#data-link-layer">Data Link Layer</a></li>
+<li style="padding-left: 1rem;"><a href="#network-layer">Network Layer</a></li>
+<li style="padding-left: 1rem;"><a href="#transport-layer">Transport Layer</a></li>
+<li style="padding-left: 1rem;"><a href="#session-layer">Session Layer</a></li>
+<li style="padding-left: 1rem;"><a href="#presentation-layer">Presentation Layer</a></li>
+<li style="padding-left: 1rem;"><a href="#application-layer">Application Layer</a></li>
+<li ><a href="#4-tcp-ip-protocol-suite">2.4 TCP/IP Protocol Suite</a></li>
+<li style="padding-left: 1rem;"><a href="#physical-and-data-link-layers">Physical and Data Link Layers</a></li>
+<li style="padding-left: 1rem;"><a href="#network-layer-1">Network Layer</a></li>
+<li style="padding-left: 1rem;"><a href="#transport-layer-1">Transport Layer</a></li>
+<li style="padding-left: 1rem;"><a href="#application-layer-1">Application Layer</a></li>
+<li ><a href="#5-addressing">2.5 Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#physical-addressing">Physical Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#logical-addressing">Logical Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#port-addressing">Port Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#specific-addressing">Specific Addressing</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p><br></p>
+<p>A network is a combination of hardware and software that sends data form one location to another. The hardware consists of the physical equipment that carries signals from one point of the network to another. The software consists of the instruction sets that make the services we expect from the network possible.</p>
+<p><br></p>
+
+<h2 id="1-layered-tasks" class="note-heading">2.1 Layered Tasks <a href="#1-layered-tasks" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Consider the task of sending an email. This can be broken down into several steps, each of which can be handled by a separate software package. This type of approach is called a layered approach.</p>
+<p>Consider the image below:</p>
+<figure class="note-figure"><img src="../images/note-02/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="452" height="451" style="width: min(100%, 452px); aspect-ratio: 452 / 451;" /></figure>
+<p>Here, we have two friends writing letters to each other. This process is broken down into several parts. First consider that the person on the left is sending a letter. This letter is recorded on a piece of paper, put in an envelope and dropped in a mail box. Afterwards, the mail is taken to the postal office. Finally, the letter is given to a carrier. On the other side, the carrier delivers the letter to the post office, then the post office delivers the letter to the final address, where the envelope is unsealed and the letter read.</p>
+<p>Notice how the path went from top to bottom on the sender’s side, and from bottom to top on the receiver’s side. There are three layers, each of which does some different task. The top layer can be considered to be the user support layer. This is the layer that the users interact with. The bottom layer can be considered to be the communication layer, since it deals with the actual transport of the letter from one destination to another.</p>
+<p><br></p>
+
+<h2 id="2-the-osi-model" class="note-heading">2.2 The OSI Model <a href="#2-the-osi-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The Open Systems Interconnection (OSI) is a layered framework that is the standard design for network systems. Note that OSI is not a protocol.</p>
+<p>The OSI model has 7 layers.</p>
+<figure class="note-figure"><img src="../images/note-02/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="296" height="200" style="width: min(100%, 296px); aspect-ratio: 296 / 200;" /></figure>
+<p>The top 3 layers are called the user support layers, and the bottom 3 are called the network support layers. The middle layer acts as a bridge between the user and network support layers.</p>
+<p>There are a few points we need to note about this model.</p>
+
+<ul class="note-list">
+  <li>All the layers provide services to the layers above them. We shall study what these services are in a moment. There are a lot of protocols running in the different layers, but this point helps understand them. The upper layers decide which protocols must be used by the lower layers when they make use of their services. For example, an application developer will decide what his needs are, and based on that, the transport layer will have to use the TCP or the UDP protocol.
+  </li>
+  <li>If we want bi-directional communication, all the layers must implement opposite tasks. Going back to the first example with the letter, the top layer must be capable of writing data, as well as reading data. If the data is encrypted, the layer must be able to encrypt and decrypt data.
+  </li>
+  <li>At any time, there should be an identical object in the sender and receiver machines. Again, considering the first example, the top layer deals with some raw data on both the sender and receiver side. In the bottom layer, both the sender and receiver deal with the transport of a sealed envelope.
+  </li>
+</ul>
+<p>Now consider this figure.</p>
+<figure class="note-figure"><img src="../images/note-02/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="492" height="361" style="width: min(100%, 492px); aspect-ratio: 492 / 361;" /></figure>
+<p>Here, we have two devices that are communicating each other, with two intermediate devices, which can simply be routers. When a message is being sent from the device on the left, it goes down 7 layers, reaches the first router, goes up 3 layers till the network layer, comes back down, goes to another router, again goes up 3 layers and back down, and finally reaches the destination device, going up all 7 layers.</p>
+<p>Notice how at every layer the object being dealt with is exactly the same. Also notice that the router only deals with the bottom 3 layers, which we know to be the network support layers.  Because of this, routers are called layer 3 devices. Only the two main devices deal with the user interface layers and the transport layer.</p>
+<p>Since every layer needs to interact with the layers on the same level on different devices, each layer adds some extra information onto the original message. For example, the application layer on the sender’s end adds some information which the application layer on the receiver’s end uses to establish some communication between those two layers. Thus, this is an end-to-end communication.</p>
+<p><br></p>
+
+<h2 id="3-layers-in-the-osi-model" class="note-heading">2.3 Layers in the OSI Model <a href="#3-layers-in-the-osi-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="communication-between-layers" class="note-heading">Communication Between Layers <a href="#communication-between-layers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are three types of delivery.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Process-to-Process Delivery
+  </li>
+  <li>Host-to-Host Delivery
+  </li>
+  <li>Hop-to-Hop Delivery/Node-to-Node Delivery
+  </li>
+</ol>
+<p>The application and transport layers are responsible for process-to-process delivery. The network layer is responsible for host-to-host delivery. The data link layer is responsible for hop-to-hop delivery.</p>
+<p>Now to look at what all of this means. Consider the diagram below:</p>
+<figure class="note-figure"><img src="../images/note-02/image8.svg" alt="Picture 5" loading="lazy" class="note-img" width="442" height="145" style="width: min(100%, 442px); aspect-ratio: 442 / 145;" /></figure>
+<p>Say we have two machines that are communicating. Each machine can have several processes open on it at any time, with the data being sent from one of the processes. Say <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> on machine <span class="math-inline"><span class="math-run math-style-p">A</span></span> is the same application as <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">4</span></sub></span> on machine <span class="math-inline"><span class="math-run math-style-p">B</span></span>, and they are trying to communicate. All of the data from <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> must be delivered to <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">4</span></sub></span>. Since there are multiple processes open on each machine, which process should receive the data being sent needs to be identified accurately. This is being done by the transport and application layers. The identification itself is done with the help of port addresses.</p>
+<p>The fact that the data is going from machine <span class="math-inline"><span class="math-run math-style-p">A</span></span> to machine <span class="math-inline"><span class="math-run math-style-p">B</span></span> is a delivery that is handled by the network layer. We need to be able to identify the machines on either end, and this is done with the help of logical address, such as the IP address. This is unique for the devices on a network. The network layer is responsible for generating the packet for these logical addresses. They do not deal with which processes on the machine should be involved.</p>
+<p>However, we cannot directly send data from one machine to another. The data goes to a switch, which sends it to a router, which sends it to another router which finally gives it to a switch on the receiver’s end. This is called hop-to-hop delivery. This delivery requires each of the devices on the route to be identifiable, which is done with physical addressing. This could be the mac address of the device, which is a fixed, permanent and unique address every machine has.</p>
+<p>Thus, when data comes from the application layer to the transport layer, it takes all of it and adds the source and destination port addresses. This goes to the network layer, which just adds the source and destination logical address. This goes to the data link layer, which adds the source and destination physical addresses. Every other layer is also adding some information, but we will look at those details later. On the receiver’s side, each of the corresponding layers removes the corresponding information.</p>
+<figure class="note-figure"><img src="../images/note-02/image10.svg" alt="Picture 8" loading="lazy" class="note-img" width="381" height="236" style="width: min(100%, 381px); aspect-ratio: 381 / 236;" /></figure>
+<p>Thus, each layer is adding some information, called headers. This process is called encapsulation.</p>
+<figure class="note-figure"><img src="../images/note-02/image6.svg" alt="Picture 7" loading="lazy" class="note-img" width="484" height="355" style="width: min(100%, 484px); aspect-ratio: 484 / 355;" /></figure>
+<p>The physical layer transports the data via the communication medium to a router. The router’s physical layer receives the object and passes it to the data link layer. At this point, the data is exactly the same as it was when leaving the data link layer of the source machine. The data link layer can only understand the data added by the data link layer of the source machine. This is then pushed to the network layer, which can again only read the data added by the network layer of the source machine. It uses the data to identify the destination machine, and acts accordingly to send the data to the receiver’s router.</p>
+
+<h3 id="physical-layer" class="note-heading">Physical Layer <a href="#physical-layer" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The physical layer performs the actual transmission of the electromagnetic signals. The transmission of the individual bits is overseen by this layer.</p>
+<p>The responsibilities of the physical layer include:</p>
+
+<ul class="note-list">
+  <li>Conversion of binary data into signals
+  </li>
+  <li>Selection of transmission mode (simplex, half-duplex or full-duplex)
+  </li>
+  <li>Defining the characteristics of the interface between devices and the transmission medium
+  </li>
+  <li>Defining the type of the transmission medium
+  </li>
+  <li>Controlling transmission rates
+  </li>
+  <li>Synchronize sender and receiver clocks so they work with the same bits at the same time
+  </li>
+  <li>Line configuration, or how devices are connected to the media. This can be point-to-point (2 devices directly connected) or multi-point (multiple devices connected to a single link.
+  </li>
+  <li>Physical topology
+  </li>
+</ul>
+<p><br></p>
+
+<h3 id="data-link-layer" class="note-heading">Data Link Layer <a href="#data-link-layer" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The data link layer is responsible for moving frames from one hop to the next. Its responsibilities all refer to these hops, not to the actual end-to-end transmission. Its responsibilities include:</p>
+
+<ul class="note-list">
+  <li>Framing – The stream of bits coming in from the network layer are divided into manageable data units, called frames.
+  </li>
+  <li>Physical Addressing – A header is added to each frame to define the sender and receiver of the frame.
+  </li>
+  <li>Flow Control – If the sender can send data faster than the receiver can receive data, the speed is regulated. This refers to intermediate devices, not the end device. Flow control for the latter is handled in the transport layer.
+  </li>
+  <li>Error Control – Mechanisms are added to detect and retransmit damaged or lost frames, instead of correcting them, which can be costly. It is also possible to detect duplicate frames. All of this is put in the trailer.
+  </li>
+  <li>Access Control – There are protocols used in this layer to determine which device in a network should have control over the link at a given time. There are several protocols related to this which we will be studying later.
+  </li>
+</ul>
+<p>The unit for the data link layer is the frame. Note that frames are changed at every hop, and the source and destination for every new frame is different. For example, if machines <span class="math-inline"><span class="math-run math-style-p">A</span></span> and <span class="math-inline"><span class="math-run math-style-p">B</span></span> are exchanging data, the first frame might have its source as <span class="math-inline"><span class="math-run math-style-p">A</span></span> and destination as <span class="math-inline"><span class="math-run math-style-p">C</span></span>, an intermediate node, the second frame might have its source as <span class="math-inline"><span class="math-run math-style-p">C</span></span> and destination as <span class="math-inline"><span class="math-run math-style-p">D</span></span>, another intermediate node, and finally the third frame goes from <span class="math-inline"><span class="math-run math-style-p">D</span></span> to the actual recipient <span class="math-inline"><span class="math-run math-style-p">B</span></span>.</p>
+<p><br></p>
+
+<h3 id="network-layer" class="note-heading">Network Layer <a href="#network-layer" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The network layer deals with packets of data, and ensures that the actual destination is reached, even if it is on a different network. If two devices are on the same network, there might not be a need for the network layer at all.</p>
+<p>The responsibilities of the network layer include:</p>
+
+<ul class="note-list">
+  <li>Logical Addressing – The physical addressing implemented by the data link layer only deals with devices on the same network. The network layer adds a header to the packet coming from the upper layer which includes the logical addresses of the sender and receiver. We shall discuss logical addresses a little later.
+  </li>
+  <li>Routing – When multiple networks are working together, the devices, or routers, that switch packets to their final destination make use of the routing mechanism of the network layer.
+  </li>
+</ul>
+<p>Essentially, the data link layer is what managed to get data from the source to the router on the network. The network layer is what allowed the router to figure out which device on which network the data needs to be sent to next, so that its final destination can be reached. There are different metrics that are used to choose which path to take, such as time, cost, etc. The information regarding which paths are optimal are stored on a routing table.</p>
+<p><br></p>
+
+<h3 id="transport-layer" class="note-heading">Transport Layer <a href="#transport-layer" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The transport layer deals with process to process delivery. The network layer treats each packet as though they were completely unrelated to each other. The transport layer on the other hand, ensures all the data from a process arrives intact, and in order. It handles both error control and flow control with regards to the two end devices.</p>
+<p>Other responsibilities of the transport layer include:</p>
+
+<ul class="note-list">
+  <li>Service-point addressing or port addressing added to the header of each segment to identify the correct process.
+  </li>
+  <li>Segmentation of messages into smaller parts, each containing a sequence number, and reassembly of the messages in the correct sequence. The numbered segments also help identify any lost packets and ask that they be retransmitted. The unit for the transport layer is the segment.
+  </li>
+  <li>Connection Control – The transport layer can either be connectionless, where all the packets are just sends each segment independently, or connection-oriented, where the transport layers of the source and destination make a connection before delivering the packets. Having a connection makes the process more reliable.
+  </li>
+  <li>Flow control between the end devices.
+  </li>
+  <li>Error control for the entire message to prevent damage, loss or duplication. Error correction occurs in the form of retransmission.
+  </li>
+</ul>
+<p><br></p>
+
+<h3 id="session-layer" class="note-heading">Session Layer <a href="#session-layer" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The session layer deals with dialogue control, which allows the two systems to enter a half-duplex or full-duplex communication, and synchronization, which breaks a very large amount of data into checkpoints so they can be individually checked.</p>
+
+<h3 id="presentation-layer" class="note-heading">Presentation Layer <a href="#presentation-layer" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The presentation layer deals with data translation, data encryption and data compression.</p>
+
+<h3 id="application-layer" class="note-heading">Application Layer <a href="#application-layer" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The application layer is the one used to interact with the network. It covers everything from e-mail to remote file access to usage of a shared database.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Layer</p></th><th><p>Uses</p></th></tr></thead><tbody><tr><td><p>Application</p></td><td><p>Access network resources</p></td></tr><tr><td><p>Presentation</p></td><td><p>Translation, Encryption and Compression</p></td></tr><tr><td><p>Session</p></td><td><p>Establish, manage and terminate sessions</p></td></tr><tr><td><p>Transport</p></td><td><p>Provide reliable process-to-process message delivery and error recovery</p></td></tr><tr><td><p>Network</p></td><td><p>Move packets end-to-end</p></td></tr><tr><td><p>Data Link</p></td><td><p>Organize bits into frames and provide hop-to-hop delivery</p></td></tr><tr><td><p>Physical</p></td><td><p>Transmit bits over a medium and provide mechanical and electrical specifications</p></td></tr></tbody></table></div>
+<h2 id="4-tcp-ip-protocol-suite" class="note-heading">2.4 TCP/IP Protocol Suite <a href="#4-tcp-ip-protocol-suite" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The only difference between the OSI model and the TCP/IP is that the Session and Presentation layers do not exist in the latter. They are part of the Application layer. Notice that we did not even discuss these two layers since they are not of much importance anyways.</p>
+<figure class="note-figure"><img src="../images/note-02/image12.svg" alt="Picture 6" loading="lazy" class="note-img" width="190" height="280" style="width: min(100%, 190px); aspect-ratio: 190 / 280;" /></figure>
+<p>In the TCP/IP protocol suite, the session, presentation and application layers are merged together to make the application layer. All the layers are similar to those in the OSI model and their functions are the same as well.</p>
+
+<h3 id="physical-and-data-link-layers" class="note-heading">Physical and Data Link Layers <a href="#physical-and-data-link-layers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The physical and data link layers do not have any fixed protocol. Their implementation depends on the methods with which the physical connections are developed.</p>
+<p><br></p>
+
+<h3 id="network-layer-1" class="note-heading">Network Layer <a href="#network-layer-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In the network layer, the dominant protocol being used is IP. IP uses four supporting protocols, ARP, RARP, ICMP and IGMP, which will be discussed later on.</p>
+
+<h3 id="transport-layer-1" class="note-heading">Transport Layer <a href="#transport-layer-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The transport layer has three protocols, UDP, SCTP and TCP. UDP is unreliable and SCTP is a combination of TCP and UDP.</p>
+
+<h3 id="application-layer-1" class="note-heading">Application Layer <a href="#application-layer-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In the application layer, we have a wide variety of protocols like SMTP, FTP, HTTP, DNS, SNMP, etc.</p>
+<p><br></p>
+
+<h2 id="5-addressing" class="note-heading">2.5 Addressing <a href="#5-addressing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are four layers of addressing. Physical addressing is used in the data link and physical layers, logical addressing is used in the network layer (also called the IP layer), port addressing is used in the transport layer and specific addressing is used in the application layer.</p>
+
+<h3 id="physical-addressing" class="note-heading">Physical Addressing <a href="#physical-addressing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A physical address is the address of a node as defined by its LAN or WAN, also sometimes called its MAC address. It is included in the frame used by the data link layer.</p>
+
+<h3 id="logical-addressing" class="note-heading">Logical Addressing <a href="#logical-addressing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Physical addresses are not sufficient for different networks, since they may use different formats. Logical addresses, or IP addresses, use a universal format that allows each host to be identified uniquely. IP addresses are 4-bit numbers represented in decimal notation.</p>
+<p>Physical addresses may change from hop-to-hop, but the logical address usually remains the same. Note that this simply means that the physical address given to a packet of data changes from source to destination but its logical address does not. We are not discussing the actual hosts, for which the opposite is true. The host machine’s MAC address can never change, but its IP address can. We are not concerned about that for now.</p>
+<p>IP addresses of the source and destination are added to the packet in the network layer.</p>
+
+<h3 id="port-addressing" class="note-heading">Port Addressing <a href="#port-addressing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Port addresses are 16-bit numbers used to uniquely identify processes on a machine. For a packet of data, the port address remains the same from source to destination.</p>
+
+<h3 id="specific-addressing" class="note-heading">Specific Addressing <a href="#specific-addressing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Specific addresses are used by applications. These could be things like email addresses. We will not be discussing specific addressing.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-01-chapter-01-introduction-to-data-and-telecommunications.html" class="prev">&larr; 01. Chapter 1 - Introduction to Data and Telecommunications</a>
+  <a href="note-03-chapter-03-data-and-signals.html" class="next">03. Chapter 3: Data and Signals &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Chapter 4: Cache Memory - CSE 4305 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4305</a><span>/</span><span class="current">04. Chapter 4: Cache Memory</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4305: Computer Organization and Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 01</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-performance-issues.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Performance Issues</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-top-level-view-of-computer.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Top-Level View of Computer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-cache-memory.html" class="nav-link active">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Cache Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-internal-memory.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Internal Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-external-memory.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6: External Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-input-output.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7: Input/Output</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-operation-system-support.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 8: Operation System Support</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-09-number-systems.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 9: Number Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-10-computer-arithmetic.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 10: Computer Arithmetic</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-11-digital-logic.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Digital Logic</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-12-characteristics-and-functions-of-instruction-sets.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Instruction Sets – Characteristics and Functions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-chapter-13-addressing-modes-and-formats-of-instruction-sets.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Chapter 13: Instruction Sets – Addressing Modes and Formats</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-chapter-14-processor-structure-and-function.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Chapter 14: Processor Structure and Function</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-chapter-20-control-unit-operation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Chapter 20: Control Unit Operation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-introduction-to-computer-organization-and-architecture.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Introduction to Computer Organization and Architecture</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 04</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4305</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204305%20%28Computer%20Organization%20and%20Architecture%29/Notes/Chapter%2004%20-%20Cache%20Memory.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 4: Cache Memory</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (12 sections)</summary>
+  <ul>
+    <li ><a href="#1-computer-memory-system-overview">4.1 Computer Memory System Overview</a></li>
+<li style="padding-left: 1rem;"><a href="#memory-hierarchy">Memory Hierarchy</a></li>
+<li ><a href="#2-cache-memory-principles">4.2 Cache Memory Principles</a></li>
+<li ><a href="#3-elements-of-cache-design">4.3 Elements of Cache Design</a></li>
+<li style="padding-left: 1rem;"><a href="#cache-addresses">Cache Addresses</a></li>
+<li style="padding-left: 1rem;"><a href="#cache-size">Cache Size</a></li>
+<li style="padding-left: 1rem;"><a href="#mapping-function">Mapping Function</a></li>
+<li style="padding-left: 1rem;"><a href="#memory-address-divisions">Memory Address Divisions</a></li>
+<li style="padding-left: 1rem;"><a href="#replacement-algorithms">Replacement Algorithms</a></li>
+<li style="padding-left: 1rem;"><a href="#write-policy">Write Policy</a></li>
+<li style="padding-left: 1rem;"><a href="#line-size">Line Size</a></li>
+<li style="padding-left: 1rem;"><a href="#number-of-caches">Number of Caches</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>The computer memory system is used for storage of data. It exhibits the widest range of type, technology, organization, performance and cost of any component of the computer system. No single technology can satisfy all the storage requirements, which results in a typical computer system having a hierarchy of memory subsystems based on different features.</p>
+<p><br></p>
+
+<h2 id="1-computer-memory-system-overview" class="note-heading">4.1 Computer Memory System Overview <a href="#1-computer-memory-system-overview" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Characteristics of Memory Systems</p>
+<p>We can classify memory systems based on the following characteristics:</p>
+<div class="table-wrapper"><table class="note-table"><tbody><tr><th rowspan="2"><p><strong>Location</strong></p></th><th><p>Internal (e.g., processor registers, cache, main memory)</p></th></tr><tr><td><p>External (e.g., optical disks, magnetic disks, tapes)</p></td></tr><tr><td rowspan="2"><p><strong>Capacity</strong></p></td><td><p>Number of words</p></td></tr><tr><td><p>Number of bytes</p></td></tr><tr><td rowspan="2"><p><strong>Unit of Transfer</strong></p></td><td><p>Word</p></td></tr><tr><td><p>Block</p></td></tr><tr><td rowspan="4"><p><strong>Access Method</strong></p></td><td><p>Sequential</p></td></tr><tr><td><p>Direct</p></td></tr><tr><td><p>Random</p></td></tr><tr><td><p>Associative</p></td></tr><tr><td rowspan="3"><p><strong>Performance</strong></p></td><td><p>Access time</p></td></tr><tr><td><p>Cycle time</p></td></tr><tr><td><p>Transfer rate</p></td></tr><tr><td rowspan="4"><p><strong>Physical Type</strong></p></td><td><p>Semiconductor</p></td></tr><tr><td><p>Magnetic</p></td></tr><tr><td><p>Optical</p></td></tr><tr><td><p>Magneto-optical</p></td></tr><tr><td rowspan="2"><p><strong>Physical Characteristics</strong></p></td><td><p>Volatile/non-volatile</p></td></tr><tr><td><p>Erasable/non-erasable</p></td></tr><tr><td><p><strong>Organization</strong></p></td><td><p>Memory modules</p></td></tr></tbody></table></div><p>Location can refer to internal memory, such as main memory, registers and cache, which can be directly accessed by the processor, or to external memory, such as a disk, tape or pen-drive that are accessible via I/O controllers.</p>
+<p>Capacity is usually measured in bits or bytes (1 bytes = 8 bits) or words (groups of bytes) while external memory is usually measured in bytes.</p>
+<p>Data can be transferred to and from memory as words, where the word length is equal to the number of electrical lines connected to the memory module, or as blocks, which consists of a group of words.</p>
+<p>The method of access can be sequential, where a linear sequence must be followed to reach a location like in memory tapes, direct access, where any location can immediately be accessed like in magnetic disks, random access, where locations are selected randomly like in RAM and registers, or associative access, where a portion of the data itself is used to identify the location where it is stored like in caches.</p>
+<p>Performance can be measured based on access time (latency) from the instance of addressing to the instance of availability, memory cycle time, which is the access time plus the time before another access can begin, or transfer rate of data. For the last one, in random access memory, it is equal to 1/cycle time and for non-random access memory it is given by <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">n</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">A</span></sub><span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span></span><span class="math-den"><span class="math-run math-style-p">R</span></span></span></span> where <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">n</span></sub></span> is the average time to read or write <span class="math-inline"><span class="math-run math-style-p">n</span></span> bits, <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">A</span></sub></span> is the average access time and <span class="math-inline"><span class="math-run math-style-p">R</span></span> is the transfer rate in bits per second.</p>
+<p>Division based on physical types gives us semiconductor memory, magnetic memory, optical memory and magneto-optical memory. We can also divide based on physical characteristics, like whether the memory is volatile (information lost when power is lost) or non-volatile (information retained until deliberately changed, requiring no power) or erasable or not (BIOS is not erasable).</p>
+<p>Finally, division based on organization looks at how the memory cell was created, considering IC types and their relative positions.</p>
+
+<h3 id="memory-hierarchy" class="note-heading">Memory Hierarchy <a href="#memory-hierarchy" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The design constraints of a computer’s memory are based on three questions: how much, how fast and how expensive.</p>
+<p>How much is an open ended question. If memory is available, applications will be developed to use it. How fast, depends on whether the memory is able to keep up with the processor. The cost must also have a reasonable relationship with the other components. Of course, these three properties are related. Faster access time means greater cost per bit, greater capacity means smaller cost per bit but slower access time.</p>
+<p>Designers would typically like to use larger capacity memory which is also conveniently cheaper, but meeting performance requirements means using faster, more expensive and smaller memory. The way to get past this is to use a hierarchy of different types of memory. As we go down the hierarchy, the cost per bit decreases, capacity increases, access times increases and frequency of access from the processor decreases. The key to the success of this system is the last part, decreasing frequency of access. It makes use of a principle known as the locality of reference. Memory references by the processor for a particular program tend to cluster together, such as when loops or arrays are used. Thus, a large amount of data from that area of the main memory is moved to a smaller, faster memory, so that further accesses to that data, which is likely to be needed soon, is quicker. This is true for multiple levels of memory as well.</p>
+
+<h2 id="2-cache-memory-principles" class="note-heading">4.2 Cache Memory Principles <a href="#2-cache-memory-principles" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Cache is designed as a mid-point, combining the access time of expensive, fast memory with the large memory size of cheaper, slower memory. The cache contains a copy of a portion of the main memory. When the processor needs some data, the cache is first checked. If the data is available, it is called a cache hit. If not, it is called a cache miss. In the second scenario, a block of data containing the data needed is loaded from the main memory onto the cache, from where the required data is passed to the processor. Due to the phenomenon of locality of reference, there are likely to be future calls to the data in that block, which can then be loaded quickly from the cache.</p>
+<p>There are likely to be multiple levels of cache over which the same process is occurring. L1 cache is fast but small, L2 cache is above that and is bigger but slower and so on. Data is loaded onto higher levels of cache and brough onto lower levels as required.</p>
+<p>The main memory consists of <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">n</span></sup></span> addressable words, with each word having a unique <span class="math-inline"><span class="math-run math-style-p">n</span></span>-bit address. This can be divided into <span class="math-inline"><span class="math-run math-style-p">M</span></span> blocks of <span class="math-inline"><span class="math-run math-style-p">K</span></span> words each. Thus, <span class="math-inline"><span class="math-run math-style-p">M=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">n</span></sup></span><span class="math-den"><span class="math-run math-style-p">K</span></span></span></span>. The cache on the other hand, contains <span class="math-inline"><span class="math-run math-style-p">m</span></span> blocks, which are called lines. Each line consists of the same <span class="math-inline"><span class="math-run math-style-p">K</span></span> words, plus a tag of a few bits and control bits. Notice that this means we can never use all of the space in the cache to store data. The length of the line, not including tag and control bits, is the line size. Since the number of lines is considerably less than the number of memory blocks, only a portion of the blocks can reside in the lines at any time. Each line thus has a tag that helps identify which block is currently stored. The control bits indicate whether or not the data has been modified since the last read operation. If it has, then it needs to be copied onto the main memory. Data is transferred as blocks from the main memory to the cache, and then as words from the cache to the processor.</p>
+
+<h2 id="3-elements-of-cache-design" class="note-heading">4.3 Elements of Cache Design <a href="#3-elements-of-cache-design" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>When considering how to design cache memory, there are a few things we need to look at:</p>
+<div class="table-wrapper"><table class="note-table"><tbody><tr><th rowspan="2"><p><strong>Cache Addresses</strong></p></th><th><p>Logical</p></th></tr><tr><td><p>Physical</p></td></tr><tr><td><p><strong>Cache Size</strong></p></td><td></td></tr><tr><td rowspan="3"><p><strong>Mapping Function</strong></p></td><td><p>Direct</p></td></tr><tr><td><p>Associative</p></td></tr><tr><td><p>Set associative</p></td></tr><tr><td rowspan="4"><p><strong>Replacement Algorithm</strong></p></td><td><p>Least recently used (LRU)</p></td></tr><tr><td><p>First in first out (FIFO)</p></td></tr><tr><td><p>Least frequently used (LFU)</p></td></tr><tr><td><p>Random</p></td></tr><tr><td rowspan="2"><p><strong>Write Policy</strong></p></td><td><p>Write through</p></td></tr><tr><td><p>Write back</p></td></tr><tr><td><p><strong>Line Size</strong></p></td><td></td></tr><tr><td rowspan="2"><p><strong>Number of Caches</strong></p></td><td><p>Single or two level</p></td></tr><tr><td><p>Unified or split</p></td></tr></tbody></table></div><p><br></p>
+
+<h3 id="cache-addresses" class="note-heading">Cache Addresses <a href="#cache-addresses" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Many processors support something called virtual memory. Essentially, this allows programs to address memory from a logical point of view, without considering how much memory is physically available. This allows the program to seemingly reside in its entirety in the memory of the system. A memory management unit (MMU) is used to translate the virtual memory addresses into physical memory addresses.</p>
+<p>In this scenario, the designer may choose to place the cache between the processor and the MMU. This would allow the cache to use the virtual addresses to store data, which is turn would allow the processor to access the cache directly, without having to go through the MMU. Such a cache is known as a virtual or logical cache, as opposed to a physical cache which stores data using physical addresses form the main memory.</p>
+<p>Virtual cache is faster than physical cache since it does not need to wait for the MMU to translate the addresses. The problem however, is that each application is given the same virtual memory space, i.e. addresses that start at <span class="math-inline"><span class="math-run math-style-p">0</span></span>. Thus, the same virtual address in two different applications refer to two different physical addresses. This is solved by either flushing the cache memory with each application context switch, or by adding extra bits to each line of the cache to identify which virtual address it refers to.</p>
+<p><br></p>
+
+<h3 id="cache-size" class="note-heading">Cache Size <a href="#cache-size" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Cache size has already been discussed. We want the cache to be small enough so that the cost per bit is low, but large enough so that the average access time is low. Smaller caches are preferred for other reasons too. Larger caches have more gates, which tends to make them slightly slower. The availability of chip and board area also limits cache size. Since the performance of cache is sensitive to the nature of the work being done, it is difficult to choose a single optimum cache size.</p>
+
+<h3 id="mapping-function" class="note-heading">Mapping Function <a href="#mapping-function" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Since there are fewer cache lines than memory blocks, we need to have an algorithm to map main memory blocks into cache lines, and also to identify which main memory block is currently held in a cache line. The mapping function dictates how the cache is organized. There are three techniques available, direct mapping, associative mapping and set-associative mapping.</p>
+<p>Direct Mapping (<a href="https://www.youtube.com/watch?v=pSarQQTJbDA" target="_blank" rel="noopener" class="doc-link"><span class="highlight-cyan">Mandatory Video of Indian Dude Explaining Everything</span></a>)</p>
+<p>This is the simplest mapping method, where each block from the main memory is mapped onto a single possible cache line. It follows the following expression</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">i=j modulo m</span></span></div>
+<p>where <span class="math-inline"><span class="math-run math-style-p">i</span></span> is the cache line number, <span class="math-inline"><span class="math-run math-style-p">j</span></span> is the memory block number and <span class="math-inline"><span class="math-run math-style-p">m</span></span> is the number of lines in the cache. Essentially, the main memory is divided into sections, with each section having the size of the cache. Thus, the first block from each section can only be put into the first line of the cache, the second block from each section into the second line and so on. If the main memory has 8 blocks number from <span class="math-inline"><span class="math-run math-style-p">000</span></span> to <span class="math-inline"><span class="math-run math-style-p">111</span></span> and the cache has 4 lines numbered from <span class="math-inline"><span class="math-run math-style-p">00</span></span> to <span class="math-inline"><span class="math-run math-style-p">11</span></span>, <span class="math-inline"><span class="math-run math-style-p">000</span></span> and <span class="math-inline"><span class="math-run math-style-p">100</span></span> can only be put in <span class="math-inline"><span class="math-run math-style-p">00</span></span>, <span class="math-inline"><span class="math-run math-style-p">001</span></span> and <span class="math-inline"><span class="math-run math-style-p">101</span></span> can only be put in <span class="math-inline"><span class="math-run math-style-p">01</span></span> and so on. The bits on the right side of the main memory block address that match with the addresses of the cache are used to identify which line to put that particular block in, and the bits on the left side of the block address act as a tag to identify which block (<span class="math-inline"><span class="math-run math-style-p">000</span></span> or <span class="math-inline"><span class="math-run math-style-p">100</span></span>) is currently in that cache location. Note that each block also has its data (the words) with it, which was ignored while considering which line to put the block in. When the processor makes requests, the requests include the tag, block address and the word address. Once the correct block is found, the word address is used to identify the word inside the block and return it to the processor.</p>
+<p>Direct mapping is relatively simple and inexpensive. The only problem occurs when a program happens to reference words repeatedly that swap into the same cache lines. This causes a low hit ratio since the blocks must be repeatedly swapped, a phenomenon known as ‘thrashing’.</p>
+<p>A way to reduce thrashing is to remember the data which was just swapped out of the cache. This is done by storing the data in another cache, known as the victim cache. This allows the data to be read more quickly than if it had had to be loaded from the main memory again.</p>
+<p>Associative Mapping (<a href="https://www.youtube.com/watch?v=Pg6bqkekAXY" target="_blank" rel="noopener" class="doc-link"><span class="highlight-cyan">Video</span></a>)</p>
+<p>Here, a block from main memory can be loaded onto any line of the cache. The cache control logic interprets the memory address as just a tag for a block and the addresses for the words, with no further division and with the tag uniquely identifying a block in main memory. To determine if a block is present in the cache, the control logic must simultaneously examine every line’s tag. Associative mapping also gives us flexibility with which line to replace when new blocks must be loaded. These are discussed a little later, under Replacement Algorithms. The main disadvantage of associate mapping is that complex circuitry is need to parallelly examine the tags of all the lines in the cache.</p>
+<p>Set-Associative Mapping<strong> </strong>(<a href="https://www.youtube.com/watch?v=isbdr73Ymug" target="_blank" rel="noopener" class="doc-link"><span class="highlight-cyan">Video</span></a>)</p>
+<p>This is a compromise between direct mapping and associative mapping. A select number of lines (<span class="math-inline"><span class="math-run math-style-p">K</span></span>) from the cache are grouped into a set. Blocks from main memory are connected to sets using direct mapping, and inside the sets, associative mapping is used. For example, say we have a 128-byte main memory, with blocks of 8 bytes. Thus, the main memory block addresses are from 0000 to 1111. Let the cache size be 32 bytes, which gives us 4 lines of 8 bytes each, with addresses from 00 to 11. If we use 2-way Set Associative Mapping, then each set has 2 lines (<span class="math-inline"><span class="math-run math-style-p">K=2</span></span>). Since we have only 2 sets, we can use just 1-bit to identify a set, 0 or 1. From the main memory, every block that has a least significant bit of 0, i.e. 0000, 0010, 0100, etc. all go to the first set, while every block that has a least significant bit of 1 go the second set. Now, say we load the data from memory addresses 0001 and 0011 to the cache. Both of these will go to set 2, since their least significant bit is 1. Inside the cache, their most significant bits are used as tags, i.e. 000 and 001 respectively. When the processor makes a request, the request as usual, consists of a block address and a word address. In the cache, the least significant bit of the block address is used to identify which set to check in, and the most significant bits of the block address are used to parallelly check the blocks present in that set. Since the size of a set is small, parallelly checking the blocks takes much less work than it did in Associative Mapping.</p>
+<p><strong><br></strong></p>
+
+<h3 id="memory-address-divisions" class="note-heading">Memory Address Divisions <a href="#memory-address-divisions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Take a main memory of 128 bytes with a block size of 8 bytes. Thus, we have 128/8 = 16 blocks. To represent 16 addresses, we will require 4 bits, from 0000 to 1111. Say we have a cache of 32 bytes. Since 32/8 = 4, we have 4 lines in the cache, with addresses from 00 to 11. Since a single block is of 8 bytes, we require 3 bits to identify a word inside a block (2<sup>3</sup> = 8). The processor will send requests in the format 0100110. Here, the least significant 3 bits identify a word, and the most significant 4 bits are a block address. The block address here is 0100.</p>
+<p>Using direct mapping, we know that the block address is divided into a cache line address and a tag. The cache line address here would be 00 and the tag would be 01. The computer goes to cache line 00, verifies that the tag is 01, goes inside that cache line and retrieves the word at the address 110.</p>
+<p>For associative mapping, the entire block address is the tag. For set associative mapping, with a 2-way set, we know that the set address is identified using 1 bit. Thus, the set address would be 0, and the tag would be 010.</p>
+
+<h3 id="replacement-algorithms" class="note-heading">Replacement Algorithms <a href="#replacement-algorithms" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When the cache is filled, some block must be replaced when a new block is brought it. With Direct Mapping, there is no choice, but with Associative and Set-Associative Mapping, an algorithm is needed to determine which block to replace. The algorithm is implemented in hardware to achieve high speeds. There are four replacement algorithms:</p>
+
+<ul class="note-list">
+  <li>Least Recently Used (LRU): The least recently used block is replaced. This is very easy to implement in 2-Way Set Associative Mapping since there are only 2 blocks in a set. When a block in a set is used, it sets a new, additional bit called the USE bit to 1, and sets the USE bit of the other block to 0. When a block needs to be replaced, the one with a USE bit of 0 is replaced. For fully associative mapping, a separate list of indexes is used. When a block is used, it goes to the front of the list. When replacement must occur, the block at the back of the list is replaced. LRU should give the best hit ratio. This, along with its ease of implementation, makes it the most popular replacement algorithm.
+  </li>
+  <li>First in First Out (FIFO): The block that has been in the cache longest is replaced first. This use a circular buffer.
+  </li>
+  <li>Least Frequently Used (LFU): The block that is referenced the least is replaced. This could be implemented with the help of a counter.
+  </li>
+  <li>Random: A line is picked at random and replaced. Simulation studies show that this method is only slightly inferior to the others.
+  </li>
+</ul>
+
+<h3 id="write-policy" class="note-heading">Write Policy <a href="#write-policy" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When a block in the cache is about to be replaced, we need to check if it has been edited. If the block has not been written onto since it was first read, then it can simply be overwritten. However, if it has been written onto, then then main memory must be updated by writing the line of cache out to the block of memory before overwriting it. There are a variety of write policies with different performance and economic trade-offs.</p>
+<p>There are primarily two problems. First, more than one device may have access to the main memory, such as I/O modules. If a word is altered in the cache, the corresponding memory word is invalid and vice versa. Second, if there are multiple processors and a word is altered in the local cache of one processor, that word is invalid in all other processors.</p>
+<p>The simplest way to solve these problems called write-through. Any write operations are made directly to the main memory as well as to the cache. Other processors-cache modules monitor traffic to main memory to maintain consistency. The main disadvantage here is that it generates substantial memory traffic and may create a bottleneck.</p>
+<p>An alternative technique is called write back, where any alternation to a line in cache causes a dirty bit or use bit to be set. When a block is replaced, the previous data is written onto main memory only if the use bit is set. The problem here is that portions of the main memory may be invalid, and hence access by I/O modules can only be allowed through the cache. This causes a more complex circuitry and potential bottlenecks.</p>
+<p>Neither of these techniques solves the problem of the same data being in multiple caches in a bus organization. All the caches have invalid data if even one cache data is changed. A system that prevents this problem is said to maintain cache coherency. Possible approaches include:</p>
+
+<ul class="note-list">
+  <li>Bus watching with write through: Each cache controller monitors the bus to check whether their shared data has been altered. If it has, it invalidates its own data.
+  </li>
+  <li>Hardware transparency: Additional hardware is used to update all caches when main memory is updated.
+  </li>
+  <li>Noncacheable memory: A portion of the main memory is chosen and cache is not allowed to fetch data from there. Data is always read or written directly from that portion. Typically, vulnerable data is stored here to avoid inconsistency.
+  </li>
+</ul>
+<p><strong><br></strong></p>
+
+<h3 id="line-size" class="note-heading">Line Size <a href="#line-size" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We must also consider the size of a line when designing cache memory. When a block of data is retrieved from the main memory, some words alongside the desired word are also retrieved. This is the line size. As we increase the amount of data being retrieved (and thus the line size), the hit ratio will at first increase due to the principle of locality. Data nearby the data requested is also likely to be needed soon. However, as line size keeps decreasing, we will start to retrieve data that is further away and is less likely to be needed, which will in turn decrease the hit ratio. Two forces come into play. Firstly, larger blocks mean fewer blocks can be stored in the cache, which means blocks will be replaced shortly after being fetched. Secondly, as blocks become larger, each additional word in the block is less likely to be needed in the future. No optimum line size has ever definitively been found.</p>
+
+<h3 id="number-of-caches" class="note-heading">Number of Caches <a href="#number-of-caches" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The use of caches originally began with a single one, but recently multiple caches are being used. We now have multilevel caches. As logic density has increased, it has even become possible to have a cache directly on the processor chip. This reduces the need to retrieve data via an eternal bus, and also reduced the distance from the requested data, both of which increase execution speeds. This also frees the bus to support other transfers. This brings up the question of whether we need off-chip caches at all. The answer, mostly, seems to be yes. In the case where data is not found on the on-chip cache, the data would otherwise have to be searched for on the main memory, which would take significantly more time. Instead, we use a secondary level of cache, the L2 cache, which stores more data.</p>
+<p>We also have a choice over unified versus split caches. Unified caches store both data and instructions, while split caches are two separate caches, one for data and one for instructions. The split caches exist on the same level, with instructions being searched for in one and data being used from another.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-03-chapter-03-top-level-view-of-computer.html" class="prev">&larr; 03. Chapter 3: Top-Level View of Computer</a>
+  <a href="note-05-chapter-05-internal-memory.html" class="next">05. Chapter 5: Internal Memory &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

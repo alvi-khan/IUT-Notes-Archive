@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Chapter 04: Cut-Sets and Cut-Vertices - CSE 4803 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4803</a><span>/</span><span class="current">04. Chapter 04: Cut-Sets and Cut-Vertices</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4803: Graph Theory</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-00-pre-introduction-discarded-materials.html" class="nav-link ">
+    <span class="nav-num">00.</span>
+    <span class="nav-text">Pre-Introduction (Discarded Materials)</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-paths-and-circuits.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Paths and Circuits</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-trees.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-cut-sets-and-cut-vertices.html" class="nav-link active">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 04: Cut-Sets and Cut-Vertices</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-planar-and-dual-graphs.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 05: Planar and Dual Graphs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-08-coloring-covering-and-partitioning.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 08: Coloring, Covering and Partitioning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-09-directed-graphs.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 09: Directed Graphs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-de-bruijn-sequences.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">De Bruijn Sequences</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-graph-traversal-algorithms.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Graph Traversal Algorithms</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 04</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4803</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2008/CSE%204803%20%28Graph%20Theory%29/Notes/04.%20Chapter%2004%20-%20Cut-Sets%20and%20Cut-Vertices.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 04: Cut-Sets and Cut-Vertices</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (8 sections)</summary>
+  <ul>
+    <li ><a href="#properties-of-cut-sets">Properties of Cut-Sets</a></li>
+<li ><a href="#fundamental-cut-sets">Fundamental Cut-Sets</a></li>
+<li ><a href="#fundamental-circuits-and-cut-sets">Fundamental Circuits and Cut-Sets</a></li>
+<li ><a href="#edge-connectivity-and-vertex-connectivity">Edge Connectivity and Vertex Connectivity</a></li>
+<li ><a href="#flow">Flow</a></li>
+<li ><a href="#1-isomorphic-graphs">1-Isomorphic Graphs</a></li>
+<li ><a href="#2-isomorphic-graphs">2-Isomorphic Graphs</a></li>
+<li ><a href="#circuit-correspondence">Circuit Correspondence</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>A <strong><span style="color:#79B8FF;">cut-set</span></strong> is a set of edges in a connected graph <span class="math-inline">G</span>, the removal of which causes <span class="math-inline">G</span> to become <strong><span style="color:#79B8FF;">disconnected</span></strong>. Additionally, the set should not have any <strong><span style="color:#79B8FF;">proper subset</span></strong> which can be removed to disconnect <span class="math-inline">G</span>.</p>
+<figure class="note-figure"><img src="../images/note-04/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="419" height="243" style="width: min(100%, 419px); aspect-ratio: 419 / 243;" /></figure>
+<p>For the first graph above, <span class="math-inline">{a,c,d,f}</span> is a cut-set. This is not necessarily the only cut-set however. <span class="math-inline">{a,c,h}</span> is also a cut-set. However, <span class="math-inline">{a,c,d,h}</span> is not a cut-set even though it would disconnect the graph, since it has a proper subset, <span class="math-inline">{a,c,h}</span>, which is a cut-set.</p>
+<p>As we remove one cut-set of a graph, the number of <strong><span style="color:#79B8FF;">vertices</span></strong> remains unchanged. However, the number of <strong><span style="color:#79B8FF;">components</span></strong> increases by 1. Thus, the <strong><span style="color:#79B8FF;">rank</span></strong>, <span class="math-inline">r=n-k</span>, decreases by 1.</p>
+<p>For <strong><span style="color:#79B8FF;">trees</span></strong>, every edge is a cut-set.</p>
+
+<h2 id="properties-of-cut-sets" class="note-heading">Properties of Cut-Sets <a href="#properties-of-cut-sets" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Consider a <strong><span style="color:#79B8FF;">spanning tree</span></strong> <span class="math-inline">T</span>, which by definition connects all the vertices of a graph, and an arbitrary cut-set <span class="math-inline">S</span> of the same graph. It is not possible for <span class="math-inline">T∩S</span> to be empty, since that would mean that removing <span class="math-inline">S</span> from the graph does not disconnect the graph.</p>
+<p>Theorem 4.1: Every cut-set in a connected graph <span class="math-inline">G</span> must contain at least one branch from every spanning tree of <span class="math-inline">G</span>.</p>
+<p>The reverse of this is also true. Consider a set <span class="math-inline">Q</span> which is the minimal set of edges containing at least one branch from every spanning tree of <span class="math-inline">G</span>. If we remove <span class="math-inline">Q</span> from <span class="math-inline">G</span>, the graph will becoming disconnected. This makes <span class="math-inline">Q</span> a <strong><span style="color:#79B8FF;">cut-set</span></strong>, and more specifically, a <strong><span style="color:#79B8FF;">minimal cut-set</span></strong>.</p>
+<p>Theorem 4.2: In a connected graph <span class="math-inline">G</span>, any minimal set of edges containing at least one branch of every spanning tree of <span class="math-inline">G</span> is a cut-set.</p>
+<p>Theorem 4.3: Every circuit has an even number of edges in common with any cut-set.</p>
+<p>Consider the graph shown below which has a cut-set <span class="math-inline">S</span> which partitions the graph into two mutually exclusive and disjoint subsets <span class="math-inline">V<sub>1</sub></span> and <span class="math-inline">V<sub>2</sub></span>. If a circuit is contained entirely within <span class="math-inline">V<sub>1</sub></span> or entirely without <span class="math-inline">V<sub>2</sub></span>, it has 0 edges in common with <span class="math-inline">S</span>, which is an even number. If a circuit has one edge going from <span class="math-inline">V<sub>1</sub></span> to <span class="math-inline">V<sub>2</sub></span>, it must also have another edges going back from <span class="math-inline">V<sub>2</sub></span> to <span class="math-inline">V<sub>1</sub></span> due to the closed nature of a circuit. Thus, the number of edges in common with <span class="math-inline">S</span> must be even.</p>
+<figure class="note-figure"><img src="../images/note-04/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="372" height="183" style="width: min(100%, 372px); aspect-ratio: 372 / 183;" /></figure>
+
+<h2 id="fundamental-cut-sets" class="note-heading">Fundamental Cut-Sets <a href="#fundamental-cut-sets" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-04/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="389" height="209" style="width: min(100%, 389px); aspect-ratio: 389 / 209;" /></figure>
+<p>For the graph above, all possible cut-sets are shown with dotted lines and the bold lines show a spanning tree. To disconnect the vertex <span class="math-inline">v<sub>1</sub></span>, we must take the cut-set <span class="math-inline">{a,b}</span>. This cut-set contains one branch from the spanning tree and one chord. If a cut-set contains a single branch while the rest of the edges are chords, it is called a <strong><span style="color:#79B8FF;">fundamental cut-set</span></strong>.</p>
+<p>Theorem 4.4: The ring sum of any two cut-sets is either a third cut-set or an edge disjoint union of cut-sets.</p>
+<p>For the graph above, <span class="math-inline">{d,e,f}<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">⨁</span></span><span class="math-nary-body">{f,g,h}</span></span>={d,e,g,h}</span>, which is another cut-set, while <span class="math-inline">{d,e,g,h}<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">⨁</span></span><span class="math-nary-body">{f,g,k}</span></span>={d,e,f,h,k}</span>, which is the edge disjoint union of the two cut-sets <span class="math-inline">{d,e,f}</span> and <span class="math-inline">{h,k}</span>.</p>
+
+<h2 id="fundamental-circuits-and-cut-sets" class="note-heading">Fundamental Circuits and Cut-Sets <a href="#fundamental-circuits-and-cut-sets" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Suppose a graph has a spanning tree with the branches <span class="math-inline">b<sub>1</sub></span>, <span class="math-inline">b<sub>2</sub></span>, <span class="math-inline">…</span> and let one of the chords be <span class="math-inline">c<sub>i</sub></span>. We can create a <strong><span style="color:#79B8FF;">fundamental circuit</span></strong> <span class="math-inline"><span class="math-run math-style-p">Γ</span></span> using the spanning tree and <span class="math-inline">c<sub>i</sub></span>.</p>
+<p>Every branch of a spanning tree has a <strong><span style="color:#79B8FF;">fundamental cut-set</span></strong> associated with it. Let <span class="math-inline">S<sub>1</sub></span> be a fundamental cut-set formed using <span class="math-inline">b<sub>1</sub></span> and <span class="math-inline">q</span> other chords, <span class="math-inline">c<sub>1</sub></span>, <span class="math-inline">c<sub>2</sub></span>, <span class="math-inline">…</span>, <span class="math-inline">c<sub>q</sub></span>. From theorem 4.3, we know that <span class="math-inline"><span class="math-run math-style-p">Γ</span></span> and <span class="math-inline">S<sub>1</sub></span> must have an even number of edges in common. One of these edges is <span class="math-inline">b<sub>1</sub></span> of course. The other must therefore be <span class="math-inline">c<sub>i</sub></span>. The same argument can be made for every other fundamental cut-set we can create using each of the other branches.</p>
+<p>In addition, it is also not possible for any cut-set <span class="math-inline">S&#39;</span> to exist which contains <span class="math-inline">c<sub>i</sub></span> but not any of the branches from <span class="math-inline"><span class="math-run math-style-p">Γ</span></span>. Otherwise, there would be only one edge in common with <span class="math-inline">S&#39;</span> and <span class="math-inline"><span class="math-run math-style-p">Γ</span></span>, contradicting theorem 4.3.</p>
+<p>Theorem 4.5: A chord <span class="math-inline">c<sub>i</sub></span> that determines a fundamental circuit <span class="math-inline"><span class="math-run math-style-p">Γ</span></span> occurs in every fundamental cut-set associated with the branches of <span class="math-inline"><span class="math-run math-style-p">Γ</span></span> and in no other cut-set.</p>
+<p>Example:</p>
+<figure class="note-figure"><img src="../images/note-04/image3.png" alt="Picture 4" loading="lazy" class="note-img" width="389" height="209" style="width: min(100%, 389px); aspect-ratio: 389 / 209;" /></figure>
+<p>Let <span class="math-inline"><span class="math-run math-style-p">Γ</span>={f,e,h,k}</span>. The fundamental cut-sets are thus <span class="math-inline">{e,d,f}</span>, <span class="math-inline">{f,g,h}</span> and <span class="math-inline">{f,g,k}</span> for the branches <span class="math-inline">e</span>, <span class="math-inline">h</span> and <span class="math-inline">k</span> respectively. All of these cut-sets have <span class="math-inline">f</span> in common.</p>
+
+<h2 id="edge-connectivity-and-vertex-connectivity" class="note-heading">Edge Connectivity and Vertex Connectivity <a href="#edge-connectivity-and-vertex-connectivity" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Edge Connectivity</span></strong> refers to the number of edges in the smallest cut-set, i.e., the number of edges that must be removed at the minimum to make a graph disconnected.</p>
+<p><strong><span style="color:#79B8FF;">Vertex Connectivity</span></strong> refers to the number of vertices that must be removed at the minimum to make a graph disconnected. Remember that removing a vertex also removes any edges incident on that vertex. If the vertex connectivity of a graph is <span class="math-inline">k</span>, the graph is said to be <span class="math-inline"><span style="color:#79B8FF;"><span class="math-run math-style-bi">k</span></span></span><strong><span style="color:#79B8FF;">-connected</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-04/image4.png" alt="Picture 13" loading="lazy" class="note-img" width="172" height="199" style="width: min(100%, 172px); aspect-ratio: 172 / 199;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-04/image5.png" alt="Picture 14" loading="lazy" class="note-img" width="178" height="199" style="width: min(100%, 178px); aspect-ratio: 178 / 199;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image6.png" alt="Picture 15" loading="lazy" class="note-img" width="242" height="152" style="width: min(100%, 242px); aspect-ratio: 242 / 152;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-04/image7.png" alt="Picture 16" loading="lazy" class="note-img" width="234" height="150" style="width: min(100%, 234px); aspect-ratio: 234 / 150;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image8.png" alt="Picture 5" loading="lazy" class="note-img" width="263" height="199" style="width: min(100%, 263px); aspect-ratio: 263 / 199;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-04/image9.png" alt="Picture 6" loading="lazy" class="note-img" width="262" height="198" style="width: min(100%, 262px); aspect-ratio: 262 / 198;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image10.png" alt="Picture 7" loading="lazy" class="note-img" width="143" height="142" style="width: min(100%, 143px); aspect-ratio: 143 / 142;" /></figure>
+<p>For trees, the edge connectivity and vertex connectivity are both 1. In the case of vertex connectivity, the vertex that is removed is called the <strong><span style="color:#79B8FF;">cut</span><span style="color:#79B8FF;">-</span><span style="color:#79B8FF;">vertex</span></strong> or the <strong><span style="color:#79B8FF;">articulation point</span></strong>. This must be a <strong><span style="color:#79B8FF;">non-pendent</span></strong> vertex.</p>
+<p>A graph that can be disconnected by removing a single vertex, such as a tree, is called a <strong><span style="color:#79B8FF;">separable graph</span></strong>.</p>
+<p>Theorem 4.7: In any graph, if there is a vertex <span class="math-inline">v</span> such that all paths between two other vertices <span class="math-inline">v<sub>1</sub></span> and <span class="math-inline">v<sub>2</sub></span> go through <span class="math-inline">v</span>, then <span class="math-inline">v</span> is called a <strong><span style="color:#79B8FF;">cut</span><span style="color:#79B8FF;">-</span><span style="color:#79B8FF;">vertex</span></strong>. Essentially, if we remove <span class="math-inline">v</span>, then the graph is guaranteed to become disconnected.</p>
+<p>One example of the use case for all of the information we just learnt is the construction of roads between cities. In the case of an attack on the country, if the enemy must capture the cut-vertices in order to disconnect the city. Ensuring that the number of cut-vertices is high will make this more difficult. For example, in the graph below, both the edge connectivity and the vertex connectivity is <span class="math-inline">4</span>.</p>
+<figure class="note-figure"><img src="../images/note-04/image11.png" alt="Picture 8" loading="lazy" class="note-img" width="164" height="163" style="width: min(100%, 164px); aspect-ratio: 164 / 163;" /></figure>
+<p>Theorem 4.8: Edge connectivity cannot exceed the minimum degree of any vertex.</p>
+<p>Theorem 4.9: Vertex connectivity cannot exceed the edge connectivity.</p>
+<p>Suppose we have <span class="math-inline">n</span> vertices and <span class="math-inline">e</span> edges. This means that the total degree of the graph is <span class="math-inline">2e</span>. The best case scenario here is to <strong><span style="color:#79B8FF;">distribute the degrees</span></strong>. This will ensure that no vertex is given a lower degree in order to give some other vertex a higher degree. As such, the maximum degree is <span class="math-inline">⌊<span class="math-frac"><span class="math-num">2e</span><span class="math-den">n</span></span>⌋</span>, which makes the maximum vertex connectivity <span class="math-inline">⌊<span class="math-frac"><span class="math-num">2e</span><span class="math-den">n</span></span>⌋</span>.</p>
+<p>Theorem 4.10: The maximum vertex connectivity one can achieve with a graph <span class="math-inline">G</span> of <span class="math-inline">n</span> vertices and <span class="math-inline">e</span> edges, where <span class="math-inline">e&gt;n-1</span>, is <span class="math-inline">⌊<span class="math-frac"><span class="math-num">2e</span><span class="math-den">n</span></span>⌋</span>.</p>
+
+<h2 id="flow" class="note-heading">Flow <a href="#flow" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Flow</span></strong> refers to the transfer of material from one point to another via a graph, such as the one shown below.</p>
+<figure class="note-figure"><img src="../images/note-04/image12.png" alt="Picture 10" loading="lazy" class="note-img" width="162" height="166" style="width: min(100%, 162px); aspect-ratio: 162 / 166;" /></figure>
+<p>There are a few rules to calculating the flow:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Apart from the source and target, the amount of material entering a node must be equal to the amount of material exiting it.
+  </li>
+  <li>The maximum flow is only restricted by the capacity of the pipes, as denoted by their weights.
+  </li>
+  <li>There are no leaks.
+  </li>
+</ol>
+<p>Our goal is to calculate the <strong><span style="color:#79B8FF;">maximum flow</span></strong> and the <strong><span style="color:#79B8FF;">path</span></strong> via which this flow occurs. More formally, for a connected graph <span class="math-inline">G</span>, we must find the <strong><span style="color:#79B8FF;">cut</span><span style="color:#79B8FF;">-</span><span style="color:#79B8FF;">set</span></strong> between two nodes, <span class="math-inline">A</span> and <span class="math-inline">B</span>. The capacity of the cut-set is the sum of the capacities of each of the edges in the cut-set.</p>
+<p>Theorem 4.13: The maximum flow between <span class="math-inline">A</span> and <span class="math-inline">B</span> is equal to the minimum capacity of all cut-sets between <span class="math-inline">A</span> and <span class="math-inline">B</span>.</p>
+<p>The above theorem is also called the <strong><span style="color:#79B8FF;">Min-Cut Max-Flow Theorem</span></strong>.</p>
+
+<h2 id="1-isomorphic-graphs" class="note-heading">1-Isomorphic Graphs <a href="#1-isomorphic-graphs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-04/image13.png" alt="Picture 9" loading="lazy" class="note-img" width="450" height="386" style="width: min(100%, 450px); aspect-ratio: 450 / 386;" /></figure>
+<p>Consider the two graphs above. The first graph is a <strong><span style="color:#79B8FF;">separable</span></strong> graph and the second graph is clearly derived from the first graph, but they are <strong><span style="color:#79B8FF;">not isomorphic</span></strong>.</p>
+<p>The original separable graph has a <strong><span style="color:#79B8FF;">set of non-separable subgraphs</span></strong>, called <strong><span style="color:#79B8FF;">blocks</span></strong>. The graph is divided into blocks based on where the <strong><span style="color:#79B8FF;">cut-vertices</span></strong> are. The second graph was created by extracting each of these blocks into a <strong><span style="color:#79B8FF;">component</span></strong>. Each of the components are <strong><span style="color:#79B8FF;">isomorphic</span></strong> to one of the blocks. This phenomenon is called <strong><span style="color:#79B8FF;">1-Isomorphism</span></strong>.</p>
+<p>In addition to the above, all <strong><span style="color:#79B8FF;">isomorphic</span></strong> graphs are also <strong><span style="color:#79B8FF;">1-isomorphic</span></strong>.</p>
+<p>Theorem 4.14: If <span class="math-inline">G<sub>1</sub></span> and <span class="math-inline">G<sub>2</sub></span> are two 1-isomorphic graphs, the rank of <span class="math-inline">G<sub>1</sub></span> equals the rank of <span class="math-inline">G<sub>2</sub></span> and the nullity of <span class="math-inline">G<sub>1</sub></span> equals the nullity of <span class="math-inline">G<sub>2</sub></span>.</p>
+<p>Proof:</p>
+<p>Whenever we split <span class="math-inline">G<sub>1</sub></span> into two components at one of the cut-vertices, the total number of vertices increases by <span class="math-inline">1</span> and the total number of components also increases by <span class="math-inline">1</span>. Since the rank of a graph is the difference between the number of vertices and the number of components, it remains unchanged.</p>
+<p>The splitting process does not modify the number of edges. Nullity is the difference between the number of edges and the rank of a graph, which thus remains unchanged as well.</p>
+
+<h2 id="2-isomorphic-graphs" class="note-heading">2-Isomorphic Graphs <a href="#2-isomorphic-graphs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Consider a graph <span class="math-inline">G</span> that is 2-connected, i.e., it has a vertex connectivity of 2. For this graph, let the cut-vertices be <span class="math-inline">x</span> and <span class="math-inline">y</span>. Thus, we can split the graph into two components, as shown below.</p>
+<figure class="note-figure"><img src="../images/note-04/image14.png" alt="Picture 11" loading="lazy" class="note-img" width="415" height="156" style="width: min(100%, 415px); aspect-ratio: 415 / 156;" /></figure>
+<p>The concept of <strong><span style="color:#79B8FF;">2-isomorphism</span></strong> suggests that we now connect <span class="math-inline">x<sub>1</sub></span> to <span class="math-inline">y<sub>2</sub></span> and <span class="math-inline">y<sub>1</sub></span> to <span class="math-inline">x<sub>2</sub></span>, fusing the vertices as shown below.</p>
+<figure class="note-figure"><img src="../images/note-04/image15.png" alt="Picture 12" loading="lazy" class="note-img" width="377" height="132" style="width: min(100%, 377px); aspect-ratio: 377 / 132;" /></figure>
+<p>2-isomorphic graphs are also equal in rank and nullity.</p>
+
+<h2 id="circuit-correspondence" class="note-heading">Circuit Correspondence <a href="#circuit-correspondence" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Two graphs are said to have a <strong><span style="color:#79B8FF;">circuit correspondence</span></strong> if for any circuit formed in <span class="math-inline">G<sub>1</sub></span>, the same circuit is formed in <span class="math-inline">G<sub>2</sub></span> using the same edges.</p>
+<p><strong><span style="color:#79B8FF;">Isomorphic graphs</span></strong> obviously have circuit correspondence.</p>
+<p>For <strong><span style="color:#79B8FF;">1-isomorphic graphs</span></strong>, the original graph is separable, meaning the circuits are confined to the blocks. Since the blocks do not change, circuit correspondence remains intact.</p>
+<p>A similar argument can be made for <strong><span style="color:#79B8FF;">2-isomorphic graphs</span></strong>, where the edges surrounding the circuits do not change, even though the order in which those edges appear can change.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-03-trees.html" class="prev">&larr; 03. Trees</a>
+  <a href="note-05-chapter-05-planar-and-dual-graphs.html" class="next">05. Chapter 05: Planar and Dual Graphs &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

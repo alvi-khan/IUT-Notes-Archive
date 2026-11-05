@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14. Na&#239;ve Bayes Classifier - CSE 4621 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4621</a><span>/</span><span class="current">14. Na&#239;ve Bayes Classifier</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4621: Machine Learning</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-simple-linear-regression.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Simple Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-gradient-descent.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Gradient Descent</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-convexity.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Convexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multivariate-linear-regression.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multivariate Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-polynomial-regression.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Polynomial Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-normal-equation.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Normal Equation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-logistic-regression.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Logistic Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-multiclass-classification.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Multiclass Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-regularization.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Regularization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-neural-networks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-evaluating-a-learning-algorithm.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Evaluating a Learning Algorithm</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-convolutional-neural-networks.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Convolutional Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-na-ve-bayes-classifier.html" class="nav-link active">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Na&#239;ve Bayes Classifier</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-decision-trees.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Decision Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-unsupervised-learning.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Unsupervised Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-cluster-analysis.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Cluster Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-support-vector-machines.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Support Vector Machines</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 14</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4621</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204621%20%28Machine%20Learning%29/Notes/14.%20Na%C3%AFve%20Bayes%20Classifier.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Na&#239;ve Bayes Classifier</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (11 sections)</summary>
+  <ul>
+    <li ><a href="#probabilistic-classification">Probabilistic Classification</a></li>
+<li ><a href="#decision-theory">Decision Theory</a></li>
+<li ><a href="#bayes-theorem">Bayes Theorem</a></li>
+<li ><a href="#types-of-models">Types of Models</a></li>
+<li style="padding-left: 1rem;"><a href="#generative-models">Generative Models</a></li>
+<li style="padding-left: 1rem;"><a href="#discriminative-models">Discriminative Models</a></li>
+<li style="padding-left: 1rem;"><a href="#discriminant-functions">Discriminant Functions</a></li>
+<li style="padding-left: 1rem;"><a href="#graphical-models">Graphical Models</a></li>
+<li ><a href="#na-ve-bayes-classifiers">Na&#239;ve Bayes Classifiers</a></li>
+<li style="padding-left: 1rem;"><a href="#applications">Applications</a></li>
+<li style="padding-left: 1rem;"><a href="#advantages-and-disadvantages">Advantages and Disadvantages</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="probabilistic-classification" class="note-heading">Probabilistic Classification <a href="#probabilistic-classification" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Generally, with neural networks, we take some input <span class="math-inline"><span class="math-run math-style-p">x</span></span> and get some output <span class="math-inline"><span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body"><span class="math-run math-style-p">y</span></span></span></span>. The output is an <strong><span class="highlight-cyan">array of values</span></strong>, with each value corresponding to a <strong><span class="highlight-cyan">different class</span></strong>. The values tell us the <strong><span class="highlight-cyan">probability</span></strong> of that class being the correct one. Thus, this is called <strong><span class="highlight-cyan">probabilistic classification</span></strong>. The models being used in these classification problems are called <strong><span class="highlight-cyan">probabilistic models</span></strong>.</p>
+<p>Formally, for each class <span class="math-inline"><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">j</span></sub></span>, we find <span class="math-inline"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">y=</span><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">j</span></sub>│<span class="math-run math-style-p">x</span>)</span>. We assign the class which has the highest probability, so <span class="math-inline"><span class="math-run math-style-p">y=h</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-func"><span class="math-run math-style-p">arg</span></span> <span class="math-func"><span class="math-limit math-limLow"><span class="math-limit-body"><span class="math-run math-style-p">max</span></span><span class="math-limit-script"><span class="math-run math-style-p">c</span></span></span></span> <span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">y=</span><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">j</span></sub>│<span class="math-run math-style-p">x</span>)</span>.</p>
+<p>A probabilistic classifier is a classifier that, given an observation as an input, can predict the probability distribution over a set of classes, instead of just outputting the most likely class that the observation should belong to.</p>
+
+<h2 id="decision-theory" class="note-heading">Decision Theory <a href="#decision-theory" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Probability theory gives us a consistent framework for quantifying and manipulating uncertainty. <strong><span class="highlight-cyan">Decision Theory</span></strong> is combined with probability theory to make optimal decisions in situations that involve uncertainty.</p>
+<p>In decision theory, there are two parts, inference and decision. Suppose we have some input <span class="math-inline"><span class="math-run math-style-p">x</span></span> and a vector of classes, <span class="math-inline"><span class="math-run math-style-p">c</span></span>. The joint probability distribution <span class="math-inline"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">x, c</span>)</span> gives a complete summary of the uncertainty associated with these variables, i.e. for each possible value of <span class="math-inline"><span class="math-run math-style-p">x</span></span>, what are the probabilities that each of the classes in <span class="math-inline"><span class="math-run math-style-p">c</span></span> are the correct ones.</p>
+<p>The <strong><span class="highlight-cyan">inference step</span></strong> involves determining <span class="math-inline"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">x, c</span>)</span> from a set of training data. This is usually a very difficult problem. By comparison, the <strong><span class="highlight-cyan">decision step</span></strong>, which for us is simply taking the class which has the highest probability for a given input <span class="math-inline"><span class="math-run math-style-p">x</span></span>, is an easy problem.</p>
+
+<h2 id="bayes-theorem" class="note-heading">Bayes Theorem <a href="#bayes-theorem" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Consider that we obtain an x-ray image <span class="math-inline"><span class="math-run math-style-p">x</span></span> for a patient, and the output is whether or not the patient has a tumour, given by <span class="math-inline"><span class="math-run math-style-p">c</span></span>. According to <strong><span class="highlight-cyan">Bayes’ Theorem</span></strong>:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">c</span>│<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">x</span>│<span class="math-run math-style-p">c</span>)<span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">c</span>)</span><span class="math-den"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">x</span>)</span></span></span></div>
+<p>Here, <span class="math-inline"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">c</span>)</span> is the <strong><span class="highlight-cyan">prior probability</span></strong>. For our example, the prior probability is the probability that the patient has a tumour before we have performed the x-ray. In contrast, <span class="math-inline"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">c</span>│<span class="math-run math-style-p">x</span>)</span> is the <strong><span class="highlight-cyan">posterior probability</span></strong>, the probability that the patient has cancer after we have performed the x-ray.</p>
+<p><span class="math-inline"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">x</span>│<span class="math-run math-style-p">c</span>)</span> is the probability that the x ray we got happens to occur in the class <span class="math-inline"><span class="math-run math-style-p">c</span></span>. For example, the probability that a healthy lung x ray occurs in the cancer class is low. However, we do not know this value.</p>
+<p><span class="math-inline"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">x</span>)</span> is the <strong><span class="highlight-cyan">normalization factor</span></strong>. In our case, we will be comparing the <span class="math-inline"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">c</span>)</span> values for different classes, i.e. comparing the probabilities of the patient having cancer and of the patient not having cancer. In both cases, the <span class="math-inline"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">x</span>)</span> values will be the same (since it comes from the x ray), so we can ignore it.</p>
+
+<h2 id="types-of-models" class="note-heading">Types of Models <a href="#types-of-models" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="generative-models" class="note-heading">Generative Models <a href="#generative-models" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A model which calculates <span class="math-inline"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">c</span>│<span class="math-run math-style-p">x</span>)</span> using the Bayes theorem is called a <strong><span class="highlight-cyan">generative model</span></strong>. Such a model must calculate the intermediate <span class="math-inline"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">x</span>│<span class="math-run math-style-p">c</span>)</span>, which is difficult to calculate.</p>
+
+<h3 id="discriminative-models" class="note-heading">Discriminative Models <a href="#discriminative-models" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>By contrast, a model which calculates <span class="math-inline"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">c</span>│<span class="math-run math-style-p">x</span>)</span> directly, without using the Bayes theorem, is called a <strong><span class="highlight-cyan">discriminative model</span></strong>. Such a model does not need to calculate the difficult <span class="math-inline"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">x</span>│<span class="math-run math-style-p">c</span>)</span>.</p>
+
+<h3 id="discriminant-functions" class="note-heading">Discriminant Functions <a href="#discriminant-functions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>An alternative possibility would be to learn a function which can map <span class="math-inline"><span class="math-run math-style-p">x</span></span> directly into a decision. Such a function is called a <strong><span class="highlight-cyan">discriminant function</span></strong>.</p>
+<p>For example, the function <span class="math-inline"><span class="math-run math-style-p">z=</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub></span>, passed through a sigmoid function, can be directly mapped to a class based on whether the output is positive or negative.</p>
+
+<h3 id="graphical-models" class="note-heading">Graphical Models <a href="#graphical-models" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Graphical Models</span></strong> are used to represent a neural network visually. They consist of a bunch of <strong><span class="highlight-cyan">nodes</span></strong>, with each node corresponding to a random variable <span class="math-inline"><span class="math-run math-style-p">X</span></span>, having the value <span class="math-inline"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">X</span>)</span>. An <strong><span class="highlight-cyan">arc</span></strong> between two nodes, say <span class="math-inline"><span class="math-run math-style-p">X</span></span> and <span class="math-inline"><span class="math-run math-style-p">Y</span></span>, indicates that <span class="math-inline"><span class="math-run math-style-p">X</span></span> has an influence on the value of <span class="math-inline"><span class="math-run math-style-p">Y</span></span>, i.e. the value of <span class="math-inline"><span class="math-run math-style-p">Y</span></span> is <span class="math-inline"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">Y</span>│<span class="math-run math-style-p">X</span>)</span>.</p>
+<figure class="note-figure"><img src="../images/note-14/image2.svg" alt="Picture 6" loading="lazy" class="note-img" width="224" height="237" style="width: min(100%, 224px); aspect-ratio: 224 / 237;" /></figure>
+
+<h2 id="na-ve-bayes-classifiers" class="note-heading">Na&#239;ve Bayes Classifiers <a href="#na-ve-bayes-classifiers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span class="highlight-cyan">Na&#239;ve Bayes Classifier</span></strong> is a classifier based on the Bayes theorem. It is said to be na&#239;ve because it makes a single assumption, that <strong><span class="highlight-cyan">every feature is independent</span></strong>. This makes our work a lot easier, in exchange for making our model less accurate.</p>
+<p>For example, consider that we have some outcome <span class="math-inline"><span class="math-run math-style-p">C</span></span> which depends on the input features <span class="math-inline"><span class="math-run math-style-p">A</span></span> and <span class="math-inline"><span class="math-run math-style-p">B</span></span>. According to the <strong><span class="highlight-cyan">chain rule</span></strong>,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">A,B,C</span>)<span class="math-run math-style-p">=P</span>(<span class="math-run math-style-p">A</span>│<span class="math-run math-style-p">B,C</span>)<span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">B</span>│<span class="math-run math-style-p">C</span>)<span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">C</span>)</span></div>
+<p>If we assume that <span class="math-inline"><span class="math-run math-style-p">A</span></span> and <span class="math-inline"><span class="math-run math-style-p">B</span></span> are independent, we can say that <span class="math-inline"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">A</span>│<span class="math-run math-style-p">B,C</span>)<span class="math-run math-style-p">=P</span>(<span class="math-run math-style-p">A</span>│<span class="math-run math-style-p">C</span>)</span>, i.e. regardless of the value of <span class="math-inline"><span class="math-run math-style-p">B</span></span>, the value of <span class="math-inline"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">A</span>)</span> is not affected.</p>
+<p>In our case, we want to predict some class <span class="math-inline"><span class="math-run math-style-p">c</span></span> from a set of input features <span class="math-inline"><span class="math-run math-style-p">x=</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">,</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">,…,</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">n</span></sub></span>, i.e. <span class="math-inline"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">c</span>│<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=P</span>(<span class="math-run math-style-p">c</span>│<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">,</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">,…,</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">n</span></sub>)</span>. From the Bayes rule, we saw</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">c</span>│<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">x</span>│<span class="math-run math-style-p">c</span>)<span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">c</span>)</span><span class="math-den"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">x</span>)</span></span></span></div>
+<p>As mentioned previously, we can ignore the denominator. In the numerator, we mentioned that calculating <span class="math-inline"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">x</span>│<span class="math-run math-style-p">c</span>)</span> is difficult. Using a Na&#239;ve Bayes Classified can solve this problem for us quite easily.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">c</span>│<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=P</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub>│<span class="math-run math-style-p">c</span>)<span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub>│<span class="math-run math-style-p">c</span>)<span class="math-run math-style-p">…P</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">n</span></sub>│<span class="math-run math-style-p">c</span>)<span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">c</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=P</span>(<span class="math-run math-style-p">c</span>)<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∏</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub>│<span class="math-run math-style-p">c</span>)</span></span></span></div>
+<p>For <span class="math-inline"><span class="math-run math-style-p">k</span></span> possible classes, we want to find the class which gives the maximum value for <span class="math-inline"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">c</span>│<span class="math-run math-style-p">x</span>)</span>, i.e.</p>
+<div class="math-block"><span class="math-inline"><span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body"><span class="math-run math-style-p">y</span></span></span><span class="math-run math-style-p">=</span><span class="math-func"><span class="math-run math-style-p">arg</span></span> <span class="math-func"><span class="math-limit math-limLow"><span class="math-limit-body"><span class="math-run math-style-p">max</span></span><span class="math-limit-script"><span class="math-run math-style-p">k=</span>{<span class="math-run math-style-p">1,2,…,K</span>}</span></span></span> <span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">k</span></sub>)<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub>│<span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">k</span></sub>)</span></span></span></div>
+<p>Example</p>
+<p>Suppose out of 14 days we go out to play for 9 days and we do not on 5 days. Whether or not we go out to play on a particular day is influenced by 4 factors, the weather outlook, the temperature, the humidity and the wind.</p>
+<figure class="note-figure"><img src="../images/note-14/image4.svg" alt="Graphic 1" loading="lazy" class="note-img" width="602" height="326" style="width: min(100%, 560px); aspect-ratio: 602 / 326;" /></figure>
+<p>The probability that we will play (class <span class="math-inline"><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">0</span></sub></span>) given the set of features sunny outlook, hot temperature, high humidity and no wind is</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">0</span></sub>│<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=P</span>(<span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">0</span></sub>)<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∏</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub>│<span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">0</span></sub>)</span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">9</span></span><span class="math-den"><span class="math-run math-style-p">14</span></span></span><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">2</span></span><span class="math-den"><span class="math-run math-style-p">9</span></span></span><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">2</span></span><span class="math-den"><span class="math-run math-style-p">9</span></span></span><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">3</span></span><span class="math-den"><span class="math-run math-style-p">9</span></span></span><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">6</span></span><span class="math-den"><span class="math-run math-style-p">9</span></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=0.007</span></span></div>
+
+<h3 id="applications" class="note-heading">Applications <a href="#applications" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li>Disease Prediction in real time since the process is very fast
+  </li>
+  <li>Multi-Class Prediction
+  </li>
+  <li>Text Classification, Spam Filtering and Sentiment Analysis, due to being able to deal with multiple classes well
+  </li>
+  <li>Recommendation Systems
+  </li>
+</ul>
+
+<h3 id="advantages-and-disadvantages" class="note-heading">Advantages and Disadvantages <a href="#advantages-and-disadvantages" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list" style="list-style-type: none;">
+  <li><span class="word-number">✓</span> Easy and fast predictions
+  </li>
+  <li><span class="word-number">✓</span> Performs well in multi-class problems
+  </li>
+  <li><span class="word-number">✓</span> If features are independent, performs better than other models while also needing less training data
+  </li>
+  <li><span class="word-number">✓</span> Performs well in case of categorical input compared to numerical variables
+  </li>
+  <li><span class="word-number">✗</span> Cannot make predictions for classes not seen in the training data
+  </li>
+  <li><span class="word-number">✗</span> Bad estimator, so probability outputs should not be taken seriously
+  </li>
+  <li><span class="word-number">✗</span> In real life, features are unlikely to be independent
+  </li>
+</ul>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-13-convolutional-neural-networks.html" class="prev">&larr; 13. Convolutional Neural Networks</a>
+  <a href="note-15-decision-trees.html" class="next">15. Decision Trees &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

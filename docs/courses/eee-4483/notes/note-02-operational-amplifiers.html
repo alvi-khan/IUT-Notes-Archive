@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Operational Amplifiers - EEE 4483 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">EEE 4483</a><span>/</span><span class="current">02. Operational Amplifiers</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">EEE 4483: Digital Electronics and Pulse Techniques</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-basics-of-signals.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Basics of Signals</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-operational-amplifiers.html" class="nav-link active">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Operational Amplifiers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-oscillators.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Oscillators</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-analogue-to-digital-conversion.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Analogue to Digital Conversion</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-vhdl.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">VHDL</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-pulse-width-modulation.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Pulse Width Modulation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-programmable-logic-devices.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Programmable Logic Devices</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-digital-communication.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Digital Communication</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-memory-elements.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Memory Elements</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 02</span>
+            <span class="sep">&bull;</span>
+            <span>EEE 4483</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2004/EEE%204483%20%28Digital%20Electronics%20and%20Pulse%20Techniques%29/Notes/02.%20Operational%20Amplifiers.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Operational Amplifiers</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (12 sections)</summary>
+  <ul>
+    <li ><a href="#inverting-amplifiers">Inverting Amplifiers</a></li>
+<li ><a href="#non-inverting-amplifiers">Non-Inverting Amplifiers</a></li>
+<li ><a href="#summing-circuits">Summing Circuits</a></li>
+<li ><a href="#difference-circuit">Difference Circuit</a></li>
+<li ><a href="#integrating-circuits">Integrating Circuits</a></li>
+<li ><a href="#differentiating-circuit">Differentiating Circuit</a></li>
+<li ><a href="#instrumentation-amplifier">Instrumentation Amplifier</a></li>
+<li ><a href="#cmrr-and-cmr">CMRR and CMR</a></li>
+<li ><a href="#basics-of-operational-amplifiers">Basics of Operational Amplifiers</a></li>
+<li ><a href="#comparators">Comparators</a></li>
+<li ><a href="#schmitt-trigger">Schmitt Trigger</a></li>
+<li ><a href="#differential-and-common-mode-operation">Differential and Common Mode Operation</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>Operational amplifiers are specially designed amplifiers in bipolar or CMOS with the following typical characteristics:</p>
+
+<ul class="note-list">
+  <li>Very high gain (10,000 to 1,000,000)
+  </li>
+  <li>Differential input
+  </li>
+  <li>Very high (assumed to be infinite) input impedance
+  </li>
+  <li>Single ended output
+  </li>
+  <li>Very low output impedance
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-02/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="174" height="148" style="width: min(100%, 174px); aspect-ratio: 174 / 148;" /></figure>
+<p>An operation amplifier is made up of 15-20 transistors, typically MOSFETs and BJTs. There are 5 terminals, along with the 2 inputs and the output should be obvious. The other two terminals, <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">S</span></sub><span class="math-run math-style-p">+</span></span> and <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">S</span></sub><span class="math-run math-style-p">-</span></span>, exist to provide power to the op-amp.</p>
+<p><br></p>
+
+<h2 id="inverting-amplifiers" class="note-heading">Inverting Amplifiers <a href="#inverting-amplifiers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>One of the several ways in which an operational amplifier can be connected is as an inverting amplifier.</p>
+<figure class="note-figure"><img src="../images/note-02/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="294" height="153" style="width: min(100%, 294px); aspect-ratio: 294 / 153;" /></figure>
+<p>Here, the input signal is sent to the inverting terminal, which causes the output to be an inverted version of the input. Some energy from the output will be fed back to the input via the feedback resistor, <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">F</span></sub></span>. This causes some amplification.</p>
+<p><span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">out</span></sub></span><span class="math-den"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">in</span></sub></span></span><span class="math-run math-style-p">=-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">F</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span></span></span></span>&nbsp;&nbsp;&nbsp;&nbsp;gives us the amount of amplification.</p>
+<p><span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">in</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span>&nbsp;&nbsp;&nbsp;&nbsp;gives us the input impedance.</p>
+<p><span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">out</span></sub><span class="math-run math-style-p">=0</span></span>&nbsp;&nbsp;&nbsp;&nbsp;gives us the output impedance.</p>
+<p><br></p>
+
+<h2 id="non-inverting-amplifiers" class="note-heading">Non-Inverting Amplifiers <a href="#non-inverting-amplifiers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-02/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="234" height="194" style="width: min(100%, 234px); aspect-ratio: 234 / 194;" /></figure>
+<p>In non-inverting amplification, the input is connected to the non-inverting terminal. This cause the output to just be an amplified version of the input.</p>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">out</span></sub></span><span class="math-den"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">in</span></sub></span></span><span class="math-run math-style-p">=1+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">F</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">in</span></sub><span class="math-run math-style-p">=∞</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">out</span></sub><span class="math-run math-style-p">=0</span></span></div>
+<p><br></p>
+
+<h2 id="summing-circuits" class="note-heading">Summing Circuits <a href="#summing-circuits" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Summing circuits can be used to add up analogue signals.</p>
+<figure class="note-figure"><img src="../images/note-02/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="312" height="185" style="width: min(100%, 312px); aspect-ratio: 312 / 185;" /></figure>
+<p>Note that the three inputs shown here do not form a parallel circuit. The inputs come from separate lines. Also, the output in this case will be the sum of the inputs, but inverted, since we have connected the inputs to the inverting terminal.</p>
+<p>The gains, or amplification factors, or each of the inputs can be calculated as:</p>
+<p><span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">CL1</span></sub><span class="math-run math-style-p">=-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">f</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span></span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">CL2</span></sub><span class="math-run math-style-p">=-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">f</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span></span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">CL3</span></sub><span class="math-run math-style-p">=-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">f</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span></span></span></p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">o</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">in</span></sub><span class="math-run math-style-p">⋅</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">CLn</span></sub></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">o</span></sub><span class="math-run math-style-p">=-</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">⋅</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">f</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span></span><span class="math-run math-style-p">-</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">⋅</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">f</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span></span><span class="math-run math-style-p">-</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">⋅</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">f</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span></span></span></div>
+<p>If all the resistors are equal in value,&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">o</span></sub><span class="math-run math-style-p">=-</span>(<span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">3</span></sub>)</span></p>
+<p><br></p>
+
+<h2 id="difference-circuit" class="note-heading">Difference Circuit <a href="#difference-circuit" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Difference circuits are used to subtract analogue signals.</p>
+<figure class="note-figure"><img src="../images/note-02/image10.svg" alt="Picture 6" loading="lazy" class="note-img" width="266" height="189" style="width: min(100%, 266px); aspect-ratio: 266 / 189;" /></figure>
+<p>In this circuit, the input connected to the inverting terminal, <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">1</span></sub></span>, is subtracted from the input connected to the non-inverting termina, <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">2</span></sub></span>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">out</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">1</span></sub>(<span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub>)<span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den">(<span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub>)<span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span></span><span class="math-run math-style-p">-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span></span></span></div>
+<p>If all resistors are equal,&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">out</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">1</span></sub></span></p>
+<p><br></p>
+
+<h2 id="integrating-circuits" class="note-heading">Integrating Circuits <a href="#integrating-circuits" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>An integrating circuit allows us to perform integration operations.</p>
+<figure class="note-figure"><img src="../images/note-02/image12.svg" alt="Picture 8" loading="lazy" class="note-img" width="287" height="168" style="width: min(100%, 287px); aspect-ratio: 287 / 168;" /></figure>
+<p>Notice that a capacitor is used in place of a resistor in the feedback path.</p>
+<p>A constant input signal to the input will generator a certain rate of change in the output voltage. The signal is smoothed over time.</p>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">out</span></sub></sub></span><span class="math-den"><span class="math-run math-style-p">dt</span></span></span><span class="math-run math-style-p">=-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">in</span></sub></span><span class="math-den"><span class="math-run math-style-p">RC</span></span></span></span></div>
+<p>or</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">out</span></sub><span class="math-run math-style-p">=</span><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">t</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">in</span></sub></span><span class="math-den"><span class="math-run math-style-p">RC</span></span></span><span class="math-run math-style-p">dt+c</span></span></span></span></div>
+<p>where <span class="math-inline"><span class="math-run math-style-p">c</span></span> is the output voltage at <span class="math-inline"><span class="math-run math-style-p">t=0</span></span>.</p>
+<p><br></p>
+
+<h2 id="differentiating-circuit" class="note-heading">Differentiating Circuit <a href="#differentiating-circuit" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A differentiating circuit allows us to perform differentiation operations.</p>
+<figure class="note-figure"><img src="../images/note-02/image14.svg" alt="Picture 10" loading="lazy" class="note-img" width="310" height="166" style="width: min(100%, 310px); aspect-ratio: 310 / 166;" /></figure>
+<p>Notice that a capacitor has replaced the resistor in the input path at the inverting terminal.</p>
+<p>The signal processing method causes noise to be increased over time.</p>
+<p>The output signal is the scaled derivative of the input signal.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">out</span></sub><span class="math-run math-style-p">=-RC</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">d v</span><sub><span class="math-run math-style-p">in</span></sub></span><span class="math-den"><span class="math-run math-style-p">dt</span></span></span></span></div>
+<p><br></p>
+
+<h2 id="instrumentation-amplifier" class="note-heading">Instrumentation Amplifier <a href="#instrumentation-amplifier" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Instrumentation amplifiers have a wide variety of applications, such as in medical equipment.</p>
+<figure class="note-figure"><img src="../images/note-02/image16.svg" alt="Picture 12" loading="lazy" class="note-img" width="426" height="261" style="width: min(100%, 426px); aspect-ratio: 426 / 261;" /></figure>
+<p>In the above circuit, there are three operational amplifiers. <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">3</span></sub></span> is the one from which an output is taken, and that is a difference circuit. The inputs for this circuit are coming from <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">2</span></sub></span>, which are not difference circuits. <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">1</span></sub></span> is performing an inversion, while <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">2</span></sub></span> is not.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">o1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">o2</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">2</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span></span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">2</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span></span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">2</span></sub>)[<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span></span><span class="math-run math-style-p">+1+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span></span>]</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">2</span></sub>)[<span class="math-run math-style-p">1+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">2</span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span></span>]</span></div>
+<p><br></p>
+<p>In the difference amplifier,</p>
+
+<ul class="note-list">
+  <li>The inverting amplifier produces&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">oi</span></sub><span class="math-run math-style-p">=-</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">o1</span></sub>[<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span></span>]</span>
+  </li>
+  <li>The non-inverting amplifier produces&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">on</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">o2</span></sub>[<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span></span>][<span class="math-run math-style-p">1+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span></span>]</span>
+  </li>
+  <li>The output is the sum of the outputs produced by each input
+  </li>
+</ul>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">out</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">oi</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">on</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">o2</span></sub>[<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span></span>][<span class="math-run math-style-p">1+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span></span>]<span class="math-run math-style-p">-</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">o1</span></sub>[<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span></span>]</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">o2</span></sub>[<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span></span>][<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span></span><span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span></span>]<span class="math-run math-style-p">-</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">o1</span></sub>[<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span></span>]</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">02</span></sub>[<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span></span>][<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span></span>]<span class="math-run math-style-p">-</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">o1</span></sub>[<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span></span>]</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">o2</span></sub>[<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span></span>]<span class="math-run math-style-p">-</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">o1</span></sub>[<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span></span>]</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">02</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">o1</span></sub>)[<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span></span>]</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=-</span>(<span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">2</span></sub>)[<span class="math-run math-style-p">1+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span></span>][<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span></span>]</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">1</span></sub>)[<span class="math-run math-style-p">1+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span></span>][<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span></span>]</span></div>
+<p>For <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">4</span></sub></span>,&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">out</span></sub><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">v</span><sub><span class="math-run math-style-p">1</span></sub>)[<span class="math-run math-style-p">1+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span><span class="math-den"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span></span>]</span></p>
+<p>Quite often, <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span> is a variable resistor that is used to set the gain and is denoted as <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">g</span></sub></span>.</p>
+
+<h2 id="cmrr-and-cmr" class="note-heading">CMRR and CMR <a href="#cmrr-and-cmr" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The common mode rejection ratio (CMRR) defines the rejection of the common mode signal, the signal that is common to both inputs, a.k.a. the noise. The actual rejection is done using an instrumentation amplifier. Without excellent CMRR, we cannot have a significant output. This concept is very important for equipment like medical equipment, where noise is a huge problem.</p>
+<p>CMRR is defined as the ratio of the differential gain to the common-mode gain.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">CMRR=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">dm</span></sub></span><span class="math-den"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">cm</span></sub></span></span></span></div>
+<p>CMR is the value of CMRR expressed in decibels.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">CMR</span>(<span class="math-run math-style-p">dB</span>)<span class="math-run math-style-p">=20</span><span class="math-func"><span class="math-run math-style-p">log</span><sub><span class="math-run math-style-p">10</span></sub></span> (<span class="math-run math-style-p">CMRR</span>)</span></div>
+<p>CMR and CMRR are often used interchangeably.</p>
+<p><br></p>
+
+<h2 id="basics-of-operational-amplifiers" class="note-heading">Basics of Operational Amplifiers <a href="#basics-of-operational-amplifiers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Consider the first configuration, a non-inverting one.</p>
+<figure class="note-figure"><img src="../images/note-02/image18.svg" alt="Graphic 5" loading="lazy" class="note-img" width="289" height="153" style="width: min(100%, 289px); aspect-ratio: 289 / 153;" /></figure>
+<p>Here, if we want some amplification, we can set the amount of amplification by choosing <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">F</span></sub></span> (not shown) carefully.</p>
+<p>In the inverting configuration, the same amplification can be achieved, but with an inversion of the signal.</p>
+<figure class="note-figure"><img src="../images/note-02/image20.svg" alt="Graphic 7" loading="lazy" class="note-img" width="314" height="173" style="width: min(100%, 314px); aspect-ratio: 314 / 173;" /></figure>
+<p>It is important to understand how summation, subtraction, differentiation, integration and comparisons are done using op-amps, the last of which was not discussed before.</p>
+<p><br></p>
+
+<h2 id="comparators" class="note-heading">Comparators <a href="#comparators" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-02/image22.svg" alt="Picture 4" loading="lazy" class="note-img" width="403" height="242" style="width: min(100%, 403px); aspect-ratio: 403 / 242;" /></figure>
+<p>Comparisons are done against some benchmark. In the above diagram, this benchmark is <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">REF</span></sub></span>. This value can be adjusted by adjusting the resistors connected in series with that point. In this case, since the two resistors are equal, <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">REF</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">CC</span></sub></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></span>.</p>
+<figure class="note-figure"><img src="../images/note-02/image24.svg" alt="Graphic 15" loading="lazy" class="note-img" width="250" height="199" style="width: min(100%, 250px); aspect-ratio: 250 / 199;" /></figure>
+<p>The way the comparator circuit works, up till the point where <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">REF</span></sub><span class="math-run math-style-p">&gt;</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">IN</span></sub></span>, the non-inverting terminal is dominant, meaning there is an output. For the portion where <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">IN</span></sub><span class="math-run math-style-p">&gt;</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">REF</span></sub></span>, the output is inverted, which results in us seeing a <span class="math-inline"><span class="math-run math-style-p">0</span></span> output, due to the LED being present.</p>
+<figure class="note-figure"><img src="../images/note-02/image26.svg" alt="Graphic 11" loading="lazy" class="note-img" width="295" height="204" style="width: min(100%, 295px); aspect-ratio: 295 / 204;" /></figure>
+<p><br></p>
+
+<h2 id="schmitt-trigger" class="note-heading">Schmitt Trigger <a href="#schmitt-trigger" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The comparison operation is utilized in Schmitt trigger. A simple comparator circuit uses an ordinary operational amplifier. It is extremely sensitive, which means if the input waveform is slow or has some noise in it, then a possibility arises that the output will switch back and forth several times during the switch over phase, since small levels of noise will cause the output to change.</p>
+<figure class="note-figure"><img src="../images/note-02/image28.svg" alt="Graphic 13" loading="lazy" class="note-img" width="351" height="227" style="width: min(100%, 351px); aspect-ratio: 351 / 227;" /></figure>
+<p>This problem can be avoided by using a Schmitt trigger, which is a comparator with a positive feedback.</p>
+<figure class="note-figure"><img src="../images/note-02/image30.svg" alt="Graphic 14" loading="lazy" class="note-img" width="351" height="227" style="width: min(100%, 351px); aspect-ratio: 351 / 227;" /></figure>
+<p><br></p>
+
+<h2 id="differential-and-common-mode-operation" class="note-heading">Differential and Common Mode Operation <a href="#differential-and-common-mode-operation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A differential circuit has an op-amp that provides an output component that is due to the amplification of the difference between the signals at the two inputs and another component that is due to the amplification of the common signals at both inputs. The amplification of the prior is much larger, which causes the circuit to essentially provide a common-mode rejection feature. This is described by the numerical value called the common-mode rejection ratio (CMRR).</p>
+<p>When separate input signals are applied to the op-amp, the resulting difference signal is the difference between the two inputs.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i2</span></sub></span></div>
+<p>When both input signals are the same, a common signal element due to the two inputs can be defined as:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">c</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span>(<span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i2</span></sub>)</span></div>
+<p>Since any signals applied to an op-amp generally have both in-phase and out-of-phase components, the overall output can be expressed as</p>
+<p><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">o</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">c</span></sub><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">c</span></sub></span> where <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">d</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">c</span></sub></span> are the differential gain and the common-mode gain respectively.</p>
+<p><br></p>
+<p>Ideally, opposite signals have no common elements and we can say</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i1</span></sub><span class="math-run math-style-p">=-</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i2</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">s</span></sub></span></div>
+<p>Thus,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i2</span></sub><span class="math-run math-style-p">=2</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">s</span></sub></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">c</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span>(<span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i2</span></sub>)<span class="math-run math-style-p">=0</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">o</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">c</span></sub><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">c</span></sub><span class="math-run math-style-p">=2</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">s</span></sub></span></div>
+<p>Thus, for inputs that are ideal opposite signals, the output is the differential gain times twice the input signal applied to one of the inputs.</p>
+<p>If both inputs are ideal in-phase signals with no difference elements, <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i1</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i2</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">s</span></sub></span>. Thus,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">=0</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">c</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">s</span></sub></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">o</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">c</span></sub><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">s</span></sub></span></div>
+<p>Thus, for inputs that are idea in-phase signals, the output is the common-mode gain times the input signal at one of the inputs. This shows that only common-mode operation occurs.</p>
+<p>We can use these equations to measure <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">d</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">c</span></sub></span>.</p>
+<p>If we set <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i1</span></sub><span class="math-run math-style-p">=-</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i2</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">s</span></sub><span class="math-run math-style-p">=0.5V</span></span>, <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">o</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">d</span></sub></span>.</p>
+<p>If we set <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i1</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i2</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">s</span></sub><span class="math-run math-style-p">=1V</span></span>, <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">o</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">c</span></sub></span>.</p>
+<p>From these, we can calculate CMRR:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">CMRR=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">d</span></sub></span><span class="math-den"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">c</span></sub></span></span></span></div>
+<p>or, in logarithmic terms:</p>
+<p><span class="math-inline"><span class="math-run math-style-p">CMRR</span>(<span class="math-run math-style-p">log</span>)<span class="math-run math-style-p">=20</span><span class="math-func"><span class="math-run math-style-p">log</span><sub><span class="math-run math-style-p">10</span></sub></span> <span class="math-frac"><span class="math-num"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">d</span></sub></span><span class="math-den"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">c</span></sub></span></span></span> (<span class="math-inline"><span class="math-run math-style-p">dB</span></span>)</p>
+<p>Example 21</p>
+<figure class="note-figure"><img src="../images/note-02/image32.svg" alt="Picture 1" loading="lazy" class="note-img" width="602" height="429" style="width: min(100%, 560px); aspect-ratio: 602 / 429;" /></figure>
+<p>The top two figures tell us the same thing, that opposite inputs are applied. Thus, <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">8V</span></span><span class="math-den"><span class="math-run math-style-p">1mV</span></span></span><span class="math-run math-style-p">=8000</span></span>.</p>
+<p>The bottom two figures tell us the same thing as well, that a single input is applied. Thus, <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">c</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">12mV</span></span><span class="math-den"><span class="math-run math-style-p">1mV</span></span></span><span class="math-run math-style-p">=12</span></span>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">CMRR=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">8000</span></span><span class="math-den"><span class="math-run math-style-p">12</span></span></span><span class="math-run math-style-p">=666.7</span></span></div>
+<p>The desired operation is to have a very large <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">d</span></sub></span> and a very small <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">c</span></sub></span>, meaning signal components that are opposite in polarity will appear greatly amplified while signal elements that are in-phase will mostly cancel out. Ideally, CMRR is infinite. Practically, the larger the value of CMRR, the better the circuit operation.</p>
+<p>The output voltage can be expressed in terms of CMRR.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">o</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">c</span></sub><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">c</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">d</span></sub>(<span class="math-run math-style-p">1+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">c</span></sub><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">c</span></sub></span><span class="math-den"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">d</span></sub></span></span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">d</span></sub>(<span class="math-run math-style-p">1+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">CMRR</span></span></span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">c</span></sub></span><span class="math-den"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">d</span></sub></span></span>)</span></div>
+<p>Thus, for large values of CMRR, the output signal will depend mostly on the difference signal.</p>
+<p><br></p>
+<p>Example 22</p>
+<p>We are given two inputs, <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i1</span></sub><span class="math-run math-style-p">=150μV</span></span> and <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i2</span></sub><span class="math-run math-style-p">=140μV</span></span> and told that the amplifier differential gain is <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">=4000</span></span>.</p>
+<p>Thus,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i2</span></sub><span class="math-run math-style-p">=10μV</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">c</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span>(<span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">i2</span></sub>)<span class="math-run math-style-p">=145μV</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">o</span></sub><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">4000&#215;10</span>)(<span class="math-run math-style-p">1+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">CMRR</span></span></span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">145</span></span><span class="math-den"><span class="math-run math-style-p">10</span></span></span>)</span></div>
+<p>For <span class="math-inline"><span class="math-run math-style-p">CMRR=100</span></span>, <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">=45.8mV</span></span> and for <span class="math-inline"><span class="math-run math-style-p">CMRR=</span><span class="math-run math-style-p">10</span><sup><span class="math-run math-style-p">5</span></sup></span>, <span class="math-inline"><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">o</span></sub><span class="math-run math-style-p">=40.006mV</span></span>.</p>
+<p>Thus, the larger the value of CMRR, the closer the output is to the difference input times the difference gain (<span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">d</span></sub><span class="math-run math-style-p">V</span><sub><span class="math-run math-style-p">d</span></sub></span>), with the common-mode signal being rejected.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-01-basics-of-signals.html" class="prev">&larr; 01. Basics of Signals</a>
+  <a href="note-03-oscillators.html" class="next">03. Oscillators &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

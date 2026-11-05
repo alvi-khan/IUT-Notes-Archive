@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Request Dispatchers - CSE 4635 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4635</a><span>/</span><span class="current">06. Request Dispatchers</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4635: Web Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-web-architecture.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Web Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-http.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">HTTP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-xml.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">XML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-document-type-definition.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Document Type Definition</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-servlets.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Servlets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-request-dispatchers.html" class="nav-link active">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Request Dispatchers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-session-management.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Session Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-servlet-filters.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Servlet Filters</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-jsp.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">JSP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-javabeans.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">JavaBeans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-architectural-patterns.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Architectural Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-jsp-expression-language.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">JSP Expression Language</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-jsp-standard-tag-libraries.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">JSP Standard Tag Libraries</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-javascript.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">JavaScript</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-dom-manipulation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">DOM Manipulation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-json.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">JSON</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-distributed-objects.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Distributed Objects</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-web-services.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Web Services</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-component-architecture.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Component Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-20-jakarta-ee.html" class="nav-link ">
+    <span class="nav-num">20.</span>
+    <span class="nav-text">Jakarta EE</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-21-design-patterns.html" class="nav-link ">
+    <span class="nav-num">21.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-22-enterprise-java-beans.html" class="nav-link ">
+    <span class="nav-num">22.</span>
+    <span class="nav-text">Enterprise Java Beans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-23-java-persistence-api.html" class="nav-link ">
+    <span class="nav-num">23.</span>
+    <span class="nav-text">Java Persistence API</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 06</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4635</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204635%20%28Web%20Architecture%29/Notes/06.%20Request%20Dispatchers.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Request Dispatchers</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (3 sections)</summary>
+  <ul>
+    <li ><a href="#initialization">Initialization</a></li>
+<li style="padding-left: 1rem;"><a href="#example">Example</a></li>
+<li ><a href="#redirects">Redirects</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>So far, we have seen that a client makes a request that a servlet responds to. However, consider that we have a webpage that is being served by one servlet but some small section of the webpage comes from another servlet. Basically, we need to include the results of one servlet inside the results of another servlet. We can do this using a <strong><span class="highlight-cyan">request dispatcher</span></strong>. The operation used to include the results of another servlet is called an <strong><span class="highlight-cyan">include operation</span></strong>.</p>
+<p>There is another use case for a request dispatcher. Suppose the servlet that the client requested is incapable of giving the required output itself. In this case, it can forward the request to another servlet, which can respond properly. This is called a <strong><span class="highlight-cyan">forward operation</span></strong>. Note that for a forward operation, the first servlet does not give any output.</p>
+<p>A request dispatcher is actually an <strong><span class="highlight-cyan">interface</span></strong> which has the <code><span style="color:#B392F0;">include</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> and <code><span style="color:#B392F0;">forward</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> methods. These methods are called inside the <code><span style="color:#B392F0;">do</span><span style="color:#B392F0;">__</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> methods of the first servlet. The inclusion or forwarding must be handled by the <strong><span class="highlight-cyan">same</span></strong> <code><span style="color:#B392F0;">do</span><span style="color:#B392F0;">___</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> method in the second servlet, e.g. if the first servlet is using the <code><span style="color:#B392F0;">doGet</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> method, the second servlet must use the <code><span style="color:#B392F0;">doGet</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> method as well.</p>
+<p>For both the <code><span style="color:#B392F0;">include</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> and the <code><span style="color:#B392F0;">forward</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> methods, we must pass the request and response objects as parameters. This is because the second servlet will only be able to produce an output if it can access the request made by the client and can write to the response that will be sent back.</p>
+<p>The <code><span style="color:#B392F0;">include</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> method can also work with <strong><span class="highlight-cyan">static or dynamic content</span></strong> instead of a servlet. This means we can include some resource, such as an HTML page.</p>
+
+<h2 id="initialization" class="note-heading">Initialization <a href="#initialization" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>To <strong><span class="highlight-cyan">initialize</span></strong> a request dispatcher, we can use one of the three methods:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>In the first method, we use the <code><span style="color:#B392F0;">getServletContext</span><span style="color:#D1D5DA;">()</span></code> method. A <strong><span class="highlight-cyan">servlet context</span></strong> contains information about all the servlets in our application. This could be from the <code>web.xml</code> file or from the annotations.
+  </li>
+</ol>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">RequestDispatcher rd = getServletContext().getRequestDispatcher(&quot;/SecondServlet&quot;);</code></pre>
+</div>
+<p>Note that is this case, we have to use the <strong><span class="highlight-cyan">entire relative path</span></strong> to the servlet.</p>
+
+<ol class="note-list" style="list-style-type: decimal;" start="2">
+  <li>In the second method, we can use the <strong><span class="highlight-cyan">request object</span></strong> itself to get the request dispatcher. Again, we must use the <strong><span class="highlight-cyan">entire relative path</span></strong> to the servlet.
+  </li>
+</ol>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">RequestDispatcher rd = request.getRequestDispatcher(&quot;/SecondServlet&quot;);</code></pre>
+</div>
+
+<ol class="note-list" style="list-style-type: decimal;" start="3">
+  <li>The last option we have is to again use the<strong><span class="highlight-cyan"> servlet context</span></strong>, but this time with a different method, one which takes just the <strong><span class="highlight-cyan">name of the servlet</span></strong>, not the path.
+  </li>
+</ol>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">RequestDispatcher rd = getServletContext().getNamedDispatcher(&quot;SecondServlet&quot;);</code></pre>
+</div>
+<p><br></p>
+<p>Once we have the request dispatcher object, we can easily call the <code><span style="color:#B392F0;">include</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> or <code><span style="color:#B392F0;">forward</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> methods.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">rd.include(request, response);
+rd.forward(request, response);</code></pre>
+</div>
+<p>If we have some <strong><span class="highlight-cyan">static or dynamic content</span></strong> we want to include, we can initialize the request dispatcher like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">RequestDispatcher rd = request.getRequestDispatcher(&quot;staticpage.html&quot;);</code></pre>
+</div>
+<p>Again, this must be the <strong><span class="highlight-cyan">full relative path</span></strong>.</p>
+
+<h3 id="example" class="note-heading">Example <a href="#example" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Consider that we have a webpage where clients can input two numbers and then select one of the two operations, addition or subtraction, from a drop-down list.</p>
+<figure class="note-figure"><img src="../images/note-06/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="310" height="98" style="width: min(100%, 310px); aspect-ratio: 310 / 98;" /></figure>
+<p>Pressing the calculate button causes the request to go to a servlet <code><span style="color:#D1D5DA;">FirstServlet</span></code>. This servlet does not itself respond with anything. It simply checks which of the two operations is being requested and forwards the request to the appropriate servlet, either <code><span style="color:#D1D5DA;">AdditionServlet</span></code><em> </em>or <code><span style="color:#D1D5DA;">SubtractionServlet</span></code>. This is an example of a forward operation.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    String choice = request.getParameter(&quot;choice&quot;);
+    RequestDispatcher rd1 = getServletContext().getRequestDispatcher(&quot;/AdditionServlet&quot;);
+    RequestDispatcher rd2 = request.getRequestDispatcher(&quot;SubtractionServlet&quot;);
+
+
+    if (choice.equalsIgnoreCase(&quot;add&quot;)) rd1.forward(request, response);
+    else if (choice.equalsIgnoreCase(&quot;subtract&quot;))   rd2.forward(request, response);
+}</code></pre>
+</div>
+<p>Now suppose both the <code><span style="color:#D1D5DA;">AdditionalServlet</span></code> and the <code><span style="color:#D1D5DA;">SubtractionServlet</span></code> will include the same footer in their response. This footer is in a separate HTML page. This is an example of an include operation.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    double num1 = Double.parseDouble(request.getParameter(&quot;number1&quot;));
+    double num2 = Double.parseDouble(request.getParameter(&quot;number2&quot;));
+    double sum = num1 + num2;
+    PrintWriter out = response.getWriter();
+    out.println(&quot;&lt;h2&gt;Your result of addition is: &quot; + sum + &quot;&lt;/h2&gt;&quot;);
+
+    RequestDispatcher rd = request.getRequestDispatcher(&quot;/footer.html&quot;);
+    rd.include(request, response);
+}</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="redirects" class="note-heading">Redirects <a href="#redirects" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There is one more method under the <code><em><span style="color:#B392F0;">RequestDispatcher</span></em></code> interface, <code><span style="color:#B392F0;">sendRedirect</span><span style="color:#D1D5DA;">()</span></code>. This is used when the first servlet wishes to tell the client to send its request again, this time to a <strong><span class="highlight-cyan">different servlet</span></strong>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">response.sendRedirect(&quot;loginPage.html&quot;);</code></pre>
+</div>
+<p>Although the <code><span style="color:#B392F0;">sendRedirect</span><span style="color:#D1D5DA;">()</span></code> and <code><span style="color:#B392F0;">forward</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> methods are similar, there are a few differences. The <code><span style="color:#B392F0;">sendRedirect</span><span style="color:#D1D5DA;">()</span></code> method causes a round trip to the client. Additionally, the first <code><span style="color:#FFAB70;">request</span></code> object is lost, so if the first servlet wishes to send any information to the second servlet, it must be appended to the URL as a <strong><span class="highlight-cyan">query string</span></strong>.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-05-servlets.html" class="prev">&larr; 05. Servlets</a>
+  <a href="note-07-session-management.html" class="next">07. Session Management &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Chapter 6: Bandwidth Utilization – Multiplexing and Spreading - CSE 4405 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4405</a><span>/</span><span class="current">06. Chapter 6: Bandwidth Utilization – Multiplexing and Spreading</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4405: Data and Telecommunications</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction-to-data-and-telecommunications.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1 - Introduction to Data and Telecommunications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-network-models.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Network Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-data-and-signals.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Data and Signals</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-digital-transmission.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Digital Transmission</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-analogue-transmission.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Analogue Transmission</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-bandwidth-utilization.html" class="nav-link active">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6: Bandwidth Utilization – Multiplexing and Spreading</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-transmission-media.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7: Transmission Media</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-switching.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 8: Switching</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-09-introduction-to-data-link-layer.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 9: Introduction to Data-Link Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-10-error-detection-and-correction.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 10: Error Detection and Correction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-11-data-link-control.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Data Link Control</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-12-multiple-access.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Multiple Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-gsm.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">GSM</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-the-cellular-concept.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">The Cellular Concept</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 06</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4405</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2004/CSE%204405%20%28Data%20and%20Telecommunications%29/Notes/Chapter%2006%20-%20Bandwidth%20Utilization.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 6: Bandwidth Utilization – Multiplexing and Spreading</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (12 sections)</summary>
+  <ul>
+    <li ><a href="#1-multiplexing">6.1 Multiplexing</a></li>
+<li style="padding-left: 1rem;"><a href="#frequency-division-multiplexing">Frequency-Division Multiplexing</a></li>
+<li style="padding-left: 1rem;"><a href="#analogue-hierarchy">Analogue Hierarchy</a></li>
+<li style="padding-left: 1rem;"><a href="#wavelength-division-multiplexing">Wavelength-Division Multiplexing</a></li>
+<li style="padding-left: 1rem;"><a href="#time-division-multiplexing">Time-Division Multiplexing</a></li>
+<li style="padding-left: 1rem;"><a href="#synchronous-tdm">Synchronous TDM</a></li>
+<li style="padding-left: 1rem;"><a href="#statistical-tdm">Statistical TDM</a></li>
+<li style="padding-left: 1rem;"><a href="#data-rate-management">Data Rate Management</a></li>
+<li style="padding-left: 1rem;"><a href="#digital-hierarchy">Digital Hierarchy</a></li>
+<li ><a href="#2-spread-spectrum">6.2 Spread Spectrum</a></li>
+<li style="padding-left: 1rem;"><a href="#frequency-hopping-spread-spectrum">Frequency Hopping Spread Spectrum</a></li>
+<li style="padding-left: 1rem;"><a href="#direct-sequence-spread-spectrum">Direct Sequence Spread Spectrum</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>Bandwidth utilization refers to the efficient use of available bandwidth to achieve specific goals. This is done through multiplexing. Other goals like privacy and anti-jamming can be achieved through spreading.</p>
+<p><br></p>
+
+<h2 id="1-multiplexing" class="note-heading">6.1 Multiplexing <a href="#1-multiplexing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>When the bandwidth of a medium linking two devices is more than the bandwidth required by the devices, the link can be shared. This allows simultaneous transmission of multiple signals across a single data link. The process is done using a set of techniques and is known as multiplexing. For example, an operator could combine the links with individual subscribers so that they have a larger total bandwidth.</p>
+<p>Multiplexing a part of the physical layer, since it deals with how the physical link between devices is to be used. Be careful not to confuse it with multiple access, which is a technique used in the data link layer.</p>
+<figure class="note-figure"><img src="../images/note-06/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="483" height="120" style="width: min(100%, 483px); aspect-ratio: 483 / 120;" /></figure>
+<p>In the process of multiplexing, <span class="math-inline"><span class="math-run math-style-p">n</span></span> input lines are divided into <span class="math-inline"><span class="math-run math-style-p">n</span></span> channels inside a single link. On the other end of the link, a demultiplexer is used to divided the output back into the <span class="math-inline"><span class="math-run math-style-p">n</span></span> output lines.</p>
+<p>A channel refers to the portion of a link that carries data between a specific pair of input and output lines. The main concern now is how the input lines are divided into channels. There are three techniques to do this:</p>
+
+<ul class="note-list">
+  <li>Frequency-division multiplexing, used with analogue signals
+  </li>
+  <li>Wavelength-division multiplexing, used with analogue signals
+  </li>
+  <li>Time-division multiplexing, used with digital signals
+  </li>
+</ul>
+
+<h3 id="frequency-division-multiplexing" class="note-heading">Frequency-Division Multiplexing <a href="#frequency-division-multiplexing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>As the name suggests, in FDM, input lines are divided into channels based on frequency. Each input thus gets a fraction of the total link, but the point to keep in mind here is that they are able to use it continuously. This is in stark contrast to time-division multiplexing.</p>
+<figure class="note-figure"><img src="../images/note-06/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="464" height="121" style="width: min(100%, 464px); aspect-ratio: 464 / 121;" /></figure>
+<p>For example, in the diagram above, each of the three users are using a <span class="math-inline"><span class="math-run math-style-p">4kHz</span></span> bandwidth. The multiplexer uses analogue-to-analogue modulation to place each of those inputs onto a band, from <span class="math-inline"><span class="math-run math-style-p">20</span></span> to <span class="math-inline"><span class="math-run math-style-p">24kHz</span></span> for the first user, from <span class="math-inline"><span class="math-run math-style-p">24</span></span> to <span class="math-inline"><span class="math-run math-style-p">28kHz</span></span> for the second user and from <span class="math-inline"><span class="math-run math-style-p">28</span></span> to <span class="math-inline"><span class="math-run math-style-p">32kHz</span></span> for the third user. Thus, the total bandwidth of the line is from <span class="math-inline"><span class="math-run math-style-p">20</span></span> to <span class="math-inline"><span class="math-run math-style-p">32kHz</span></span>.</p>
+<p>To get a clearer picture of how this process works, we can consider the time domain instead of the frequency domain.</p>
+<figure class="note-figure"><img src="../images/note-06/image6.svg" alt="Picture 4" loading="lazy" class="note-img" width="433" height="195" style="width: min(100%, 433px); aspect-ratio: 433 / 195;" /></figure>
+<p><br></p>
+<p>On the other end, band-pass filters are used to divide the combined signal back.</p>
+<figure class="note-figure"><img src="../images/note-06/image8.svg" alt="Picture 3" loading="lazy" class="note-img" width="423" height="132" style="width: min(100%, 423px); aspect-ratio: 423 / 132;" /></figure>
+<p>The first filter only allows signals from <span class="math-inline"><span class="math-run math-style-p">20</span></span> to <span class="math-inline"><span class="math-run math-style-p">24kHz</span></span>, meaning only the corresponding part of the combined signal will be sent to the first user. The same process is used elsewhere.</p>
+<p>On the time domain, it looks like this:</p>
+<figure class="note-figure"><img src="../images/note-06/image10.svg" alt="Picture 5" loading="lazy" class="note-img" width="465" height="197" style="width: min(100%, 465px); aspect-ratio: 465 / 197;" /></figure>
+<p>Often, there will be guard bands between the different channels. For example, two channels could have a <span class="math-inline"><span class="math-run math-style-p">10kHz</span></span> guard band between them which neither is allowed to use. This is for security purposes.</p>
+<figure class="note-figure"><img src="../images/note-06/image12.svg" alt="Picture 6" loading="lazy" class="note-img" width="421" height="127" style="width: min(100%, 421px); aspect-ratio: 421 / 127;" /></figure>
+<p>Example</p>
+<p>Say we have a satellite channel of <span class="math-inline"><span class="math-run math-style-p">1MHz</span></span> and four data channels that each need to be transmitting data at <span class="math-inline"><span class="math-run math-style-p">1Mbps</span></span>.</p>
+<p>We need to divide the satellite channel into four parts, so each part only gets <span class="math-inline"><span class="math-run math-style-p">250kHz</span></span>. Since the data rate of a channel must be maintained at <span class="math-inline"><span class="math-run math-style-p">1Mbps</span></span>, we need to transmit <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1000</span></span><span class="math-den"><span class="math-run math-style-p">250</span></span></span><span class="math-run math-style-p">=4</span></span> bits per <span class="math-inline"><span class="math-run math-style-p">1Hz</span></span>. Essentially, this means each signal element must be capable of transmitting <span class="math-inline"><span class="math-run math-style-p">4</span></span> bits. One possible modulation technique that can achieve this is 16-QAM.</p>
+<p>Example</p>
+<p>One of the standards used for mobile telecommunication is Advanced Mobile Phone System (AMPS). This uses an uplink for sending data and a downlink for receiving data.</p>
+<p>Say the uplink is a band from <span class="math-inline"><span class="math-run math-style-p">824</span></span> to <span class="math-inline"><span class="math-run math-style-p">849MHz</span></span> and the downlink is a band from <span class="math-inline"><span class="math-run math-style-p">869</span></span> to <span class="math-inline"><span class="math-run math-style-p">894MHz</span></span>. Each user requires <span class="math-inline"><span class="math-run math-style-p">30kHz</span></span> in either direction. We need to find the theoretical limit to the number of users that can share an uplink or a downlink.</p>
+<p>Since each band is <span class="math-inline"><span class="math-run math-style-p">25MHz</span></span>, there can be <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">25000</span></span><span class="math-den"><span class="math-run math-style-p">30</span></span></span><span class="math-run math-style-p">=833.33</span></span> users simultaneously. In reality, <span class="math-inline"><span class="math-run math-style-p">832</span></span> channels are used of which <span class="math-inline"><span class="math-run math-style-p">42</span></span> are kept as control channels.</p>
+
+<h4 id="analogue-hierarchy" class="note-heading">Analogue Hierarchy <a href="#analogue-hierarchy" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Telephone companies traditionally use a hierarchy system in which FDM is used to combine <span class="math-inline"><span class="math-run math-style-p">12</span></span> voice channels into a group, <span class="math-inline"><span class="math-run math-style-p">5</span></span> such groups are combined to a super group, <span class="math-inline"><span class="math-run math-style-p">10</span></span> super groups are combined to a master group and <span class="math-inline"><span class="math-run math-style-p">6</span></span> master groups are combined to a jumbo group.</p>
+<figure class="note-figure"><img src="../images/note-06/image14.svg" alt="Picture 7" loading="lazy" class="note-img" width="476" height="233" style="width: min(100%, 476px); aspect-ratio: 476 / 233;" /></figure>
+
+<h3 id="wavelength-division-multiplexing" class="note-heading">Wavelength-Division Multiplexing <a href="#wavelength-division-multiplexing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Wavelength-division multiplexing is similar to frequency-division multiplexing and is used with fibre optic cables, thus involving light signals. Essentially, the input signals are divided based on their wavelength. The actual multiplexing and demultiplexing process takes place using prisms. We will not be covering WDM in detail.</p>
+
+<h3 id="time-division-multiplexing" class="note-heading">Time-Division Multiplexing <a href="#time-division-multiplexing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>For TDM, instead of dividing the channel into parts, each user is given the entire bandwidth, but for a specific amount of time. Thus, each user sends just a fraction of data in each time slot. Time is divided in a round-robin fashion.</p>
+<figure class="note-figure"><img src="../images/note-06/image16.svg" alt="Picture 8" loading="lazy" class="note-img" width="364" height="146" style="width: min(100%, 364px); aspect-ratio: 364 / 146;" /></figure>
+<p>TDM has two variations, Synchronous TDM and Statistical TDM.</p>
+
+<h4 id="synchronous-tdm" class="note-heading">Synchronous TDM <a href="#synchronous-tdm" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<figure class="note-figure"><img src="../images/note-06/image18.svg" alt="Picture 9" loading="lazy" class="note-img" width="459" height="176" style="width: min(100%, 459px); aspect-ratio: 459 / 176;" /></figure>
+<p>In synchronous TDM, the sender and receiver ends are synchronized. Say data is being sent as frames, each with time <span class="math-inline"><span class="math-run math-style-p">T</span></span>. Thus, each of the three users in the diagram above will get a <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">T</span></span><span class="math-den"><span class="math-run math-style-p">3</span></span></span></span> time slot on that frame. The first slot of each frame will be from the first user, the second slot from the second user and so on. Since we know this for certain, we can synchronize the receiver end so that the first slot of each frame is sent to the first receiver, the second slot to the second receiver and so on. This process is called interleaving. The complexity of the circuitry involved in interleaving will be much less due to the synchronizing capabilities.</p>
+<p>Notice that the main link has a data rate that is <span class="math-inline"><span class="math-run math-style-p">n</span></span> times greater than the data rates of the individual inputs, which causes the unit duration to be <span class="math-inline"><span class="math-run math-style-p">n</span></span> times shorter.</p>
+<p>A problem with synchronous TDM is that sometimes, bandwidth space may be wasted. For example, if the first user does not have any data to send with a particular frame, the first slot of that frame will remain empty.</p>
+
+<h4 id="statistical-tdm" class="note-heading">Statistical TDM <a href="#statistical-tdm" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>To avoid the problem of inefficiency, we could ensure that only the inputs that actually have data are given space on the frames. However, if we do this, we need an addressing technique that would allow us to identify which sender is sending data to which receiver. This is the technique used in statistical TDM.</p>
+<figure class="note-figure"><img src="../images/note-06/image20.svg" alt="Picture 10" loading="lazy" class="note-img" width="544" height="144" style="width: min(100%, 544px); aspect-ratio: 544 / 144;" /></figure>
+<p><br></p>
+
+<h4 id="data-rate-management" class="note-heading">Data Rate Management <a href="#data-rate-management" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>For synchronous TDM, sometimes, not all of the inputs have the same data rate. This disparity can be handled using three techniques:</p>
+
+<ul class="note-list">
+  <li>Multi-level Multiplexing
+  </li>
+  <li>Multiple-Slot Allocation
+  </li>
+  <li>Pulse Stuffing
+  </li>
+</ul>
+<p>Multi-level multiplexing is used when the data rate of an input line is a multiple of the data rates of the others. Say we have two links of <span class="math-inline"><span class="math-run math-style-p">20kbps</span></span> while all the rest are of <span class="math-inline"><span class="math-run math-style-p">40kbps</span></span>. Then, we can have one level of multiplexing for the first two links, which would result in an output of <span class="math-inline"><span class="math-run math-style-p">40kbps</span></span>. This output can then be multiplexed with the other lines in another level of multiplexing.</p>
+<figure class="note-figure"><img src="../images/note-06/image22.svg" alt="Picture 4" loading="lazy" class="note-img" width="323" height="118" style="width: min(100%, 323px); aspect-ratio: 323 / 118;" /></figure>
+<p>Multiple-slot allocation is used when it is more efficient to divide a single input into smaller parts. For example, a <span class="math-inline"><span class="math-run math-style-p">50kbps</span></span> input could be divided into two lines using a demultiplexer, essentially giving that input two slots in the final frame. Then it can be multiplexed with the other inputs normally.</p>
+<figure class="note-figure"><img src="../images/note-06/image24.svg" alt="Picture 4" loading="lazy" class="note-img" width="412" height="127" style="width: min(100%, 412px); aspect-ratio: 412 / 127;" /></figure>
+<p>Pulse stuffing is used when the inputs are not multiples of each other. Dummy bits are added to smaller inputs to give it the same data rate as the largest data rate input. Pulse stuffing is also called bit padding or bit stuffing.</p>
+<figure class="note-figure"><img src="../images/note-06/image26.svg" alt="Picture 4" loading="lazy" class="note-img" width="341" height="119" style="width: min(100%, 341px); aspect-ratio: 341 / 119;" /></figure>
+
+<h4 id="digital-hierarchy" class="note-heading">Digital Hierarchy <a href="#digital-hierarchy" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>A hierarchy technique like that for FDM is also available for TDM.</p>
+<figure class="note-figure"><img src="../images/note-06/image28.svg" alt="Picture 4" loading="lazy" class="note-img" width="464" height="217" style="width: min(100%, 464px); aspect-ratio: 464 / 217;" /></figure>
+<p>Here, instead of groups, the groups are called services.</p>
+
+<h2 id="2-spread-spectrum" class="note-heading">6.2 Spread Spectrum <a href="#2-spread-spectrum" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>With spread spectrum, our goal is to prevent eavesdropping and jamming. Even though we have a limited bandwidth available to us, we will be using more than what we require for this purpose. Instead of say the actual <span class="math-inline"><span class="math-run math-style-p">5kHz</span></span> we need, we will be using say <span class="math-inline"><span class="math-run math-style-p">100kHz</span></span>.</p>
+<p>Spread spectrum has two techniques, frequency hopping spread spectrum (FHSS) and direct sequence spread spectrum (DSSS).</p>
+
+<h3 id="frequency-hopping-spread-spectrum" class="note-heading">Frequency Hopping Spread Spectrum <a href="#frequency-hopping-spread-spectrum" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In FHSS, we change the carrier frequency at regular time intervals. A pseudorandom code generator generates some code, and using that code, a frequency is selected from a table of frequencies that has been agreed upon by the sender and receiver. The selected frequency is used to modulate the original signal before transmitting it.</p>
+<p>The advantage of this process is that if an attacker is tuned into one of the carrier frequencies, they will only be able to retrieve a part of the data being transmitted, not all of it.</p>
+<figure class="note-figure"><img src="../images/note-06/image30.svg" alt="Picture 6" loading="lazy" class="note-img" width="321" height="190" style="width: min(100%, 321px); aspect-ratio: 321 / 190;" /></figure>
+<p>They key here is that a pseudorandom generator is used. Essentially, this means the values are not completely random, but based on a value called the seed value. The sender and receiver are both aware of this seed value, which means that the same ‘random’ numbers are generated on both ends. This is how the receiver knows which frequencies to use at what time period.</p>
+<p>Obviously, if we repeatedly use the same pattern of frequencies, eventually the attacker will figure out what the pattern is and will be able to change frequencies with us. This is not our concern at the moment.</p>
+<p>Consider the figure below. It shows how the data is being sent using FHSS.</p>
+<figure class="note-figure"><img src="../images/note-06/image32.svg" alt="Picture 6" loading="lazy" class="note-img" width="334" height="216" style="width: min(100%, 334px); aspect-ratio: 334 / 216;" /></figure>
+<p>Clearly, we are wasting a huge amount of bandwidth. During the first hop cycle for example, only the <span class="math-inline"><span class="math-run math-style-p">700kHz</span></span> frequency is being used while the rest remains idle. Instead, we could use the available bandwidth in a smarter manner, our work would be more efficient.</p>
+<p>Similar to the concept of frequency division multiplexing, we could allow other users to utilize the unused portions of the bandwidth. If we do a good job dividing, then we can ensure there is no empty space left.</p>
+<figure class="note-figure"><img src="../images/note-06/image34.svg" alt="Picture 6" loading="lazy" class="note-img" width="372" height="161" style="width: min(100%, 372px); aspect-ratio: 372 / 161;" /></figure>
+
+<h3 id="direct-sequence-spread-spectrum" class="note-heading">Direct Sequence Spread Spectrum <a href="#direct-sequence-spread-spectrum" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In DSSS, each bit is swapped out for a spreading code called a Berker sequence, <span class="math-inline"><span class="math-run math-style-p">10110111000</span></span>. For a <span class="math-inline"><span class="math-run math-style-p">1</span></span> bit, the spread signal represents this code, and for a <span class="math-inline"><span class="math-run math-style-p">0</span></span> bit, the spread signal is the complement of this code.</p>
+<figure class="note-figure"><img src="../images/note-06/image36.svg" alt="Picture 6" loading="lazy" class="note-img" width="440" height="171" style="width: min(100%, 440px); aspect-ratio: 440 / 171;" /></figure>
+<p>This method allows us to bypass jammers. Jammers are expecting <span class="math-inline"><span class="math-run math-style-p">1</span></span> bit of data, but instead we are sending <span class="math-inline"><span class="math-run math-style-p">11</span></span> bits. Thus, even if <span class="math-inline"><span class="math-run math-style-p">1</span></span> bit gets jammed, the other <span class="math-inline"><span class="math-run math-style-p">10</span></span> bits go through fine.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-05-chapter-05-analogue-transmission.html" class="prev">&larr; 05. Chapter 5: Analogue Transmission</a>
+  <a href="note-07-chapter-07-transmission-media.html" class="next">07. Chapter 7: Transmission Media &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

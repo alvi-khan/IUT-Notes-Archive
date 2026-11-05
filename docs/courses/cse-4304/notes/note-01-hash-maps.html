@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. HashMap in C++ - CSE 4304 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4304</a><span>/</span><span class="current">01. HashMap in C++</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4304: Data Structures Lab</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-hash-maps.html" class="nav-link active">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">HashMap in C++</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 01</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4304</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204304%20%28Data%20Structures%20Lab%29/Notes/Hash%20Maps.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">HashMap in C++</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (8 sections)</summary>
+  <ul>
+    <li ><a href="#inserting-values">Inserting Values</a></li>
+<li ><a href="#iterators">Iterators</a></li>
+<li ><a href="#time-complexity-problems">Time Complexity Problems</a></li>
+<li ><a href="#extra-features">Extra Features</a></li>
+<li ><a href="#examples-of-uses-of-hashing">Examples of Uses of Hashing</a></li>
+<li style="padding-left: 1rem;"><a href="#finding-the-number-with-the-most-occurrence-in-a-series">Finding the Number with the Most Occurrence in a Series</a></li>
+<li style="padding-left: 1rem;"><a href="#determining-if-an-array-is-a-subarray-of-another-array">Determining if an Array is a Subarray of Another Array</a></li>
+<li style="padding-left: 1rem;"><a href="#searching-for-a-substring">Searching for a Substring</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><strong><br></strong></p>
+
+<h2 id="inserting-values" class="note-heading">Inserting Values <a href="#inserting-values" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;map&gt;
+using namespace std;
+
+int main()
+{
+    map&lt;char, int&gt; myMap; // char -&gt; key; int -&gt; value
+    myMap[&#39;c&#39;] = 99;    // direct access with key
+    myMap[&#39;a&#39;] = 97;    // memory is dynamically allocated
+    myMap.insert({&#39;d&#39;, 100});   // alternative method
+    cout&lt;&lt;myMap[&#39;a&#39;]&lt;&lt;&quot; &quot;&lt;&lt;myMap[&#39;c&#39;]&lt;&lt;endl;
+    // prints 97 99
+}</code></pre>
+</div>
+<p>Notice that the alternative method for inserting a key value pair using the <code>insert<span class="highlight-magenta">()</span></code> function makes use of a specific syntax. It is actually using another data type called a pair. Using curly braces like this creates a pair and passes is to the insert function, which uses the first value of the pair as the key and the second value as the value. We could also have used the <code>insert<span class="highlight-magenta">()</span></code> function like <code>myMap<span class="highlight-magenta">.</span>insert<span class="highlight-magenta">(</span>make_pair<span class="highlight-magenta">(</span><span style="color:#2ACA7C;">&#39;d&#39;</span><span class="highlight-magenta">, </span><span style="color:#AE81FF;">100</span><span class="highlight-magenta">))</span></code> or <code>myMap<span class="highlight-magenta">.</span>insert<span class="highlight-magenta">(</span><span style="color:#2ACA7C;">pair</span><span class="highlight-magenta">&lt;char, int&gt; (</span><span style="color:#2ACA7C;">&#39;d&#39;</span><span class="highlight-magenta">, </span><span style="color:#AE81FF;">100</span><span class="highlight-magenta">))</span></code>.</p>
+<p>An important note about the two methods of inserting values is how they deal with repeated keys. The basic map we have used above does not allow duplicate keys. If we try to insert a key that already exists using the <code>insert<span class="highlight-magenta">()</span></code> function, there will not be any errors, but the command will essentially be ignored. However, if we try to do the same thing using direct access, the old value for the key will be replaced with the new value.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">myMap.insert({&#39;c&#39;, 100});   // fails
+myMap[&#39;c&#39;] = 100;   //works</code></pre>
+</div>
+<p>If it is absolutely essential that we be able to use the same key multiple times, then we must use a different type of map called a multimap. Multimaps are the same as normal maps and we can do all of the same things, but it does not allow direct access, since obviously direct access cannot tell the compiler which of the multiple values to return.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">multimap&lt;char, int&gt; myMultiMap;</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="iterators" class="note-heading">Iterators <a href="#iterators" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We can loop over a map in the same way that we loop over an array, but the syntax has some differences. With arrays, we can simply loop over the indices one after another from beginning to end. With maps however, the positions in between values that are empty literally do not exist. This is why we are forced to make use of a different type of object, called an iterator. An iterator can be set up to start at the beginning of the map and loop over each object in turn until it reaches the end, even though the hash table does not actually have ‘indices’ in the way that we think of them with arrays.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">map&lt;char, int&gt; :: iterator it;
+for (it = myMap.begin(); it != myMap.end(); it++)
+    cout&lt;&lt;it-&gt;first&lt;&lt;&quot; &quot;&lt;&lt;it-&gt;second&lt;&lt;endl;
+    //prints key value</code></pre>
+</div>
+<p>Notice the way in which we had to declare the iterator. It was declared in reference to the specific type of map that it was meant to work with.</p>
+<p><code>myMap<span class="highlight-magenta">.</span>begin<span class="highlight-magenta">()</span></code> returns a pointer to the key value pair at the start of the map. <code>myMap<span class="highlight-magenta">.</span>end<span class="highlight-magenta">()</span></code> returns a pointer to the position just after the last element in the map.</p>
+<p>There is an alternative way to use iterators, shown below. In this method, we do not need to separately specify the exact variation of map the iterator will be working with. It is automatically detected.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">for (auto it = myMap.begin(); it != myMap.end(); it++)
+    cout&lt;&lt;it-&gt;first&lt;&lt;&quot; &quot;&lt;&lt;it-&gt;second&lt;&lt;endl;</code></pre>
+</div>
+<p>Please note that you may face problems using this method, since it requires C++14.</p>
+
+<h2 id="time-complexity-problems" class="note-heading">Time Complexity Problems <a href="#time-complexity-problems" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>If you use iterators to print a map that uses integers as the key, an odd property should pop out to you immediately. Every time, the pairs will be printed with the keys in ascending order. This happens regardless of the data type of the keys or values. This is definitely useful in many situations, since we are able to get a sorted list, but it is odd behaviour since the process of hashing does not store keys in any order.</p>
+<p>The reason behind this odd behaviour is that we have not actually been dealing with hashing so far. In reality, the two maps we have seen make use of a balanced binary search tree, specifically a red-black tree, which is a variant of an AVL tree. Since it is a balanced binary tree, doing a simple in-order traversal prints the contents in a sorted order, even if this behaviour is not required. Sadly, this also means that every single operation we have looked at so far had a time complexity of <code>O(log n)</code> instead of the <code>O(1)</code> promised.</p>
+<p>If sorting is not important to us, then we should not use the normal map. Instead, we should use the unordered map. This actually uses hashing, which means that all the operations we perform will have a time complexity of <code>O(1)</code>. Note that the syntax of the operations themselves remains the same. Even unordered multimaps exist.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">#include &lt;unordered_map&gt;
+unordered_map&lt;char, int&gt; myMap;
+unordered_multimap&lt;char, int&gt; myMultiMap;</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="extra-features" class="note-heading">Extra Features <a href="#extra-features" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are a wide range of functions available for use with maps. One example is shown below:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">myMap.erase(myMap.begin(), myMap.find(&#39;c&#39;));</code></pre>
+</div>
+<p>Here, we are erasing all the values within a range beginning at the beginning of the map. We stop at the point where we find a specific key. Note that the key we stop at is not erased.</p>
+<p>The <code>find<span class="highlight-magenta">()</span></code> method can also be used to check if a key is valid. If an invalid key is used, a pointer to the end of the table will be returned.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">if (myMap.find(&#39;c&#39;) != myMap.end())
+    cout&lt;&lt;&quot;Key is valid&quot;&lt;&lt;endl;</code></pre>
+</div>
+<p>There are many other functions, such as to find the size of the map, check if it is empty, copy it to another map and more.</p>
+<p><br></p>
+
+<h2 id="examples-of-uses-of-hashing" class="note-heading">Examples of Uses of Hashing <a href="#examples-of-uses-of-hashing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="finding-the-number-with-the-most-occurrence-in-a-series" class="note-heading">Finding the Number with the Most Occurrence in a Series <a href="#finding-the-number-with-the-most-occurrence-in-a-series" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Say we have an array of numbers, <code><span class="highlight-magenta">int </span>arr<span class="highlight-magenta">[</span><span style="color:#AE81FF;">5</span><span class="highlight-magenta">] = {</span><span style="color:#AE81FF;">10</span><span class="highlight-magenta">, </span><span style="color:#AE81FF;">20</span><span class="highlight-magenta">, </span><span style="color:#AE81FF;">30</span><span class="highlight-magenta">, </span><span style="color:#AE81FF;">20</span><span class="highlight-magenta">, </span><span style="color:#AE81FF;">15</span><span class="highlight-magenta">}</span></code>, and we have to find the number that occurs the greatest number of times. In the worst case, we would have a counter for each of the numbers and loop over the array repeatedly, each time checking how many times a different number occurs. This would give us a time complexity of <code>O(n<sup>2</sup>).</code> If we sort the array, then we know that when we are looking at one number, say <code><span style="color:#AE81FF;">10</span></code>, we will find all the occurrences of <code><span style="color:#AE81FF;">10</span></code> together. If we find a different number, we know that there are no further occurrences of <code><span style="color:#AE81FF;">10</span></code> in the array. This allows us to do the actually loop over the array just once, but along with the time needed to sort the array, the overall time complexity becomes <code>O(nlog n)</code>.</p>
+<p>The best solution is to create a second array, with a size of the maximum element in the first array, and use the values of the first array as indices to keep a count in the second array. Thus, when we encounter <code><span style="color:#AE81FF;">10</span></code>, we go to the 10<sup>th</sup> index of the second array and increment its value. Since we only have to loop over the original array once, and we are not having to sort anything, this gives us a time complexity of <code>O(n)</code>. However, there is a problem here. If the values are very large numbers, the second array we take will be very large as well. This is where hashing becomes the proper solution. Instead of directly using the values as indices, we can take them to be keys and pass them to hash functions, using the results to store their count in a hash table.</p>
+<p><br></p>
+
+<h3 id="determining-if-an-array-is-a-subarray-of-another-array" class="note-heading">Determining if an Array is a Subarray of Another Array <a href="#determining-if-an-array-is-a-subarray-of-another-array" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Say we have two arrays, <code><span class="highlight-magenta">int </span>arr1<span class="highlight-magenta">[</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">] = {</span><span style="color:#AE81FF;">1</span><span style="color:#AE81FF;">1</span><span class="highlight-magenta">, </span><span style="color:#AE81FF;">1</span><span class="highlight-magenta">, </span><span style="color:#AE81FF;">13</span><span class="highlight-magenta">, </span><span style="color:#AE81FF;">21</span><span class="highlight-magenta">, </span><span style="color:#AE81FF;">3</span><span class="highlight-magenta">, </span><span style="color:#AE81FF;">7</span><span class="highlight-magenta">}</span></code> and <code><span class="highlight-magenta">int </span>arr2<span class="highlight-magenta">[</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">] = {</span><span style="color:#AE81FF;">1</span><span class="highlight-magenta">, </span><span style="color:#AE81FF;">3</span><span class="highlight-magenta">, </span><span style="color:#AE81FF;">11</span><span class="highlight-magenta">, </span><span style="color:#AE81FF;">7</span><span class="highlight-magenta">}</span></code>. The worst possible solution is to loop over the first array repeatedly, each time search for one of the values in the second array. This would result in a time complexity of <code>O(n<sup>2</sup>)</code>.</p>
+<p>Hashing gives us a far better solution. We can take the first array and put its values in a hash map, using the values themselves as keys and storing the number of times they occur with the keys. In our case, the occurrence count for each number would be 1, but this is a good way to ensure we can also use this same method with arrays with repeated values. With this hash map set up, we can simply search for each of the values from the second array. If the first array is of length <code>m</code> and the second array is of length <code>n</code>, setting up the map would take <code>O(m)</code> time and searching for all the values would take <code>O(n)</code> time, giving us a total time complexity of <code>O(m + n)</code>, or <code>O(n)</code>.</p>
+<p><br></p>
+
+<h3 id="searching-for-a-substring" class="note-heading">Searching for a Substring <a href="#searching-for-a-substring" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Say we have two strings, <code><span class="highlight-cyan">string </span>str1 <span class="highlight-magenta">= </span><span style="color:#2ACA7C;">&quot;</span><span style="color:#2ACA7C;">b</span><span style="color:#2ACA7C;">aa</span><span style="color:#2ACA7C;">aaabcde</span><span style="color:#2ACA7C;">&quot;</span></code> and <code><span class="highlight-cyan">string </span>str2 <span class="highlight-magenta">= </span><span style="color:#2ACA7C;">&quot;aab&quot;</span></code>. At first glance, it may seem like using the method we used in the previous example would work here as well. However, that plan would be flawed. The previous method only checks if each of the characters in the second string occurs at all in the first string, but to accurately determine a substring, we need to ensure the order of the characters is the same as well.</p>
+<p>The way to go about this, is to take ‘windows’ of characters from the first string, each of the same length as the length of the second string. In this example, the windows would be <code><span style="color:#2ACA7C;">&quot;b</span><span style="color:#2ACA7C;">aa</span><span style="color:#2ACA7C;">&quot;</span></code>, <code><span style="color:#2ACA7C;">&quot;a</span><span style="color:#2ACA7C;">aa</span><span style="color:#2ACA7C;">&quot;</span></code> and so on. The worst solution is to check each of these windows against the second string to determine if they are the same, meaning 3 characters need to be checked for each window in our case. If there are <code>m</code> windows and <code>n</code> characters in the second string, we will have a total time complexity of <code>O(mn)</code>.</p>
+<p>However, this can be improved upon by using a hashing function. We can pass each of these into a hashing function and calculate their total ASCII values. If the result of any window matches the total ASCII value of the second string, only then do we check each of the characters. Thus, we essentially only have to loop over the first array, meaning the time complexity is reduced to <code>O(n)</code>. Even this we can improve upon. In the current algorithm, <code><span style="color:#2ACA7C;">&quot;b</span><span style="color:#2ACA7C;">aa</span><span style="color:#2ACA7C;">&quot;</span></code> and <code><span style="color:#2ACA7C;">&quot;</span><span style="color:#2ACA7C;">aa</span><span style="color:#2ACA7C;">b&quot;</span></code> would both appear to be matches, since they have the same characters in different orders. If we use a more complex hashing function which takes the position of the characters into account, these false positives will not occur.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <span></span>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

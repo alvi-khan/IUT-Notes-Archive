@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08. Chapter 08: Address Resolution Protocol - CSE 4511 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4511</a><span>/</span><span class="current">08. Chapter 08: Address Resolution Protocol</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4511: Computer Networks</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-data-communications-and-networking-multiple-access-412d4797bce1.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 12: Multiple Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-wired-lans-ethernet-ab62eb68a1a9.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 13: Wired LANs – Ethernet</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-wireless-lans-c29d899abded.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 14: Wireless LANs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-connecting-lans-backbone-networks-and-virtual-lans-b8d7c0fb0f33.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 15: Connecting LANs, Backbone Networks and Virtual LANs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-network-layer-3f61895a14c2.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 04: Introduction to Network Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv4-addressing-f0a90b4a071e.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 05: IPv4 Addressing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-delivery-and-forwarding-of-ip-packets-ed4e7afa6f1e.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 06: Delivery and Forwarding of IP Packets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-internet-protocol-version-4-5e560e6dd3a8.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 07: Internet Protocol Version 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-address-resolution-protocol-1cf9ece8f997.html" class="nav-link active">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 08: Address Resolution Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-internet-control-message-protocol-version-4-aed2452c5416.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 09: Internet Control Message Protocol Version 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-unicast-routing-protocols-50b1750a9f91.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 11: Unicast Routing Protocols</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-the-transport-layer-9174f8f2422f.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 13: Introduction to the Transport Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-transmission-control-protocol-28d483a22010.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 15: Transmission Control Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-stream-control-transmission-protocol-06f443a8a8fd.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 16: Stream Control Transmission Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv6-addressing-ef5030667dc7.html" class="nav-link ">
+    <span class="nav-num">26.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 26: IPv6 Addressing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv6-protocol-19ffa06b7a1b.html" class="nav-link ">
+    <span class="nav-num">27.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 27: IPv6 Protocol</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 08</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4511</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204511%20%28Computer%20Networks%29/Notes/TCP%20IP%20Protocol%20Suite/08.%20Address%20Resolution%20Protocol.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 08: Address Resolution Protocol</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (6 sections)</summary>
+  <ul>
+    <li ><a href="#1-address-mapping">8.1 Address Mapping</a></li>
+<li style="padding-left: 1rem;"><a href="#static-and-dynamic-mapping">Static and Dynamic Mapping</a></li>
+<li style="padding-left: 1rem;"><a href="#operation">Operation</a></li>
+<li style="padding-left: 1rem;"><a href="#arp-packet">ARP Packet</a></li>
+<li style="padding-left: 1rem;"><a href="#proxy-arp">Proxy ARP</a></li>
+<li ><a href="#4-arp-package">8.4 ARP Package</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>The <strong><span class="highlight-cyan">Address Resolution Protocol</span></strong> (ARP) is used to <strong><span class="highlight-cyan">map logical address</span><span class="highlight-cyan">es</span></strong> (IP addresses) to <strong><span class="highlight-cyan">physical addresses</span></strong> (MAC addresses). The destination MAC address is required when creating <strong><span class="highlight-cyan">frames</span></strong> in the <strong><span class="highlight-cyan">data link layer</span></strong>.</p>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="1-address-mapping" class="note-heading">8.1 Address Mapping <a href="#1-address-mapping" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="static-and-dynamic-mapping" class="note-heading">Static and Dynamic Mapping <a href="#static-and-dynamic-mapping" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Address mapping</span></strong> can be of two types, <strong><span class="highlight-cyan">static</span></strong> or <strong><span class="highlight-cyan">dynamic</span></strong>. Static mapping would be having a fixed table that does not change while dynamic mapping maintains a table which can be updated over time.</p>
+<p>The main issue with static mapping is that the addresses are not fixed, which makes static mapping unusable. There are a multitude of reasons why either the physical address or the IP address could change, perhaps due to the network the device is on changing, or a mobile device being used or even the MAC address itself being changed at the hardware level (although this is less common).</p>
+
+<h3 id="operation" class="note-heading">Operation <a href="#operation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In the <strong><span class="highlight-cyan">network layer</span></strong>, once the IP packet is created, the <strong><span class="highlight-cyan">routing table</span></strong> is checked. The <strong><span class="highlight-cyan">destination IP address</span></strong> is used to determine what the IP address of the <strong><span class="highlight-cyan">next hop</span></strong> is, and the <strong><span class="highlight-cyan">ARP protocol</span></strong> is used to determine the <strong><span class="highlight-cyan">MAC address</span></strong> of the next hop.</p>
+<p>The ARP protocol performs <strong><span class="highlight-cyan">limited broadcasting</span></strong>. It sends out a broadcast message, called the <strong><span class="highlight-cyan">ARP request</span></strong>, with the query about what the MAC address of the specified IP address is, and the device with that IP address responds with a unicast message, called the <strong><span class="highlight-cyan">ARP reply</span></strong>, containing its own MAC address.</p>
+<p>Note that the network layer gives the <strong><span class="highlight-cyan">complete IP packet</span></strong> to the ARP protocol and the ARP protocol sends the packet along with the destination MAC address to the data-link layer.</p>
+
+<h3 id="arp-packet" class="note-heading">ARP Packet <a href="#arp-packet" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-1cf9ece8f997/image2.svg" alt="Picture 10" loading="lazy" class="note-img" width="452" height="251" style="width: min(100%, 452px); aspect-ratio: 452 / 251;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Hardware Type</span></strong> – This is the type of the physical LAN being used.
+  </li>
+  <li><strong><span class="highlight-cyan">Protocol Type </span></strong>– This is the type of IP protocol being used.
+  </li>
+  <li><strong><span class="highlight-cyan">Hardware Length </span></strong>– The length of the physical address.
+  </li>
+  <li><strong><span class="highlight-cyan">Protocol Length </span></strong>– The length of the logical address.
+  </li>
+  <li><strong><span class="highlight-cyan">Operation </span></strong>– Denotes whether this is a request packet (value <span class="math-inline">1</span>) or a reply packet (value <span class="math-inline">2</span>).
+  </li>
+  <li><strong><span class="highlight-cyan">Sender Hardware Address </span></strong>– The MAC address of the sender.
+  </li>
+  <li><strong><span class="highlight-cyan">Sender Protocol Address </span></strong>– The IP address of the sender.
+  </li>
+  <li><strong><span class="highlight-cyan">Target Hardware Address </span></strong>– The MAC address of the receiver. This field is empty in the request packet.
+  </li>
+  <li><strong><span class="highlight-cyan">Target Protocol Address </span></strong>– The IP address of the receiver.
+  </li>
+</ul>
+<p><br></p>
+<p>The ARP packet is encapsulated like this:</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-1cf9ece8f997/image4.svg" alt="Picture 1" loading="lazy" class="note-img" width="509" height="115" style="width: min(100%, 509px); aspect-ratio: 509 / 115;" /></figure>
+<p>This is just an <strong><span class="highlight-cyan">ethernet frame</span></strong>.</p>
+<p>Example</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-1cf9ece8f997/image6.svg" alt="Picture 10" loading="lazy" class="note-img" width="569" height="101" style="width: min(100%, 560px); aspect-ratio: 569 / 101;" /></figure>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-1cf9ece8f997/image8.svg" alt="Picture 11" loading="lazy" class="note-img" width="455" height="215" style="width: min(100%, 455px); aspect-ratio: 455 / 215;" /></figure>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-1cf9ece8f997/image10.svg" alt="Picture 12" loading="lazy" class="note-img" width="455" height="219" style="width: min(100%, 455px); aspect-ratio: 455 / 219;" /></figure>
+<p>In the example above, in the <strong><span class="highlight-cyan">ARP reply</span></strong>, notice that the target addresses become the original sender while the sender addresses become the original target. The positions of the values are <strong><span class="highlight-cyan">flipped</span></strong>. This works because we have the <strong><span class="highlight-cyan">operation</span></strong> field to determine how to interpret the four address fields.</p>
+<p>In the <strong><span class="highlight-cyan">ethernet frame</span></strong> as well, the MAC address positions are flipped. Also noticed that the destination MAC address in the ethernet frame of the ARP request is the <strong><span class="highlight-cyan">broadcast address</span></strong>.</p>
+
+<h3 id="proxy-arp" class="note-heading">Proxy ARP <a href="#proxy-arp" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The process of ARP can be used to create a <strong><span class="highlight-cyan">proxy router</span></strong> that essentially results in a <strong><span class="highlight-cyan">subnetting effect</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-1cf9ece8f997/image12.svg" alt="Picture 4" loading="lazy" class="note-img" width="459" height="237" style="width: min(100%, 459px); aspect-ratio: 459 / 237;" /></figure>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="4-arp-package" class="note-heading">8.4 ARP Package <a href="#4-arp-package" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The entire process of ARP consists of a few modules working together.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-1cf9ece8f997/image14.svg" alt="Picture 11" loading="lazy" class="note-img" width="541" height="339" style="width: min(100%, 541px); aspect-ratio: 541 / 339;" /></figure>
+<p>The process of using an IP address to find a MAC address only happens <strong><span class="highlight-cyan">once</span></strong>. When we have the MAC address, it is stored in a <strong><span class="highlight-cyan">cache table</span></strong> for future use.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>When an IP packet first comes from the upper layers, it is received by the <strong><span class="highlight-cyan">output module</span></strong>. The first thing it does is look in the <strong><span class="highlight-cyan">cache table</span></strong>. If the required address is not in the cache table, it needs to send out an <strong><span class="highlight-cyan">ARP request packet</span></strong>. At this point, the IP packet is stored in a <strong><span class="highlight-cyan">queue</span></strong>. There is a separate queue for each destination address.
+  </li>
+  <li>The cache table must be updated from time to time since a particular IP address and MAC address combination is not permanent. To deal with this, the cache table has three <strong><span class="highlight-cyan">states</span></strong> for each entry, free, resolved and pending. The <strong><span class="highlight-cyan">free</span></strong> state indicates that the entry has expired and can be replaced by a different entry. The <strong><span class="highlight-cyan">resolved</span></strong> state means that the entry has not expired. The <strong><span class="highlight-cyan">pending</span></strong> state means that an ARP request has been made but a response has not yet been received.
+  </li>
+  <li>After a specific interval of time, the cache table is checked again. This is being done by the <strong><span class="highlight-cyan">cache-control module</span></strong>.
+  </li>
+</ol>
+<p>For <strong><span class="highlight-cyan">pending entries</span></strong>, another ARP request is sent (in case the reply was not received by error). There is however, a <strong><span class="highlight-cyan">limit</span></strong> to the number of attempts that will be made to do this. After the limit is crossed, the entry is set to free and the corresponding queue is destroyed.</p>
+<p>For <strong><span class="highlight-cyan">resolved entries</span></strong>, the <strong><span class="highlight-cyan">time-out</span></strong> value is decremented. If the time-out becomes <span class="math-inline">0</span>, the entry is set to free and the corresponding queue is destroyed.</p>
+
+<ol class="note-list" style="list-style-type: decimal;" start="4">
+  <li>The <strong><span class="highlight-cyan">input module</span></strong> deals with incoming ARP packets. If the incoming packet is an ARP reply, then it updates the cache table and starts dequeuing the corresponding queue to send them to the data-link layer. If the incoming packet is an ARP request, then it sends back an ARP reply.
+  </li>
+</ol>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-tcp-ip-protocol-suite-internet-protocol-version-4-5e560e6dd3a8.html" class="prev">&larr; 07. Chapter 07: Internet Protocol Version 4</a>
+  <a href="note-tcp-ip-protocol-suite-internet-control-message-protocol-version-4-aed2452c5416.html" class="next">09. Chapter 09: Internet Control Message Protocol Version 4 &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

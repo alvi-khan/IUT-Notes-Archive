@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05. Chapter 09: Image Morphology - CSE 4733 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4733</a><span>/</span><span class="current">05. Chapter 09: Image Morphology</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4733: Digital Image Processing</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-digital-image-fundamentals.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 02 – Digital Image Fundamentals</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-intensity-transformations-and-spatial-filtering.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 03 - Intensity Transformations and Spatial Filtering</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-06-colour-image-processing.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 06: Colour Image Processing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-09-image-morphology.html" class="nav-link active">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 09: Image Morphology</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-04-image-enhancement-in-the-frequency-domain.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 04: Image Enhancement in the Frequency Domain</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-10-image-segmentation.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 10: Image Segmentation</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 05</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4733</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204733%20%28Digital%20Image%20Processing%29/Notes/05.%20Chapter%2009%20-%20Image%20Morphology.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 09: Image Morphology</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (22 sections)</summary>
+  <ul>
+    <li ><a href="#structuring-elements">Structuring Elements</a></li>
+<li ><a href="#dilation">Dilation</a></li>
+<li style="padding-left: 1rem;"><a href="#binary-dilation">Binary Dilation</a></li>
+<li ><a href="#erosion">Erosion</a></li>
+<li style="padding-left: 1rem;"><a href="#binary-erosion">Binary Erosion</a></li>
+<li ><a href="#detecting-objects-by-size">Detecting Objects by Size</a></li>
+<li ><a href="#opening-and-closing">Opening and Closing</a></li>
+<li ><a href="#circular-structuring-elements">Circular Structuring Elements</a></li>
+<li ><a href="#hit-or-miss-transform">Hit or Miss Transform</a></li>
+<li ><a href="#boundary-extraction">Boundary Extraction</a></li>
+<li ><a href="#region-filling">Region Filling</a></li>
+<li ><a href="#extraction-of-connected-components">Extraction of Connected Components</a></li>
+<li ><a href="#recursive-dilation">Recursive Dilation</a></li>
+<li ><a href="#recursive-erosion">Recursive Erosion</a></li>
+<li ><a href="#gray-scale-images">Gray-Scale Images</a></li>
+<li style="padding-left: 1rem;"><a href="#erosion-and-dilation">Erosion and Dilation</a></li>
+<li style="padding-left: 1rem;"><a href="#opening-and-closing-1">Opening and Closing</a></li>
+<li style="padding-left: 1rem;"><a href="#morphological-smoothing">Morphological Smoothing</a></li>
+<li style="padding-left: 1rem;"><a href="#morphological-gradient">Morphological Gradient</a></li>
+<li ><a href="#top-hat-and-bottom-hat-transform">Top-Hat and Bottom-Hat Transform</a></li>
+<li ><a href="#granulometry">Granulometry</a></li>
+<li ><a href="#textural-segmentation">Textural Segmentation</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p><strong><span style="color:#79B8FF;">Image Morphology</span></strong> involves using set theory to manipulate specific structures in images. For example, given two structures, we can perform operations like union, intersection, etc.</p>
+<figure class="note-figure"><img src="../images/note-05/image1.png" alt="Picture 3" loading="lazy" class="note-img" width="602" height="282" style="width: min(100%, 560px); aspect-ratio: 602 / 282;" /></figure>
+
+<h2 id="structuring-elements" class="note-heading">Structuring Elements <a href="#structuring-elements" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">Structuring Element</span></strong> (SE) is just a kernel, even though we don’t use that term to avoid confusion. It has a central position and based on the overlap between the SE and the structure it is interacting with, along with the values of the SE, we can perform different morphological operations.</p>
+<figure class="note-figure"><img src="../images/note-05/image2.png" alt="Picture 1" loading="lazy" class="note-img" width="95" height="98" style="width: min(100%, 95px); aspect-ratio: 95 / 98;" /></figure>
+<p>In the above SE, the empty cells denote positions that are <strong><span style="color:#79B8FF;">don’t cares</span></strong>. This allows us to create SEs of any shape, not just square ones. The circle at the center denotes the centering position of the SE, i.e., which pixel of the structure is being modified by the SE.</p>
+
+<h2 id="dilation" class="note-heading">Dilation <a href="#dilation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">dilation</span></strong> of a set <span class="math-inline">A</span> by another set <span class="math-inline">B</span> is formally defined as</p>
+<div class="math-block"><span class="math-inline">A⨁B={x | (<span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body">B</span></span>)<sub>x</sub>∩A≠∅}</span></div>
+<p>In plain English, any values where the SE <span class="math-inline">B</span> overlaps with the structure <span class="math-inline">A</span> are valid. Technically speaking, <span class="math-inline"><span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body">B</span></span></span> is the reflection of <span class="math-inline">B</span>, but for the time being we will consider that they are the same.</p>
+<p>Suppose the SE is a 3x3 matrix. Thus, for there to be any overlap between B and A, the central position of B must be at least at the corner of A. Moving B in this manner creates a boundary around A of 1px.</p>
+<figure class="note-figure"><img src="../images/note-05/image3.png" alt="Picture 2" loading="lazy" class="note-img" width="439" height="191" style="width: min(100%, 439px); aspect-ratio: 439 / 191;" /></figure>
+<p>Since the size of <span class="math-inline">A</span> increases, the operation is called a <strong><span style="color:#79B8FF;">dilation</span></strong>.</p>
+<p>If <span class="math-inline">B</span> was a 5x5 matrix, then there would be 2 pixels around the boundary of <span class="math-inline">A</span> via the same process. This is the equivalent of performing a dilation with a 3x3 matrix two times.</p>
+<p><span class="math-inline">B</span> can be of any shape, and depending on its shape, the dilation of <span class="math-inline">A</span> will vary. For example, if we have a very tall SE, <span class="math-inline">A</span> will be dilated more in the vertical direction (since <span class="math-inline">B</span> will be able to overlap sooner in that direction).</p>
+<figure class="note-figure"><img src="../images/note-05/image4.png" alt="Picture 3" loading="lazy" class="note-img" width="422" height="273" style="width: min(100%, 422px); aspect-ratio: 422 / 273;" /></figure>
+<p>If <span class="math-inline">A</span> is a single pixel, then that pixel will grow into the exact shape of <span class="math-inline">B</span>.</p>
+<p>The dilation operation can be useful in situations such as OCR text recognition. Text in black and white might be broken in places and disconnected during the scanning process. These gaps can be connected by dilating the text. A gap of at most 2px can be fixed using a 3x3 matrix.</p>
+<figure class="note-figure"><img src="../images/note-05/image5.png" alt="Picture 4" loading="lazy" class="note-img" width="467" height="232" style="width: min(100%, 467px); aspect-ratio: 467 / 232;" /></figure>
+
+<h3 id="binary-dilation" class="note-heading">Binary Dilation <a href="#binary-dilation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span style="color:#79B8FF;">Binary Dilation</span></strong>, also called Minkowski addition, for an image <span class="math-inline">F</span> by an SE <span class="math-inline">K</span>, is defined as:</p>
+<div class="math-block"><span class="math-inline">D(F, K)=F⨁K=<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">⋃</span><span class="math-nary-lower">b∈K</span></span><span class="math-nary-body">({a+b | a∈F})</span></span></span></div>
+
+<h2 id="erosion" class="note-heading">Erosion <a href="#erosion" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">Erosion</span></strong> of a set <span class="math-inline">A</span> by another set <span class="math-inline">B</span> is formally defined as:</p>
+<div class="math-block"><span class="math-inline">A⊝B={x | (B)<sub>x</sub>⊆A}</span></div>
+<p>This can also be written as:</p>
+<div class="math-block"><span class="math-inline">(A⊝B)<sup>C</sup>=A<sup>C</sup>⨁<span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body">B</span></span></span></div>
+<p>This process is practically exactly the same as dilation except that instead of any values where any part of <span class="math-inline">B</span> is inside <span class="math-inline">A</span>, we need to ensure that the entirety of <span class="math-inline">B</span> is inside <span class="math-inline">A</span>. If we ensure this and move <span class="math-inline">B</span> 1px at a time, assuming <span class="math-inline">B</span> is a 3x3 matrix, we will end up shrinking <span class="math-inline">A</span> by 1px in every direction.</p>
+<figure class="note-figure"><img src="../images/note-05/image6.png" alt="Picture 5" loading="lazy" class="note-img" width="439" height="175" style="width: min(100%, 439px); aspect-ratio: 439 / 175;" /></figure>
+<p>If <span class="math-inline">B</span> was a 5x5 matrix, the shrinking would by of 2px on every side. If <span class="math-inline">B</span> was an odd shape, the direction along which <span class="math-inline">B</span> is longer will shrink more.</p>
+<figure class="note-figure"><img src="../images/note-05/image7.png" alt="Picture 6" loading="lazy" class="note-img" width="323" height="180" style="width: min(100%, 323px); aspect-ratio: 323 / 180;" /></figure>
+<p>If we have a structure that is smaller then <span class="math-inline">B</span>, the structure will be eliminated entirely.</p>
+<p><br></p>
+
+<h3 id="binary-erosion" class="note-heading">Binary Erosion <a href="#binary-erosion" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span style="color:#79B8FF;">binary erosion</span></strong>, also called the Minkowski Subtraction, of an image <span class="math-inline">F</span> by an SE <span class="math-inline">K</span> is defined as:</p>
+<div class="math-block"><span class="math-inline">E(F,K)=F⊝K=<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">⋃</span><span class="math-nary-lower">b∈K</span></span><span class="math-nary-body">({a-b | b∈F})</span></span></span></div>
+
+<h2 id="detecting-objects-by-size" class="note-heading">Detecting Objects by Size <a href="#detecting-objects-by-size" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Suppose we have an image with squares of several sizes and we want to take out the squares specifically of the size 15x15. To do this, we first apply erosion using a 15x15 SE. This removes all squares that are smaller and makes the squares of 15x15 size exactly of 1px. If we dilate this again using a 15x15 SE, then we get back the 15x15 squares.</p>
+<p>However, what if we have larger squares as well, such as 17x17 squares. These will not be removed by the 15x15 SE erosion. Instead, we can apply erosion with a 17x17 SE (thus removing the 15x15 squares as well), dilate it back using a 17x17 SE (thus getting back just the 17x17 squares) and subtract this from the previous image (thus removing the 17x17 squares).</p>
+<p><br></p>
+
+<h2 id="opening-and-closing" class="note-heading">Opening and Closing <a href="#opening-and-closing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Basically, dilation expands an image and erosion shrinks it.</p>
+<p>In <strong><span style="color:#79B8FF;">opening</span></strong>, we first erode an object <span class="math-inline">A</span> with the SE <span class="math-inline">B</span> and then dilate it again with the SE <span class="math-inline">B</span>. This smooths contours, breaks isthmuses and eliminates protrusions.</p>
+<div class="math-block"><span class="math-inline">A∘B=(A⊝B)⨁B</span></div>
+<p><strong><span style="color:#79B8FF;">Binary opening</span></strong> is defined as</p>
+<div class="math-block"><span class="math-inline">O(F,K)=F∘K=(F⊝K)⨁K</span></div>
+<p>In <strong><span style="color:#79B8FF;">closing</span></strong>, we first dilate an object <span class="math-inline">A</span> with the SE <span class="math-inline">B</span> and then erode it with the SE <span class="math-inline">B</span>. This fuses breaks, holes and gaps.</p>
+<div class="math-block"><span class="math-inline">A⋅B=(A⊕B)⊝B</span></div>
+<p><strong><span style="color:#79B8FF;">Binary closing</span></strong> is defined as</p>
+<div class="math-block"><span class="math-inline">C(F,K)=F⋅K=(F⨁K)⊝K</span></div>
+
+<h2 id="circular-structuring-elements" class="note-heading">Circular Structuring Elements <a href="#circular-structuring-elements" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">circular structuring element</span></strong> along with the opening or closing operation can be used to achieving a <strong><span style="color:#79B8FF;">rounded effect</span></strong>. Applying the opening operation with a circular SE is comparable to rolling a ball along the inner edges of the shape. This results in the <strong><span style="color:#79B8FF;">external corners</span></strong>, the ones protruding out of the shape, becoming rounded.</p>
+<figure class="note-figure"><img src="../images/note-05/image8.png" alt="Picture 7" loading="lazy" class="note-img" width="558" height="187" style="width: min(100%, 558px); aspect-ratio: 558 / 187;" /></figure>
+<p>Applying closing with a circular SE on the other hand, is the equivalent of rolling a ball on the outer edges of the shape. This results in the <strong><span style="color:#79B8FF;">internal corners</span></strong>, those going into the shape, becoming rounded.</p>
+<figure class="note-figure"><img src="../images/note-05/image9.png" alt="Picture 8" loading="lazy" class="note-img" width="602" height="176" style="width: min(100%, 560px); aspect-ratio: 602 / 176;" /></figure>
+<p>The rounding effects are happening on top of the existing effects of the opening and closing operations. Opening still causes isthmuses to break and closing still causes gaps to be filled. The combined effects can be seen in the images below:</p>
+<figure class="note-figure"><img src="../images/note-05/image10.png" alt="Picture 9" loading="lazy" class="note-img" width="435" height="541" style="width: min(100%, 435px); aspect-ratio: 435 / 541;" /></figure>
+
+<h2 id="hit-or-miss-transform" class="note-heading">Hit or Miss Transform <a href="#hit-or-miss-transform" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Hit or Miss Transform</span></strong> is used for shape detection. Suppose we have a shape <span class="math-inline">X</span> that we want to detect inside an object. To do this, we require a combination of two SEs, <span class="math-inline">B<sub>1</sub></span> and <span class="math-inline">B<sub>2</sub></span>. <span class="math-inline">B<sub>1</sub></span> is the exact same shape as <span class="math-inline">X</span> and is filled with 1s, while <span class="math-inline">B<sub>2</sub></span> is the shape of <span class="math-inline">X</span> filled with 0s with a border of size <span class="math-inline">W-X</span> filled with 1s.</p>
+<figure class="note-figure"><img src="../images/note-05/image11.png" alt="Picture 10" loading="lazy" class="note-img" width="115" height="142" style="width: min(100%, 115px); aspect-ratio: 115 / 142;" /></figure>
+<p>First, we apply erosion using <span class="math-inline">B<sub>1</sub></span>. This creates a single point at the center of <span class="math-inline">X</span>.</p>
+<figure class="note-figure"><img src="../images/note-05/image12.png" alt="Picture 11" loading="lazy" class="note-img" width="287" height="203" style="width: min(100%, 287px); aspect-ratio: 287 / 203;" /></figure>
+<p>Next, we take the complement of the image and erode it with <span class="math-inline">B<sub>2</sub></span>.</p>
+<figure class="note-figure"><img src="../images/note-05/image13.png" alt="Picture 12" loading="lazy" class="note-img" width="345" height="257" style="width: min(100%, 345px); aspect-ratio: 345 / 257;" /></figure>
+<p>The intersection of these two images leaves just the point of <span class="math-inline">X</span>. We can dilate this back to original shape using <span class="math-inline">B<sub>1</sub></span>.</p>
+<p>Formally, this is defined as</p>
+<p><span class="math-inline">A⊛B=(A⊝B<sub>1</sub>)∩(A<sup>c</sup>⊝B<sub>2</sub>)</span>&nbsp;&nbsp;&nbsp;&nbsp;or&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline">A⊛B=(A⊝B<sub>1</sub>)-(A⨁<span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body">B</span></span><sub>2</sub>)</span></p>
+<p>However, if the object is a combination of 1s and 0s, we can use just <span class="math-inline">B<sub>1</sub></span>.</p>
+
+<h2 id="boundary-extraction" class="note-heading">Boundary Extraction <a href="#boundary-extraction" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Boundary extraction is formally defined as</p>
+<div class="math-block"><span class="math-inline">β(A)=A-(A⊝B)</span></div>
+<p>Thus, we first erode the object with the SE <span class="math-inline">B</span> and then subtract the eroded object from the original one. Since erosion shrinks the object, the difference should be at the boundaries.</p>
+
+<h2 id="region-filling" class="note-heading">Region Filling <a href="#region-filling" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Suppose we have a structure <span class="math-inline">A</span> with a hole in between that we want to fill. To do this, we pick any point in the hole and apply a dilation operation on it using an SE. This will give us some filling, but it is most likely be of the wrong shape (i.e., not just the hole). To make it the correct shape, we take the intersection of the filling and <span class="math-inline">A<sup>C</sup></span>, which has 1s in the position of the hole. We keep repeating this process until we find that there is no further change, meaning the shape of the hole has been found. Taking the union of this and <span class="math-inline">A</span> gives us the image with the hole filled.</p>
+
+<h2 id="extraction-of-connected-components" class="note-heading">Extraction of Connected Components <a href="#extraction-of-connected-components" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Extracting connected components is exactly the same as region filling, except we start with any point on <span class="math-inline">A</span>, apply dilation using an SE and take the intersection between the result and <span class="math-inline">A</span> itself. In this case, we only have 1s in the shape of <span class="math-inline">A</span>, which means we can discover the shape gradually.</p>
+
+<h2 id="recursive-dilation" class="note-heading">Recursive Dilation <a href="#recursive-dilation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Repeatedly applying dilation on a shape will cause it to expand. The result of applying dilation repeatedly with a small SE is the same as applying dilation once with a large SE.</p>
+
+<h2 id="recursive-erosion" class="note-heading">Recursive Erosion <a href="#recursive-erosion" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Repeatedly applying erosion on a shape will cause it to eventually disappear. The result of applying dilation repeatedly with a small SE is the same as applying erosion once with a large SE.</p>
+
+<h2 id="gray-scale-images" class="note-heading">Gray-Scale Images <a href="#gray-scale-images" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="erosion-and-dilation" class="note-heading">Erosion and Dilation <a href="#erosion-and-dilation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span style="color:#79B8FF;">dilation</span></strong> operation on a gray-scale image is the equivalent of applying a <strong><span style="color:#79B8FF;">max-filter</span></strong>. Brighter regions are expanded, while darker ones are reduced or eliminated entirely. <strong><span style="color:#79B8FF;">Erosion</span></strong> on the other hand, is like applying a <strong><span style="color:#79B8FF;">min-filter</span></strong>. Darker regions are expanded while bright details are reduced or eliminated entirely.</p>
+
+<h3 id="opening-and-closing-1" class="note-heading">Opening and Closing <a href="#opening-and-closing-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Imagine that we have a line of different intensity values.</p>
+<figure class="note-figure"><img src="../images/note-05/image14.png" alt="Picture 13" loading="lazy" class="note-img" width="406" height="80" style="width: min(100%, 406px); aspect-ratio: 406 / 80;" /></figure>
+<p>Applying <strong><span style="color:#79B8FF;">opening</span></strong> on this is like rolling a ball beneath the curve.</p>
+<figure class="note-figure"><img src="../images/note-05/image15.png" alt="Picture 14" loading="lazy" class="note-img" width="405" height="166" style="width: min(100%, 405px); aspect-ratio: 405 / 166;" /></figure>
+<p>Thus, sudden sharp increases in intensity are lowered, meaning small light details are removed without changing the overall brightness. The initial <strong><span style="color:#79B8FF;">erosion</span></strong> is what removes the small light details, but this also darkens the image. The following <strong><span style="color:#79B8FF;">dilation</span></strong> is what increases the intensities again.</p>
+<p>Applying <strong><span style="color:#79B8FF;">closing</span></strong> on the original line is like rolling a ball above the curve.</p>
+<figure class="note-figure"><img src="../images/note-05/image16.png" alt="Picture 15" loading="lazy" class="note-img" width="380" height="156" style="width: min(100%, 380px); aspect-ratio: 380 / 156;" /></figure>
+<p>Thus, sudden drops in intensity are increased, meaning small dark details are removed without changing the overall brightness. The initial <strong><span style="color:#79B8FF;">dilation</span></strong> removes the dark details, but it also increases the overall brightness. The following <strong><span style="color:#79B8FF;">erosion</span></strong> darkens the image again.</p>
+
+<h3 id="morphological-smoothing" class="note-heading">Morphological Smoothing <a href="#morphological-smoothing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span style="color:#79B8FF;">smoothing</span></strong> operation involves applying <strong><span style="color:#79B8FF;">opening</span></strong> followed by <strong><span style="color:#79B8FF;">closing</span></strong>. The opening operation removes small white regions, and the closing operation removes small dark regions.</p>
+
+<h3 id="morphological-gradient" class="note-heading">Morphological Gradient <a href="#morphological-gradient" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>To obtain the gradient, we first apply <strong><span style="color:#79B8FF;">dilation</span></strong>. This thickens the white regions. Next, we apply <strong><span style="color:#79B8FF;">erosion</span></strong>, which shrinks the white regions. The difference between these two images will give us a resulting image that emphasizes the boundaries. Formally,</p>
+<div class="math-block"><span class="math-inline">g=(f⨁b)-(f⊝b)</span></div>
+
+<h2 id="top-hat-and-bottom-hat-transform" class="note-heading">Top-Hat and Bottom-Hat Transform <a href="#top-hat-and-bottom-hat-transform" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Top-Hat Transform</span></strong> is used to correct non-uniform background illumination for light objects on a dark background. We apply an opening operation and subtract the result from the original image.</p>
+<div class="math-block"><span class="math-inline">T<sub>hat</sub>(f)=f-(f∘b)</span></div>
+<p>If we apply thresholding on an image with a non-unform background, we will eliminate some of the foreground objects.</p>
+<figure class="note-figure"><img src="../images/note-05/image17.png" alt="Picture 16" loading="lazy" class="note-img" width="386" height="191" style="width: min(100%, 386px); aspect-ratio: 386 / 191;" /></figure>
+<p>Instead, we can apply an opening operation. This will eliminate the bright objects but retain the background. This background has the non-uniform illumination. Subtracting this from the original image will make the background uniform. Thresholding will then work.</p>
+<figure class="note-figure"><img src="../images/note-05/image18.png" alt="Picture 17" loading="lazy" class="note-img" width="524" height="177" style="width: min(100%, 524px); aspect-ratio: 524 / 177;" /></figure>
+<p><strong><span style="color:#79B8FF;">Bottom-Hat Transform</span></strong> is the exact same process but for light objects on a non-uniform white background. In this case, we need to subtract the original image from the closing operation’s result to obtain the same effect.</p>
+<div class="math-block"><span class="math-inline">B<sub>hat</sub>(f)=(f⋅b)-f</span></div>
+
+<h2 id="granulometry" class="note-heading">Granulometry <a href="#granulometry" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Granulometry</span></strong> is used to detect the sizes of shapes in an image. We apply opening operations with SEs of increasing size and observe the differences in intensity values. At the points where the operations causes some shapes to disappear (meaning the size of the SE corresponds to the size of the shapes), there will be a significant change in intensity.</p>
+
+<h2 id="textural-segmentation" class="note-heading">Textural Segmentation <a href="#textural-segmentation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Textural Segmentation</span></strong> involves separating regions containing shapes of different sizes. Suppose we have an image with small circles on one side and large circles on the other size, and we want to find the boundary between the two sides.</p>
+<figure class="note-figure"><img src="../images/note-05/image19.png" alt="Picture 18" loading="lazy" class="note-img" width="393" height="203" style="width: min(100%, 393px); aspect-ratio: 393 / 203;" /></figure>
+<p>To do this, we can first apply a <strong><span style="color:#79B8FF;">closing operation</span></strong> with an SE that is larger than the smaller circles. This will remove that entire area giving us a <strong><span style="color:#79B8FF;">white region</span></strong>. Next, we can apply the <strong><span style="color:#79B8FF;">opening operation</span></strong> with an SE larger than the largest gap between the larger circles. This will make the other side <strong><span style="color:#79B8FF;">completely dark</span></strong>. Finally, we can apply <strong><span style="color:#79B8FF;">morphological gradient</span></strong> to find the boundary.</p>
+<figure class="note-figure"><img src="../images/note-05/image20.png" alt="Picture 19" loading="lazy" class="note-img" width="368" height="363" style="width: min(100%, 368px); aspect-ratio: 368 / 363;" /></figure>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-04-chapter-06-colour-image-processing.html" class="prev">&larr; 04. Chapter 06: Colour Image Processing</a>
+  <a href="note-06-chapter-04-image-enhancement-in-the-frequency-domain.html" class="next">06. Chapter 04: Image Enhancement in the Frequency Domain &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

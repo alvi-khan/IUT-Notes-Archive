@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11. Android Sensors - CSE 4643 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4643</a><span>/</span><span class="current">11. Android Sensors</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4643: Mobile Application Development</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-types-of-mobile-applications.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Types of Mobile Applications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-android-versions.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Android Versions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-android-overview.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Android Overview</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-android-development-tools.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Android Development Tools</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-activities-and-intents.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Activities and Intents</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-android-basic-user-interface.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Android Basic User Interface: Layouts Overview</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-android-permissions.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Android Permissions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-android-data-storage-and-access.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Android Data Storage and Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-mobile-application-development-challenges.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Mobile Application Development Challenges</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-mobile-cloud-computing.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Mobile Cloud Computing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-android-sensors.html" class="nav-link active">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Android Sensors</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 11</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4643</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204643%20%28Mobile%20Application%20Development%29/Notes/11.%20Android%20Sensors.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Android Sensors</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (7 sections)</summary>
+  <ul>
+    <li ><a href="#types-of-sensors">Types of Sensors</a></li>
+<li ><a href="#android-sensor-framework">Android Sensor Framework</a></li>
+<li style="padding-left: 1rem;"><a href="#sensormanager">SensorManager</a></li>
+<li style="padding-left: 1rem;"><a href="#sensor">Sensor</a></li>
+<li style="padding-left: 1rem;"><a href="#monitoring-events">Monitoring Events</a></li>
+<li ><a href="#sensor-coordinate-system">Sensor Coordinate System</a></li>
+<li ><a href="#best-practices">Best Practices</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>Most Android-powered devices have built-in <strong><span class="highlight-cyan">sensors</span></strong> that measure motion, orientation, and various environmental conditions. These sensors are capable of providing raw data with high precision and accuracy, and are useful if you want to monitor three-dimensional device movement or positioning, or you want to monitor changes in the ambient environment near a device.</p>
+<p>For example, a game might track readings from a device&#39;s gravity sensor to infer complex user gestures and motions, such as tilt, shake, rotation, or swing, and a travel application might use the geomagnetic field sensor and accelerometer to report a compass bearing.</p>
+
+<h2 id="types-of-sensors" class="note-heading">Types of Sensors <a href="#types-of-sensors" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are mainly three categories of sensors:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Motion Sensors</span></strong> - These measure acceleration forces and rotational forces along the three axes. This category includes accelerometers, gravity sensors, gyroscopes, and rotational vector sensors.
+  </li>
+  <li><strong><span class="highlight-cyan">Environmental Sensors</span></strong> - These measure various environmental parameters, such as ambient air temperature and pressure, illumination, and humidity. This category includes barometers, photometers, and thermometers.
+  </li>
+  <li><strong><span class="highlight-cyan">Position Sensors</span></strong> - These measure the physical position of a device. This category includes orientation sensors and magnetometers.
+  </li>
+</ul>
+<p>The sensors that fall into each of these categories can either by hardware-based or software-based.</p>
+<p><strong><span class="highlight-cyan">Hardware-based sensors</span></strong> are physical components built into the device. They derive their data by directly measuring specific environmental properties.</p>
+<p><strong><span class="highlight-cyan">Software-based sensors</span></strong>, also called virtual sensors or synthetic sensors, mimic hardware-based ones. They derive their data from one or more the hardware-based sensors.</p>
+<p>A complete list of the different types of sensors available to the Android platform is given below:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Sensor</strong></p></th><th><p><strong>Type</strong></p></th><th><p><strong>Description</strong></p></th><th><p><strong>Common Uses</strong></p></th></tr></thead><tbody><tr><td><p><code>TYPE_ACCELEROMETER</code></p></td><td><p>Hardware</p></td><td><p>Measures the acceleration force in m/s2 that is applied to a device on all three physical axes (x, y, and z), including the force of gravity.</p></td><td><p>Motion detection (shake, tilt, etc.).</p></td></tr><tr><td><p><code>TYPE_AMBIENT_TEMPERATURE</code></p></td><td><p>Hardware</p></td><td><p>Measures the ambient room temperature in degrees Celsius (&#176;C). See note below.</p></td><td><p>Monitoring air temperatures.</p></td></tr><tr><td><p><code>TYPE_GRAVITY</code></p></td><td><p>Software or Hardware</p></td><td><p>Measures the force of gravity in m/s2 that is applied to a device on all three physical axes (x, y, z).</p></td><td><p>Motion detection (shake, tilt, etc.).</p></td></tr><tr><td><p><code>TYPE_GYROSCOPE</code></p></td><td><p>Hardware</p></td><td><p>Measures a device&#39;s rate of rotation in rad/s around each of the three physical axes (x, y, and z).</p></td><td><p>Rotation detection (spin, turn, etc.).</p></td></tr><tr><td><p><code>TYPE_LIGHT</code></p></td><td><p>Hardware</p></td><td><p>Measures the ambient light level (illumination) in lx.</p></td><td><p>Controlling screen brightness.</p></td></tr><tr><td><p><code>TYPE_LINEAR_ACCELERATION</code></p></td><td><p>Software or Hardware</p></td><td><p>Measures the acceleration force in m/s2 that is applied to a device on all three physical axes (x, y, and z), excluding the force of gravity.</p></td><td><p>Monitoring acceleration along a single axis.</p></td></tr><tr><td><p><code>TYPE_MAGNETIC_FIELD</code></p></td><td><p>Hardware</p></td><td><p>Measures the ambient geomagnetic field for all three physical axes (x, y, z) in μT.</p></td><td><p>Creating a compass.</p></td></tr><tr><td><p><code>TYPE_ORIENTATION</code></p></td><td><p>Software</p></td><td><p>Measures degrees of rotation that a device makes around all three physical axes (x, y, z). As of API level 3 you can obtain the inclination matrix and rotation matrix for a device by using the gravity sensor and the geomagnetic field sensor in conjunction with the getRotationMatrix() method.</p></td><td><p>Determining device position.</p></td></tr><tr><td><p><code>TYPE_PRESSURE</code></p></td><td><p>Hardware</p></td><td><p>Measures the ambient air pressure in hPa or mbar.</p></td><td><p>Monitoring air pressure changes.</p></td></tr><tr><td><p><code>TYPE_PROXIMITY</code></p></td><td><p>Hardware</p></td><td><p>Measures the proximity of an object in cm relative to the view screen of a device. This sensor is typically used to determine whether a handset is being held up to a person&#39;s ear.</p></td><td><p>Phone position during a call.</p></td></tr><tr><td><p><code>TYPE_RELATIVE_HUMIDITY</code></p></td><td><p>Hardware</p></td><td><p>Measures the relative ambient humidity in percent (%).</p></td><td><p>Monitoring dewpoint, absolute, and relative humidity.</p></td></tr><tr><td><p><code>TYPE_ROTATION_VECTOR</code></p></td><td><p>Software or Hardware</p></td><td><p>Measures the orientation of a device by providing the three elements of the device&#39;s rotation vector.</p></td><td><p>Motion detection and rotation detection.</p></td></tr><tr><td><p><code>TYPE_TEMPERATURE</code></p></td><td><p>Hardware</p></td><td><p>Measures the temperature of the device in degrees Celsius (&#176;C). This sensor implementation varies across devices and this sensor was replaced with the TYPE_AMBIENT_TEMPERATURE sensor in API Level 14</p></td><td><p>Monitoring temperatures.</p></td></tr></tbody></table></div><p>Obviously, a single device is unlikely to have every single sensor. It might also be the case that the same device has multiple sensors of the same type. For example, there could be two gravity sensors, each working at a different range.</p>
+<p>More details about the various types of sensors can be found <a href="https://developer.android.com/guide/topics/sensors/sensors_overview" target="_blank" rel="noopener" class="doc-link">here</a>.</p>
+
+<h2 id="android-sensor-framework" class="note-heading">Android Sensor Framework <a href="#android-sensor-framework" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">Android Sensor Framework</span></strong> can be used to access the sensors and acquire their data. The framework consists of a variety of classes and interfaces that allow you to:</p>
+
+<ul class="note-list">
+  <li>Determine which sensors are available on the device.
+  </li>
+  <li>Determine a specific sensor’s properties, such as the maximum range, manufacturer, power requirements, resolution, etc.
+  </li>
+  <li>Acquire raw sensor data and define the minimum rate at which it must be acquired.
+  </li>
+  <li>Register and unregister sensor event listeners that monitor sensor changes.
+  </li>
+</ul>
+<p>We will be looking into four of the classes from the Android Sensor Framework, <code><span style="color:#B392F0;">SensorManager</span></code>, <code><span style="color:#B392F0;">Sensor</span></code>, <code><span style="color:#B392F0;">SensorEvent</span></code> and <code><em><span style="color:#B392F0;">SensorEventListener</span></em></code>.</p>
+
+<h3 id="sensormanager" class="note-heading">SensorManager <a href="#sensormanager" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <code><span style="color:#B392F0;">SensorManager</span></code> class can be used to create an instance of the sensor service. Using this class, we can access and list sensors, register and unregister sensor event listeners and acquire orientation information. There are also properties which report the sensor’s accuracy, set data acquisition rates and calibrate sensors.</p>
+<p>We can identify which sensors are available like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">SensorManager sensorManager;
+sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+List&lt;Sensor&gt; deviceSensors = sensorManager.getSensorList(Sensor.TYPE_ALL);</code></pre>
+</div>
+<p>If instead we want a specific type of sensor, instead of <code><em><span style="color:#79B8FF;">T</span><span style="color:#79B8FF;">YPE_ALL</span></em></code>, we can use <code><em><span style="color:#79B8FF;">T</span><span style="color:#79B8FF;">YPE_GYROSCOPE</span></em></code>, <code><em><span style="color:#79B8FF;">TYPE_LINEAR_ACCELERATION</span></em></code>, <code><em><span style="color:#79B8FF;">TYPE_GRAVITY</span></em></code>, etc. Another way to do this is to use the <code><span style="color:#B392F0;">getDefaultSensor</span></code> method.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">Sensor magnetometer = sensorManager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD);</code></pre>
+</div>
+<p>If a device has multiple sensors of a given type, one of them will be assigned the <strong><span class="highlight-cyan">default sensor</span></strong>, which is the one we will get here. If a specific sensor does not exist in the device, the method will return <code><span style="color:#F97583;">null</span></code>.</p>
+
+<h3 id="sensor" class="note-heading">Sensor <a href="#sensor" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <code><span style="color:#B392F0;">Sensor</span></code> class is used to create an instance of a specific sensor. Various methods then allow us to determine the sensor’s capabilities.</p>
+
+<ul class="note-list">
+  <li><code><span style="color:#B392F0;">getMinDelay</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> – This is the minimum time required by the sensor to read data.
+  </li>
+  <li><code><span style="color:#B392F0;">getPower</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> – The sensor’s power requirements in microamperes.
+  </li>
+  <li><code><span style="color:#B392F0;">getMaximumRange</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> – The sensor’s maximum range of measurement.
+  </li>
+  <li><code><span style="color:#B392F0;">getResolution</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> – The sensor’s resolution.
+  </li>
+</ul>
+<p>For the <code><span style="color:#B392F0;">getMinDelay</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> method, if the sensor returns a non-zero value, it is a <strong><span class="highlight-cyan">streaming sensor</span></strong>, which sense data at regular intervals. If the returned value is zero, then the sensor reports data only when there is a change in the parameter it is sensing.</p>
+
+<h3 id="monitoring-events" class="note-heading">Monitoring Events <a href="#monitoring-events" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>To monitor sensor events, we use the <code><span style="color:#B392F0;">SensorEvent</span></code> class and the <code><em><span style="color:#B392F0;">SensorEventListener</span></em></code> interface. A <code><span style="color:#B392F0;">SensorEvent</span></code> object includes the following information:</p>
+
+<ul class="note-list">
+  <li>The raw sensor data.
+  </li>
+  <li>The type of sensor that generated the event.
+  </li>
+  <li>The accuracy of the data.
+  </li>
+  <li>Timestamp of the event.
+  </li>
+</ul>
+<p>The <code><em><span style="color:#B392F0;">SensorEventListener</span></em></code> interface allows us to create two callback methods that receive <code><span style="color:#B392F0;">SensorEvent</span></code> objects, one when the sensor value changes (<code><span style="color:#B392F0;">onSensorChanged</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code>) and the other when the sensor accuracy changes (<code><span style="color:#B392F0;">onAccuracyChanged</span><span style="color:#D1D5DA;">()</span></code>). Accuracy is represented by one of four status constants, <code><em><span style="color:#79B8FF;">SENSOR_STATUS_ACCURACY_LOW</span></em></code>, <code><em><span style="color:#79B8FF;">SENSOR_STATUS_ACCURACY_MEDIUM</span></em></code>, <code><em><span style="color:#79B8FF;">SENSOR_STATUS_ACCURACY_HIGH</span></em></code>, or <code><em><span style="color:#79B8FF;">SENSOR_STATUS_UNRELIABLE</span></em></code>.</p>
+<p>A class which uses sensor event listeners might look like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public class SensorActivity extends Activity implements SensorEventListener {
+    private SensorManager manager;
+    private Sensor light;
+
+    @Override
+    public final void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        manager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+        light = manager.getDefaultSensor(Sensor.TYPE_LIGHT);
+    }
+
+    @Override
+    public void onAccuracyChanged(Sensor sensor, int accuracy) {
+        // the sensor accuracy has changed
+    }
+
+    @Override
+    public void onSensorChanged(SensorEvent event) {
+        float lux = event.values[0];
+        // the light sensor returns 1 value, but other sensors can return more
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        int delay = SensorManager.SENSOR_DELAY_NORMAL;
+        manager.registerListener(this, light, delay);
+        // registering event listener
+    }
+
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        manager.unregisterListener(this);
+        // unregistering event listener
+    }
+}</code></pre>
+</div>
+<p>The <code><span style="color:#79B8FF;">delay</span></code> parameter controls how often sensor events are sent to the application. The default value, used here, is 200,000 microseconds. Other possible values include <code><em><span style="color:#79B8FF;">SENSOR_DELAY_UI</span></em></code>, at 60,000 microseconds, <code><em><span style="color:#79B8FF;">SENSOR_DELAY_GAME</span></em></code>, at 20,000 microseconds and <code><em><span style="color:#79B8FF;">SENSOR_DELAY_FASTEST</span></em></code>, at 0 microseconds. It is also possible to specify a value in microseconds.</p>
+<p>The delay value is set based on how long background actions in our application take. The background actions that process the results of one sensor event must complete before we get the results of the next sensor event in order to keep things running smoothly. How long this gap is depends on the type of application.</p>
+<p><br></p>
+
+<h2 id="sensor-coordinate-system" class="note-heading">Sensor Coordinate System <a href="#sensor-coordinate-system" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The sensor framework uses a <strong><span class="highlight-cyan">3-axis coordinate system</span></strong>. For most sensors, the system is defined related to the device’s screen when it is held facing the screen, i.e. the <span class="math-inline">x</span>-axis goes horizontally, the <span class="math-inline">y</span>-axis goes vertically and the <span class="math-inline">z</span>-axis comes out of the screen.</p>
+<p>The coordinate system is used by:</p>
+
+<ul class="note-list">
+  <li>The acceleration sensor
+  </li>
+  <li>The gravity sensor
+  </li>
+  <li>The gyroscope
+  </li>
+  <li>The linear acceleration sensor
+  </li>
+  <li>The geomagnetic field sensor
+  </li>
+</ul>
+
+<h2 id="best-practices" class="note-heading">Best Practices <a href="#best-practices" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ul class="note-list">
+  <li>Only gather sensor data in the foreground
+  </li>
+  <li>Unregister sensor event listeners
+  </li>
+  <li>Test with the Android emulator
+  </li>
+  <li>Don’t block the <code><span style="color:#B392F0;">onSensorChanged</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> method
+  </li>
+  <li>Avoid using deprecated methods or sensor types
+  </li>
+  <li>Verify sensors before using them
+  </li>
+  <li>Choose sensor delays carefully
+  </li>
+</ul>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-10-mobile-cloud-computing.html" class="prev">&larr; 10. Mobile Cloud Computing</a>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

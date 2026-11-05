@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09. Multiclass Classification - CSE 4621 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4621</a><span>/</span><span class="current">09. Multiclass Classification</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4621: Machine Learning</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-simple-linear-regression.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Simple Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-gradient-descent.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Gradient Descent</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-convexity.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Convexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multivariate-linear-regression.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multivariate Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-polynomial-regression.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Polynomial Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-normal-equation.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Normal Equation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-logistic-regression.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Logistic Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-multiclass-classification.html" class="nav-link active">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Multiclass Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-regularization.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Regularization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-neural-networks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-evaluating-a-learning-algorithm.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Evaluating a Learning Algorithm</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-convolutional-neural-networks.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Convolutional Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-na-ve-bayes-classifier.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Na&#239;ve Bayes Classifier</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-decision-trees.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Decision Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-unsupervised-learning.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Unsupervised Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-cluster-analysis.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Cluster Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-support-vector-machines.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Support Vector Machines</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 09</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4621</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204621%20%28Machine%20Learning%29/Notes/09.%20Multiclass%20Classification.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Multiclass Classification</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (1 sections)</summary>
+  <ul>
+    <li ><a href="#ambiguous-values">Ambiguous Values</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>We will now be moving on to dealing with <strong><span class="highlight-cyan">multiclass classification</span></strong>, where the output <span class="math-inline"><span class="math-run math-style-p">y</span></span> may have one of multiple values, e.g. <span class="math-inline"><span class="math-run math-style-p">1</span></span>, <span class="math-inline"><span class="math-run math-style-p">2</span></span>, <span class="math-inline"><span class="math-run math-style-p">3</span></span>, etc. Again, regardless of the true meaning of the classes (such as weather types), we will be using numbers for simplicity.</p>
+<p>In multiclass classification, we have multiple types of data points, as shown in the diagram below:</p>
+<figure class="note-figure"><img src="../images/note-09/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="241" height="237" style="width: min(100%, 241px); aspect-ratio: 241 / 237;" /></figure>
+<p>To deal with this, we use the <strong><span class="highlight-cyan">one-vs-all</span></strong> technique. Basically, we take each class in turn and treat the problem as a <strong><span class="highlight-cyan">binary classification</span></strong> problem for that one class.</p>
+<figure class="note-figure"><img src="../images/note-09/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="173" height="170" style="width: min(100%, 173px); aspect-ratio: 173 / 170;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-09/image6.svg" alt="Graphic 6" loading="lazy" class="note-img" width="173" height="170" style="width: min(100%, 173px); aspect-ratio: 173 / 170;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-09/image8.svg" alt="Graphic 7" loading="lazy" class="note-img" width="173" height="170" style="width: min(100%, 173px); aspect-ratio: 173 / 170;" /></figure>
+<p>Now, what does this mean practically? For each possible classification, we will get some hypothesis, <span class="math-inline"><span class="math-run math-style-p">h</span><span class="math-scripts"><sub><span class="math-run math-style-p">θ</span></sub><sup>(<span class="math-run math-style-p">i</span>)</sup></span>(<span class="math-run math-style-p">x</span>)</span>. This tells us the probability that class <span class="math-inline"><span class="math-run math-style-p">i</span></span> is the correct class. For the example above, there are three possible classes, so we will get three values. Suppose <span class="math-inline"><span class="math-run math-style-p">h</span><span class="math-scripts"><sub><span class="math-run math-style-p">θ</span></sub><sup>(<span class="math-run math-style-p">1</span>)</sup></span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=0.7</span></span>, <span class="math-inline"><span class="math-run math-style-p">h</span><span class="math-scripts"><sub><span class="math-run math-style-p">θ</span></sub><sup>(<span class="math-run math-style-p">2</span>)</sup></span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=0.25</span></span> and <span class="math-inline"><span class="math-run math-style-p">h</span><span class="math-scripts"><sub><span class="math-run math-style-p">θ</span></sub><sup>(<span class="math-run math-style-p">3</span>)</sup></span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=0.05</span></span>. Based on this, we decide that class <span class="math-inline"><span class="math-run math-style-p">1</span></span> is the correct class, since <span class="math-inline"><span class="math-run math-style-p">h</span><span class="math-scripts"><sub><span class="math-run math-style-p">θ</span></sub><sup>(<span class="math-run math-style-p">1</span>)</sup></span>(<span class="math-run math-style-p">x</span>)</span> gives us the highest probability.</p>
+
+<h2 id="ambiguous-values" class="note-heading">Ambiguous Values <a href="#ambiguous-values" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Consider that for three classes, the values we get are <span class="math-inline"><span class="math-run math-style-p">0.22</span></span>, <span class="math-inline"><span class="math-run math-style-p">0.21</span></span> and <span class="math-inline"><span class="math-run math-style-p">0.03</span></span> respectively. According to our previous process, the answer in this case should be class 1, since that has the highest probability. However, in this case, we have a bit of a problem.</p>
+<p>Consider the decision boundary for a simple binary classification problem</p>
+<figure class="note-figure"><img src="../images/note-09/image4.svg" alt="Picture 3" loading="lazy" class="note-img" width="181" height="179" style="width: min(100%, 181px); aspect-ratio: 181 / 179;" /></figure>
+<p>If <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">≥0.5</span></span>, we can easily say that the output should be <span class="math-inline"><span class="math-run math-style-p">1</span></span>. However, if <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">&lt;0.5</span></span> the output should be <span class="math-inline"><span class="math-run math-style-p">0</span></span>.</p>
+<p>Following this logic, for the three values <span class="math-inline"><span class="math-run math-style-p">0.22</span></span>, <span class="math-inline"><span class="math-run math-style-p">0.21</span></span> and <span class="math-inline"><span class="math-run math-style-p">0.03</span></span>, it would be more accurate to say that none of the classes are right. We have an <strong><span class="highlight-cyan">ambiguous</span></strong> situation. The diagram below should make this clearer:</p>
+<figure class="note-figure"><img src="../images/note-09/image9.emf" alt="Picture 4" loading="lazy" class="note-img" width="328" height="250" style="width: min(100%, 328px); aspect-ratio: 328 / 250;" /></figure>
+<p>Here, we have four classes instead of three, but the problem remains the same. For any points in the area in the centre, the best answer would be that none of the classes are right. But we still have to give an answer, so which one do we pick?</p>
+<p>To deal with these, we can use a <strong><span class="highlight-cyan">linear machine</span></strong>. Linear machines create diagrams such as the one below, which have no ambiguous regions.</p>
+<figure class="note-figure"><img src="../images/note-09/image10.png" alt="Picture 4" loading="lazy" class="note-img" width="206" height="179" style="width: min(100%, 206px); aspect-ratio: 206 / 179;" /></figure>
+<p>We can still have points that fall exactly on the boundary, but we can prefer one class over the other in those cases.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-08-logistic-regression.html" class="prev">&larr; 08. Logistic Regression</a>
+  <a href="note-10-regularization.html" class="next">10. Regularization &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

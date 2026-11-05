@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12. Evaluating a Learning Algorithm - CSE 4621 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4621</a><span>/</span><span class="current">12. Evaluating a Learning Algorithm</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4621: Machine Learning</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-simple-linear-regression.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Simple Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-gradient-descent.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Gradient Descent</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-convexity.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Convexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multivariate-linear-regression.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multivariate Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-polynomial-regression.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Polynomial Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-normal-equation.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Normal Equation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-logistic-regression.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Logistic Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-multiclass-classification.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Multiclass Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-regularization.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Regularization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-neural-networks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-evaluating-a-learning-algorithm.html" class="nav-link active">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Evaluating a Learning Algorithm</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-convolutional-neural-networks.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Convolutional Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-na-ve-bayes-classifier.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Na&#239;ve Bayes Classifier</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-decision-trees.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Decision Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-unsupervised-learning.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Unsupervised Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-cluster-analysis.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Cluster Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-support-vector-machines.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Support Vector Machines</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 12</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4621</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204621%20%28Machine%20Learning%29/Notes/12.%20Evaluating%20a%20Learning%20Algorithm.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Evaluating a Learning Algorithm</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (9 sections)</summary>
+  <ul>
+    <li ><a href="#evaluating-a-hypothesis">Evaluating a Hypothesis</a></li>
+<li ><a href="#errors-vs-misclassifications">Errors vs Misclassifications</a></li>
+<li ><a href="#model-selection">Model Selection</a></li>
+<li ><a href="#fold-cross-validation">n-Fold Cross Validation</a></li>
+<li ><a href="#bias-and-variance">Bias and Variance</a></li>
+<li style="padding-left: 1rem;"><a href="#regularization-parameter">Regularization Parameter</a></li>
+<li ><a href="#learning-curves">Learning Curves</a></li>
+<li ><a href="#conclusions">Conclusions</a></li>
+<li ><a href="#neural-networks">Neural Networks</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><strong><br></strong></p>
+<p>Suppose we are using <strong><span class="highlight-cyan">regularized linear regression</span></strong> to make predictions about housing prices. As a reminder, the cost function for this would be:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2m</span></span></span>[<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<sup><span class="math-run math-style-p">2</span></sup></span></span><span class="math-run math-style-p">+λ</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">j=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">θ</span><span class="math-scripts"><sub><span class="math-run math-style-p">j</span></sub><sup><span class="math-run math-style-p">2</span></sup></span></span></span>]</span></div>
+<p>When testing our hypothesis with a new set of input values, suppose we find that there are unacceptably <strong><span class="highlight-cyan">high errors</span></strong>. At this stage, there are several things we can try:</p>
+
+<ul class="note-list">
+  <li>Get more training data
+  </li>
+  <li>Use fewer features
+  </li>
+  <li>Use more features
+  </li>
+  <li>Add polynomial features
+  </li>
+  <li>Decrease <span class="math-inline"><span class="math-run math-style-p">λ</span></span>
+  </li>
+  <li>Increase <span class="math-inline"><span class="math-run math-style-p">λ</span></span>
+  </li>
+</ul>
+<p>To figure out which of these steps we need to take, we can run <strong><span class="highlight-cyan">diagnostics</span></strong>, which will tell us about what is and is not working in our algorithm. Diagnostics can take some time to implement, but they are definitely beneficial, since they will allow us to avoid huge amounts of wasted time. For example, if we are working with housing prices and decide we need more information about the land, we may have to spend months collecting that data. If we were wrong about needing more features, something diagnostics could have told us, then we will have wasted several months of our time.</p>
+
+<h2 id="evaluating-a-hypothesis" class="note-heading">Evaluating a Hypothesis <a href="#evaluating-a-hypothesis" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We have previously seen the problems of <strong><span class="highlight-cyan">overfitting</span></strong> and <strong><span class="highlight-cyan">underfitting</span></strong> in a graphical manner. For example, the graph below exhibits the overfitting problem.</p>
+<figure class="note-figure"><img src="../images/note-12/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="259" height="180" style="width: min(100%, 259px); aspect-ratio: 259 / 180;" /></figure>
+<p>Unfortunately, such graphical representations can only be used when dealing with a single feature. As we move towards more and more features, this is no longer possible.</p>
+<p>A typical method to evaluate a hypothesis is to <strong><span class="highlight-cyan">split the data</span></strong> into a <strong><span class="highlight-cyan">training</span></strong> and a <strong><span class="highlight-cyan">testing</span></strong> set. For <span class="math-inline"><span class="math-run math-style-p">m</span></span> samples, we could perhaps use <span class="math-inline"><span class="math-run math-style-p">70%</span></span> of the samples for the training set, containing <span class="math-inline"><span class="math-run math-style-p">m</span><sub><span class="math-run math-style-p">train</span></sub></span> samples, while the other <span class="math-inline"><span class="math-run math-style-p">30%</span></span> of the samples is left for the testing set, containing <span class="math-inline"><span class="math-run math-style-p">m</span><sub><span class="math-run math-style-p">test</span></sub></span> samples. It is best to randomly shuffle the samples before splitting them into the two subsets.</p>
+<p>Once we have our training and testing sets, we can train our algorithm using the training set alone, not allowing it to see the testing set. Afterwards, we can use the inputs from the testing set to make <strong><span class="highlight-cyan">predictions</span></strong> and compare the predictions with the corresponding results from the testing set. This will tell us the amount of error the predictions have with respect to the testing set.</p>
+<p>If our model exhibits very low error with the training set and very high error with the testing set, this is an indication that our model is <strong><span class="highlight-cyan">overfitting</span></strong> the training data and thus failing to generalize.</p>
+
+<h2 id="errors-vs-misclassifications" class="note-heading">Errors vs Misclassifications <a href="#errors-vs-misclassifications" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For <strong><span class="highlight-cyan">classification problems</span></strong> specifically, there is an alternative method to evaluate the hypothesis, which is to measure the percentage of <strong><span class="highlight-cyan">misclassifications</span></strong> the model makes. For example, out of <span class="math-inline"><span class="math-run math-style-p">10</span></span> test samples, if the model misclassifies <span class="math-inline"><span class="math-run math-style-p">2</span></span> of them, then the model can be said to have <span class="math-inline"><span class="math-run math-style-p">20%</span></span> error.</p>
+<p>However, this method has one issue. Regardless of where the actual data point is, the method will report that there either is an error or there isn’t. It will not take into account how bad the error was, i.e. whether the error was actually quite close to the true data point or whether the error was far off. This information is provided by a normal error calculation, i.e. calculate the distance between the error point and the ground truth.</p>
+<p><br></p>
+
+<h2 id="model-selection" class="note-heading">Model Selection <a href="#model-selection" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We now know how to evaluate our model, so let’s say we take a bunch of models and start trying them out.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x</span></span>
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">2</span></sup></span>
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x</span><span class="math-run math-style-p">+…+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">3</span></sup></span>
+  </li>
+</ol>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">⋮</span></span></div>
+<p>10. <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x</span><span class="math-run math-style-p">+…+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">10</span></sub><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">10</span></sup></span></p>
+<p>We split our samples into a training set and a testing set, train each of the models based on the training set and evaluate them using the testing set. Finally, we choose the model which gives us the best accuracy on the testing set. Easy enough right?</p>
+<p>The problem is, our model selection process is now technically <strong><span class="highlight-cyan">overfitting the testing set</span></strong>. It is picking the model which best fits the chosen testing set. Now, we have no choice but to go through this process, but we need to recognize that the accuracy we will get for general cases will still not be as high as the one we will see with the testing set. So how do we figure out what the accuracy will be for <strong><span class="highlight-cyan">general cases</span></strong>?</p>
+<p>This is where the <strong><span class="highlight-cyan">validation set</span></strong>, also called the cross-validation set, comes in. Instead of splitting our data into a training and a testing set, we can split it into training, validation and testing sets. We can then train all our models on the training set, but instead of choosing the one which performs best on the testing set, we choose the one that performs best on the validation set. Once we have picked a model, we run it on the testing set to get the final error, which we can report as the error our model will make on general cases.</p>
+<p>A typical ratio to split the data would be <span class="math-inline"><span class="math-run math-style-p">60%</span></span> for the training set, <span class="math-inline"><span class="math-run math-style-p">20%</span></span> for the validation set and <span class="math-inline"><span class="math-run math-style-p">20%</span></span> for the testing set.</p>
+<p>We can also use this same process when we are choosing other <strong><span class="highlight-cyan">hyperparameters</span></strong> such as <span class="math-inline"><span class="math-run math-style-p">α</span></span>, <span class="math-inline"><span class="math-run math-style-p">λ</span></span>, etc.</p>
+
+<h2 id="fold-cross-validation" class="note-heading"><span class="math-inline"><span class="math-run math-style-b">n</span></span>-Fold Cross Validation <a href="#fold-cross-validation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For the keen eyed, there is a further problem in the above process. What if we use the validation set as the test set and the test set as the validation set? More generally, different runs will use different sections of the data as the test and validation sets. Won’t this change the outcome?</p>
+<p>The solution to this is to use <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">n</span></span></span><strong><span class="highlight-cyan">-Fold Cross Validation</span></strong>. Essentially, we split our data into a number of sections. Suppose we have <span class="math-inline"><span class="math-run math-style-p">10</span></span> sections. Afterwards, we choose <span class="math-inline"><span class="math-run math-style-p">n-1</span></span> sections for training and <span class="math-inline"><span class="math-run math-style-p">1</span></span> section for testing. We then test our model and get some error on the test set. Next, we choose a different section as the test set. We still have 1 section as the test set and 9 sections as the training set. We test the model again and get a different error on the test set. In this manner, we keep going until we have all 10 combinations and 10 different error results. We then present the average error as the error for our model.</p>
+<p>Another issue we need to keep an eye on here is how much the error values for the different combinations <strong><span class="highlight-cyan">varies</span></strong>. If the average accuracy is 80%, the highest accuracy is 81% and the lowest one is 79%, then the variance is of 1%, which is good. However, if we are getting very large variance values, this indicates that the performance of our model will vary wildly depending on what data we provide to it. This indicates that our model is perhaps not a good one for general data.</p>
+
+<h2 id="bias-and-variance" class="note-heading">Bias and Variance <a href="#bias-and-variance" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Bias and variance are two of the most common problems that cause poor results for our models. We have already seen both of these issues graphically, as shown below:</p>
+<figure class="note-figure"><img src="../images/note-12/image4.svg" alt="Picture 1" loading="lazy" class="note-img" width="575" height="164" style="width: min(100%, 560px); aspect-ratio: 575 / 164;" /></figure>
+<p>We can now examine these problems with reference to training and test sets. Note that from here on out, the variable <span class="math-inline"><span class="math-run math-style-p">d</span></span> will be used to denote the <strong><span class="highlight-cyan">degrees</span></strong> of polynomials in our model. Thus, a lower value of <span class="math-inline"><span class="math-run math-style-p">d</span></span> may give us high bias while a higher value of <span class="math-inline"><span class="math-run math-style-p">d</span></span> may give us high variance.</p>
+<figure class="note-figure"><img src="../images/note-12/image5.png" alt="Picture 2" loading="lazy" class="note-img" width="602" height="217" style="width: min(100%, 560px); aspect-ratio: 602 / 217;" /></figure>
+<p>As can be seen in the graph above, as the value of <span class="math-inline"><span class="math-run math-style-p">d</span></span> increases, the cost for the <strong><span class="highlight-cyan">training set</span></strong> decreases exponentially. This is because the models overfit the training set more and more. However, since they are overfitting, they fail to generalize to the <strong><span class="highlight-cyan">validation</span></strong> <strong><span class="highlight-cyan">set</span></strong>. The cost for the validation set decrease towards the beginning as the models begin to take on the general shape of the data. At one point, we reach a turning point, which is the perfect place to stop. If we keep increasing the value of <span class="math-inline"><span class="math-run math-style-p">d</span></span>, the models will begin to overfit and the cost for the validation set will increase again.</p>
+<p>From this same graph, we can also understand whether we have a high bias problem or a high variance problem. Towards the beginning of the graph, where the errors for both the validation and the training sets were high, we had a <strong><span class="highlight-cyan">high bias</span></strong> problem. Towards the end of the graph, where the error for the validation set was high but the error for the training set was low, we had a <strong><span class="highlight-cyan">high variance</span></strong> problem.</p>
+
+<h3 id="regularization-parameter" class="note-heading">Regularization Parameter <a href="#regularization-parameter" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When figuring out the regularization parameter, <span class="math-inline"><span class="math-run math-style-p">λ</span></span>, we will find a similar trend. If the value of <span class="math-inline"><span class="math-run math-style-p">λ</span></span> is too large, we will suffer from <strong><span class="highlight-cyan">high bias</span></strong>. If it is too small, we will suffer from <strong><span class="highlight-cyan">high variance</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-12/image7.svg" alt="Picture 3" loading="lazy" class="note-img" width="569" height="162" style="width: min(100%, 560px); aspect-ratio: 569 / 162;" /></figure>
+<p>To choose the right value of <span class="math-inline"><span class="math-run math-style-p">λ</span></span>, we will again define multiple models, each with a different value of <span class="math-inline"><span class="math-run math-style-p">λ</span></span>. However, in this case, when calculating the errors for each of the training, validation and test sets, we will not take the <strong><span class="highlight-cyan">regularization term</span></strong> into account. Thus, the equations will look like this:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">3</span></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">4</span></sup></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<sup><span class="math-run math-style-p">2</span></sup></span></span><span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">2m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">j=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">θ</span><span class="math-scripts"><sub><span class="math-run math-style-p">j</span></sub><sup><span class="math-run math-style-p">2</span></sup></span></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">J</span><sub><span class="math-run math-style-p">train</span></sub>(<span class="math-run math-style-p">θ</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<sup><span class="math-run math-style-p">2</span></sup></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">J</span><sub><span class="math-run math-style-p">cv</span></sub>(<span class="math-run math-style-p">θ</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span><span class="math-run math-style-p">m</span><sub><span class="math-run math-style-p">cv</span></sub></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span><sub><span class="math-run math-style-p">cv</span></sub></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">cv</span></sub><sup>(<span class="math-run math-style-p">i</span>)</sup></span>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><span class="math-scripts"><sub><span class="math-run math-style-p">cv</span></sub><sup>(<span class="math-run math-style-p">i</span>)</sup></span>)<sup><span class="math-run math-style-p">2</span></sup></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">J</span><span class="math-scripts"><sub><span class="math-run math-style-p">test</span></sub><sup>(<span class="math-run math-style-p">i</span>)</sup></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span><span class="math-run math-style-p">m</span><sub><span class="math-run math-style-p">test</span></sub></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span><sub><span class="math-run math-style-p">test</span></sub></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">test</span></sub><sup>(<span class="math-run math-style-p">i</span>)</sup></span>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><span class="math-scripts"><sub><span class="math-run math-style-p">test</span></sub><sup>(<span class="math-run math-style-p">i</span>)</sup></span>)<sup><span class="math-run math-style-p">2</span></sup></span></span></span></div>
+<p>As we keep <strong><span class="highlight-cyan">increasing</span></strong> the value of <span class="math-inline"><span class="math-run math-style-p">λ</span></span>, the <strong><span class="highlight-cyan">training set error</span></strong> will keep increasing. Remember that we are taking an overfitted model and using <span class="math-inline"><span class="math-run math-style-p">λ</span></span> to force it to generalize, which is why this happens. The error for the <strong><span class="highlight-cyan">testing set</span></strong> will behave as before, being high at the overfitted state, decreasing to a minimum point, and increasing again as the model becomes underfitted.</p>
+<figure class="note-figure"><img src="../images/note-12/image8.png" alt="Picture 5" loading="lazy" class="note-img" width="224" height="227" style="width: min(100%, 224px); aspect-ratio: 224 / 227;" /></figure>
+
+<h2 id="learning-curves" class="note-heading">Learning Curves <a href="#learning-curves" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Learning Curves</span></strong> are a diagnostic tool that helps us identify problems in our model. It is simply a graph of the number of samples we have against the amount of error in the results. We plot the graphs for both the training set and the test set.</p>
+<p>Consider the <strong><span class="highlight-cyan">ideal situation</span></strong> first, where the model is more or less correct.</p>
+<figure class="note-figure"><img src="../images/note-12/image9.png" alt="Picture 6" loading="lazy" class="note-img" width="329" height="179" style="width: min(100%, 329px); aspect-ratio: 329 / 179;" /></figure>
+<p>With very few samples, the training set will almost perfectly fit the data, which is why it will have very little error. However, the model will not generalize, which is why the test set will have a huge error. As we add more data, the model will be able to generalize. This will cause the test error to decrease, but the training error will increase, since it will not overfit the training data. No matter how many samples we add though, the test error will always be greater than the training error.</p>
+<p>Now suppose we have a model with <strong><span class="highlight-cyan">high bias</span></strong>, meaning the model does not fit the data well. For the test set, the error will quickly flatten and remain high, because the model is just wrong. Even for the training set, the error will rise quickly and get to a high value before flattening out. Again, all this proves is that the model itself is incorrect. The error values for the training and testing set will be very close in this case.</p>
+<figure class="note-figure"><img src="../images/note-12/image10.png" alt="Picture 7" loading="lazy" class="note-img" width="348" height="191" style="width: min(100%, 348px); aspect-ratio: 348 / 191;" /></figure>
+<p>This graph tells us something important though. If we have a model with high bias, increasing the amount of training samples we have is not going to help.</p>
+<p>Finally, consider the case in which the model has <strong><span class="highlight-cyan">high variance</span></strong>. For such a model, the training set error will not increase much as we add more samples. This is because the model will just fit to that data. Interestingly though, the test set error will keep decreasing as we add more and more data. Towards the start, the model failed to generalize, which is why we had a larger error on the test set. This is in fact how we identify the high variance problem, the fact that we have a low error on the training set but a high error on the test set. However, as we add more data, the model is adjusting to all the data there is. The test set will have less and less new data on which the model can make mistakes. Think of it like this, if we give the model all the data there is in the world, the test set will have no error, because even though the model is overfitted, it has overfitted to all of the data there is.</p>
+<figure class="note-figure"><img src="../images/note-12/image11.png" alt="Picture 8" loading="lazy" class="note-img" width="359" height="207" style="width: min(100%, 359px); aspect-ratio: 359 / 207;" /></figure>
+<p>Thus, in the case of high variance, getting more data will help us.</p>
+
+<h2 id="conclusions" class="note-heading">Conclusions <a href="#conclusions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Based on the things we have learnt above, let us revisit the choices we have when our model is not performing well and re-examine which steps we should take in which situation.</p>
+
+<ul class="note-list">
+  <li>Get more training data – We now know that this will help only in the case of high variance and not in the case of high bias.
+  </li>
+  <li>Use fewer features – This will help in the case of high variance, since the model will be able to generalize.
+  </li>
+  <li>Use more features – This will help in the case of high bias, since the model will be able to better fit the data.
+  </li>
+  <li>Use polynomial features – This is similar to adding more features and thus helps with high bias.
+  </li>
+  <li>Decrease <span class="math-inline"><span class="math-run math-style-p">λ</span></span> – This will result in less regularization, which will help fix high bias.
+  </li>
+  <li>Increase <span class="math-inline"><span class="math-run math-style-p">λ</span></span> – This will result in more regularization, which will help with high variance.
+  </li>
+</ul>
+
+<h2 id="neural-networks" class="note-heading">Neural Networks <a href="#neural-networks" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>So, how does all of this come into play when dealing with a <strong><span class="highlight-cyan">neural network</span></strong>.</p>
+<p>One option when modelling a neural network is to use a <strong><span class="highlight-cyan">small</span></strong> one, such as the one below:</p>
+<figure class="note-figure"><img src="../images/note-12/image12.png" alt="Picture 9" loading="lazy" class="note-img" width="158" height="75" style="width: min(100%, 158px); aspect-ratio: 158 / 75;" /></figure>
+<p>Such a neural network will have <strong><span class="highlight-cyan">fewer parameters</span></strong>, which makes it more prone to <strong><span class="highlight-cyan">underfitting</span></strong>. However, they are less computationally expensive.</p>
+<p>Alternatively, we may choose a <strong><span class="highlight-cyan">large</span></strong> neural network, either will many neurons in a few layers or with many layers with fewer neurons.</p>
+<figure class="note-figure"><img src="../images/note-12/image13.png" alt="Picture 10" loading="lazy" class="note-img" width="438" height="169" style="width: min(100%, 438px); aspect-ratio: 438 / 169;" /></figure>
+<p>Such a neural network has <strong><span class="highlight-cyan">more parameters</span></strong> and is thus likely to suffer from <strong><span class="highlight-cyan">overfitting</span></strong>. However, they are more computationally expensive.</p>
+<p>Generally though, it is better to use a larger neural network and address overfitting using regularization. This is because we are then able to properly work with complex models. The computational expense is becoming less and less of a problem over time as devices become more powerful.</p>
+<p>More specifically, it is usually better to use <strong><span class="highlight-cyan">deeper</span></strong> networks, with many layers. This is again to deal with complex models. Consider that we want a face recognition application. In this case, the lower layers would do things like detect edges of the face, the middle layers would perhaps create parts of the face, such as the eye or the nose, and the later layers would combine things to create the entire face. Since the later layers are doing more complex work, increasing the number of layers will distribute the work more and make the model more accurate.</p>
+<figure class="note-figure"><img src="../images/note-12/image14.png" alt="Picture 11" loading="lazy" class="note-img" width="524" height="293" style="width: min(100%, 524px); aspect-ratio: 524 / 293;" /></figure>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-11-neural-networks.html" class="prev">&larr; 11. Neural Networks</a>
+  <a href="note-13-convolutional-neural-networks.html" class="next">13. Convolutional Neural Networks &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

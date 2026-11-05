@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12. Chapter 11: Virtual Functions - CSE 4301 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4301</a><span>/</span><span class="current">12. Chapter 11: Virtual Functions</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4301: Object-Oriented Programming</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction-to-object-oriented-programming.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Object-Oriented Programming</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 2</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 3</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 5</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-objects-and-classes.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-arrays-and-strings.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-07-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 7</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-08-operator-overloading.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 8</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-09-inheritence.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 9: Inheritance</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-10-pointers.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 10: Pointers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-11-virtual-functions.html" class="nav-link active">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 11: Virtual Functions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-chapter-12-streams-and-files.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Chapter 12: Stream and Files</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-chapter-13-multifile-programs.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Chapter 13: Multifile Programs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-chapter-14-templates-and-exceptions.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Chapter 14: Templates and Exceptions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-chapter-15-the-standard-template-library.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Chapter 15: The Standard Template Library</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 12</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4301</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204301%20%28Object-Oriented%20Programming%29/Notes/Chapter%2011%20-%20Virtual%20Functions.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 11: Virtual Functions</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (10 sections)</summary>
+  <ul>
+    <li ><a href="#virtual-functions">Virtual Functions</a></li>
+<li ><a href="#abstract-classes-and-pure-virtual-functions">Abstract Classes and Pure Virtual Functions</a></li>
+<li ><a href="#virtual-destructors">Virtual Destructors</a></li>
+<li ><a href="#virtual-base-classes">Virtual Base Classes</a></li>
+<li ><a href="#friend-functions">friend Functions</a></li>
+<li ><a href="#friend-classes">friend Classes</a></li>
+<li ><a href="#the-this-pointer">The this Pointer</a></li>
+<li ><a href="#dynamic-type-information">Dynamic Type Information</a></li>
+<li style="padding-left: 1rem;"><a href="#dynamic-casting">Dynamic Casting</a></li>
+<li style="padding-left: 1rem;"><a href="#the-typeid-operator">The typeid Operator</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><strong><br></strong></p>
+
+<h2 id="virtual-functions" class="note-heading">Virtual Functions <a href="#virtual-functions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Say we have two classes, <code><span style="color:#2ACA7C;">People</span></code> and <code><span style="color:#2ACA7C;">Student</span></code>, and <code><span style="color:#2ACA7C;">Student</span></code> inherits from <code><span style="color:#2ACA7C;">People</span></code>. If we create an array of pointers of the <code><span style="color:#2ACA7C;">People</span></code> class, then we can do this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">People *ptr[3];
+ptr[0] = new People (&quot;Sam&quot;);
+//object of People class, using constructor
+ptr[1] = new Student (&quot;Henry&quot;);
+//object of Student class using constructor</code></pre>
+</div>
+<p>A pointer of the <code><span style="color:#2ACA7C;">People</span></code> class is being used to point to an object of the <code><span style="color:#2ACA7C;">Student</span></code> class. This is perfectly valid. A pointer of a parent class can be used to point to an object of a derived class. However, the pointer cannot be used to access any functions or data of the derived class, only those of the parent class. If both of the classes had their own separate <code>display</code> functions, then writing this</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">ptr[1]-&gt;display();</code></pre>
+</div>
+<p>would cause the <code>display</code> function of the <code><span style="color:#2ACA7C;">People</span></code> class to run, i.e. <code><span style="color:#2ACA7C;">People</span><span class="highlight-magenta">::</span>display<span class="highlight-magenta">()</span></code></p>
+<p>We can however, allow access to the functions and data of the derived class. To do this, we must edit the <code>display</code> function in the parent class header file like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">virtual void display();</code></pre>
+</div>
+<p>With this declaration, we have created a virtual function. Now if we write this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">ptr[1]-&gt;display();</code></pre>
+</div>
+<p>The <code>display</code> function of the derived class will run, i.e. <code><span style="color:#2ACA7C;">Student</span><span class="highlight-magenta">::</span>display<span class="highlight-magenta">()</span></code>.</p>
+<p>When we do this, the compiler does not know which function to run until the program is actually running. While the program runs, it is discovered that the pointer points to a certain object and then it is decided that the function for that object should be used. This is called late binding or dynamic binding.</p>
+<p><br></p>
+
+<h2 id="abstract-classes-and-pure-virtual-functions" class="note-heading">Abstract Classes and Pure Virtual Functions <a href="#abstract-classes-and-pure-virtual-functions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We can go one step further and edit the header file of the <code><span style="color:#2ACA7C;">People</span></code> class to this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">virtual void display() = 0;</code></pre>
+</div>
+<p>This is called a pure virtual function. If a class contains even one pure virtual function, it becomes an abstract class. An abstract class is not allowed to have any objects and cannot be instantiated. They only exist to provide a base to their derived classes. Any classes that inherit from an abstract class can use the functions of the abstract class, but the pure virtual functions must be overridden. Not overriding them will cause the derived classes themselves to become abstract classes, which means we cannot create objects of those classes either.</p>
+<p><br></p>
+
+<h2 id="virtual-destructors" class="note-heading">Virtual Destructors <a href="#virtual-destructors" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The destructor function for the base class should also be made virtual if virtual functions are being used. If this is not done, the destructor of the base class will run instead of that of the derived class, which may cause problems. If the destructor of the base class is virtual, then both the destructor function of the derived class and of the base class will run.</p>
+<p><br></p>
+
+<h2 id="virtual-base-classes" class="note-heading">Virtual Base Classes <a href="#virtual-base-classes" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We have previously mentioned a situation called the diamond problem. A class <code><span style="color:#2ACA7C;">D</span></code> inherits from two classes <code><span style="color:#2ACA7C;">B</span></code> and <code><span style="color:#2ACA7C;">C</span></code>, which in turn inherit from a single class <code><span style="color:#2ACA7C;">A</span></code>. Both classes <code><span style="color:#2ACA7C;">B</span></code> and <code><span style="color:#2ACA7C;">C</span></code> have a copy of the data and functions from class <code><span style="color:#2ACA7C;">A</span></code>. When class <code><span style="color:#2ACA7C;">D</span></code> tries to access data or functions from class <code><span style="color:#2ACA7C;">A</span></code>, an error occurs. This is because the compiler does not understand which copy of the data to use. This can be solved in this manner:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class Parent
+{
+public:
+    void display() {cout&lt;&lt;&quot;Parent Class&quot;&lt;&lt;endl;}
+};
+class Child1 : virtual public Parent
+{};
+class Child2 : virtual public Parent
+{};
+class GrandChild : public Child1, public Child2
+{};</code></pre>
+</div>
+<p>Using the keyword <code><span class="highlight-magenta">virtual</span></code> while inheriting from <code><span style="color:#2ACA7C;">Parent</span></code> causes both <code><span style="color:#2ACA7C;">Child1</span></code> and <code><span style="color:#2ACA7C;">Child2</span></code> to share a single copy of the <code><span style="color:#2ACA7C;">Parent</span></code> data and functions. This means that the diamond problem does not occur, and the <code><span style="color:#2ACA7C;">GrandChild</span></code> class can use data and functions from the <code><span style="color:#2ACA7C;">Parent</span></code> class.</p>
+<p><code><span class="highlight-magenta"><br></span></code></p>
+
+<h2 id="friend-functions" class="note-heading"><code><span class="highlight-magenta">friend</span></code> Functions <a href="#friend-functions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The concepts of data hiding and encapsulation dictate that non-member functions should not be able to access an object’s private or protected data. However, there may be situations where this can be inconvenient. For example, if a function needs to operate on the private data of objects from two different classes. This is where <code><span class="highlight-magenta">friend</span></code> functions come in.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class beta; // need to declare early
+class alpha
+{
+private:
+    int data;
+public:
+    alpha() : data(3) {}   // constructor
+    friend int someFunction (alpha, beta); // declaring the function a friend
+};
+
+class beta
+{
+private:
+    int data;
+public:
+    beta() : data(7) {}    // constructor
+    friend int someFunction (alpha, beta); // can be private/public in both classes
+};
+
+int someFunction (alpha a, beta b) // normal function declaration
+{
+    return (a.data + b.data);
+}</code></pre>
+</div>
+<p>Notice how the actual declaration that makes an otherwise normal function a <code><span class="highlight-magenta">friend</span></code> function is inside the classes it deals with. This helps protect the privacy of the data, since someone who does not have access to the source code cannot create a <code><span class="highlight-magenta">friend</span></code> function and access the private data.</p>
+<p>It is strongly recommended to use <code><span class="highlight-magenta">friend</span></code> functions sparingly, since it can quickly lead to spaghetti code if overused.</p>
+<p><code><span class="highlight-magenta">friend</span></code> functions can also be very useful in situations where the syntax is non-intuitive.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">sqft = dist.square()    // calls the square() funciton of the dist object; non-intuitive
+sqft = square(dist)    // the square() function as a friend of the dist class; intuitive</code></pre>
+</div>
+<p><code><span class="highlight-magenta"><br></span></code></p>
+
+<h2 id="friend-classes" class="note-heading"><code><span class="highlight-magenta">friend</span></code> Classes <a href="#friend-classes" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><code><span class="highlight-magenta">friend</span></code> classes are entire classes that can access another class’s private data.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class alpha
+{
+private:
+    int data;
+public:
+    alpha() : data(99) {}  // constructor
+    friend class beta; // declaring beta a friend
+};
+
+class beta // can access alpha&#39;s private data
+{
+public:
+    void someFunction(alpha a) {cout&lt;&lt;a.data&lt;&lt;endl;}
+};</code></pre>
+</div>
+<p>Note that we had to write <code><span class="highlight-magenta">friend class </span><span style="color:#2ACA7C;">beta</span><span class="highlight-magenta">;</span></code> in the <code><span class="highlight-magenta">friend</span></code> class declaration since <code><span style="color:#2ACA7C;">beta</span></code> was undeclared at this point. If <code><span style="color:#2ACA7C;">beta</span></code> had already been declared, the declaration inside <code><span style="color:#2ACA7C;">alpha</span></code> would have been <code><span class="highlight-magenta">friend </span><span style="color:#2ACA7C;">beta</span><span class="highlight-magenta">;</span></code></p>
+<p><br></p>
+
+<h2 id="the-this-pointer" class="note-heading">The <code><span class="highlight-magenta">this</span></code> Pointer <a href="#the-this-pointer" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <code><span class="highlight-magenta">this</span></code> pointer can be used by members functions of a class to point to the object using the function.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class what
+{
+private:
+    int alpha;
+public:
+    void tester()
+    {
+        this-&gt;alpha = 1;
+    }
+};</code></pre>
+</div>
+<p>The above example is a bit useless. A more practical example would be returning values from member functions and overloaded operators.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class alpha
+{
+private:
+    int data;
+public:
+    alpha&amp; operator = (alpha&amp; a)   // overloaded =; returns alpha object
+    {
+        data = a.data;
+        return *this;  // returning this object itself
+    }
+};</code></pre>
+</div>
+<p>Note that the <code><span class="highlight-magenta">this</span></code> pointer is not available in static member functions, since they are not associated with any specific object.</p>
+<p><br></p>
+<p>Also note that the <code><span class="highlight-magenta">this</span></code> pointer, combined with the overloaded <code><span class="highlight-magenta">=</span></code> operator, can be used to assign an object to itself. However, this can cause problems, especially if we are deleting the original object after assignment. Thus, we need to check if the same object is being assigned, and if it is, we must return it immediately so as to avoid a program crash.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">if (this == &amp;S) // addresses match
+    return *this;</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="dynamic-type-information" class="note-heading">Dynamic Type Information <a href="#dynamic-type-information" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>It is possible to find out information about an object’s class and even change the class of an object at runtime. These are advanced capabilities, and are usually used in situations where a variety of classes are descended in complicated ways from a base class. One of the capabilities we will see, dynamic casting, relies on the base class being polymorphic, i.e. having at least one virtual function. Both dynamic casting and <code><span class="highlight-magenta">typeid</span></code>, the other capability we will see, require the compiler to enable Run-Time Type Information (RTTI). Note that you need to include the <code><span style="color:#2ACA7C;">typeinfo</span></code> header file to use these capabilities.</p>
+
+<h3 id="dynamic-casting" class="note-heading">Dynamic Casting <a href="#dynamic-casting" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Supposes when some program sends our program an object, we would want to check if the right type of object has been sent. The <code><span class="highlight-magenta">dynamic_cast</span></code> operator can be used to do this, but only if both object types are descended from the same common ancestor.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">bool isDerv (Base* pUnknown)    // unknown subclass of Base
+{
+    Derv1* pDerv1;
+    if (pDerv1 = dynamic_cast&lt;Derv1*&gt;(pUnknown))   return true;
+    else   return false
+}</code></pre>
+</div>
+<p><br></p>
+<p>We can also change pointer types using dynamic casting, allowing casts both upwards and downloads in an inheritance tree.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">int main()
+{
+    Base* pBase = new Base(10);          // base value
+    Derv* pDerv = new Derv(21, 22);       // base value, child value
+
+    /* upcasting */
+    pBase = dynamic_cast&lt;Base*&gt;(pDerv);    // child pointer converted to base pointer; child loses child value; retains base value
+
+    /* downCasting */
+    pBase = new Derv(31, 32);  // new values
+    pDerv = dynamic_cast&lt;Derv*&gt;(pBase);    // base pointer converted to child pointer
+}</code></pre>
+</div>
+
+<h3 id="the-typeid-operator" class="note-heading">The <code><span class="highlight-magenta">typeid</span></code><span class="highlight-magenta"> </span>Operator <a href="#the-typeid-operator" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Sometimes, you want more information, like the type of the object, its class name etc. This can be obtained using the <code><span class="highlight-magenta">typeid</span></code> operator.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">void displayName (Base* pB)
+{
+    cout&lt;&lt;&quot;Pointer to an object of &quot;&lt;&lt;typeid(*pB).name()&lt;&lt;endl;    // prints name of class
+}</code></pre>
+</div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-11-chapter-10-pointers.html" class="prev">&larr; 11. Chapter 10: Pointers</a>
+  <a href="note-13-chapter-12-streams-and-files.html" class="next">13. Chapter 12: Stream and Files &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

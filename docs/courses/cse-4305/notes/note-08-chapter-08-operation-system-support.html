@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08. Chapter 8: Operation System Support - CSE 4305 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4305</a><span>/</span><span class="current">08. Chapter 8: Operation System Support</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4305: Computer Organization and Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 01</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-performance-issues.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Performance Issues</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-top-level-view-of-computer.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Top-Level View of Computer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-cache-memory.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Cache Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-internal-memory.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Internal Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-external-memory.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6: External Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-input-output.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7: Input/Output</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-operation-system-support.html" class="nav-link active">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 8: Operation System Support</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-09-number-systems.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 9: Number Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-10-computer-arithmetic.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 10: Computer Arithmetic</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-11-digital-logic.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Digital Logic</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-12-characteristics-and-functions-of-instruction-sets.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Instruction Sets – Characteristics and Functions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-chapter-13-addressing-modes-and-formats-of-instruction-sets.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Chapter 13: Instruction Sets – Addressing Modes and Formats</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-chapter-14-processor-structure-and-function.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Chapter 14: Processor Structure and Function</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-chapter-20-control-unit-operation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Chapter 20: Control Unit Operation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-introduction-to-computer-organization-and-architecture.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Introduction to Computer Organization and Architecture</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 08</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4305</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204305%20%28Computer%20Organization%20and%20Architecture%29/Notes/Chapter%2008%20-%20Operation%20System%20Support.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 8: Operation System Support</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (21 sections)</summary>
+  <ul>
+    <li ><a href="#1-operating-system-overview">8.1 Operating System Overview</a></li>
+<li style="padding-left: 1rem;"><a href="#user-computer-interface">User/Computer Interface</a></li>
+<li style="padding-left: 1rem;"><a href="#resource-manager">Resource Manager</a></li>
+<li style="padding-left: 1rem;"><a href="#types-of-operating-systems">Types of Operating Systems</a></li>
+<li style="padding-left: 1rem;"><a href="#early-systems">Early Systems</a></li>
+<li style="padding-left: 1rem;"><a href="#simple-batch-systems">Simple Batch Systems</a></li>
+<li style="padding-left: 1rem;"><a href="#multi-programmed-batch-systems">Multi-Programmed Batch Systems</a></li>
+<li style="padding-left: 1rem;"><a href="#time-sharing-systems">Time-Sharing Systems</a></li>
+<li ><a href="#2-scheduling">8.2 Scheduling</a></li>
+<li style="padding-left: 1rem;"><a href="#long-term-scheduling">Long-Term Scheduling</a></li>
+<li style="padding-left: 1rem;"><a href="#medium-term-scheduling">Medium-Term Scheduling</a></li>
+<li style="padding-left: 1rem;"><a href="#short-term-scheduling">Short-Term Scheduling</a></li>
+<li style="padding-left: 1rem;"><a href="#scheduling-techniques">Scheduling Techniques</a></li>
+<li ><a href="#3-memory-management">8.3 Memory Management</a></li>
+<li style="padding-left: 1rem;"><a href="#swapping">Swapping</a></li>
+<li style="padding-left: 1rem;"><a href="#partitioning">Partitioning</a></li>
+<li style="padding-left: 1rem;"><a href="#paging">Paging</a></li>
+<li style="padding-left: 1rem;"><a href="#demand-paging">Demand Paging</a></li>
+<li style="padding-left: 1rem;"><a href="#page-table-structure">Page Table Structure</a></li>
+<li style="padding-left: 1rem;"><a href="#translation-lookaside-buffer">Translation Lookaside Buffer</a></li>
+<li style="padding-left: 1rem;"><a href="#segmentation">Segmentation</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p><strong><br></strong></p>
+
+<h2 id="1-operating-system-overview" class="note-heading">8.1 Operating System Overview <a href="#1-operating-system-overview" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>An operating system (OS) is a program that controls the execution of application programs and acts as an interface between applications and the computer hardware. It has two objectives, making a computer more convenient to use, and allowing the computer system resources to be used efficiently.</p>
+
+<h3 id="user-computer-interface" class="note-heading">User/Computer Interface <a href="#user-computer-interface" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-08/image2.svg" alt="Picture 8" loading="lazy" class="note-img" width="302" height="168" style="width: min(100%, 302px); aspect-ratio: 302 / 168;" /></figure>
+<p>The figure above shows the hardware and software used in providing applications to users. The end user is not generally concerned with the computer’s architecture, since they view the computer system in terms of an application. The application is expressed in a programming language and developed by an application developer. If they had to develop the application as a set of processor instructions that is completely reasonable for controlling the computer hardware, it would be an overwhelmingly complex task. System programs are provided to ease this task. Utilities are system programs that implement frequently used functions that assist in program creation, file management and control of I/O devices. A programmer makes use of these facilities to develop applications, and the applications invoke the utilities to perform certain functions. The most important system program is the OS. The OS masks the details of the hardware from programmers and provides them with a convenient interface for using the system. It acts as a mediator, making it easier for the programmer and the application programs to access and use those facilities and services.</p>
+<p>The OS typically provides services in:</p>
+
+<ul class="note-list">
+  <li><strong>Program creation</strong> – The OS provides a variety of facilities and services, such as editors and debuggers. Typically, these services are in the form of utility programs that are not part of the OS but are accessible through the OS.
+  </li>
+  <li><strong>Program execution</strong> – Several steps need to be performed to execute a program. Instructions and data must be loaded into main memory, I/O devices and files must be initialized, and other resources must be prepared. The OS handles all of this.
+  </li>
+  <li><strong>Access to I/O devices</strong> – Each I/O device requires its own specific set of instructions or control signals. The OS takes care of the details, so programs only have to deal with simple reads and writes.
+  </li>
+  <li><strong>Controlled access to files</strong> – With files, the nature of the I/O device and the file format on the storage medium must both be understood. Again, the OS worries about the details. With multiple users, the OS can also provide protection mechanisms to control access to the files.
+  </li>
+  <li><strong>System access</strong> – In the case of a shared or public system, the OS controls access to the system as a whole and to specific system resources. It must provide protection of resources and data from unauthorized users and resolve conflicts for resource contention.
+  </li>
+  <li><strong>Error detection and response</strong> – A variety of errors can occur while a computer system is running. These include internal and external hardware errors like memory errors, device failure or malfunction and various software errors like arithmetic overflow, attempt to access forbidden memory locations, and inability of the OS to grant the request of an application. In each case, the OS must take the action that resolves the error with the least impact on the running applications. The responses may range from ending the program that caused the error, to retrying the operation, to simply reporting the error to the application.
+  </li>
+  <li><strong>Accounting</strong> – A good OS collects usage statistics for various resources and monitors performance parameters like response time. On any system, this information is needed to anticipate the need for future enhancements and in tuning the system to improve performance. On a multiuser system, this information can be used for billing purposes. The figure shown earlier also indicates the three key interfaces in a typical computer system.
+  <ul class="note-list" style="list-style-type: circle;">
+    <li><strong>Instruction Set Architecture (ISA)</strong> – The ISA defines the machine language instructions that a computer can follow. This is the boundary between hardware and software. Note that both application programs and utilities can access ISA directly. For these programs, a subset of the instructions is available (user ISA). The OS has access to additional machine language instructions that deal with management of system resources (system ISA).
+    </li>
+    <li><strong>Application Binary Interface (ABI)</strong> – The ABI defines a standard for binary portability across systems. It defines the system call interface to the operating system and the hardware resources and services available in a system through the user ISA.
+    </li>
+    <li><strong>Application Programming Interface (API)</strong> – The API gives a program access to the hardware resources and services available in a system through the user ISA supplemented with high-level language (HLL) library calls. Any system calls are usually performed through libraries. Using an API allows application software to be ported easily, through recompilation, to other systems that support the same API.
+    </li>
+  </ul>
+  </li>
+</ul>
+
+<h3 id="resource-manager" class="note-heading">Resource Manager <a href="#resource-manager" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A computer is a set of resources for the movement, storage and processing of data and the control of these functions. The OS is responsible for managing these resources. From one point of view, we can say that the OS is thus responsible for controlling the movement, storage and processing of data, but that is not entirely true. Normally, a controlling mechanism is thought of as something that is independent of that which it is controlling, but that is not the case for an OS. This is for two reasons:</p>
+
+<ul class="note-list">
+  <li>The OS functions like a normal computer software, executed by the processor
+  </li>
+  <li>The OS frequently releases control and depends on the processor to give it control again
+  </li>
+</ul>
+<p>Like other programs, the OS also provides instructions for the processor. The difference is that the OS directs the processor in the use of other system resources and in the timing of its execution of other programs. But for the processor to do these things, it must stop executing the OS program. Thus, the OS releases control to allow the processor to do ‘useful’ work, and then takes it back just long enough to prepare it to do the next piece of work.</p>
+<figure class="note-figure"><img src="../images/note-08/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="337" height="264" style="width: min(100%, 337px); aspect-ratio: 337 / 264;" /></figure>
+<p>The figure above shows the main resources managed by the OS. A portion of the OS is in the main memory. This includes the kernel, or nucleus, which contains the most frequently used functions in the OS, and at any given time, other portions of the OS currently being used. The remainder of the main memory contains user programs and data. The allocation of this resource (main memory) is controlled jointly by the OS and memory-management hardware in the processor. The OS decides when an I/O device can be used by a program and controls access to and use of files. The processor itself is a resource, and the OS must determine how much processor time should be devoted to the execution of a particular user program. In the case of a multiple-processor system, this decision must span all of the processors.</p>
+
+<h3 id="types-of-operating-systems" class="note-heading">Types of Operating Systems <a href="#types-of-operating-systems" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are certain key characteristics that differentiate various types of operating systems. The characteristics fall into two categories. The first is whether the system is batch or interactive.</p>
+<p>An interactive system allows the user to interact directly with the computer, usually through a keyboard or display terminal, to execute a job or perform a transaction. Further, the user may communicate with the computer during the execution of the job, depending on the program.</p>
+<p>A batch system is the opposite, with the user’s program being batched together with programs from other users and submitted by a computer operator. After the program is completed, results are printed out for the user. Pure batch systems are rare today.</p>
+<p>The other category of characteristics is whether the system uses multiprogramming or not. With multiprogramming, it is attempted to keep the processor as busy as possible by having it work on more than one program at a time. Several programs are loaded onto memory, and the processor switches rapidly between them. The alternative is uni-programming, which works with only one program at a time.</p>
+
+<h4 id="early-systems" class="note-heading">Early Systems <a href="#early-systems" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>With the earliest systems, the programmer interacted directly with the computer hardware, with no OS. The processors were run from a console, consisting of display lights, toggle switches, some form of input device and a printer. Programs in the processor code were loaded via the input device (e.g. a card reader), and if an error stopped the program, the error condition was indicated with the lights. The programmer could check the registers and main memory to determine the cause of the error. If there were no errors, the output appeared on the printer.</p>
+<p>These early systems had two main problems:</p>
+
+<ul class="note-list">
+  <li><strong>Scheduling</strong> – Most systems used sign-up sheets to reserve processor time, with users typically getting blocks of multiples of half an hour. This meant a user finishing their work early left wasted computer idle time, and users not being able to finish their work in time meant them being forced to stop before they could finish.
+  </li>
+  <li><strong>Setup time</strong> – A lot of time was needed to just set up the program to run. A single program, or job, could involve loading the compiler and high-level language program into memory, saving the compiled program, and then loading and linking the object program and common functions. Each of these steps could involve mounting or dismounting tapes, or setting up card decks. If an error occurred, the user typically had to start over.
+  </li>
+</ul>
+<p>This type of operation is called serial processing, since the users have access to the computer in a serial. Over time, various system software was developed to make serial processing more efficient. These included libraries of common functions, linkers, loaders, debuggers and I/O driver routines available as common software for all users.</p>
+
+<h4 id="simple-batch-systems" class="note-heading">Simple Batch Systems <a href="#simple-batch-systems" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Early processors were very expensive, so it was not acceptable to have any wasted time. Maximizing processor utilization was essential, and so simple batch operating systems were developed. Under a simple batch operating system, or monitor, the user does not have direct access to the processor, Instead, they submit the job on cards or tape to a computer operator, who batches the jobs together sequentially and places the entire batch on an input device.</p>
+<p>Let us look at this process from the monitor’s view and the processor’s view to understand it better. The monitor controls the sequence of events. To do this, much of the monitor must constantly be in main memory and available for execution, as shown below. This part of the monitor is called the resident monitor. The rest of the monitor consists of utilities and common functions that are loaded as subroutines to the user program at the beginning of any job that needs them. The monitor reads in jobs one at a time from the input device (a card reader or magnetic tape), placing the current job in the user program area and passing control to it. When the job is done, control is returned to the monitor, which reads the next job. The result of each job is printed out for delivery to the user.</p>
+<figure class="note-figure"><img src="../images/note-08/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="186" height="254" style="width: min(100%, 186px); aspect-ratio: 186 / 254;" /></figure>
+<p>From the processor’s view, at a certain point the processor is executing instructions from the part of the main memory that has the monitor. The instructions cause the next job to be read into another part of the main memory. Once that is done, the processor finds a branch instruction in the monitor that tells it to continue executing at the start of the user program. The processor then executes instructions from the user program until it finds an error or an ending condition. In either case, the processor will then fetch its next instruction from the monitor. The phrase ‘control is passed to a job’ means the processor is working with user program instructions, and the phrase ‘control is returned to the monitor’ means the processor is working with monitor instructions.</p>
+<p>Thus, the monitor handles the scheduling problem. A batch of jobs is queued and jobs are executed as quickly as possible with no idle time.</p>
+<p>Now consider the job setup time. This is handled by the monitor as well. Each job has instructions included in a Job Control Language (JCL), which is a special programming language that provides instructions to the monitor. Say the user submits a program in the FORTAN language, along with some data. Each FORTAN instruction and item of data is a separate punched card or record on tape. There are also job control instructions, denoted by a starting $ sign. The overall job looks like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">$JOB
+$FTN
+// FORTAN instructions
+$LOAD
+$RUN
+// Data
+$END</code></pre>
+</div>
+<p>The monitor reads the <code>$FTN</code> line and loads the appropriate controller from its mass storage (usually tape). The compiler translates the user’s program into object code, which is stored in memory or mass storage. If it is stored in memory, the operation is called ‘compile, load and go’. It if is stored on tape, the <code>$LOAD</code> instruction is needed, which is read by the monitor when it regains control after the compile operation. The monitor invokes the loader, which loads the object program into memory in place of the compiler and transfers control to it. Thus, a large segment of main memory can be shared between different subsystems, though only one subsystem can be in the memory and executing at a time.</p>
+<p>The monitor, or batch OS, is just a computer program. It relies on the processor to fetch instructions from different parts of main memory in order to seize and release control alternately. It also has other hardware features such as:</p>
+
+<ul class="note-list">
+  <li><strong>Memory protection</strong> – The user program must not alter the memory area containing the monitor. If an attempt is made to do this, the processor should detect it and transfer control to the monitor, which would abort the job, print an error message and load the next job.
+  </li>
+  <li><strong>Timer</strong> – A timer is needed to prevent a single job from monopolizing the system. The time is set at the beginning of each job, and if it expires, an interrupt occurs and control is returned to the monitor.
+  </li>
+  <li><strong>Privileged instructions</strong> – Certain instructions are considered privileged and can only be executed by the monitor. If the processor finds one of these instructions in a user program, an error interrupt occurs and control is transferred back to the monitor. Privileged instructions include I/O instructions, so that I/O devices remain under the control of the monitor. This prevents things like the current user program accidentally reading job control instructions from the next job. If the user program needs to perform I/O, it must request the monitor to perform the operation for it.
+  </li>
+  <li><strong>Interrupts</strong> – Early computer models did not have this capability. Interrupts give the OS more flexibility in releasing and regaining control from user programs.
+  </li>
+</ul>
+<p>Processor time alternates between executing the user program and the monitor. There are two sacrifices here: some memory has to be given to the monitor, and some processor time is consumed by the monitor. Even with these two overheads, the simple batch system improves utilization of the computer.</p>
+<p><br></p>
+
+<h4 id="multi-programmed-batch-systems" class="note-heading">Multi-Programmed Batch Systems <a href="#multi-programmed-batch-systems" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Even with automatic job sequencing in simple batch OS, the processor is often idle due to the fact that I/O devices are slow compared to the processor. This is called uni-programming, and it looks a little like this:</p>
+<figure class="note-figure"><img src="../images/note-08/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="317" height="41" style="width: min(100%, 317px); aspect-ratio: 317 / 41;" /></figure>
+<p>If we increase our main memory enough so that it can hold the OS and two sets programs, then we can work on another program while the first one is waiting for I/O, since that program most likely is not currently waiting for I/O.</p>
+<figure class="note-figure"><img src="../images/note-08/image10.svg" alt="Picture 5" loading="lazy" class="note-img" width="303" height="107" style="width: min(100%, 303px); aspect-ratio: 303 / 107;" /></figure>
+<p>We could expand this idea further to hold even more programs. This technique is called multiprogramming or multitasking.</p>
+<p>The most notable additional feature useful to multiprogramming is I/O interrupts and DMA. With interrupt-driven I/O or DMA, the processor can issue an I/O command for one job and proceed executing another job while the I/O is carried out by the device controller. When the I/O operation is complete, the processor is interrupted and control is passed to an interrupt-handling program in the OS. The OS then passes control to another job.</p>
+<p>Multiprogramming operating systems are more sophisticated than uni-programming ones. To have several jobs ready to run, the jobs must be kept in main memory, which means some memory management is needed. Additionally, if several jobs are ready to run, the processor must decide which one to run, which means some algorithm for scheduling is needed.</p>
+
+<h4 id="time-sharing-systems" class="note-heading">Time-Sharing Systems <a href="#time-sharing-systems" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>For many jobs, it is desirable to provide a mode where users interact directly with the computer. For some jobs, like transaction processor, the interactive mode is essential. Today, this requirement is met by the use of a dedicated microcomputer. In earlier times, this was not available, so time sharing was developed.</p>
+<p>Just like how multiprogramming allows the processor to handle multiple batch jobs at a time, it can also be used to handle multiple interactive jobs. This latter technique is called time sharing, because the processor’s time is shared between multiple users. In a time-sharing system, multiple users simultaneously access the system through terminals, and the OS interleaves the execution of each user program in short bursts of computation. Thus, for <span class="math-inline">n</span> users, each user will see roughly <span class="math-inline"><span class="math-frac"><span class="math-num">1</span><span class="math-den">n</span></span>th</span> the effective computing speed. Due to the relatively slow human reaction time, the response time on a properly designed system is comparable to that on a dedicated computer.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th><p><strong>Batch Multiprogramming</strong></p></th><th><p><strong>Time Sharing</strong></p></th></tr></thead><tbody><tr><td><p><strong>Principal objective</strong></p></td><td><p>Maximize processor use</p></td><td><p>Minimize response time</p></td></tr><tr><td><p><strong>Source of directives to operating system</strong></p></td><td><p>Job control language commands provided with the job</p></td><td><p>Commands entered at the terminal</p></td></tr></tbody></table></div>
+<h2 id="2-scheduling" class="note-heading">8.2 Scheduling <a href="#2-scheduling" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The key to multiprogramming is scheduling. Before we get into the details of scheduling, we need to understand the concept of a process. A process is a job that is being executed, i.e. the entity that is currently assigned to the processor.</p>
+<p>A process can be in one of several states. These states are shown below:</p>
+<figure class="note-figure"><img src="../images/note-08/image12.svg" alt="Picture 6" loading="lazy" class="note-img" width="410" height="149" style="width: min(100%, 410px); aspect-ratio: 410 / 149;" /></figure>
+
+<ul class="note-list">
+  <li><strong>New</strong> – A program is admitted by the scheduler, but is not ready to be executed. It needs to be initialized by the OS.
+  </li>
+  <li><strong>Ready</strong> – The process is ready to be executed and is waiting for the processor.
+  </li>
+  <li><strong>Running</strong> – The process is being executed by the processor.
+  </li>
+  <li><strong>Waiting</strong> – The process is suspended from executing and is awaiting some system resource, such as I/O.
+  </li>
+  <li><strong>Halted</strong> – The process has terminated and will be destroyed by the OS.
+  </li>
+</ul>
+<p>For each process in the system, the OS must maintain information indicating the state of the process and other necessary information for process execution. To do this, each process is represented in the OS by a process control block (PCB), which contains:</p>
+
+<ul class="note-list">
+  <li><strong>Identifier</strong> – Each current process has a unique identifier.
+  </li>
+  <li><strong>State</strong> – The current state of the process.
+  </li>
+  <li><strong>Priority</strong> – Relative priority level.
+  </li>
+  <li><strong>Program Counter</strong> – The address of the next instruction in the program to be executed.
+  </li>
+  <li><strong>Memory Pointers</strong> – The starting and ending locations of the process in memory.
+  </li>
+  <li><strong>Context Data</strong> – This is data that is present in registers in the processor while the process is executing. It will be discussed in detail later. For now, it is enough to know it represents the ‘context’ of the process. The context data plus the program counter are saved when the process leaves the running state and are retrieved by the processor when it resumes execution of the process.
+  </li>
+  <li><strong>I/O Status Information</strong> – Includes outstanding I/O requests, I/O devices assigned to this process, a list of files assigned to the process and so on.
+  </li>
+  <li><strong>Accounting Information</strong> – May include the amount of processor time and clock time used, time limits, account numbers and so on.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-08/image14.svg" alt="Picture 7" loading="lazy" class="note-img" width="130" height="302" style="width: min(100%, 130px); aspect-ratio: 130 / 302;" /></figure>
+<p>When the scheduler accepts a new job or user request for execution, it creates a blank process control block and places the associated process in the new state. After the system has properly filled the process control block, the process is transferred to the ready state.</p>
+<p>The key to multiprogramming is scheduling. There are four types of scheduling typically involved:</p>
+
+<ul class="note-list">
+  <li>Long-term scheduling – The decision to add to the pool of processes to be executed.
+  </li>
+  <li>Medium-term scheduling – The decision to add to the number of processes that are partially or fully in main memory.
+  </li>
+  <li>Short-term scheduling – The decision as to which available process will be executed by the processor.
+  </li>
+  <li>I/O scheduling – The decision as to which process’s pending I/O request shall be handled by the available I/O device.
+  </li>
+</ul>
+
+<h3 id="long-term-scheduling" class="note-heading">Long-Term Scheduling <a href="#long-term-scheduling" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The long-term scheduler determines which programs are admitted to the system for processing, thus controlling the ‘degree’ of multiprogramming (number of processes in memory). Once admitted, a job or user program becomes a process and is added to the queue for the short-term scheduler. In some systems, a newly created process begins in a swapped-out condition, in which case it is added to the queue for the medium-term scheduler.</p>
+<p>In a batch system, or the batch portion of a general-purpose OS, newly submitted jobs are routed to disk and held in a batch queue, and the long-term scheduler creates processes from there when it can. The scheduler must firstly decide that the OS can take on one or more additional processes, and then it must decide which job or jobs to accept and turn into processes. The criteria for the latter may include priority, expected execution time, and I/O requirements.</p>
+<p>For interactive programs in a time-sharing system, a process request is generated when a user attempts to connect to the system. Time-sharing users are not queued up and kept waiting until the system can accept them. The OS will accept all authorized users until the system is saturated, using some predefined measure of saturation. At that point, a connection request is met with a message indicating that the system is full.</p>
+
+<h3 id="medium-term-scheduling" class="note-heading">Medium-Term Scheduling <a href="#medium-term-scheduling" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Medium-term scheduling is part of the swapping function described in the next section. Typically, the swapping-in decision is based on the need to manage the degree of multiprogramming. On a system that does not use virtual memory, memory management is also an issue. Thus, the swapping-in decision will consider the memory requirements of the swapped-out processes.</p>
+
+<h3 id="short-term-scheduling" class="note-heading">Short-Term Scheduling <a href="#short-term-scheduling" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The long-term scheduler executes relatively infrequently and makes the decision of whether or not to take on a new process, and which one to take. The short-term scheduler, or dispatcher, executes frequently and decides which job to execute next.</p>
+
+<h3 id="scheduling-techniques" class="note-heading">Scheduling Techniques <a href="#scheduling-techniques" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-08/image16.svg" alt="Picture 1" loading="lazy" class="note-img" width="391" height="332" style="width: min(100%, 391px); aspect-ratio: 391 / 332;" /></figure>
+<p>The figure above shows how main memory is partitioned at a given point in time. We have the OS, which is always resident, and two active processes A and B. In the beginning, A is running and the processor is executing instructions from the program contained in A’s memory partition. At some point, the processor will cease to do this and begin executing instructions in the OS area. This may happen due to one of three reasons:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Process A issued a service call (like an I/O request) to the OS, which suspends its execution until the call is satisfied.
+  </li>
+  <li>Process A causes an interrupt, so the processor transfers to the interrupt handler in the OS. Many reasons could cause an interrupt, like an error due to trying to execute a privileged instruction, or a timeout to prevent the process from monopolizing the processor.
+  </li>
+  <li>Some event unrelated to process A that requires attention causes an interrupt, like the completion of an I/O operation.
+  </li>
+</ol>
+<p>In any case, the processor saves the current context data and program counter for A in A’s process control block and begins executing in the OS. The OS may perform some work, such as initiating an I/O operation, after which the short-term scheduler would decide which process to execute next. In this example, B is chosen, so the OS instructs the processor to restore B’s context data and continue execution of B where it left off.</p>
+<figure class="note-figure"><img src="../images/note-08/image18.svg" alt="Picture 2" loading="lazy" class="note-img" width="322" height="246" style="width: min(100%, 322px); aspect-ratio: 322 / 246;" /></figure>
+<p>The figure above shows the major elements of the OS involved in multiprogramming and scheduling of processes. The OS receives control of the processor at the interrupt handler if an interrupt occurs and at the service-call handler if a service call occurs. Once the interrupt or service call is handled, the short-term scheduler is invoked to select a process for execution.</p>
+<p>The OS also maintains some queues. Each queue is just a list of processes waiting for some resource. The long-term queue is for jobs waiting to use the system. As conditions permit, the high-level scheduler will allocate memory and create a process for each of them. The short-term queue has processes that are in the ready state. Any of these could use the processor next, depending on which the short-term scheduler picks. Generally, this is done with a round-robin algorithm, giving each process some time in turn. Priority levels may also be used. The I/O queue is for each I/O device. More than one process may ask to use the same I/O device, so they get lined up in that device’s queue.</p>
+<figure class="note-figure"><img src="../images/note-08/image20.svg" alt="Picture 3" loading="lazy" class="note-img" width="359" height="240" style="width: min(100%, 359px); aspect-ratio: 359 / 240;" /></figure>
+<p>The figure above shows how processes progress through the computer under the control of the OS. Each process request is put in the long-term queue. When resources become available, a process request becomes a process and is placed in the ready state and put in the short-term queue. The processor alternates between executing OS instructions and user processes. While the OS is in control, it decides which process in the short-term queue should be executed next. When the OS has finished its immediate tasks, it gives the processor to the chosen process.</p>
+<p>A process under execution may be suspended for many reasons. If it is due to an I/O request, it is placed in the appropriate I/O queue. If it is due to a timeout or other pressing business requiring the OS, it is put in the ready state and placed in the short-term queue.</p>
+<p>When an I/O operation completes, the OS removes the satisfied process from the I/O queue and places it in the short-term queue. It then selects the next waiting process and signals the I/O device to satisfy that process’s request.</p>
+
+<h2 id="3-memory-management" class="note-heading">8.3 Memory Management <a href="#3-memory-management" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In uni-programming, the main memory is divided into two parts, one for the OS or resident monitor and one for the program currently being executed. In a multi-programming system, the ‘user’ part of memory is subdivided to accommodate multiple processes. The subdivision is carried out dynamically by OS and is called memory management.</p>
+<p>Effective memory management is vital in a multi-programming system. If only a few processes are in memory, then for much of the time all the processes will be waiting for I/O and the processor will be idle. Thus, memory needs to be allocated efficiently to pack as many processes into memory as possible.</p>
+
+<h3 id="swapping" class="note-heading">Swapping <a href="#swapping" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We have discussed three types of queues so far. The reason for such elaborate usage of queues is that I/O activities are much slower than computation, which causes the processor in a uni-programming system to be idle most of the time. However, the arrangement we have seen does not completely solve the problem. It is true that there are multiple processes in memory and the processor can just move to another process when one process is waiting, but the processor is so much faster than I/O that it is common for all the processes in memory to be waiting for I/O. Thus, even with multi-programming, a processor could be idle for most of the time.</p>
+<p>One solution to this problem could be to expand main memory to accommodate even more processes. However, main memory is expensive and the appetite of programs for memory is never ending, so larger memory will result in larger processes not more processes. Another solution is swapping.</p>
+<figure class="note-figure"><img src="../images/note-08/image22.svg" alt="Picture 4" loading="lazy" class="note-img" width="276" height="151" style="width: min(100%, 276px); aspect-ratio: 276 / 151;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-08/image24.svg" alt="Picture 5" loading="lazy" class="note-img" width="284" height="196" style="width: min(100%, 284px); aspect-ratio: 284 / 196;" /></figure>
+<p>The image on the left shows how long-term queues typically work. A process request is brought in one at a time as space becomes available, and as processes are completed, they are moved out of main memory. A situation may arise that none of the processes in memory are in the ready state. Rather than stay idle, the processor swaps one of these processes back out to disk in an intermediate queue, as shown in the image on the right. This queue is for existing processes that have been temporarily removed from memory. The OS then brings in another process from the intermediate queue or a new process request from the long-term queue and continues execution.</p>
+<p>Swapping is an I/O operation though, so there is potential for the problem to get worse instead of better. However, disk I/O is generally the fastest I/O on a system, so swapping usually enhances performance. A more sophisticated scheme, using virtual memory, is even better. Before that can be explained though, we need to look at the concepts of partitioning and paging.</p>
+
+<h3 id="partitioning" class="note-heading">Partitioning <a href="#partitioning" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-08/image26.svg" alt="Picture 6" loading="lazy" class="note-img" width="301" height="420" style="width: min(100%, 301px); aspect-ratio: 301 / 420;" /></figure>
+<p>The simplest scheme for partitioning available memory is to use fixed-size partitions. Note that this does not necessarily mean they are equal in size. When a process is brought into memory, it is placed in the smallest available partition that will hold it.</p>
+<p>Even with unequal partition, there will be wasted memory. In most cases, a process will not need all the memory provided by the partition. A more efficient system would be to use variable-size partitions.</p>
+<figure class="note-figure"><img src="../images/note-08/image28.svg" alt="Picture 7" loading="lazy" class="note-img" width="413" height="174" style="width: min(100%, 413px); aspect-ratio: 413 / 174;" /></figure>
+<p>When a process is brought into memory, it is allocated exactly as much memory as it requires and no more. Though this system starts out well, it leads to a situation where there are a lot of small holes in memory. Over time, memory becomes fragmented and memory utilization declines.</p>
+<figure class="note-figure"><img src="../images/note-08/image30.svg" alt="Picture 8" loading="lazy" class="note-img" width="380" height="159" style="width: min(100%, 380px); aspect-ratio: 380 / 159;" /></figure>
+<p>One way to overcome this is compaction. From time to time, the OS shifts the processes in memory to place all the free memory together in one block. This is time-consuming and wasteful of processor time though.</p>
+<p>Processes are not likely to be loaded into the same place in main memory each time it is swapped in. Further, with compaction, a process may be shifted while in main memory. A process in memory consists of instructions and data. The instructions contain addresses for the data items and for other instructions, used for branching instructions. These addresses are not fixed and will change each time a process is swapped in. to solve this problem, a distinction is made between logical addresses and physical addresses.</p>
+<p>A logical address is expressed as a location relative to the beginning of the program. Instructions in a program contain only logical addresses. A physical address is an actual location in main memory. When the processor executes a process, it automatically converts from logical to physical address by adding the current starting location of the process (its base address) to each logical address. This is another example of a processor hardware feature designed to meet an OS requirement. The exact nature of this hardware depends on the memory management strategy used.</p>
+
+<h3 id="paging" class="note-heading">Paging <a href="#paging" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Both unequal fixed-size and variable-size partitions are inefficient in the use of memory. Suppose we divide the memory into equal fixed-size chunks that are relatively small and each process into small fixed-size chunks of some size. Then, the chunks of a program, called pages, could be assigned to the chunks of available memory, called frames or page frames. At most, we would be wasting space in memory as a fraction of the last page of a process.</p>
+<figure class="note-figure"><img src="../images/note-08/image32.svg" alt="Picture 9" loading="lazy" class="note-img" width="292" height="301" style="width: min(100%, 292px); aspect-ratio: 292 / 301;" /></figure>
+<p>The figure above shows this process. At any time, some frames in memory are in use and some are free. The list of free frames is maintained by the OS. Process A, on disk, consists of 4 pages. When it needs to be loaded, the OS finds 4 free frames and loads the 4 free pages into them.</p>
+<p>Notice that the frames do not need to be contiguous, since the concept of logical addresses are used. A simple base address is not sufficient though, so the OS maintains a page table for each process. The page table shows the frame locations for each page of the process. In the program, each logical address consists of a page number and a relative address within the page. The processor uses the page table to find the physical address from the logical one.</p>
+<figure class="note-figure"><img src="../images/note-08/image34.svg" alt="Picture 10" loading="lazy" class="note-img" width="353" height="348" style="width: min(100%, 353px); aspect-ratio: 353 / 348;" /></figure>
+<p>This approach solves the problems raised earlier. Main memory is divided into many small equal-size frames, and each process is divided into frame-size pages. Smaller processes need fewer pages and larger ones need more pages. When a process is brought in, its pages are loaded into available frames and a page table is set up.</p>
+
+<h3 id="demand-paging" class="note-heading">Demand Paging <a href="#demand-paging" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Paging made truly effective multi-programming systems possible. The simple tactic of breaking a process up into pages led to the development of virtual memory. To understand virtual memory, we must first look at demand paging, which simply means a page of a process is only brought in when it is needed, i.e. on demand.</p>
+<p>Consider a large process with a long program plus many arrays of data. Over a short period of time, execution is confined to a small section of the program (a subroutine), and perhaps only one or two arrays of data are being used. This is the principle of locality. It would be wasteful to load dozens of pages for that process when only a few are needed before the program is suspended. Thus, to make better use of memory, only the required pages are loaded. If the program branches to an instruction or references data on a page that is not in main memory, a page fault is triggered and the OS is told to bring in the desired page.</p>
+<p>Thus, at any time, only a few pages of a process are in memory, so more processes can be maintained in memory. Furthermore, time is not wasted swapping pages in and out of memory. The OS needs to be clever with how it manages this scheme. When a page is brought in, another must be thrown out. This is called page replacement. If a page is thrown out just before it needs to be used again, it will have to be retrieved again almost immediately. This leads to thrashing, and the processor spends most of its time swapping pages rather than executing instructions. There are a lot of effective algorithms to avoid this, but they will not be discussed here. The OS essentially tries to guess, based on recent history, which pages are least likely to be used in the near future. A potentially effective technique is least recently used (LRU). In practice, LRU is difficult to implement for a virtual memory paging scheme.</p>
+<p>With demand paging, since the entire process does not need to be in main memory at once, a process can even be larger than the entire main memory. This lifts one of the fundamental restrictions in programming. Without demand paging, programs that are too large need to be structured so that they can be loaded in pieces. With demand paging, the job is left to the OS and hardware. As far as the programmer is concerned, the only limitation is disk storage.</p>
+<p>Because a process executes only in main memory, that memory is referred to as real memory. The programmer or user sees a much larger memory, than which is allocated on the disk. This is called virtual memory. Virtual memory allows for very effective multi-programming and relieves the user of the unnecessarily tight constraints of main memory.</p>
+
+<h3 id="page-table-structure" class="note-heading">Page Table Structure <a href="#page-table-structure" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The basic mechanism for reading a word from memory involves the translation of a virtual or logical address consisting of a page number and an offset into a physical address consisting of a frame number and offset, using a page table. Because the page table is of variable length, depending on the size of the process, we cannot hold it in registers. Instead, it is put in main memory to be accessed.</p>
+<figure class="note-figure"><img src="../images/note-08/image34.svg" alt="Picture 11" loading="lazy" class="note-img" width="353" height="348" style="width: min(100%, 353px); aspect-ratio: 353 / 348;" /></figure>
+<p>When a process is running, a register holds the starting address of the page table for that process. The page number of a virtual address is used to index that table and look up the corresponding frame number. This is combined with the offset portion of the virtual address to get the desired real address.</p>
+<p>In most systems, there is one-page table per process. But each process may occupy huge amounts of virtual memory, which means a humongous amount of page table entries. This could make just the amount of memory dedicated to page tables unacceptable. To overcome this, most virtual memory schemes store page tables in virtual memory rather than real memory. This means the pages tables are also subject to paging. When a process is running, at least a part of its page table must be in main memory, including the page table entry of the currently executing page.</p>
+<p>Some processors make use of a two-level scheme to organize large page tables. In this scheme, there is a page directory that points to page tables. If the length of a page directory is <span class="math-inline">X</span> and page tables are of length <span class="math-inline">Y</span>, each process can now have <span class="math-inline">X&#215;Y</span> pages. Typically, the maximum length of a page table is restricted to be equal to one page.</p>
+<figure class="note-figure"><img src="../images/note-08/image36.svg" alt="Picture 12" loading="lazy" class="note-img" width="379" height="278" style="width: min(100%, 379px); aspect-ratio: 379 / 278;" /></figure>
+<p>An alternative is to use inverted page tables, shown above. The page number portion of a virtual address is mapped into a hash value using a simple hashing function. The hash value is a pointer to the inverted page table, which contains the page table entries. There is one entry in the inverted page table for each real memory page frame rather than one per virtual page. Thus, a fixed proportion of real memory is required for the tables regardless of the number of processes or virtual pages supported. Since more than one virtual address may map into the same hash table entry, a chaining technique is used for managing the overflow. The chains are typically short, between one and two entries.</p>
+
+<h3 id="translation-lookaside-buffer" class="note-heading">Translation Lookaside Buffer <a href="#translation-lookaside-buffer" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In principle, a virtual memory reference can cause two physical memory accesses, one to fetch the page table entry and one to fetch the data. Thus, a straight forward virtual memory scheme would double the memory access time. To overcome this, most virtual memory schemes use a special cache for page table entries, called a translation lookaside buffer. This cache functions in the same way as a memory cache and contains the page table entries that have been most recently used. By the principle of locality, most virtual memory references will be to locations in recently used pages, thus involving page table entries in the cache.</p>
+<figure class="note-figure"><img src="../images/note-08/image38.svg" alt="Picture 13" loading="lazy" class="note-img" width="331" height="448" style="width: min(100%, 331px); aspect-ratio: 331 / 448;" /></figure>
+<p>Note that the virtual memory mechanism must interact with the cache system (the main memory cache). This is shown below.</p>
+<figure class="note-figure"><img src="../images/note-08/image40.svg" alt="Picture 14" loading="lazy" class="note-img" width="392" height="319" style="width: min(100%, 392px); aspect-ratio: 392 / 319;" /></figure>
+<p>A virtual memory address will generally be in the form of a page number, offset. First the memory system consults the TLB to see if the matching page table entry is present. If it is, the physical address is generated. If not, the entry is accessed from a page table. Once the real address is found, which is in the form of a tag and a remainder, the cache is consulted to see if the block containing the word is present. If it is, it is returned to the process. If it is not, it is retrieved from main memory.</p>
+<p>The whole process is fairly complicated. The virtual address is translated into a real address, which involved a reference to a page table which is either in the TLB, the main memory or the disk. The referenced word may be in cache, main memory or the disk. In the latter case, the page containing the word must be loaded into main memory and its block loaded into the cache. The page table entry for the page must also be updated.</p>
+<p><br></p>
+
+<h3 id="segmentation" class="note-heading">Segmentation <a href="#segmentation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Segmentation is another way in which addressable memory can be subdivided. Whereas paging is invisible to the programmer and gives the programmer a larger address space, segmentation is visible to the programmer and makes organizing programs and data convenient and allows the association of privilege and protection attributes with instructions and data.</p>
+<p>Segmentation shows memory as segments of variable and dynamic size. Typically, the programmer or OS assigns programs and data to different segments. There may be many program segments for various types of programs, along with various data segments. Each segment may be assigned access and usage rights. Memory references consist of a segment number, offset form of address.</p>
+<p>The advantages of this system include:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>It simplifies handling of growing data structures. If the programmer does not know ahead of time how large a particular data structure will become, rather than guessing, they can assign the data structure to its own segment and the OS will expand or shrink the segment when needed.
+  </li>
+  <li>It allows programs to be altered and recompiled independently without needed an entire set of programs to be relinked and reloaded. Again, this is accomplished using multiple segments.
+  </li>
+  <li>It lends itself to sharing among processes. A programmer can place a utility program or a table of data in a segment and address it from other processes.
+  </li>
+  <li>It lends itself to protection. Because a segment can be constructed to contain a well-defined set of programs or data, the programmer or a system administrator can assign privileges in a convenient fashion.
+  </li>
+</ol>
+<p>These advantages are not available with paging. On the other hand, we have seen that paging offers an efficient form of memory management. To combine the advantages of both, some systems are equipped with hardware and OS software to provide both.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-07-chapter-07-input-output.html" class="prev">&larr; 07. Chapter 7: Input/Output</a>
+  <a href="note-09-chapter-09-number-systems.html" class="next">09. Chapter 9: Number Systems &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

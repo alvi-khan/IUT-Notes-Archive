@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07. Chapter 09: Directed Graphs - CSE 4803 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4803</a><span>/</span><span class="current">07. Chapter 09: Directed Graphs</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4803: Graph Theory</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-00-pre-introduction-discarded-materials.html" class="nav-link ">
+    <span class="nav-num">00.</span>
+    <span class="nav-text">Pre-Introduction (Discarded Materials)</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-paths-and-circuits.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Paths and Circuits</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-trees.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-cut-sets-and-cut-vertices.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 04: Cut-Sets and Cut-Vertices</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-planar-and-dual-graphs.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 05: Planar and Dual Graphs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-08-coloring-covering-and-partitioning.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 08: Coloring, Covering and Partitioning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-09-directed-graphs.html" class="nav-link active">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 09: Directed Graphs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-de-bruijn-sequences.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">De Bruijn Sequences</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-graph-traversal-algorithms.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Graph Traversal Algorithms</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 07</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4803</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2008/CSE%204803%20%28Graph%20Theory%29/Notes/07.%20Chapter%2009%20-%20Directed%20Graphs.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 09: Directed Graphs</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (23 sections)</summary>
+  <ul>
+    <li ><a href="#types-of-digraphs">Types of Digraphs</a></li>
+<li style="padding-left: 1rem;"><a href="#simple-graphs">Simple Graphs</a></li>
+<li style="padding-left: 1rem;"><a href="#asymmetric-graphs">Asymmetric Graphs</a></li>
+<li style="padding-left: 1rem;"><a href="#symmetric-graphs">Symmetric Graphs</a></li>
+<li style="padding-left: 1rem;"><a href="#complete-graphs">Complete Graphs</a></li>
+<li style="padding-left: 1rem;"><a href="#balanced-graphs">Balanced Graphs</a></li>
+<li style="padding-left: 1rem;"><a href="#regular-graph">Regular Graph</a></li>
+<li ><a href="#binary-relations">Binary Relations</a></li>
+<li style="padding-left: 1rem;"><a href="#reflexive-relation">Reflexive Relation</a></li>
+<li style="padding-left: 1rem;"><a href="#symmetric-relation">Symmetric Relation</a></li>
+<li style="padding-left: 1rem;"><a href="#transitive-relation">Transitive Relation</a></li>
+<li style="padding-left: 1rem;"><a href="#equivalence-relation">Equivalence Relation</a></li>
+<li ><a href="#directed-paths-and-connectedness">Directed Paths and Connectedness</a></li>
+<li style="padding-left: 1rem;"><a href="#paths-walks-and-circuits">Paths, Walks and Circuits</a></li>
+<li style="padding-left: 1rem;"><a href="#connectedness">Connectedness</a></li>
+<li style="padding-left: 1rem;"><a href="#condensation">Condensation</a></li>
+<li style="padding-left: 1rem;"><a href="#accessibility">Accessibility</a></li>
+<li ><a href="#euler-digraphs">Euler Digraphs</a></li>
+<li ><a href="#trees-with-directed-edges">Trees with Directed Edges</a></li>
+<li style="padding-left: 1rem;"><a href="#polish-notation">Polish Notation</a></li>
+<li style="padding-left: 1rem;"><a href="#spanning-arborescence">Spanning Arborescence</a></li>
+<li ><a href="#fundamental-circuits-in-digraphs">Fundamental Circuits in Digraphs</a></li>
+<li ><a href="#paired-comparisons-and-tournaments">Paired Comparisons and Tournaments</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>A <strong><span style="color:#79B8FF;">directed graph</span></strong> (or <strong><span style="color:#79B8FF;">digraph</span></strong>) consists of a set of vertices, <span class="math-inline">V</span>, a set of edges, <span class="math-inline">E</span>, and a mapping <span class="math-inline"><span class="math-run math-style-p">Ψ</span></span> that maps each edge onto an <strong><span style="color:#79B8FF;">ordered pair</span></strong> <span class="math-inline">(v<sub>i</sub>,v<sub>j</sub>)</span>. The order of the pair is important for directed graphs (unlike their undirected counterparts), because the edge is directed from <span class="math-inline">v<sub>i</sub></span> to <span class="math-inline">v<sub>j</sub></span>.</p>
+<figure class="note-figure"><img src="../images/note-07/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="234" height="246" style="width: min(100%, 234px); aspect-ratio: 234 / 246;" /></figure>
+<p>With reference to the graph above, we will now be looking at a few properties of directed graphs.</p>
+<p>Where undirected graphs had the concept of <strong><span style="color:#79B8FF;">incidence</span></strong>, directed graphs have <strong><span style="color:#79B8FF;">originating</span></strong> and <strong><span style="color:#79B8FF;">converging</span></strong> points for edges. An edge is <strong><span style="color:#79B8FF;">originating</span></strong> at a vertex if it is <strong><span style="color:#79B8FF;">incident out</span></strong> of that vertex. The vertex is called the <strong><span style="color:#79B8FF;">initial vertex</span></strong>. An edge is <strong><span style="color:#79B8FF;">converging</span></strong> at a vertex if it is <strong><span style="color:#79B8FF;">incident into</span></strong> a vertex. The vertex is called the <strong><span style="color:#79B8FF;">terminal vertex</span></strong>.</p>
+<p><strong><span style="color:#79B8FF;">Self-loops</span></strong> occur when the incident and terminal vertices are the same vertex.</p>
+<p>Undirected graphs had <strong><span style="color:#79B8FF;">degrees</span></strong>, but directed ones subdivide this idea into two parts: <strong><span style="color:#79B8FF;">in-degrees</span></strong> and <strong><span style="color:#79B8FF;">out-degrees</span></strong>. The in-degree of a vertex, <span class="math-inline">d<sup>+</sup>(v)</span>, is the number of edges originating at that vertex. The out-degree of a vertex, <span class="math-inline">d<sup>-</sup>(v)</span>, is the number of edges converging at that vertex.</p>
+<p>Each edge contributes to 1 in-degree and 1 out-degree, meaning <span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">i</span></span><span class="math-nary-body">d<sup>+</sup>(v<sub>i</sub>)</span></span>=<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">i</span></span><span class="math-nary-body">d<sup>-</sup>(v<sub>i</sub>)</span></span>=|e|</span>.</p>
+<p>For an <strong><span style="color:#79B8FF;">isolated vertex</span></strong>, <span class="math-inline">d<sup>+</sup>(v)=d<sup>-</sup>(v)=0</span>.</p>
+<p>For a <strong><span style="color:#79B8FF;">pendant vertex</span></strong>, either <span class="math-inline">d<sup>+</sup>(v)=1</span> or <span class="math-inline">d<sup>-</sup>(v)=1</span> (but never both).</p>
+<p>The concept of <strong><span style="color:#79B8FF;">parallelism</span></strong> is also slightly modified for directed graphs. For two edges to be parallel, not only do they have to have the <strong><span style="color:#79B8FF;">same vertices</span></strong> on either end, but they must also be facing the <strong><span style="color:#79B8FF;">same direction</span></strong>. This means that their <strong><span style="color:#79B8FF;">originating vertex</span></strong> and <strong><span style="color:#79B8FF;">converging vertex</span></strong> must be the same. In the graph above, <span class="math-inline">e<sub>8</sub></span>, <span class="math-inline">e<sub>9</sub></span> and <span class="math-inline">e<sub>10</sub></span> are parallel, but <span class="math-inline">e<sub>2</sub></span> and <span class="math-inline">e<sub>3</sub></span> are not.</p>
+<p>If we remove the directions from a directed graph, we get an <strong><span style="color:#79B8FF;">undirected graph</span></strong>. Specifically, this is called the <strong><span style="color:#79B8FF;">corresponding undirected graph</span></strong>. Similarly, if we add directions to an undirected graph, we get the <strong><span style="color:#79B8FF;">corresponding directed graph</span></strong>. However, note that corresponding directed graph we get depends on how we add directions. As such, each directed graph has <strong><span style="color:#79B8FF;">only one corresponding undirected graph</span></strong>, but each undirected graph can have <strong><span style="color:#79B8FF;">multiple corresponding directed graphs</span></strong>.</p>
+<p>For two directed graphs to be <strong><span style="color:#79B8FF;">isomorphic</span></strong>, they must have the same graph theoretical properties. On top of the requirements set for isomorphism by undirected graphs, this means that the <strong><span style="color:#79B8FF;">directions of the corresponding edges</span></strong> must be the same.</p>
+
+<h2 id="types-of-digraphs" class="note-heading">Types of Digraphs <a href="#types-of-digraphs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="simple-graphs" class="note-heading">Simple Graphs <a href="#simple-graphs" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span style="color:#79B8FF;">simple digraph</span></strong> has no self-loops or parallel edges.</p>
+<figure class="note-figure"><img src="../images/note-07/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="357" height="182" style="width: min(100%, 357px); aspect-ratio: 357 / 182;" /></figure>
+
+<h3 id="asymmetric-graphs" class="note-heading">Asymmetric Graphs <a href="#asymmetric-graphs" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>An <strong><span style="color:#79B8FF;">asymmetric digraph</span></strong> has at most 1 directed edge between pairs of vertices. Self-loops are allowed.</p>
+<figure class="note-figure"><img src="../images/note-07/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="349" height="181" style="width: min(100%, 349px); aspect-ratio: 349 / 181;" /></figure>
+
+<h3 id="symmetric-graphs" class="note-heading">Symmetric Graphs <a href="#symmetric-graphs" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In a <strong><span style="color:#79B8FF;">symmetric digraph</span></strong>, for each edge <span class="math-inline">(a,b)</span>, there is also an edge <span class="math-inline">(b,a)</span>. Again, self-loops are allowed.</p>
+<figure class="note-figure"><img src="../images/note-07/image4.png" alt="Picture 4" loading="lazy" class="note-img" width="159" height="185" style="width: min(100%, 159px); aspect-ratio: 159 / 185;" /></figure>
+
+<h3 id="complete-graphs" class="note-heading">Complete Graphs <a href="#complete-graphs" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span style="color:#79B8FF;">complete digraph</span></strong> can be of two types, symmetric or asymmetric.</p>
+<p>A <strong><span style="color:#79B8FF;">complete symmetric digraph</span></strong> is a simple graph with exactly one edge directed from each vertex to every other vertex. Thus, <span class="math-inline">|e|=n(n-1)</span>.</p>
+<figure class="note-figure"><img src="../images/note-07/image5.png" alt="Picture 5" loading="lazy" class="note-img" width="201" height="196" style="width: min(100%, 201px); aspect-ratio: 201 / 196;" /></figure>
+<p>A <strong><span style="color:#79B8FF;">complete asymmetric digraph</span></strong> is one for which all pairs of vertices are connected, but the graph is not symmetric. Thus, <span class="math-inline">|e|=<span class="math-frac"><span class="math-num">n(n-1)</span><span class="math-den">2</span></span></span>. Complete asymmetric diagraphs are also called complete tournaments.</p>
+<figure class="note-figure"><img src="../images/note-07/image6.png" alt="Picture 6" loading="lazy" class="note-img" width="155" height="136" style="width: min(100%, 155px); aspect-ratio: 155 / 136;" /></figure>
+
+<h3 id="balanced-graphs" class="note-heading">Balanced Graphs <a href="#balanced-graphs" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In a <strong><span style="color:#79B8FF;">balanced digraph</span></strong>, for each vertex, <span class="math-inline">d<sup>+</sup>(v)=d<sup>-</sup>(v)</span>.</p>
+
+<h3 id="regular-graph" class="note-heading">Regular Graph <a href="#regular-graph" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span style="color:#79B8FF;">regular graph</span></strong> is a type of balanced graph for which <span class="math-inline">d<sup>+</sup>(v)</span> is the same for all vertices. Thus, <span class="math-inline">d<sup>-</sup>(v)</span> must also be the same for all vertices (since it is a balanced graph).</p>
+
+<h2 id="binary-relations" class="note-heading">Binary Relations <a href="#binary-relations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">binary relation</span></strong> (<span class="math-inline">x<sub>i</sub>Rx<sub>j</sub></span>) denotes some relationship between two vertices. For example, the relation could be <span class="math-inline">a&gt;b</span>. This relationship can be shown in the form of a graph.</p>
+<figure class="note-figure"><img src="../images/note-07/image7.png" alt="Picture 7" loading="lazy" class="note-img" width="253" height="197" style="width: min(100%, 253px); aspect-ratio: 253 / 197;" /></figure>
+
+<h3 id="reflexive-relation" class="note-heading">Reflexive Relation <a href="#reflexive-relation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span style="color:#79B8FF;">reflexive relation</span></strong> (<span class="math-inline">x<sub>i</sub>Rx<sub>i</sub></span>), is one where <span class="math-inline">a=b</span> for all vertices. Thus, the graph consists only of <strong><span style="color:#79B8FF;">self-loops</span></strong>. Reflexive relation graphs are also <strong><span style="color:#79B8FF;">symmetric</span></strong>.</p>
+
+<h3 id="symmetric-relation" class="note-heading">Symmetric Relation <a href="#symmetric-relation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span style="color:#79B8FF;">symmetric relation</span></strong> (if <span class="math-inline">x<sub>i</sub>Rx<sub>j</sub></span> then <span class="math-inline">x<sub>j</sub>Rx<sub>i</sub></span>) is represented by a <strong><span style="color:#79B8FF;">symmetric graph</span></strong>. Symmetric relation graphs can be <strong><span style="color:#79B8FF;">irreflexive</span></strong> (e.g. <span class="math-inline">a</span> is the spouse of <span class="math-inline">b</span>) or <strong><span style="color:#79B8FF;">reflexive</span></strong> (e.g. <span class="math-inline">a=b</span>).</p>
+<figure class="note-figure"><img src="../images/note-07/image8.png" alt="Picture 8" loading="lazy" class="note-img" width="162" height="138" style="width: min(100%, 162px); aspect-ratio: 162 / 138;" /></figure>
+
+<h3 id="transitive-relation" class="note-heading">Transitive Relation <a href="#transitive-relation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span style="color:#79B8FF;">transitive relation</span></strong> says that if <span class="math-inline">x<sub>i</sub>Rx<sub>j</sub></span> and <span class="math-inline">x<sub>j</sub>Rx<sub>k</sub></span>, then <span class="math-inline">x<sub>i</sub>Rx<sub>k</sub></span>. The relation ‘is greater than’ for example, is a transitive relation. The graph below is transitive, irreflexive and asymmetric.</p>
+<figure class="note-figure"><img src="../images/note-07/image9.png" alt="Picture 9" loading="lazy" class="note-img" width="143" height="103" style="width: min(100%, 143px); aspect-ratio: 143 / 103;" /></figure>
+
+<h3 id="equivalence-relation" class="note-heading">Equivalence Relation <a href="#equivalence-relation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span style="color:#79B8FF;">equivalence relation</span></strong> is reflexive, symmetric and transitive at the same time. This is seen in cases such as ‘is equal to’ and ‘is congruent to’. For example, the graph for <span class="math-inline">x mod 3</span> is congruent.</p>
+<figure class="note-figure"><img src="../images/note-07/image10.png" alt="Picture 10" loading="lazy" class="note-img" width="154" height="184" style="width: min(100%, 154px); aspect-ratio: 154 / 184;" /></figure>
+
+<h2 id="directed-paths-and-connectedness" class="note-heading">Directed Paths and Connectedness <a href="#directed-paths-and-connectedness" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="paths-walks-and-circuits" class="note-heading">Paths, Walks and Circuits <a href="#paths-walks-and-circuits" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-07/image11.png" alt="Picture 11" loading="lazy" class="note-img" width="254" height="260" style="width: min(100%, 254px); aspect-ratio: 254 / 260;" /></figure>
+<p>For the graph above, <span class="math-inline">v<sub>5</sub>e<sub>8</sub>v<sub>3</sub>e<sub>6</sub>v<sub>4</sub>e<sub>3</sub>v<sub>1</sub></span> forms a <strong><span style="color:#79B8FF;">directed path</span></strong>. It meets the definition that the vertices preceding and following each edge are the endpoints of the edge and there are no repeated vertices. This is also a path in the corresponding undirected graph.</p>
+<p>However, <span class="math-inline">v<sub>5</sub>e<sub>7</sub>v<sub>4</sub>e<sub>6</sub>v<sub>3</sub>e<sub>1</sub>v<sub>1</sub></span> is not a directed path even though it is a path in the corresponding undirected graph. A path which exists in the corresponding undirected graph but is not a directed path is called a <strong><span style="color:#79B8FF;">semi-path</span></strong>.</p>
+<p>These definitions can also be repeated for <strong><span style="color:#79B8FF;">walks</span></strong> and <strong><span style="color:#79B8FF;">circuits</span></strong>, meaning we have directed walks and circuits and semi walks and circuits.</p>
+
+<h3 id="connectedness" class="note-heading">Connectedness <a href="#connectedness" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If there is a <strong><span style="color:#79B8FF;">directed path</span></strong> between all pairs of vertices in a digraph, the graph is said to be <strong><span style="color:#79B8FF;">strongly connected</span></strong>. If there is a <strong><span style="color:#79B8FF;">semi-path</span></strong> between all pairs of vertices (meaning the digraph is not connected by the corresponding undirected graph is connected), the graph is said to be <strong><span style="color:#79B8FF;">weakly connected</span></strong>.</p>
+<p>Since the connectedness of a digraph has two types, the <strong><span style="color:#79B8FF;">components</span></strong> of a digraph can also be of two types. A maximally connected subgraph of a graph is called a <strong><span style="color:#79B8FF;">component</span></strong> regardless of whether it is strongly or weakly connected. If it is strongly connected however, it is called a <strong><span style="color:#79B8FF;">fragment</span></strong> or a strongly connected fragment.</p>
+<figure class="note-figure"><img src="../images/note-07/image12.png" alt="Picture 12" loading="lazy" class="note-img" width="365" height="259" style="width: min(100%, 365px); aspect-ratio: 365 / 259;" /></figure>
+<p>In the graph above, the top-most loop (consisting of <span class="math-inline">e<sub>1</sub></span> and <span class="math-inline">e<sub>2</sub></span>) forms a <strong><span style="color:#79B8FF;">fragment</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-07/image13.png" alt="Picture 13" loading="lazy" class="note-img" width="129" height="64" style="width: min(100%, 129px); aspect-ratio: 129 / 64;" /></figure>
+<p><span class="math-inline">g<sub>2</sub></span> has two fragments. This is because the vertices in the triangle are all reachable from each other (thus forming one fragment) while the top-right-most vertex is a pendant (thus forming another fragment).</p>
+
+<h3 id="condensation" class="note-heading">Condensation <a href="#condensation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If we denote each fragment of a diagraph as a vertex, we can create a new graph. This is called the <strong><span style="color:#79B8FF;">condensation</span></strong> of the graph, <span class="math-inline">G<sub>c</sub></span>. For the graph shown above, the condensation is shown below.</p>
+<figure class="note-figure"><img src="../images/note-07/image14.png" alt="Picture 14" loading="lazy" class="note-img" width="220" height="208" style="width: min(100%, 220px); aspect-ratio: 220 / 208;" /></figure>
+<p>Notice that the edges that are <strong><span style="color:#79B8FF;">inside</span></strong> a fragment become part of the vertex denoting the fragment while the edges between two fragments connect the corresponding vertices.</p>
+<p>A question may arise regarding the <strong><span style="color:#79B8FF;">ambiguity of the directions</span></strong> of the edges connecting two fragments. For the case above, we see that <span class="math-inline">e<sub>3</sub></span> and <span class="math-inline">e<sub>4</sub></span> are both edges connecting two fragments (lets say <span class="math-inline">a</span> and <span class="math-inline">b</span>). Both of these edges are facing the same direction, but what if they were facing opposite directions? Which direction would we use then?</p>
+<p>It is important to recognize that such a case can never exist. If there is one edge going from <span class="math-inline">a</span> to <span class="math-inline">b</span> and another going from <span class="math-inline">b</span> to <span class="math-inline">a</span>, then <span class="math-inline">a</span> and <span class="math-inline">b</span> are part of the <strong><span style="color:#79B8FF;">same fragment</span></strong>. A condensation can <strong><span style="color:#79B8FF;">never have a cycle</span></strong>. This also means that the condensation of a <strong><span style="color:#79B8FF;">strongly connected</span></strong> graph always results in a single vertex.</p>
+
+<h3 id="accessibility" class="note-heading">Accessibility <a href="#accessibility" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A vertex <span class="math-inline">b</span> in a digraph is said to be <strong><span style="color:#79B8FF;">accessible</span></strong> from a vertex <span class="math-inline">a</span> if there is a <strong><span style="color:#79B8FF;">directed path</span></strong> from <span class="math-inline">a</span> to <span class="math-inline">b</span>.</p>
+<p>In a strongly connected graph, all vertices are accessible from one another.</p>
+
+<h2 id="euler-digraphs" class="note-heading">Euler Digraphs <a href="#euler-digraphs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Euler graphs</span></strong> can exist in digraphs as well. If a digraph <span class="math-inline">G</span> has a closed walk that uses all its edges exactly once, it is an <strong><span style="color:#79B8FF;">Euler digraph</span></strong>. For example, the graph below is an Euler diagraph.</p>
+<figure class="note-figure"><img src="../images/note-07/image15.png" alt="Picture 15" loading="lazy" class="note-img" width="204" height="207" style="width: min(100%, 204px); aspect-ratio: 204 / 207;" /></figure>
+<p>An Euler digraph must be <strong><span style="color:#79B8FF;">strongly connected</span></strong>, with the exception of <strong><span style="color:#79B8FF;">isolated vertices</span></strong>.</p>
+<p>Theorem 9.1: A digraph <span class="math-inline">G</span> is an Euler diagraph if an only if <span class="math-inline">G</span> is connected and is balanced, i.e., <span class="math-inline">d<sup>+</sup>(v)=d<sup>-</sup>(v)</span> for every vertex in <span class="math-inline">G</span>.</p>
+
+<h2 id="trees-with-directed-edges" class="note-heading">Trees with Directed Edges <a href="#trees-with-directed-edges" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">tree</span></strong> is a connected graph with no circuits (directed or otherwise), <span class="math-inline">n</span> vertices and <span class="math-inline">n-1</span> edges.</p>
+<p>An <strong><span style="color:#79B8FF;">arborescence</span></strong> is a diagraph with no circuits (directed or otherwise) with exactly one vertex with an in-degree of 0.</p>
+<figure class="note-figure"><img src="../images/note-07/image16.png" alt="Picture 16" loading="lazy" class="note-img" width="375" height="222" style="width: min(100%, 375px); aspect-ratio: 375 / 222;" /></figure>
+<p>Theorem 9.2: An arborescence is a tree in which every vertex other than the root has an in-degree of exactly 1.</p>
+<p>Proof: Since there are <span class="math-inline">n-1</span> edges, we know that there must be <span class="math-inline">n-1</span> in-degrees. If the root has an in-degree of 0, the <span class="math-inline">n-1</span> in-degrees must be spread across the <span class="math-inline">n-1</span> vertices. If any vertex has more than 1 in-degree, then some other vertex must have a 0 in-degree, which cannot be. Thus, each vertex has to have exactly 1 in-degree.</p>
+<p>As can be seen, an arborescence is a tree that is directed out of the root. Thus, it is also sometimes called an <strong><span style="color:#79B8FF;">out tree</span></strong>. This is opposed to an <strong><span style="color:#79B8FF;">in tree</span></strong>, which would have the directions reversed.</p>
+<p>Theorem 9.3: In an arborescence, there is a directed path from the root to every other vertex.</p>
+<p>Proof: Since we know that every vertex has an in-degree of 1, that edge must come from some other vertex. The path can only start from the root (since it has no in degree) and can only end at one of the pendent vertices (since otherwise, a vertex would have an in-degree of more than 1).</p>
+
+<h3 id="polish-notation" class="note-heading">Polish Notation <a href="#polish-notation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Consider the following equation:</p>
+<div class="math-block"><span class="math-inline">a+b-<span class="math-frac"><span class="math-num">c⋅d</span><span class="math-den">g<sup>x</sup>-f</span></span></span></div>
+<p>If we write this equation down from left to right in one line it becomes <span class="math-inline">a+b-c⋅d&#247;(g∧x-f)</span>. A compiler however, would have to process the operations in this order:</p>
+<figure class="note-figure"><img src="../images/note-07/image17.png" alt="Picture 17" loading="lazy" class="note-img" width="224" height="69" style="width: min(100%, 224px); aspect-ratio: 224 / 69;" /></figure>
+<p>Jumping around to different parts of the equation creates additional complexity, so a different notation was created to solve equations in the order in which a compiler must process the operations.</p>
+<p>We will not be studying the details of how the alternative notation is created, but will instead be going over an example. The process uses a <strong><span style="color:#79B8FF;">arborescence</span></strong>, such as the one shown below:</p>
+<figure class="note-figure"><img src="../images/note-07/image18.png" alt="Picture 18" loading="lazy" class="note-img" width="283" height="306" style="width: min(100%, 283px); aspect-ratio: 283 / 306;" /></figure>
+<p>Here, the <strong><span style="color:#79B8FF;">pendant vertices</span></strong> are the operands and the <strong><span style="color:#79B8FF;">non-pendant vertices</span></strong> are the operators. This is an <strong><span style="color:#79B8FF;">ordered tree</span></strong>, meaning unlike normally trees, the order of the vertices matter. Using an isomorph of this tree will give incorrect results.</p>
+<p>To create the notation, we must traverse the tree using <strong><span style="color:#79B8FF;">in-order traversal</span></strong> and a stack. The stack is as follows:</p>
+<figure class="note-figure"><img src="../images/note-07/image19.png" alt="Picture 19" loading="lazy" class="note-img" width="215" height="43" style="width: min(100%, 215px); aspect-ratio: 215 / 43;" /></figure>
+<p>This is called the <strong><span style="color:#79B8FF;">Polish notation</span></strong>.</p>
+<p>The actually calculate the results, we use another stack in which we push in the operands being popped from the first stack. When we encounter an operator, we pop out two operands from the second stack, calculate the results and push in the results to the second stack.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">f</span></div></th><th></th><th></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline">f</span></div></td><td><div class="math-block"><span class="math-inline">x</span></div></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline">f</span></div></td><td><div class="math-block"><span class="math-inline">x</span></div></td><td><div class="math-block"><span class="math-inline">g</span></div></td></tr><tr><td><div class="math-block"><span class="math-inline">f</span></div></td><td><div class="math-block"><span class="math-inline">g<sup>x</sup></span></div></td><td></td></tr></tbody></table></div>
+<h3 id="spanning-arborescence" class="note-heading">Spanning Arborescence <a href="#spanning-arborescence" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span style="color:#79B8FF;">spanning tree</span></strong> is a subgraph of a graph which forms a tree and connects all of the vertices of the graph.</p>
+<p>A <strong><span style="color:#79B8FF;">spanning arborescence</span></strong> is a subgraph of a graph which forms an arborescence and connects all of the vertices of the graph.</p>
+<figure class="note-figure"><img src="../images/note-07/image20.png" alt="Picture 21" loading="lazy" class="note-img" width="214" height="206" style="width: min(100%, 214px); aspect-ratio: 214 / 206;" /></figure>
+<p>Theorem 9.4: In a connected, balanced digraph <span class="math-inline">G</span> with <span class="math-inline">n</span> vertices and <span class="math-inline">m</span> edges, let <span class="math-inline">W</span> be an Euler line that starts and ends at <span class="math-inline">v</span>. Among the <span class="math-inline">m</span> edges of <span class="math-inline">W</span>, there must be <span class="math-inline">n-1</span> edges that enter each of the <span class="math-inline">n-1</span> vertices other than <span class="math-inline">v</span>. There can be multiple edges that enter each of the vertices, but we are only considering the ones which we used the first time. The sub-digraph of these <span class="math-inline">n-1</span> edges along with the <span class="math-inline">n</span> vertices forms a spanning arborescence root at <span class="math-inline">v</span>.</p>
+<p>For the graph above, we can have a spanning tree <span class="math-inline">W=(bdcefgha)</span>. Here, the sub-digraph <span class="math-inline">{b,d,f}</span> forms a spanning arborescence.</p>
+<p>Proof: In the sub-digraph, the root vertex <span class="math-inline">v</span> has an in-degree of <span class="math-inline">0</span> and every other vertex has an in-degree of <span class="math-inline">1</span> since the sub-digraph has only one edge going to each of the other vertices. We also know that the sub-digraph is connected and contains exactly <span class="math-inline">n-1</span> edges. Therefore, it must be a spanning arborescence rooted at <span class="math-inline">v</span>.</p>
+<figure class="note-figure"><img src="../images/note-07/image21.png" alt="Picture 22" loading="lazy" class="note-img" width="313" height="203" style="width: min(100%, 313px); aspect-ratio: 313 / 203;" /></figure>
+<p>Theorem 9.5: Let <span class="math-inline">G</span> be an Euler digraph and <span class="math-inline">T</span> be a spanning in-tree in <span class="math-inline">G</span>, rooted at a vertex <span class="math-inline">R</span>. Let <span class="math-inline">e<sub>1</sub></span> be an edge in <span class="math-inline">G</span> incident out of the vertex <span class="math-inline">R</span>. Then, a directed walk <span class="math-inline">W=(e<sub>1</sub>,e<sub>2</sub>,…,e<sub>m</sub>)</span> is a directed Euler line if it is constructed as follows:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>No edge is included in <span class="math-inline">W</span> more than once.
+  </li>
+  <li>In exiting a vertex, the one edge belonging to <span class="math-inline">T</span> is not used until all other outgoing edges have been traversed.
+  </li>
+  <li>The walk is terminated only when a vertex is reached from which there is no edge left on which to exit.
+  </li>
+</ol>
+<p>Proof: The walk <span class="math-inline">W</span> must terminate at <span class="math-inline">R</span> because all vertices must have been entered as often as they have been left (<span class="math-inline">G</span> is balanced). Suppose there is an edge, <span class="math-inline">a</span>, that is not included in <span class="math-inline">W</span>. Let <span class="math-inline">v</span> be the terminal vertex of <span class="math-inline">a</span>. Since <span class="math-inline">G</span> is balanced, <span class="math-inline">v</span> must also be the initial vertex of some edge <span class="math-inline">b</span> that is also not included in <span class="math-inline">W</span>. This in turn means that <span class="math-inline">b</span> terminates at some vertex which also has an outgoing edge not included in <span class="math-inline">W</span>. Following this, we will eventually arrive at <span class="math-inline">R</span> and find an outgoing edge not included in <span class="math-inline">W</span>. This contradicts rule 3. Thus, since the graph is balanced, starting at <span class="math-inline">R</span> is guaranteed to give us an Euler line if we follow the provided rules.</p>
+<p>The Euler line we will get using the above process depends entirely on the in-tree we setup. If we setup a different in-tree, we will get a different Euler line. Specifically, if there are <span class="math-inline">d<sup>+</sup>(v<sub>i</sub>)</span> outgoing edges at some vertex <span class="math-inline">v<sub>i</sub></span>, one of which is part of <span class="math-inline">T</span> (and must always be selected last), there are <span class="math-inline">(d<sup>+</sup>(v<sub>i</sub>)-1)!</span> combinations. Considering all the vertices, there are thus <span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∏</span><span class="math-nary-lower">i=1</span><span class="math-nary-upper">n</span></span><span class="math-nary-body">(d<sup>+</sup>(v<sub>i</sub>)-1)!</span></span></span> Different Euler lines.</p>
+
+<h2 id="fundamental-circuits-in-digraphs" class="note-heading">Fundamental Circuits in Digraphs <a href="#fundamental-circuits-in-digraphs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-07/image22.png" alt="Picture 23" loading="lazy" class="note-img" width="292" height="163" style="width: min(100%, 292px); aspect-ratio: 292 / 163;" /></figure>
+<p>Just like undirected graphs, adding a <strong><span style="color:#79B8FF;">chord</span></strong> to the spanning tree of a digraph forms a <strong><span style="color:#79B8FF;">fundamental circuit</span></strong>. This circuit could be a directed circuit or a semi-circuit. For the graph above, adding the chord <span class="math-inline">b</span> forms a directed fundamental circuit while adding the chord <span class="math-inline">e</span> forms a fundamental semi-circuit.</p>
+<p>We can also form <strong><span style="color:#79B8FF;">fundamental cut-sets</span></strong>. The concept for this remains unchanged for directed graphs. For example, <span class="math-inline">{a,b}</span> is a fundamental cut-set in both the digraph above and the corresponding undirected graph.</p>
+<p>The concept of <strong><span style="color:#79B8FF;">ring-sums</span></strong> can also be applied to digraphs. As with undirected graphs, the ring-sum of two circuits (directed or not) is either a third circuit or the union of edge-disjoint circuits. An important property of a set of fundamental circuits is that we can obtain any circuit in the graph using the ring-sum operation on these fundamental circuits. Unfortunately, the ring-sum of two directed circuits is not guaranteed to produce a third directed circuit, As such, there are no specialties to study here.</p>
+
+<h2 id="paired-comparisons-and-tournaments" class="note-heading">Paired Comparisons and Tournaments <a href="#paired-comparisons-and-tournaments" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are several cases where we need to rank several objects even though there is no straightforward metric to measure them against. For example, how would we rank dog foods? There is no way to ask dogs about their preference. As a solution to cases such as these, it has been proposed that we compare the objects two at a time (such as by giving a dog two brands of dog food and seeing which brand they eat first). This process is called the <strong><span style="color:#79B8FF;">method of paired comparisons</span></strong>. There are <span class="math-inline"><span class="math-frac"><span class="math-num">n(n-1)</span><span class="math-den">2</span></span></span> paired comparisons, which forms a graph called a <strong><span style="color:#79B8FF;">preference graph</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-07/image23.png" alt="Picture 24" loading="lazy" class="note-img" width="272" height="171" style="width: min(100%, 272px); aspect-ratio: 272 / 171;" /></figure>
+<p>Even if we manage to create a preference graph such as the one shown above, ranking the object remains a difficult task. For example, the graph shows that <span class="math-inline">1</span> is preferred over <span class="math-inline">2</span>, <span class="math-inline">2</span> over <span class="math-inline">4</span> but <span class="math-inline">4</span> over <span class="math-inline">1</span>. From a practical standpoint, this makes no sense. This sort of situation is frequently faced in round-robin tournaments (which is exactly why asymmetric digraphs are called tournaments).</p>
+<p>A straightforward way to rank the players in a tournament would be to use a scoring system, the <strong><span style="color:#79B8FF;">score</span></strong> being the number of games they won. This is equal to the <strong><span style="color:#79B8FF;">out-degree</span></strong> of the corresponding vertex. For the graph above, the <span class="math-inline">1</span> and <span class="math-inline">3</span> score the highest, <span class="math-inline">2</span>, <span class="math-inline">5</span> and <span class="math-inline">6</span> come after that and <span class="math-inline">4</span> comes last. This solves the problem to a certain extent but leaves ties at times. Additionally, if the tournament is incomplete (all the players have not participated in the same number of games), this system becomes meaningless.</p>
+<p>Another method is to use a <strong><span style="color:#79B8FF;">Hamiltonian path</span></strong>, so that each player has defeated their successor. For the graph above, one such ranking is <span class="math-inline">1 3 2 5 6 4</span>.</p>
+<p>Theorem 9.14: Every complete tournament has a Hamiltonian path.</p>
+<p>Ranking using Hamiltonian paths still has its drawbacks. Firstly, there could be discrepancies between the Hamiltonian path and the scores of the players. Secondly, a tournament could have multiple Hamiltonian paths. The tournament we are considering does in fact have two.</p>
+<p>A third mechanisms is called <strong><span style="color:#79B8FF;">ranking by minimum violations</span></strong>. A violation is defined as an edge directed from <span class="math-inline">v<sub>i</sub></span> to <span class="math-inline">v<sub>j</sub></span> if <span class="math-inline">v<sub>j</sub></span> precedes <span class="math-inline">v<sub>i</sub></span> in the ranking. For example, if we use the ranking <span class="math-inline">1 3 2 5 6 4</span>, there are two violations, the edge <span class="math-inline">4</span> to <span class="math-inline">1</span> and the edge <span class="math-inline">6</span> to <span class="math-inline">2</span>. This mechanism results in the fewest possible upsets in a tournament. It can be shown that ranking by minimum violations includes the ranking according to score as well as the Hamiltonian ranking. Additionally, it is meaningful for incomplete tournaments as well.</p>
+<p>Although ranking by minimum violations is the best ranking mechanism, it is also the most computationally expensive. There are <span class="math-inline">n!</span> possible orders for <span class="math-inline">n</span> vertices and finding the one with the minimum violations is difficult.</p>
+<p>The minimum number of violations among all <span class="math-inline">n!</span> rankings forms the smallest set of edges whose removal from the digraph will eliminate all <strong><span style="color:#79B8FF;">directed circuits</span></strong>, making the digraph acyclic.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-06-chapter-08-coloring-covering-and-partitioning.html" class="prev">&larr; 06. Chapter 08: Coloring, Covering and Partitioning</a>
+  <a href="note-08-de-bruijn-sequences.html" class="next">08. De Bruijn Sequences &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

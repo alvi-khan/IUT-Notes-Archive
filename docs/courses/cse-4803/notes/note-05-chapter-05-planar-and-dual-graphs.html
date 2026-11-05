@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05. Chapter 05: Planar and Dual Graphs - CSE 4803 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4803</a><span>/</span><span class="current">05. Chapter 05: Planar and Dual Graphs</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4803: Graph Theory</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-00-pre-introduction-discarded-materials.html" class="nav-link ">
+    <span class="nav-num">00.</span>
+    <span class="nav-text">Pre-Introduction (Discarded Materials)</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-paths-and-circuits.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Paths and Circuits</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-trees.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-cut-sets-and-cut-vertices.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 04: Cut-Sets and Cut-Vertices</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-planar-and-dual-graphs.html" class="nav-link active">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 05: Planar and Dual Graphs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-08-coloring-covering-and-partitioning.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 08: Coloring, Covering and Partitioning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-09-directed-graphs.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 09: Directed Graphs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-de-bruijn-sequences.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">De Bruijn Sequences</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-graph-traversal-algorithms.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Graph Traversal Algorithms</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 05</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4803</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2008/CSE%204803%20%28Graph%20Theory%29/Notes/05.%20Chapter%2005%20-%20Planar%20and%20Dual%20Graphs.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 05: Planar and Dual Graphs</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (13 sections)</summary>
+  <ul>
+    <li ><a href="#kuratowski-s-two-graphs">Kuratowski’s Two Graphs</a></li>
+<li ><a href="#different-representations-of-a-planar-graph">Different Representations of a Planar Graph</a></li>
+<li style="padding-left: 1rem;"><a href="#regions">Regions</a></li>
+<li ><a href="#detecting-planarity">Detecting Planarity</a></li>
+<li ><a href="#geometric-dual">Geometric Dual</a></li>
+<li style="padding-left: 1rem;"><a href="#2-isomorphism">2-Isomorphism</a></li>
+<li ><a href="#combinatorial-dual">Combinatorial Dual</a></li>
+<li style="padding-left: 1rem;"><a href="#dual-of-a-subgraph">Dual of a Subgraph</a></li>
+<li style="padding-left: 1rem;"><a href="#dual-of-a-homeomorphic-graph">Dual of a Homeomorphic Graph</a></li>
+<li style="padding-left: 1rem;"><a href="#rank-and-nullity">Rank and Nullity</a></li>
+<li style="padding-left: 1rem;"><a href="#self-duals">Self-Duals</a></li>
+<li ><a href="#thickness-and-crossings">Thickness and Crossings</a></li>
+<li ><a href="#detecting-planarity-1">Detecting Planarity</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <figure class="note-figure"><img src="../images/note-05/image1.png" alt="Picture 4" loading="lazy" class="note-img" width="130" height="125" style="width: min(100%, 130px); aspect-ratio: 130 / 125;" /></figure>
+<p>A <strong><span style="color:#79B8FF;">Planar Graph</span></strong> is one which has at least one geometric representation for which none of the edges overlap. The graph above is planar, while the one below is non-planar.</p>
+<figure class="note-figure"><img src="../images/note-05/image2.png" alt="Picture 3" loading="lazy" class="note-img" width="210" height="201" style="width: min(100%, 210px); aspect-ratio: 210 / 201;" /></figure>
+<p>If a graph is planar, it is said to be <strong><span style="color:#79B8FF;">embedded</span></strong> in the plane.</p>
+<p>A real-life use case for planar graphs is to lay non-overlapping railway lines.</p>
+
+<h2 id="kuratowski-s-two-graphs" class="note-heading">Kuratowski’s Two Graphs <a href="#kuratowski-s-two-graphs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Theorem 5.1: The complete graph of five vertices, <span class="math-inline">K<sub>5</sub></span>, is non-planar.</p>
+<p>Proof (by construction):</p>
+<figure class="note-figure"><img src="../images/note-05/image3.png" alt="Picture 1" loading="lazy" class="note-img" width="361" height="511" style="width: min(100%, 361px); aspect-ratio: 361 / 511;" /></figure>
+<p>Theorem 5.2: Kuratowski’s second graph (<span class="math-inline">K<sub>3,3</sub></span>), is also non-planar.</p>
+<p>Proof (by construction):</p>
+<figure class="note-figure"><img src="../images/note-05/image4.png" alt="Picture 2" loading="lazy" class="note-img" width="180" height="164" style="width: min(100%, 180px); aspect-ratio: 180 / 164;" /></figure>
+<p>Properties of Kuratowski’s Graphs:</p>
+
+<ul class="note-list">
+  <li>Both are regular.
+  </li>
+  <li>Both are non-planar.
+  </li>
+  <li>Removing 1 edge from either graph makes the graph planar.
+  </li>
+  <li><span class="math-inline">K<sub>5</sub></span> has the smallest number of vertices required to make a non-planar graph.
+  </li>
+  <li><span class="math-inline">K<sub>3,3</sub></span> has the smallest number of edges required to make a non-planar graph.
+  </li>
+</ul>
+
+<h2 id="different-representations-of-a-planar-graph" class="note-heading">Different Representations of a Planar Graph <a href="#different-representations-of-a-planar-graph" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Theorem 5.3: Any simple planar graph can be embedded in a plane such that every edge is drawn as a straight line.</p>
+<p>The proof for this theorem is being skipped.</p>
+<p>Example:</p>
+<figure class="note-figure"><img src="../images/note-05/image5.png" alt="Picture 5" loading="lazy" class="note-img" width="173" height="153" style="width: min(100%, 173px); aspect-ratio: 173 / 153;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-05/image6.png" alt="Picture 6" loading="lazy" class="note-img" width="156" height="154" style="width: min(100%, 156px); aspect-ratio: 156 / 154;" /></figure>
+<p><br></p>
+
+<h3 id="regions" class="note-heading">Regions <a href="#regions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Consider the edges a graph to be walls enclosing <strong><span style="color:#79B8FF;">regions</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-05/image7.png" alt="Picture 7" loading="lazy" class="note-img" width="240" height="226" style="width: min(100%, 240px); aspect-ratio: 240 / 226;" /></figure>
+<p>Each graph has one region that lies outside of the graph. For the graph above, this is region 4. This region is called the <strong><span style="color:#79B8FF;">infinite region</span></strong>.</p>
+<p>If we have two representations of the same planar graph, such as one which has only straight edges and another which has curved edges, the number of regions they have will be the same. However, the edges bounding the regions may vary. For example, in the two graphs below, the infinite region for the first graph is bounded by <span class="math-inline">v<sub>2</sub></span>, <span class="math-inline">v<sub>4</sub></span> and <span class="math-inline">v<sub>5</sub></span>, while the infinite region for the second graph is bounded by <span class="math-inline">v<sub>1</sub></span>, <span class="math-inline">v<sub>3</sub></span> and <span class="math-inline">v<sub>5</sub></span>.</p>
+<figure class="note-figure"><img src="../images/note-05/image5.png" alt="Picture 8" loading="lazy" class="note-img" width="173" height="153" style="width: min(100%, 173px); aspect-ratio: 173 / 153;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-05/image6.png" alt="Picture 9" loading="lazy" class="note-img" width="156" height="154" style="width: min(100%, 156px); aspect-ratio: 156 / 154;" /></figure>
+<p>Theorem 5.5: Any of the regions of a planar graph can be made the infinite region.</p>
+<p>Theorem 5.6: A connected planar graph with <span class="math-inline">n</span> vertices and <span class="math-inline">e</span> edges has <span class="math-inline">f=e-n+2</span> regions.</p>
+<p>The proof for this is being skipped.</p>
+<figure class="note-figure"><img src="../images/note-05/image8.png" alt="Picture 10" loading="lazy" class="note-img" width="169" height="145" style="width: min(100%, 169px); aspect-ratio: 169 / 145;" /></figure>
+<p>For the graph above, <span class="math-inline">n=4</span>, <span class="math-inline">e=6</span> and <span class="math-inline">f=6-4+2=4</span>.</p>
+<p>Each region needs at least <span class="math-inline">3</span> edges to bound it. Each edge also contributes to exact <span class="math-inline">2</span> regions. Thus:</p>
+<div class="math-block"><span class="math-inline">2e≥3f</span></div>
+<p>Using the equation from theorem 5.6, we can rewrite this equation as:</p>
+<div class="math-block"><span class="math-inline">e≤3n-6</span></div>
+<p>These two conditions are <strong><span style="color:#79B8FF;">necessary conditions</span></strong> for planar graphs, i.e., a graph cannot be planar if either of these conditions are violated.</p>
+
+<h2 id="detecting-planarity" class="note-heading">Detecting Planarity <a href="#detecting-planarity" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The straightforward way to check if a graph is planar is to just draw it. However, this method becomes too difficult for complicated graphs. Instead, we can use the following steps:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>If the graph is disconnected, consider each component as a separate graph.
+  </li>
+  <li>If the graph is separable, consider each block separately.
+  </li>
+  <li>Remove all self-loops and parallel edges. These do not contribute to the planarity of the graph.
+  </li>
+  <li>Remove all vertices with a degree of 2 since they do not change the planarity of the graph.
+  </li>
+</ol>
+<p>We must repeat the steps repeatedly until we cannot execute any of the steps anymore.</p>
+<figure class="note-figure"><img src="../images/note-05/image9.png" alt="Picture 11" loading="lazy" class="note-img" width="385" height="259" style="width: min(100%, 385px); aspect-ratio: 385 / 259;" /></figure>
+<p>The graphs <span class="math-inline">G</span> and <span class="math-inline">H</span> are said to be <strong><span style="color:#79B8FF;">homeomorphic</span></strong>.</p>
+<p><br></p>
+<p>Theorem 5.8: Graph <span class="math-inline">H</span> is:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>A single edge, or
+  </li>
+  <li>A complete graph with 4 vertices, or
+  </li>
+  <li>A non-separable simple graph with <span class="math-inline">n≥5</span> and <span class="math-inline">e≥7</span>.
+  </li>
+</ol>
+<p>In the first two cases, <span class="math-inline">H</span> is planar. In the third case, further checking is required.</p>
+<p>Theorem 5.9: A necessary and sufficient condition for a graph <span class="math-inline">G</span> to be planar is that <span class="math-inline">G</span> does not contain either of the Kuratowski’s 2 graphs or any graph homeomorphic to either of them.</p>
+<figure class="note-figure"><img src="../images/note-05/image10.png" alt="Picture 12" loading="lazy" class="note-img" width="392" height="343" style="width: min(100%, 392px); aspect-ratio: 392 / 343;" /></figure>
+<p>For the graphs above, graph <span class="math-inline">c</span> is <span class="math-inline">K<sub>3,3</sub></span> and graph <span class="math-inline">a</span> is homeomorphic to graph <span class="math-inline">c</span>. Thus, none of the graphs are planar.</p>
+
+<h2 id="geometric-dual" class="note-heading">Geometric Dual <a href="#geometric-dual" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-05/image11.png" alt="Picture 13" loading="lazy" class="note-img" width="235" height="190" style="width: min(100%, 235px); aspect-ratio: 235 / 190;" /></figure>
+<p>The graph above has six regions. If we consider <strong><span style="color:#79B8FF;">each region</span></strong> to be a <strong><span style="color:#79B8FF;">vertex</span></strong>, and connect the vertices that represent regions on either side of an <strong><span style="color:#79B8FF;">edge</span></strong>, we end up with another graph, as shown below:</p>
+<figure class="note-figure"><img src="../images/note-05/image12.png" alt="Picture 14" loading="lazy" class="note-img" width="343" height="235" style="width: min(100%, 343px); aspect-ratio: 343 / 235;" /></figure>
+<p>This is called a <strong><span style="color:#79B8FF;">dual graph</span></strong>, denoted as <span class="math-inline">G<sup>*</sup></span>.</p>
+<p>There are two important things to notice regarding the edges. Firstly, notice that there are <strong><span style="color:#79B8FF;">parallel edges</span></strong> between <span class="math-inline">F<sub>1</sub></span> and <span class="math-inline">F<sub>6</sub></span>. This is because there are two edges on the original graph that separate this region. Secondly, there is a <strong><span style="color:#79B8FF;">self-loop</span></strong> at <span class="math-inline">F<sub>1</sub></span>. This is caused by the pendant vertex that protrudes into <span class="math-inline">F<sub>1</sub></span> in the original graph. The pendent edge has <span class="math-inline">F<sub>1</sub></span> on either side of it, so dragging an edge between the two regions on either side means drawing an edge from <span class="math-inline">F<sub>1</sub></span> to <span class="math-inline">F<sub>1</sub></span>.</p>
+<p>The dual graph has a <strong><span style="color:#79B8FF;">one-to-one correspondence</span></strong> between <strong><span style="color:#79B8FF;">edges</span></strong>, i.e., the number of edges is the same as in the original graph.</p>
+<p>There are several important observations that can be made based on the original graph and its dual:</p>
+
+<ul class="note-list">
+  <li>A <strong><span style="color:#79B8FF;">pendant edge</span></strong> causes a <strong><span style="color:#79B8FF;">self-loop</span></strong>.
+  </li>
+  <li>Edges in <strong><span style="color:#79B8FF;">series</span></strong> result in edges in <strong><span style="color:#79B8FF;">parallel</span></strong>.
+  </li>
+  <li>Edges in <strong><span style="color:#79B8FF;">parallel</span></strong> result in edges in <strong><span style="color:#79B8FF;">series</span></strong> (consider <span class="math-inline">F<sub>2</sub>→F<sub>3</sub>→F<sub>4</sub></span>).
+  </li>
+  <li>The number of <strong><span style="color:#79B8FF;">edges incident</span></strong> on a vertex in the dual graph is equal to the number of <strong><span style="color:#79B8FF;">edges bounding</span></strong> the region in the original graph.
+  </li>
+  <li>Both the original and the dual graph are <strong><span style="color:#79B8FF;">planar</span></strong>.
+  </li>
+</ul>
+<p>As can be seen, the properties of the original graph <span class="math-inline">G</span> seem to become inverted in its dual graph, <span class="math-inline">G<sup>*</sup></span>. This also means <span class="math-inline">Dual Graph(G<sup>*</sup>)=G</span>, meaning not only is <span class="math-inline">G<sup>*</sup></span> the dual of <span class="math-inline">G</span>, but they are the duals of each other (&#128150;).</p>
+<p>We can also make observations regarding the number of vertices (<span class="math-inline">n</span>), the number of edges (<span class="math-inline">e</span>), the number of regions (<span class="math-inline">f</span>), the rank (<span class="math-inline">r</span>) and the nullity (<span class="math-inline">μ</span>) of the two graphs:</p>
+
+<ul class="note-list">
+  <li><span class="math-inline">n<sup>*</sup>=f</span>
+  </li>
+  <li><span class="math-inline">f<sup>*</sup>=n</span>
+  </li>
+  <li><span class="math-inline">e<sup>*</sup>=e</span>
+  </li>
+  <li><span class="math-inline">r<sup>*</sup>=μ</span>
+  </li>
+  <li><span class="math-inline">μ<sup>*</sup>=r</span>
+  </li>
+</ul>
+
+<h3 id="2-isomorphism" class="note-heading">2-Isomorphism <a href="#2-isomorphism" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-05/image13.png" alt="Picture 15" loading="lazy" class="note-img" width="438" height="183" style="width: min(100%, 438px); aspect-ratio: 438 / 183;" /></figure>
+<p>The two graphs above are <strong><span style="color:#79B8FF;">isomorphic</span></strong> to each other. However, their dual graphs, shown below, are <strong><span style="color:#79B8FF;">not isomorphic</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-05/image14.png" alt="Picture 16" loading="lazy" class="note-img" width="448" height="211" style="width: min(100%, 448px); aspect-ratio: 448 / 211;" /></figure>
+<p>If we consider the cut-vertices of the graph on the left (the vertex between <span class="math-inline">e<span class="math-scripts"><sub>5</sub><sup>*</sup></span></span>, <span class="math-inline">e<span class="math-scripts"><sub>6</sub><sup>*</sup></span></span>, <span class="math-inline">e<span class="math-scripts"><sub>3</sub><sup>*</sup></span></span> and <span class="math-inline">e<span class="math-scripts"><sub>4</sub><sup>*</sup></span></span> and the one between <span class="math-inline">e<span class="math-scripts"><sub>7</sub><sup>*</sup></span></span>, <span class="math-inline">e<span class="math-scripts"><sub>4</sub><sup>*</sup></span></span>, <span class="math-inline">e<span class="math-scripts"><sub>2</sub><sup>*</sup></span></span> and <span class="math-inline">e<span class="math-scripts"><sub>1</sub><sup>*</sup></span></span>) and split the graph into two components along them, we will find that rotating one of the components and joining them again will give us the graph on the right. Essentially, the two graphs are <strong><span style="color:#79B8FF;">2-isomorphic</span></strong>.</p>
+<p>Theorem 5.10: All duals of a planar graph <span class="math-inline">G</span> are 2-isomorphic; and every graph 2-isomorphic to a dual of <span class="math-inline">G</span> is also a dual of <span class="math-inline">G</span>.</p>
+<p>The proof of this theorem is being skipped.</p>
+<p>Note that this does not mean that dual graphs can never be isomorphic. It just means that even if they are not isomorphic, they are guaranteed to be 2-isomorphic.</p>
+
+<h2 id="combinatorial-dual" class="note-heading">Combinatorial Dual <a href="#combinatorial-dual" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Theorem 5.11: A necessary and sufficient condition for two planar graphs, <span class="math-inline">G<sub>1</sub></span> and <span class="math-inline">G<sub>2</sub></span>, to be duals of each other is as follows: There is a one-to-one correspondence between the edges in <span class="math-inline">G<sub>1</sub></span> and the edges in <span class="math-inline">G<sub>2</sub></span> such that the set of edges in <span class="math-inline">G<sub>1</sub></span> forms a circuit if and only if the corresponding set in <span class="math-inline">G<sub>2</sub></span> forms a cut-set.</p>
+<p>Proof:</p>
+<p>As a proof of this, we will consider a very simple graph, <span class="math-inline">C<sub>5</sub></span>, and its dual.</p>
+<figure class="note-figure"><img src="../images/note-05/image15.png" alt="Picture 17" loading="lazy" class="note-img" width="271" height="249" style="width: min(100%, 271px); aspect-ratio: 271 / 249;" /></figure>
+<p>This is an easy example for our use case, because the entirety of <span class="math-inline">C<sub>5</sub></span> is a circuit. The edges that correspond to this circuit in the dual are all 5 edges. An obviously if we remove all 5 edges, the dual will become disconnected. Thus, the edges create a cut-set in the dual.</p>
+
+<h3 id="dual-of-a-subgraph" class="note-heading">Dual of a Subgraph <a href="#dual-of-a-subgraph" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-05/image16.png" alt="Picture 18" loading="lazy" class="note-img" width="395" height="151" style="width: min(100%, 395px); aspect-ratio: 395 / 151;" /></figure>
+<p>Suppose we have some graph <span class="math-inline">G</span> with a dual graph <span class="math-inline">G<sup>*</sup></span>, from which we remove an edge <span class="math-inline">a</span> in order to get a <strong><span style="color:#79B8FF;">subgraph</span></strong>. The dual graph of the subgraph will be <span class="math-inline">(G-a)<sup>*</sup></span>.</p>
+<p>If <span class="math-inline">a</span> was at the boundary between two regions (the graph on the left), then removing <span class="math-inline">a</span> will cause the two regions to become <strong><span style="color:#79B8FF;">merged</span></strong> (the graph on the right). On the other hand, if <span class="math-inline">a</span> is not on the boundary, it means that <span class="math-inline">a<sup>*</sup></span> is a self-loop (the graph on the right). Removing <span class="math-inline">a</span> will result in <span class="math-inline">a<sup>*</sup></span> being removed, but the vertex for the self-loop will remain.</p>
+
+<h3 id="dual-of-a-homeomorphic-graph" class="note-heading">Dual of a Homeomorphic Graph <a href="#dual-of-a-homeomorphic-graph" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Two important concepts in <strong><span style="color:#79B8FF;">homeomorphic graphs</span></strong> are <strong><span style="color:#79B8FF;">series</span></strong> and <strong><span style="color:#79B8FF;">parallel</span></strong> edges. We previously discussed how these do not contribute to the planarity of the graph. As such, their effects on the dual of the graph are straightforward.</p>
+<figure class="note-figure"><img src="../images/note-05/image17.png" alt="Picture 19" loading="lazy" class="note-img" width="476" height="163" style="width: min(100%, 476px); aspect-ratio: 476 / 163;" /></figure>
+<p>If there is a series edge in the original graph, then it causes a parallel edge in the dual. Removing the series edge means removing one of the parallel edges and vice versa.</p>
+<figure class="note-figure"><img src="../images/note-05/image18.png" alt="Picture 20" loading="lazy" class="note-img" width="543" height="149" style="width: min(100%, 543px); aspect-ratio: 543 / 149;" /></figure>
+<p>If there is a parallel edge in the original graph, then it causes a series edge in the dual. Removing one of the parallel edges means removing the series edge and vice versa. For the example above, it also resulted in the two vertices in the dual graph becoming merged since they were in the same region.</p>
+<p>Theorem 5.12: A graph has a dual if and only if it is planar.</p>
+<p>Proof: The proof for this lies in the fact that we cannot make dual graphs for the two Kuratowski’s graphs, <span class="math-inline">K<sub>3,3</sub></span> and <span class="math-inline">K<sub>5</sub></span>.</p>
+<figure class="note-figure"><img src="../images/note-05/image19.png" alt="Picture 21" loading="lazy" class="note-img" width="187" height="107" style="width: min(100%, 187px); aspect-ratio: 187 / 107;" /></figure>
+<p>Suppose the dual of <span class="math-inline">K<sub>3,3</sub></span> is <span class="math-inline">D</span>. The cut-sets of <span class="math-inline">K<sub>3,3</sub></span> should correspond to circuits in <span class="math-inline">D</span> (according to theorem 5.10). <span class="math-inline">K<sub>3,3</sub></span> has no cut-sets of two edges, which means <span class="math-inline">D</span> cannot have a circuit of two edges (i.e., parallel edges). On the flip side, every circuit in <span class="math-inline">K<sub>3,3</sub></span> is of length four or six, meaning every cut-set of <span class="math-inline">D</span> has at least four edges. Thus, the degree of every vertex in <span class="math-inline">D</span> is at least four.</p>
+<p>If the degree of every vertex in <span class="math-inline">D</span> is at least four and there are five vertices in <span class="math-inline">D</span> (corresponding to the five regions in <span class="math-inline">K<sub>3,3</sub></span>), then there should be a total degree of <span class="math-inline">20</span>, corresponding to <span class="math-inline">10</span> edges. <span class="math-inline">K<sub>3,3</sub></span> however, has <span class="math-inline">9</span> edges, which means <span class="math-inline">e≠e<sup>*</sup></span>. Thus, <span class="math-inline">D</span> cannot exist.</p>
+<p>A similar situation can be shown for <span class="math-inline">K<sub>5</sub></span>.</p>
+
+<h3 id="rank-and-nullity" class="note-heading">Rank and Nullity <a href="#rank-and-nullity" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Two planar graphs <span class="math-inline">G</span> and <span class="math-inline">G<sup>*</sup></span> are said to be duals of each other if there is a one-to-one correspondence between the edges of <span class="math-inline">G</span> and <span class="math-inline">G<sup>*</sup></span> such that if <span class="math-inline">g</span> is a subgraph of <span class="math-inline">G</span> and <span class="math-inline">h</span> is the corresponding subgraph of <span class="math-inline">G<sup>*</sup></span>, then</p>
+<p>Rank of <span class="math-inline">(G<sup>*</sup>-h)=</span> Rank of <span class="math-inline">G<sup>*</sup>-</span> nullity of <span class="math-inline">g</span></p>
+
+<h3 id="self-duals" class="note-heading">Self-Duals <a href="#self-duals" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If a planar graph <span class="math-inline">G</span> is <strong><span style="color:#79B8FF;">isomorphic</span></strong> to its own dual, it is called a <strong><span style="color:#79B8FF;">self-dual graph</span></strong>. An easy example of a self-dual graph is <span class="math-inline">K<sub>4</sub></span>.</p>
+<figure class="note-figure"><img src="../images/note-05/image20.png" alt="Picture 22" loading="lazy" class="note-img" width="385" height="199" style="width: min(100%, 385px); aspect-ratio: 385 / 199;" /></figure>
+
+<h2 id="thickness-and-crossings" class="note-heading">Thickness and Crossings <a href="#thickness-and-crossings" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For graphs that are <strong><span style="color:#79B8FF;">non-planar</span></strong>, the <strong><span style="color:#79B8FF;">number of planes</span></strong> required to embed the graph is called the <strong><span style="color:#79B8FF;">thickness</span></strong> of the graph.</p>
+<p>If we force ourselves to embed a non-planar graph on a plane, the <strong><span style="color:#79B8FF;">number of intersections</span></strong> required is called the <strong><span style="color:#79B8FF;">crossings</span></strong> of the graph.</p>
+
+<h2 id="detecting-planarity-1" class="note-heading">Detecting Planarity <a href="#detecting-planarity-1" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In conclusion, for a given graph, to detect whether it is planar or not we must follow these steps:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Use the Euclidean formulae (<span class="math-inline">e≥<span class="math-frac"><span class="math-num">3</span><span class="math-den">2</span></span>f</span> and <span class="math-inline">e≤3n-6</span>). If either condition fails, the graph is non-planar.
+  </li>
+  <li>If step one is passed, try to create a homeomorphic graph by using the steps outlined previously (removing self-loops, parallel edges and vertices with degree 2). If this results in a graph that is a simple edge or a complete graph with 4 vertices, the graph is planar.
+  </li>
+  <li>If step 2 results in a non-separable simple graph with <span class="math-inline">n≥5</span> and <span class="math-inline">e≥7</span>, try creating a dual graph. If a dual can be created, then the graph is planar.
+  </li>
+</ol>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-04-chapter-04-cut-sets-and-cut-vertices.html" class="prev">&larr; 04. Chapter 04: Cut-Sets and Cut-Vertices</a>
+  <a href="note-06-chapter-08-coloring-covering-and-partitioning.html" class="next">06. Chapter 08: Coloring, Covering and Partitioning &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

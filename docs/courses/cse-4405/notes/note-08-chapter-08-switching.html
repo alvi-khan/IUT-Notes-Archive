@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08. Chapter 8: Switching - CSE 4405 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4405</a><span>/</span><span class="current">08. Chapter 8: Switching</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4405: Data and Telecommunications</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction-to-data-and-telecommunications.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1 - Introduction to Data and Telecommunications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-network-models.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Network Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-data-and-signals.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Data and Signals</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-digital-transmission.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Digital Transmission</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-analogue-transmission.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Analogue Transmission</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-bandwidth-utilization.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6: Bandwidth Utilization – Multiplexing and Spreading</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-transmission-media.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7: Transmission Media</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-switching.html" class="nav-link active">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 8: Switching</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-09-introduction-to-data-link-layer.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 9: Introduction to Data-Link Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-10-error-detection-and-correction.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 10: Error Detection and Correction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-11-data-link-control.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Data Link Control</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-12-multiple-access.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Multiple Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-gsm.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">GSM</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-the-cellular-concept.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">The Cellular Concept</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 08</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4405</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2004/CSE%204405%20%28Data%20and%20Telecommunications%29/Notes/Chapter%2008%20-%20Switching.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 8: Switching</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (20 sections)</summary>
+  <ul>
+    <li ><a href="#1-circuit-switched-networks">8.1 Circuit-Switched Networks</a></li>
+<li style="padding-left: 1rem;"><a href="#three-phases-of-circuit-switching">Three Phases of Circuit Switching</a></li>
+<li style="padding-left: 1rem;"><a href="#efficiency">Efficiency</a></li>
+<li style="padding-left: 1rem;"><a href="#delay">Delay</a></li>
+<li ><a href="#2-datagram-networks">8.2 Datagram Networks</a></li>
+<li ><a href="#3-virtual-circuit-networks">8.3 Virtual-Circuit Networks</a></li>
+<li style="padding-left: 1rem;"><a href="#virtual-circuit-identifiers">Virtual Circuit Identifiers</a></li>
+<li style="padding-left: 1rem;"><a href="#three-phases-of-data-transfer">Three Phases of Data Transfer</a></li>
+<li style="padding-left: 1rem;"><a href="#data-transfer">Data Transfer</a></li>
+<li style="padding-left: 1rem;"><a href="#setup">Setup</a></li>
+<li style="padding-left: 1rem;"><a href="#teardown">Teardown</a></li>
+<li style="padding-left: 1rem;"><a href="#efficiency-1">Efficiency</a></li>
+<li style="padding-left: 1rem;"><a href="#delay-1">Delay</a></li>
+<li ><a href="#4-structure-of-a-switch">8.4 Structure of a Switch</a></li>
+<li style="padding-left: 1rem;"><a href="#circuit-switching">Circuit Switching</a></li>
+<li style="padding-left: 1rem;"><a href="#space-division-switching">Space Division Switching</a></li>
+<li style="padding-left: 1rem;"><a href="#time-division-switching">Time Division Switching</a></li>
+<li style="padding-left: 1rem;"><a href="#space-and-time-division-switch-combinations">Space and Time Division Switch Combinations</a></li>
+<li style="padding-left: 1rem;"><a href="#packet-switching">Packet Switching</a></li>
+<li style="padding-left: 1rem;"><a href="#switching-fabrics">Switching Fabrics</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>Switches are devices that are capable of creating temporary connections between two or more devices connected to the switch. Using the process of switching, data is forwarded from one place to another.</p>
+<p>The taxonomy of switched networks looks like this:</p>
+<figure class="note-figure"><img src="../images/note-08/image2.svg" alt="Picture 6" loading="lazy" class="note-img" width="404" height="140" style="width: min(100%, 404px); aspect-ratio: 404 / 140;" /></figure>
+<p><br></p>
+
+<h2 id="1-circuit-switched-networks" class="note-heading">8.1 Circuit-Switched Networks <a href="#1-circuit-switched-networks" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Circuit switching works in the physical layer. It consists of a set of switches connected by physical links. When a connection is requested between two stations, a dedicated path is created using one or more links by physically switching the circuits using the switches.</p>
+<figure class="note-figure"><img src="../images/note-08/image4.svg" alt="Picture 6" loading="lazy" class="note-img" width="394" height="220" style="width: min(100%, 394px); aspect-ratio: 394 / 220;" /></figure>
+<p>As can be seen in the above diagram, a dedicated path is created between the two end devices. All the data packets follow this single path. Each connection only uses a dedicated channel on each link. The links are normally divided into multiple channels using FDM or TDM.</p>
+<p>Circuit switching is fairly old and was heavily used with older, wired telephone connections. In those days, the end devices themselves were not sophisticated at all, so the core network had to be extremely sophisticated so as to be able to create the required connections. Nowadays the opposite is true, as we will see in the next section.</p>
+
+<h3 id="three-phases-of-circuit-switching" class="note-heading">Three Phases of Circuit Switching <a href="#three-phases-of-circuit-switching" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are mainly three phases to circuit switching:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Setup Phase – System <span class="math-inline"><span class="math-run math-style-p">A</span></span> needs to request a connection to system <span class="math-inline"><span class="math-run math-style-p">M</span></span>. This request must be accepted by all the switches as well as by system <span class="math-inline"><span class="math-run math-style-p">M</span></span> itself. The connection is made by reserving a channel on each link, the combination of which defines the dedicated path between the systems.
+  </li>
+  <li>Data Transfer – After a dedicated path made of connected channels is established, data can be transferred. The existence of the dedicated path means that individual data packets do not need any headers, since they will just follow the path.
+  </li>
+  <li>Teardown Phase – After all the data is transferred, the circuits are torn down.
+  </li>
+</ol>
+
+<h3 id="efficiency" class="note-heading">Efficiency <a href="#efficiency" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Circuit switching is not very efficient, since resources (the channels on each link in this case) are allocated for the entire duration of the connection. These resources are then unavailable to other connections.</p>
+<p>If data is only being transferred for a small portion of the time for which the connection is established, this will lead to very poor efficiency. As the number of users on the internet grew, this poor efficiency became a huge problem. Thus, even though the connection itself was great, the poor efficiency lead to circuit switching being abandoned in favour of datagram networks.</p>
+
+<h3 id="delay" class="note-heading">Delay <a href="#delay" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The advantage to circuit switching is that there is very little delay. The only delay experienced is the initial delay where the connection is actually established. This also means it is extremely unlikely that there will be any jitter.</p>
+<figure class="note-figure"><img src="../images/note-08/image6.svg" alt="Picture 6" loading="lazy" class="note-img" width="462" height="244" style="width: min(100%, 462px); aspect-ratio: 462 / 244;" /></figure>
+<p>The figure above describes this. There is some delay at the beginning and the end while connecting and disconnected, but no separate delay during data transfer itself. This is different from other switching techniques.</p>
+<p><br></p>
+
+<h2 id="2-datagram-networks" class="note-heading">8.2 Datagram Networks <a href="#2-datagram-networks" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In packet switching, there is no dedicated path as was available in circuit switching. Instead, the data is divided into packets and each packet is given a header file to allow identification of its source and destination. Resources to allow the transfer of packets are allocated to each individual packet only for the duration required to send the packet.</p>
+<p>Datagram networks are a form of packet-switched networks. This is the approach we have seen over the previous couple of chapters, discussing things like the TCP/IP protocol suite, logical and physical addresses, routing tables, etc. Since routers deal with the actual paths followed by packets using routing tables, datagram networks work in the network layer.</p>
+<p>This approach is much more efficient compared to circuit switching, especially with regard to the modern internet. However, the lack of a dedicated path also means each individual packet will experience some delay due to queues at each router, known as queuing delay, which causes a larger overall delay.</p>
+<figure class="note-figure"><img src="../images/note-08/image8.svg" alt="Picture 6" loading="lazy" class="note-img" width="416" height="188" style="width: min(100%, 416px); aspect-ratio: 416 / 188;" /></figure>
+<p>The packets could, in theory, follow different paths, since they each have headers, and even face different delays, which would cause jitter in real-time applications. This can also cause the packets to become out of order, but this is avoided using packet numbers. However, the packets normally try to follow the same path.</p>
+<p>It could also be argued that the need for headers is a disadvantage, since they will require a little more bandwidth, but nowadays, this overhead is insignificant.</p>
+<figure class="note-figure"><img src="../images/note-08/image10.svg" alt="Picture 6" loading="lazy" class="note-img" width="522" height="194" style="width: min(100%, 522px); aspect-ratio: 522 / 194;" /></figure>
+<p>The datagram approach is also called the best effort approach. This is because the lack of connection means some data packets may be lost. The network tries its best to deliver all the packets, but delivery is not guaranteed.</p>
+<p><br></p>
+
+<h2 id="3-virtual-circuit-networks" class="note-heading">8.3 Virtual-Circuit Networks <a href="#3-virtual-circuit-networks" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Virtual circuits networks are also classified as packet-switched networks. They work in the data-link layer. They are a compromise between circuit switching and datagram networks. A dedicated connection is setup between end devices, meaning the setup phase, data transfer phase and teardown phase all exist, but this connection is not reserved for the duration in which no data is being sent. When it is not being used, the connection may be used elsewhere. Because of these advantages, the modern internet is trying to switch to virtual-circuit networks.</p>
+
+<h3 id="virtual-circuit-identifiers" class="note-heading">Virtual Circuit Identifiers <a href="#virtual-circuit-identifiers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Data is still packetized in virtual circuit switching, with each packet having a header file. However, the address in these headers are not global addresses like IP addresses. Instead, a much more local address, called a label, is used which only works inside the established connection and is recognizable only by the different hops.</p>
+<p>A global address is still required though, and this is used to create the virtual circuit identifier, or VCI. The VCI is a small number that allows switches to identify which direction to send the data in. The switch does this using a table. Every switch can have a unique set of VCIs.</p>
+<figure class="note-figure"><img src="../images/note-08/image12.svg" alt="Picture 4" loading="lazy" class="note-img" width="372" height="99" style="width: min(100%, 372px); aspect-ratio: 372 / 99;" /></figure>
+
+<h3 id="three-phases-of-data-transfer" class="note-heading">Three Phases of Data Transfer <a href="#three-phases-of-data-transfer" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Virtual circuit networks have the same three phases as circuit switching, setup, data transfer and teardown. In the setup phase, the source and destination global addresses are used to let switches make table entries. We will look into more details of this later. In the teardown phase, the source and destination inform the switches to erase the table entries.</p>
+
+<h4 id="data-transfer" class="note-heading">Data Transfer <a href="#data-transfer" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>In the data transfer phase, each frame has a VCI, as discussed earlier. The VCI, along with the port at which the frame is incoming, allows the switch to identify which port it should be outgoing from. The VCI for the frame is also changed. Thus, every frame from a single source will have the same VCIs and will follow the same path.</p>
+<figure class="note-figure"><img src="../images/note-08/image14.svg" alt="Picture 4" loading="lazy" class="note-img" width="467" height="311" style="width: min(100%, 467px); aspect-ratio: 467 / 311;" /></figure>
+<p>The VCIs are chosen by the devices. For example, when device A wants to send data to device B, the first switch tells it to use the label 14. The second switch in turn tells the first switch that data from this device should use the label 66 and so on. Finally, device B allows data from device A to come to it through the last switch using the label 77.</p>
+
+<h4 id="setup" class="note-heading">Setup <a href="#setup" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The first step to setting up the connection is to send a setup request.</p>
+<figure class="note-figure"><img src="../images/note-08/image16.svg" alt="Picture 4" loading="lazy" class="note-img" width="469" height="222" style="width: min(100%, 469px); aspect-ratio: 469 / 222;" /></figure>
+<p>When the request is sent, the first switch sees that data from A is using port 1. It can assign a VCI label to data from A, which it does. It forwards the data to the second switch through port 2. However, it does not yet know what label to use.</p>
+<p>This same pattern continues until the request reaches device B, which then becomes aware that device A wants to communicate. B thus needs to send an acknowledgement. This is done by telling the third switch what label to use with frames that are coming from A. This setup acknowledgement informs each of the other switches what labels to use in turn, and finally reaches A, which is informed by the first switch what label to use with its frames.</p>
+<figure class="note-figure"><img src="../images/note-08/image18.svg" alt="Picture 4" loading="lazy" class="note-img" width="489" height="225" style="width: min(100%, 489px); aspect-ratio: 489 / 225;" /></figure>
+
+<h4 id="teardown" class="note-heading">Teardown <a href="#teardown" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>When A has finished sending all its frames, it will send a special frame called a teardown request. B in turn responds with a teardown confirmation. Once this is done, all the switches erase the corresponding entries from their tables.</p>
+
+<h3 id="efficiency-1" class="note-heading">Efficiency <a href="#efficiency-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In virtual-circuit switching, all the packets travel the same path. Thus, there are no out of order packets. However, the packets may still arrive with different delays if resource allocation is on demand.</p>
+
+<h3 id="delay-1" class="note-heading">Delay <a href="#delay-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There is a one-time delay for setup and teardown, however, assuming that resources are allocated during the setup phase, there is no queueing time.</p>
+
+<h2 id="4-structure-of-a-switch" class="note-heading">8.4 Structure of a Switch <a href="#4-structure-of-a-switch" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="circuit-switching" class="note-heading">Circuit Switching <a href="#circuit-switching" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Circuit switching uses two technologies, space-division switching and time-division switching.</p>
+
+<h4 id="space-division-switching" class="note-heading">Space Division Switching <a href="#space-division-switching" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>In space division switching, the paths in the circuit are separated spatially.</p>
+<p>Crossbar Switch</p>
+<p>A crossbar switch connects <span class="math-inline"><span class="math-run math-style-p">n</span></span> inputs to <span class="math-inline"><span class="math-run math-style-p">m</span></span> outputs using a grid with crosspoints.</p>
+<figure class="note-figure"><img src="../images/note-08/image20.svg" alt="Picture 6" loading="lazy" class="note-img" width="339" height="164" style="width: min(100%, 339px); aspect-ratio: 339 / 164;" /></figure>
+<p>Each crosspoint is controlled using a separate transistor. Thus, the limitation is that a huge number of crosspoints becomes impractical. Also, statistically, fewer than <span class="math-inline"><span class="math-run math-style-p">25%</span></span> of the cross-points are in use at any time, while the rest remain idle. This is extremely inefficient.</p>
+<p>Multistage Switch</p>
+<p>Multistage switches solve the limitations of crossbar switches by combining the crossbar switches in several stages, normally 3.</p>
+<figure class="note-figure"><img src="../images/note-08/image22.svg" alt="Picture 6" loading="lazy" class="note-img" width="424" height="163" style="width: min(100%, 424px); aspect-ratio: 424 / 163;" /></figure>
+<p>In a single crossbar switch, only one row or column can be active for any connection. Thus, we need <span class="math-inline"><span class="math-run math-style-p">N&#215;N</span></span> crosspoints. If we could allow multiple paths, we would need fewer crosspoints. Each crosspoint in the middle stage can be accessed by multiple crosspoints in the first and third stages.</p>
+<p>To design a three-stage switch, there are three steps:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Divide <span class="math-inline"><span class="math-run math-style-p">N</span></span> input lines into groups of <span class="math-inline"><span class="math-run math-style-p">n</span></span> lines. Thus, each group needs a crossbar of size <span class="math-inline"><span class="math-run math-style-p">n&#215;k</span></span>.
+  </li>
+  <li>Use <span class="math-inline"><span class="math-run math-style-p">k</span></span> crossbars of size <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span> each in the middle stage.
+  </li>
+  <li>Use <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span> crossbars, each of size <span class="math-inline"><span class="math-run math-style-p">k&#215;n</span></span> in the third stage.
+  </li>
+</ol>
+<p>Thus, the total number of cross points is:</p>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span>(<span class="math-run math-style-p">n&#215;k</span>)<span class="math-run math-style-p">+k</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span>)<span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span>(<span class="math-run math-style-p">k&#215;n</span>)<span class="math-run math-style-p">=2kn+k</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span>)<sup><span class="math-run math-style-p">2</span></sup></span></div>
+<p>This value is much smaller than <span class="math-inline"><span class="math-run math-style-p">N</span><sup><span class="math-run math-style-p">2</span></sup></span>, the number of crosspoints we would need in a single stage switch. If we have extremely large numbers of inputs and outputs, we can increase the number of stages further to cut down the number of crosspoints even more.</p>
+<p>One major problem with the multistage switch is blocking. Since the middle stage is shared, heavy traffic can cause some inputs to not be able to find any path to their outputs, since the intermediate switches are occupied. The more stages we have, the higher the chances of blocking. Such problems do not occur with single stage crossbars.</p>
+<p>Keep in mind that we are not talking about two inputs trying to connect to the same output, since that means the output is just busy. Blocking refers to no points being available to form a path at all.</p>
+<p>Blocking causes problems like people being unable to connect through public telephone systems during crises. The system is experiencing far higher loads than normal, which causes the issue.</p>
+<p>A person named Clos discovered that blocking can be avoided if we have at least <span class="math-inline"><span class="math-run math-style-p">2n-1</span></span> middle-stage switches. Thus, <span class="math-inline"><span class="math-run math-style-p">k≥2n-1</span></span>.</p>
+<p>Using this information, we want to minimize the number of crosspoints for a fixed value of <span class="math-inline"><span class="math-run math-style-p">N</span></span>. Since <span class="math-inline"><span class="math-run math-style-p">n</span></span> is the only variable, we can take the derivative of the equation with respect to <span class="math-inline"><span class="math-run math-style-p">n</span></span>. Thus <span class="math-inline"><span class="math-run math-style-p">n</span></span> must be greater than or equal to <span class="math-inline">(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span>)<sup><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></sup></span>. Thus, the total number of crosspoints is greater than or equal to <span class="math-inline"><span class="math-run math-style-p">4N</span>[(<span class="math-run math-style-p">2N</span>)<sup><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></sup><span class="math-run math-style-p">-1</span>]</span>. Thus, according to the Clos criterion, the minimum number of crosspoints is <span class="math-inline"><span class="math-run math-style-p">N</span><sup><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">3</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></sup></span>.</p>
+<p>Example</p>
+<p>Design a three stage <span class="math-inline"><span class="math-run math-style-p">200&#215;200</span></span> switch with <span class="math-inline"><span class="math-run math-style-p">k=4</span></span> and <span class="math-inline"><span class="math-run math-style-p">n=20</span></span>.</p>
+<p>In the first stage, we need <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">200</span></span><span class="math-den"><span class="math-run math-style-p">20</span></span></span><span class="math-run math-style-p">=10</span></span> crossbars, each of size <span class="math-inline"><span class="math-run math-style-p">20&#215;4</span></span>.</p>
+<p>In the second stage, we have <span class="math-inline"><span class="math-run math-style-p">4</span></span> crossbars, each of size <span class="math-inline"><span class="math-run math-style-p">10&#215;10</span></span>.</p>
+<p>In the third stage we have <span class="math-inline"><span class="math-run math-style-p">10</span></span> crossbars, each of size <span class="math-inline"><span class="math-run math-style-p">4&#215;20</span></span>.</p>
+<p>Thus, there are <span class="math-inline"><span class="math-run math-style-p">2&#215;4&#215;200+4&#215;</span><span class="math-run math-style-p">10</span><sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">=2000</span></span> crosspoints. With a single stage, we would have had <span class="math-inline"><span class="math-run math-style-p">200&#215;200=40000</span></span> crosspoints.</p>
+<p>If we wish to follow the Clos criterion,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">n=</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">200</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span>)<sup><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></sup><span class="math-run math-style-p">=10</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">k=2n-1=19</span></span></div>
+<p>First Stage:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">200</span></span><span class="math-den"><span class="math-run math-style-p">10</span></span></span><span class="math-run math-style-p">=20</span></span> crossbars, each with <span class="math-inline"><span class="math-run math-style-p">10&#215;19</span></span> crosspoints</p>
+<p>Second Stage:&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">19</span></span> crossbars, each with <span class="math-inline"><span class="math-run math-style-p">10&#215;10</span></span> crosspoints</p>
+<p>Third Stage:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">20</span></span> crossbars, each with <span class="math-inline"><span class="math-run math-style-p">19&#215;10</span></span> crosspoints</p>
+<p>Thus, there are <span class="math-inline"><span class="math-run math-style-p">20</span>(<span class="math-run math-style-p">10&#215;19</span>)<span class="math-run math-style-p">+19</span>(<span class="math-run math-style-p">10&#215;10</span>)<span class="math-run math-style-p">+20</span>(<span class="math-run math-style-p">19&#215;10</span>)<span class="math-run math-style-p">=9500</span></span> crosspoints, compared to the <span class="math-inline"><span class="math-run math-style-p">40000</span></span> crosspoints needed in a single stage switch.</p>
+
+<h4 id="time-division-switching" class="note-heading">Time Division Switching <a href="#time-division-switching" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Today’s telephone companies use time-division switching, or at least a combination of space- and time-division switching. Time division switching uses time-division multiplexing (TDM) inside a switch. The most popular technology that does this is called time-slot interchange (TSI).</p>
+<p>Time Slot Interchange</p>
+<p>A time division switch uses a combination of a TDM multiplexer, a TDM demultiplexer and TSI consisting of RAM with several memory locations.</p>
+<p>With just the TDM multiplexer and demultiplexer, we can divide the incoming data into time slots on a single line.</p>
+<figure class="note-figure"><img src="../images/note-08/image24.svg" alt="Picture 4" loading="lazy" class="note-img" width="326" height="130" style="width: min(100%, 326px); aspect-ratio: 326 / 130;" /></figure>
+<p>If we add a TSI in between this, the incoming data will fill up the RAM, and a control unit will make decisions on which data to send out in what order.</p>
+<figure class="note-figure"><img src="../images/note-08/image26.svg" alt="Picture 5" loading="lazy" class="note-img" width="476" height="189" style="width: min(100%, 476px); aspect-ratio: 476 / 189;" /></figure>
+<p>Notice how the arm on the left of the TSI moves sequentially, since the incoming data from the TDM multiplexer is sequential. Once the data is in the RAM, the arm on the right moves selectively, based on the decision of the control unit.</p>
+
+<h4 id="space-and-time-division-switch-combinations" class="note-heading">Space and Time Division Switch Combinations <a href="#space-and-time-division-switch-combinations" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>If we compare space division switches and time division switches, we will notice that the prior has the advantage of being instantaneous, but is forced to deal with a huge number of crosspoints and potentially, blocking issues, while the latter has no crosspoints at all but transmission is not instantaneous, since each connection must face some processing.</p>
+<p>Combining the two technologies can help us take the advantages of both. Such combinations can follow one of several patterns</p>
+
+<ul class="note-list">
+  <li>Time-Space-Time
+  </li>
+  <li>Time-Space-Space-Time
+  </li>
+  <li>Space-Time-Time-Space
+  </li>
+</ul>
+<p>For example, consider the Time-Space-Time (TST) configuration.</p>
+<figure class="note-figure"><img src="../images/note-08/image28.svg" alt="Picture 6" loading="lazy" class="note-img" width="361" height="201" style="width: min(100%, 361px); aspect-ratio: 361 / 201;" /></figure>
+<p>This particular configuration uses a total of 12 inputs divided into 3 groups, with each group going to a time division switch. The three outputs of the switches are instantaneously transmitted using a space division switch. Finally, another set of time division switches process the incoming data and sends them to the outputs accordingly.</p>
+<p>The result of this configuration is a reduction in the average delay to one-thirds of what it would have been had a single time-slot interchange been used.</p>
+
+<h3 id="packet-switching" class="note-heading">Packet Switching <a href="#packet-switching" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Packet switches have four components:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Input Ports
+  </li>
+  <li>Output Ports
+  </li>
+  <li>Routing Processor
+  </li>
+  <li>Switching Fabric
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-08/image30.svg" alt="Picture 4" loading="lazy" class="note-img" width="405" height="180" style="width: min(100%, 405px); aspect-ratio: 405 / 180;" /></figure>
+<p>The input ports perform physical and data-link functions. The bits from the incoming signals are constructed, the packets are decapsulated and errors are detected and corrected. At the end of this, the packets are ready to be routed by the network layer.</p>
+<p>Additionally, there is a buffer to hold the packets before they are directed to the switching fabric.</p>
+<figure class="note-figure"><img src="../images/note-08/image32.svg" alt="Picture 6" loading="lazy" class="note-img" width="388" height="87" style="width: min(100%, 388px); aspect-ratio: 388 / 87;" /></figure>
+<p>The output ports perform the same functions as the input ports, but in the opposite order. Packets are placed on the buffer, encapsulated in frames, and finally the signal is created that will be sent out.</p>
+<figure class="note-figure"><img src="../images/note-08/image34.svg" alt="Picture 6" loading="lazy" class="note-img" width="398" height="87" style="width: min(100%, 398px); aspect-ratio: 398 / 87;" /></figure>
+<p>The routing process performs the functions of the network layer. The destination address is used to find the address of the next hop and the output port. This process is also called table lookup, since the routing table needs to be searched. In newer versions of packet switches, this function is being moved to the input ports to make the process faster.</p>
+
+<h4 id="switching-fabrics" class="note-heading">Switching Fabrics <a href="#switching-fabrics" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The most difficult task is that of the switching fabric. It moves packets from the input queues to the output queues. The speed with which this is done affects the buffer sizes as well as the overall delay in packet delivery.</p>
+<p>In the past, packet switches were actually dedicated computers. The input ports stored packets on the memory, and the output ports retrieved it from the memory. Thus, the memory or the bus was the switching fabric.</p>
+<p>Nowadays, packet switches are specialized mechanisms that use a variety of switching fabrics.</p>
+<p>Crossbar Switch</p>
+<p>This is the same as the crossbar switches discussed with circuit switching.</p>
+<p><br></p>
+<p>Banyan Switch</p>
+<p>A banyan switch is more realistic than a crossbar switch. It is a multistage switch with microswitches at each stage that route the packets based on the output port represented as a binary string. For <span class="math-inline"><span class="math-run math-style-p">n</span></span> inputs and <span class="math-inline"><span class="math-run math-style-p">n</span></span> outputs, there will be <span class="math-inline"><span class="math-func"><span class="math-run math-style-p">log</span><sub><span class="math-run math-style-p">2</span></sub></span> <span class="math-run math-style-p">n</span></span> stages with <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></span> microswitches at each stage.</p>
+<p>For example, consider the banyan switch below. There are <span class="math-inline"><span class="math-run math-style-p">8</span></span> inputs and outputs, so there are <span class="math-inline"><span class="math-func"><span class="math-run math-style-p">log</span><sub><span class="math-run math-style-p">2</span></sub></span> <span class="math-run math-style-p">8</span><span class="math-run math-style-p">=3</span></span> stages.</p>
+<figure class="note-figure"><img src="../images/note-08/image36.svg" alt="Picture 6" loading="lazy" class="note-img" width="314" height="201" style="width: min(100%, 314px); aspect-ratio: 314 / 201;" /></figure>
+<p>The first stage routes the packet based on the first bit, the second stage based on the second bit and the third stage based on the third bit.</p>
+<p>As an example, consider input 1 being sent to output 6 (110). Input 1 would go to A-2. The first bit of the output is 1, so A-2 would send it to B-4. The second bit is also 1 so B-4 would send it to C-4. Finally, the third bit is 0, so C-4 sends it to output 6.</p>
+<p><br></p>
+<p>Batcher Banyan Switch</p>
+<p>The problem with the Banyan switch is that inputs could collide internally, even when two packets are not headed for the same output port. This problem can be solved by sorting the arriving packets based on their destination port. This is done in the Batcher Banyan switch. The actual sorting is done by the batcher switch, which comes before the banyan switch.</p>
+<figure class="note-figure"><img src="../images/note-08/image38.svg" alt="Picture 6" loading="lazy" class="note-img" width="495" height="187" style="width: min(100%, 495px); aspect-ratio: 495 / 187;" /></figure>
+<p>Additionally, there is another module called a ‘trap’ in between the batcher switch and the banyan switch. This prevents inputs that are headed for the same output from being sent to the banyan switch simultaneously. If there are multiple such inputs, they are sent one after another.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-07-chapter-07-transmission-media.html" class="prev">&larr; 07. Chapter 7: Transmission Media</a>
+  <a href="note-09-chapter-09-introduction-to-data-link-layer.html" class="next">09. Chapter 9: Introduction to Data-Link Layer &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07. Linked List - CSE 4303 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4303</a><span>/</span><span class="current">07. Linked List</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4303: Data Structures</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-asymptotic-complexity-and-big-o-notation.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Asymptotic Complexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-binary-search-trees-and-avl-trees.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Binary Search Tree</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-hashing.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Hash Tables</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-heaps-and-heapsort.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Heaps and Heapsort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-insertion-sort.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Insertion Sort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-introduction-to-algorithms.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Introduction to Algorithms</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-linked-list.html" class="nav-link active">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Linked List</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-priority-queue.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Priority Queue</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-queue.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Queue</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-segment-trees.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Segment Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-stacks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Stacks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-trie-prefix-tree.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Trie/Prefix Tree</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 07</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4303</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204303%20%28Data%20Structures%29/Notes/Linked%20List.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Linked List</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>When we create an array, the entire array is given some memory space. Thus, every member lies physically next to their neighbours in the memory. Say we have an array of 4 integers, which takes up 16 bytes of memory. The way the compiler detects an integer at a certain index is that it goes to the address of the first element, and then adds <span class="math-inline">4&#215;</span> the address to find the address of the required element.</p>
+<p>This is a poor way to handle memory however. If we do not know how many elements we will have, then we will need to allocated a large amount of space just to be safe. If we wanted to increase the size of the array, we would need to create an entirely new array. Both these actions waste a huge amount of space.</p>
+<p>A much better method would be if we could dynamically allocate memory as we need it. This is essentially the principle behind a linked list. Elements are added in whatever position is available, then is linked to the rest of the list using pointers. If we remember the position of the first element, we can get to the second element from there since the first element has a pointer to the second element. The last element has a null pointer. The location of the element and the pointer together create a node.</p>
+<p><code><span class="highlight-magenta"><br></span></code></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">typedef struct node Node;
+struct Node
+{
+    int value;
+    Node* next;
+}
+Node* createNode (int item, Node* next)
+{
+    Node* newNode = new Node();
+    if (newNode == NULL)   //memory full
+    else
+    {
+        newNode -&gt; value = item;
+        newNode -&gt; next = next;
+        return newNode;
+    }
+}</code></pre>
+</div>
+<p>This function simply creates a new node. It does not link it to the rest of the list. We will be looking at that later.</p>
+<p>Note that the method used here to create a new node by allocating memory space to it is only usable in C++. In the C language we would need to use this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">((Node *) malloc (sizeof (Node));</code></pre>
+</div>
+<p>We can call the <code>createNode</code> method from the <code>main</code> function like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">int main()
+{
+    Node *n;
+    n = createNode (15, NULL);
+}</code></pre>
+</div>
+<p>There are three ways to add a node, at the beginning, at the end, and somewhere in the middle.</p>
+<p>To add a node to the head, we can use the <code>prepend</code> function. Here, we create a node, point the next pointer of our newly created node to the head, and set the head to this node.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Node* prepend (int item, Node* head)
+{
+    Node* newNode = createNode (item, head);
+    return newNode;
+}</code></pre>
+</div>
+<p>From the main function, we call it like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">head = prepend (15, head);</code></pre>
+</div>
+<p>We are using the <code>createNode</code> function to create the new node, and we return the node to the <code>main</code> function, where it is being assigned to <code>head</code>. This function has a time complexity of <code>O(1)</code>.</p>
+<p><br></p>
+<p>Note that when we first create the head in the <code>main</code> function, we must declare it <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code> like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Node* head = NULL;</code></pre>
+</div>
+<p>To add a node to the end of the list, we can use the <code>append</code> function. We create a new node and then we starting looking for the last node in the list. Since we only know what the head is, we must start there and keep going to the next nodes until we find one that points to <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code>. This is the last node, so we make it point to the new node, which then points to <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Node* append (int item, Node* head)
+{
+    Node* newNode = createNode(item, NULL);
+    if (head == NULL)  return newNode;
+    else
+    {
+        Node* temp = new Node();
+        temp = head;
+        while (temp-&gt;next != NULL) temp = temp-&gt;next;
+        temp-&gt;next = newNode;
+        return head;
+    }
+}</code></pre>
+</div>
+<p>From the <code>main</code> function, we call it like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">head = append (9, head);</code></pre>
+</div>
+<p>We had to check whether we had a head at all towards the start of the algorithm. If we did not, the node we just created would be set to the head (look at the call from the <code>main</code> function). If we did, then we make our changes and then still return the same head. There are two reasons why we return the head. Firstly, it is to accommodate the case where we did not have a head. The second reason is to maintain similarity. All the functions we will use to insert or remove nodes will be called in a very similar manner.</p>
+<p>The <code>append</code> function has a time complexity of <code>O(n)</code>, since it needs to traverse the entire list to find the tail.</p>
+<p>Now let us look at how to insert an item in the middle of the list. In order to do this, we will need to know which item to insert it after (labelled the <code>key</code> here). It is also possible to design an algorithm that looks at the item before which we want to insert our new node, but that is very similar to this one and I am certain you will be able to figure that out on your own.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Node* insertNode (int item, Node* head, int key)
+{
+    Node* newNode = createNode(item, NULL);
+    Node* temp = new Node();
+    temp = head;
+    while (temp != NULL &amp;&amp; temp-&gt;value != key) temp = temp-&gt;next;
+    if (temp != NULL)
+    {
+        newNode-&gt;next = temp-&gt;next;
+        temp-&gt;next = newNode;
+    }
+    return head;
+}</code></pre>
+</div>
+<p>In the function, we have a while loop that keeps taking our temporary node to the next node, until it has reached the end (is <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code>), or is sitting on the <code><span style="color:#FE9720;">key</span></code>. If it does reach the end, the block of code inside the <code>if</code> statement does not run. If that block does run, then it changes the pointers so that the current node at <code>temp</code>, which is the one after which we want to insert the new node, points to the next node, and the new node points to where <code>temp</code> was previously pointing. The order in which we change the pointers is important. Remember that setting <code>newNode<span class="highlight-magenta">-&gt;</span><span style="color:#AE81FF;">next</span></code> to <code>temp<span class="highlight-magenta">-&gt;</span><span style="color:#AE81FF;">next</span></code> after we have changed where <code>temp<span class="highlight-magenta">-&gt;</span><span style="color:#AE81FF;">next</span></code> points (unlike what we have done above) will give us incorrect results.</p>
+<p>Since, in the worst case, the <code><span style="color:#FE9720;">key</span></code> does not exist and we just traversed through the entire list for absolutely no reason, the time complexity of this function is <code>O(n)</code>.</p>
+<p>Notice that we are returning the head here as well. This means from the <code>main</code> function we call it like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">head = insertNode(10, head, 5);</code></pre>
+</div>
+<p>You may raise the question of why we had to do this. This function would work just fine with a <code>void</code> return type, since it never even attempts to edit the head. The reason we kept it like this is again, to maintain similarity between the functions.</p>
+<p>Now let’s take a look at removing the node. Removing the head is simple enough:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Node* removeHead (Node* head)
+{
+    head = head-&gt;next;
+    return head;
+}</code></pre>
+</div>
+<p>And in the main function:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">head = removeHead(head);</code></pre>
+</div>
+<p>This function of course has a time complexity of <code>O(1)</code>.</p>
+<p>Removing some other node is a little more difficult since we need to find the node first.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Node* removeNode (Node* head, int item)
+{
+    Node* cur = new Node();
+    Node* prev = new Node();
+    cur = head;
+    while (cur-&gt;value != item &amp;&amp; cur != NULL)
+    {
+        prev = cur;
+        cur = cur-&gt;next;
+    }
+    if (cur != NULL)   prev-&gt;next = cur-&gt;next;
+    return head;
+}</code></pre>
+</div>
+<p>We needed two nodes to keep track of the current node and the previous node. When we found the node we wanted to remove, we set the previous node’s <code><span style="color:#AE81FF;">next</span></code> pointer to the <code><span style="color:#AE81FF;">next</span></code> pointer of the current node. If we did not find the node we wanted to remove, we would end up with a <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code> value. We return <code>head</code> here as well for no better reason than we had before. This function has a time complexity of <code>O(n)</code> in the worst case, since we may have to go through the entire list pointlessly (pun intended).</p>
+<p><br></p>
+<p>Now let’s look at how to display the entire list (yay, our first <code><span class="highlight-magenta">void</span></code> function):</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">void display (Node* node)
+{
+    if (node != NULL)
+    {
+        cout&lt;&lt;node-&gt;value&lt;&lt;&quot; &quot;;
+        display(node-&gt;next);
+    }
+}</code></pre>
+</div>
+<p>This function is simple enough. We keep going to the next element and printing it until we reach the <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code> value. This uses a recursive algorithm, but of course there are other ways to do this.</p>
+<p>If we were to flip the <code><span class="highlight-cyan">cout</span></code> and recursive <code>display</code> commands inside the <code><span class="highlight-magenta">if</span></code> statement, we would end up with each function having to call the next function before being able to display its own results. This means the last node will be displayed first, meaning our list will be printed in reverse.</p>
+<p><br></p>
+<p>We could do one last thing. Actually, flipping our list so that every node points to the one before it instead of the one after it.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">Node* flipList (Node* head)
+{
+    Node* cur = new Node();
+    Node* prev = new Node();
+    Node* after = new Node();
+    cur = head;
+    while (cur != NULL)
+    {
+        after = cur-&gt;next;
+        cur-&gt;next = prev;
+        prev = cur;
+        cur = after;
+    }
+    return prev;
+}</code></pre>
+</div>
+<p>The order in which we changed things is very important here. We set the <code>after</code> node to the node next to the current one, then set the <code><span style="color:#AE81FF;">next</span></code> pointer of the current node to the previous one (flipping it), then ‘incremented’ <code>prev</code> and <code>cur</code>. Finally, we return <code>prev</code>, since it is the new head.</p>
+<p>An easier way to handle this would be if we had another pointer for each of our nodes, pointing to the previous node. Such a list is called a doubly linked list (as opposed to our current singly linked list).</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-06-introduction-to-algorithms.html" class="prev">&larr; 06. Introduction to Algorithms</a>
+  <a href="note-08-priority-queue.html" class="next">08. Priority Queue &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

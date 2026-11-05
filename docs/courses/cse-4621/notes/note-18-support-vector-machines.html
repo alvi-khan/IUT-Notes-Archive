@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>18. Support Vector Machines - CSE 4621 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4621</a><span>/</span><span class="current">18. Support Vector Machines</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4621: Machine Learning</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-simple-linear-regression.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Simple Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-gradient-descent.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Gradient Descent</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-convexity.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Convexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multivariate-linear-regression.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multivariate Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-polynomial-regression.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Polynomial Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-normal-equation.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Normal Equation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-logistic-regression.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Logistic Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-multiclass-classification.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Multiclass Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-regularization.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Regularization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-neural-networks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-evaluating-a-learning-algorithm.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Evaluating a Learning Algorithm</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-convolutional-neural-networks.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Convolutional Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-na-ve-bayes-classifier.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Na&#239;ve Bayes Classifier</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-decision-trees.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Decision Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-unsupervised-learning.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Unsupervised Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-cluster-analysis.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Cluster Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-support-vector-machines.html" class="nav-link active">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Support Vector Machines</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 18</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4621</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204621%20%28Machine%20Learning%29/Notes/18.%20Support%20Vector%20Machines.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Support Vector Machines</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (7 sections)</summary>
+  <ul>
+    <li ><a href="#classifier-margin">Classifier Margin</a></li>
+<li ><a href="#mathematical-interpretation">Mathematical Interpretation</a></li>
+<li ><a href="#solving-the-optimization-problem">Solving the Optimization Problem</a></li>
+<li style="padding-left: 1rem;"><a href="#lagrange-multipliers">Lagrange Multipliers</a></li>
+<li style="padding-left: 1rem;"><a href="#lagrange-multipliers-with-svms">Lagrange Multipliers with SVMs</a></li>
+<li ><a href="#non-linear-svms">Non-Linear SVMs</a></li>
+<li style="padding-left: 1rem;"><a href="#the-kernel-trick">The Kernel Trick</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<figure class="note-figure"><img src="../images/note-18/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="240" height="226" style="width: min(100%, 240px); aspect-ratio: 240 / 226;" /></figure>
+<p>We have previously used <strong><span class="highlight-cyan">gradient descent</span></strong> to find decision boundaries, such as the one above. The problem with this is, there can be many different lines which are valid choices, i.e. they divide the data correctly with no misclassifications.</p>
+<figure class="note-figure"><img src="../images/note-18/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="309" height="260" style="width: min(100%, 309px); aspect-ratio: 309 / 260;" /></figure>
+<p>In such a scenario, how do we choose which line is the best? The reason this question is important is, depending on which line we pick, <strong><span class="highlight-cyan">future data points</span></strong> might be misclassified. This is the problem that <strong><span class="highlight-cyan">Support Vector Machines</span></strong> (SVMs) attempt to solve.</p>
+
+<h2 id="classifier-margin" class="note-heading">Classifier Margin <a href="#classifier-margin" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">classifier margin</span></strong> is defined as the width that the decision boundary could be increased by before it hits a data point. For example, the decision boundary on the left has a low margin, while the one on the right has a high margin.</p>
+<figure class="note-figure"><img src="../images/note-18/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="233" height="256" style="width: min(100%, 233px); aspect-ratio: 233 / 256;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-18/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="240" height="257" style="width: min(100%, 240px); aspect-ratio: 240 / 257;" /></figure>
+<p>Intuitively we know that a <strong><span class="highlight-cyan">larger margin</span></strong> is a better decision boundary. The specific type of SVM that finds the linear decision boundary with the maximum margin is called a <strong><span class="highlight-cyan">linear SVM</span></strong>.</p>
+<p>Note that the margin must be increased uniformly on both sides, i.e. a margin that is narrower on one side and wider on the other giving the same overall width does not count.</p>
+<p>The data points at which the margin stops are called the <strong><span class="highlight-cyan">support vectors</span></strong>.</p>
+
+<h2 id="mathematical-interpretation" class="note-heading">Mathematical Interpretation <a href="#mathematical-interpretation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The good part about linear SVMs is that we only need to worry about the support vectors. Consider that we have two lines parallel to the decision boundary, one going through the support vector on the positive side and the other going through the support vector on the negative side.</p>
+<figure class="note-figure"><img src="../images/note-18/image10.svg" alt="Picture 1" loading="lazy" class="note-img" width="278" height="89" style="width: min(100%, 278px); aspect-ratio: 278 / 89;" /></figure>
+<p>We cannot know for sure that these lines will have the values <span class="math-inline">+1</span> and <span class="math-inline">-1</span> respectively. However, if they have the values <span class="math-inline">+v</span> and <span class="math-inline">-v</span>, we can simply divide by <span class="math-inline">v</span> to create this situation.</p>
+<p>We have previously seen that the magnitude of the response for a line is given by <span class="math-inline">r=<span class="math-frac"><span class="math-num">g(x)</span><span class="math-den">||w||</span></span></span>. Since we want to find the distance between the two lines, which is the <strong><span class="highlight-cyan">margin</span></strong>, it is given by:</p>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num">wx<sup>+</sup>+b</span><span class="math-den">||w||</span></span>-<span class="math-frac"><span class="math-num">wx<sup>-</sup>+b</span><span class="math-den">||w||</span></span></span></div>
+<div class="math-block"><span class="math-inline">=<span class="math-frac"><span class="math-num">1</span><span class="math-den">||w||</span></span>-<span class="math-frac"><span class="math-num">-1</span><span class="math-den">||w||</span></span></span></div>
+<div class="math-block"><span class="math-inline">=<span class="math-frac"><span class="math-num">2</span><span class="math-den">||w||</span></span></span></div>
+<p>For a given data point <span class="math-inline">i</span>, if the correct label is <span class="math-inline">y<sub>i</sub>=+1</span>, we know <span class="math-inline">wx<sub>i</sub>+b≥1</span> and if <span class="math-inline">y<sub>i</sub>=-1</span>, then <span class="math-inline">wx<sub>i</sub>+b≤-1</span>. This can be written as <span class="math-inline">y<sub>i</sub>(wx<sub>i</sub>+b)≥1</span>. Given this information, our goal is to maximize <span class="math-inline">M=<span class="math-frac"><span class="math-num">2</span><span class="math-den">||w||</span></span></span>.</p>
+<p><span class="math-inline">M=<span class="math-frac"><span class="math-num">2</span><span class="math-den">||w||</span></span></span> can also be written as <span class="math-inline"><span class="math-frac"><span class="math-num">2</span><span class="math-den">&radic;(w<sup>t</sup>w)</span></span></span>. For simplicity, we can omit the square root (since the maximum value will still be the maximum value, regardless of the square root), which gives us <span class="math-inline">M=<span class="math-frac"><span class="math-num">2</span><span class="math-den">w<sup>t</sup>w</span></span></span>. Another way of looking at this is that we want to minimize <span class="math-inline"><span class="math-frac"><span class="math-num">1</span><span class="math-den">2</span></span>w<sup>t</sup>w</span>. We now have a <strong><span class="highlight-cyan">constrained optimization problem</span></strong> in our hands.</p>
+
+<h2 id="solving-the-optimization-problem" class="note-heading">Solving the Optimization Problem <a href="#solving-the-optimization-problem" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>As a reminder, we must find values of <span class="math-inline">w</span> and <span class="math-inline">b</span> such that</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><span class="math-inline"><span class="math-run math-style-p">Φ</span>(w)=<span class="math-frac"><span class="math-num">1</span><span class="math-den">2</span></span>w<sup>T</sup>w</span> is minimized
+  </li>
+  <li><span class="math-inline">y<sub>i</sub>(w<sup>T</sup>x<sub>i</sub>+b)≥1 ∀ i</span>
+  </li>
+</ol>
+<p>This is a <strong><span class="highlight-cyan">constrained optimization </span><span class="highlight-cyan">problem</span></strong>, since we are trying to optimize one equation while being constrained by another. In our case, the constrain applies for <span class="math-inline">m</span> different samples, so we have <span class="math-inline">m</span> constraints. One way of solving such problems is to use the <strong><span class="highlight-cyan">Lagrange multiplier</span></strong>.</p>
+<p><br></p>
+
+<h3 id="lagrange-multipliers" class="note-heading">Lagrange Multipliers <a href="#lagrange-multipliers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>To understand how Lagrange multiplies work, consider that we are trying to maximize the equation <span class="math-inline">f(x,y)=2-x<sup>2</sup>-2y<sup>2</sup></span>, under the condition <span class="math-inline">g(x,y)=x+y-1=0</span>. To solve this, we first put the equations into the <strong><span class="highlight-cyan">Lagrangian</span><span class="highlight-cyan"> form</span></strong>:</p>
+<div class="math-block"><span class="math-inline">L(x,y,λ)=f(x,y)-λg(x,y)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">∇</span>L(x,y,λ)=<span class="math-run math-style-p">∇</span>f(x,y)-λ<span class="math-run math-style-p">∇</span>g(x,y)=0</span></div>
+<p>We can now solve this:</p>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num">δ</span><span class="math-den">δx</span></span>L(x,y,λ)=-2x-λ=0</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num">δ</span><span class="math-den">δy</span></span>L(x,y,λ)=-4y-λ=0</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num">δ</span><span class="math-den">δλ</span></span>L(x,y,λ)=x+y-1=0</span></div>
+<p>Solving these equations simultaneously, we get <span class="math-inline">x=<span class="math-frac"><span class="math-num">2</span><span class="math-den">3</span></span></span>, <span class="math-inline">y=<span class="math-frac"><span class="math-num">1</span><span class="math-den">3</span></span></span> and <span class="math-inline">λ=-<span class="math-frac"><span class="math-num">4</span><span class="math-den">3</span></span></span>. The problem we were originally tyring to solve is to find the value of <span class="math-inline">f(x,y)</span>, which is <span class="math-inline"><span class="math-frac"><span class="math-num">4</span><span class="math-den">3</span></span></span>.</p>
+<p><br></p>
+
+<h3 id="lagrange-multipliers-with-svms" class="note-heading">Lagrange Multipliers with SVMs <a href="#lagrange-multipliers-with-svms" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Coming back to the SVM problem, the equation <span class="math-inline"><span class="math-run math-style-p">Φ</span>(w)=<span class="math-frac"><span class="math-num">1</span><span class="math-den">2</span></span>w<sup>T</sup>w</span> is said to be in its <strong><span class="highlight-cyan">primal form</span></strong>. We convert this to its <strong><span class="highlight-cyan">dual form</span></strong>. Since we have <span class="math-inline">m</span> constraints, we will also have <span class="math-inline">m</span> different Lagrange multipliers (i.e. we are trying to find <span class="math-inline">f-λ<sub>1</sub>g-λ<sub>2</sub>h…</span>). Without going into the details, this can be brought down to:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Maximize <span class="math-inline">L(α)=∑α<sub>i</sub>-<span class="math-frac"><span class="math-num">1</span><span class="math-den">2</span></span>∑∑α<sub>i</sub>α<sub>j</sub>y<sub>i</sub>y<sub>j</sub>x<span class="math-scripts"><sub>i</sub><sup>T</sup></span>x<sub>j</sub></span>
+  </li>
+  <li><span class="math-inline">∑α<sub>i</sub>y<sub>i</sub>=0</span>
+  </li>
+  <li><span class="math-inline">α<sub>i</sub>≥0 ∀ α<sub>i</sub></span>
+  </li>
+</ol>
+<p>The fun part is that for <strong><span class="highlight-cyan">non-support vectors</span></strong>, the <span class="math-inline">α</span> values will be <span class="math-inline">0</span>, while for support vectors, <span class="math-inline">α&gt;0</span>.</p>
+<p>From this, we can derive that</p>
+<div class="math-block"><span class="math-inline">w=∑α<sub>i</sub>y<sub>i</sub>x<sub>i</sub></span></div>
+<p><span class="math-inline">b=y<sub>k</sub>-w<sup>T</sup>x<sub>k</sub></span> for any <span class="math-inline">x<sub>k</sub></span> such that <span class="math-inline">α<sub>k</sub>≠0</span></p>
+<p>For new data points, <span class="math-inline">x</span>, we compute <span class="math-inline">f(x)</span> as</p>
+<div class="math-block"><span class="math-inline">f(x)=∑α<sub>i</sub>y<sub>i</sub>x<span class="math-scripts"><sub>i</sub><sup>T</sup></span>x+b</span></div>
+<p><br></p>
+
+<h2 id="non-linear-svms" class="note-heading">Non-Linear SVMs <a href="#non-linear-svms" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are some datasets that are very easy to separate linearly.</p>
+<figure class="note-figure"><img src="../images/note-18/image12.svg" alt="Picture 18" loading="lazy" class="note-img" width="325" height="48" style="width: min(100%, 325px); aspect-ratio: 325 / 48;" /></figure>
+<p>But not all datasets are so easy.</p>
+<figure class="note-figure"><img src="../images/note-18/image14.svg" alt="Picture 19" loading="lazy" class="note-img" width="384" height="31" style="width: min(100%, 384px); aspect-ratio: 384 / 31;" /></figure>
+<p>For datasets like this, it might be easier for us to find a linear decision boundary if we map the dataset onto a <strong><span class="highlight-cyan">higher dimensional plane</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-18/image16.svg" alt="Picture 20" loading="lazy" class="note-img" width="328" height="142" style="width: min(100%, 328px); aspect-ratio: 328 / 142;" /></figure>
+<p>This mapping has been done by simply using <span class="math-inline">x<sup>2</sup></span> as the <span class="math-inline">y</span>-axis. By doing this mapping, we are now able to find a linear decision boundary.</p>
+<p>The original feature space can always be converted to a higher-dimensional one in which a linear decision boundary can be found.</p>
+<figure class="note-figure"><img src="../images/note-18/image18.svg" alt="Picture 21" loading="lazy" class="note-img" width="502" height="210" style="width: min(100%, 502px); aspect-ratio: 502 / 210;" /></figure>
+<p>The linear SVM we have found is actually non-linear in the original feature space.</p>
+
+<h3 id="the-kernel-trick" class="note-heading">The Kernel Trick <a href="#the-kernel-trick" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>For a new data point <span class="math-inline">x</span>, we previously saw that we can calculate <span class="math-inline">f(x)</span> as <span class="math-inline">f(x)=∑α<sub>i</sub>y<sub>i</sub>x<span class="math-scripts"><sub>i</sub><sup>T</sup></span>x+b</span>. As can be seen, the output depends on the <strong><span class="highlight-cyan">dot product</span></strong> of two vectors, <span class="math-inline">K(x<sub>i</sub>,x<sub>j</sub>)=x<span class="math-scripts"><sub>i</sub><sup>T</sup></span>x<sub>j</sub></span>. If we map each data point onto a higher-dimension, i.e. <span class="math-inline">x<sub>i</sub>→ϕ(x<sub>i</sub>)</span>, then we get <span class="math-inline">K(x<sub>i</sub>,x<sub>j</sub>)=ϕ(x<sub>i</sub>)<sup>T</sup>ϕ(x<sub>j</sub>)</span>.</p>
+<p>It is expensive to map all the datapoints to a higher dimension space, find the SVM and then bring the SVM back to the original space. A <strong><span class="highlight-cyan">kernel function</span></strong> gives us the same value in both spaces.</p>
+<p>For a 2-dimensional vector <span class="math-inline">x=[x<sub>1</sub>,x<sub>2</sub>]</span>, let <span class="math-inline">K=(x<sub>i</sub>,x<sub>j</sub>)=(1+x<span class="math-scripts"><sub>i</sub><sup>T</sup></span>x<sub>j</sub>)<sup>2</sup></span>. We need to show that <span class="math-inline">K(x<sub>i</sub>,x<sub>j</sub>)=ϕ(x<sub>i</sub>)<sup>T</sup>ϕ(x<sub>j</sub>)</span>.</p>
+<div class="math-block"><span class="math-inline">K=(1+x<span class="math-scripts"><sub>i</sub><sup>T</sup></span>x<sub>j</sub>)<sup>2</sup></span></div>
+<div class="math-block"><span class="math-inline">=1+x<span class="math-scripts"><sub>i1</sub><sup>2</sup></span>x<span class="math-scripts"><sub>j1</sub><sup>2</sup></span>+2x<sub>i1</sub>x<sub>j1</sub>x<sub>i2</sub>x<sub>j2</sub>+x<span class="math-scripts"><sub>i2</sub><sup>2</sup></span>x<span class="math-scripts"><sub>j2</sub><sup>2</sup></span>+2x<sub>i1</sub>x<sub>j1</sub>+2x<sub>i2</sub>x<sub>j2</sub></span></div>
+<div class="math-block"><span class="math-inline">=[1x<span class="math-scripts"><sub>i1</sub><sup>2</sup></span>&radic;(2x<sub>i1</sub>x<sub>i2</sub>)x<span class="math-scripts"><sub>i2</sub><sup>2</sup></span>&radic;(2x<sub>i1</sub>)&radic;(2x<sub>i2</sub>)]<sup>T</sup>[1x<span class="math-scripts"><sub>j1</sub><sup>2</sup></span>&radic;(2x<sub>j1</sub>x<sub>j2</sub>)x<span class="math-scripts"><sub>j2</sub><sup>2</sup></span>&radic;(2x<sub>j1</sub>)&radic;(2x<sub>j2</sub>)]</span></div>
+<div class="math-block"><span class="math-inline">=ϕ(x<sub>i</sub>)<sup>T</sup>ϕ(x<sub>j</sub>)</span></div>
+<p>There are several other kernel functions like this, such as:</p>
+
+<ul class="note-list">
+  <li>Linear - <span class="math-inline">K(x<sub>i</sub>,x<sub>j</sub>)=x<span class="math-scripts"><sub>i</sub><sup>T</sup></span>x<sub>j</sub></span>
+  </li>
+  <li>Polynomial - <span class="math-inline">K(x<sub>i</sub>,x<sub>j</sub>)=(1+x<span class="math-scripts"><sub>i</sub><sup>T</sup></span>x<sub>j</sub>)<sup>p</sup></span>
+  </li>
+  <li>Gaussian - <span class="math-inline">K(x<sub>i</sub>,x<sub>j</sub>)=<span class="math-func"><span class="math-run math-style-p">exp</span></span> (-<span class="math-frac"><span class="math-num">||x<sub>i</sub>-x<sub>j</sub>||</span><span class="math-den">2σ<sup>2</sup></span></span>)</span>
+  </li>
+  <li>Sigmoid - <span class="math-inline">K(x<sub>i</sub>,x<sub>j</sub>)=<span class="math-func"><span class="math-run math-style-p">tanh</span></span> (Β<sub>0</sub>x<span class="math-scripts"><sub>i</sub><sup>T</sup></span>x<sub>j</sub>+β<sub>1</sub>)</span>
+  </li>
+</ul>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-17-cluster-analysis.html" class="prev">&larr; 17. Cluster Analysis</a>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

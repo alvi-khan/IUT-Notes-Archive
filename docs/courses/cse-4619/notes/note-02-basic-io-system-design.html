@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Basic I/O System Design - CSE 4619 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4619</a><span>/</span><span class="current">02. Basic I/O System Design</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4619: Peripherals and Interfacing</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-peripherals-interfacing-and-embedded-systems.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Peripherals, Interfacing and Embedded Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-basic-io-system-design.html" class="nav-link active">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Basic I/O System Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-microcontrollers.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Microcontrollers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-analogue-to-digital-and-digital-to-analogue-converters-and-circuits.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Analogue to Digital and Digital to Analogue Converters and Circuits</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-interfacing-data-transfer-models.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Interfacing Data Transfer Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-programmable-peripheral-interface.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Programmable Peripheral Interface</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-revolutions-towards-embedded-systems.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Revolutions towards Embedded Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-controlled-area-network-bus.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Controlled Area Network Bus</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-i2c-bus.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">I2C Bus</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-programmable-interrupt-controller.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Programmable Interrupt Controller</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-programmable-dma-controller.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Programmable DMA Controller</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-lorawan.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">LoRaWAN</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-serial-and-network-interfaces.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Serial and Network Interfaces</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 02</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4619</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204619%20%28Peripherals%20and%20Interfacing%29/Notes/02.%20Basic%20IO%20System%20Design.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Basic I/O System Design</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (3 sections)</summary>
+  <ul>
+    <li ><a href="#accessing-i-o-devices">Accessing I/O Devices</a></li>
+<li style="padding-left: 1rem;"><a href="#memory-mapped-i-o">Memory Mapped I/O</a></li>
+<li style="padding-left: 1rem;"><a href="#isolated-i-o">Isolated I/O</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>As discussed before, there are basically three units in an I/O system, the MPU, the Interface Unit and the Peripherals Unit.</p>
+<p>Each I/O device connects to a different <strong><span class="highlight-cyan">logical port</span></strong>. In the Intel 8086 for example, there are <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">16</span></sup><span class="math-run math-style-p">=65536</span></span> logical ports. However, logical ports are just that, logical. There aren’t actually that many physical connections. In fact, there are just two, a READ pin and a WRITE pin.</p>
+<p>This is where the <strong><span class="highlight-cyan">interfaces</span></strong> come in. An interface connects one or more I/O device to the MPU’s address bus, data bus and control bus. For I/O devices specifically, we have the <strong><span class="highlight-cyan">I/O Controller Chip</span></strong>. This chip has 3 parts:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The <strong><span class="highlight-cyan">data buffer</span></strong> register, which stores data from the I/O device or data that must be sent to the I/O device.
+  </li>
+  <li>The <strong><span class="highlight-cyan">status </span><span class="highlight-cyan">register</span></strong>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">command register</span></strong>, which holds the instruction from the MPU about what to do with the data in the data buffer.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-02/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="448" height="168" style="width: min(100%, 448px); aspect-ratio: 448 / 168;" /></figure>
+<p><br></p>
+
+<h2 id="accessing-i-o-devices" class="note-heading">Accessing I/O Devices <a href="#accessing-i-o-devices" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>So, how does the interface allow us to connect a large number of devices to a large number of logical ports without having that many physical ports.</p>
+<p>There are two parts to accessing an I/O device:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Access Registers
+  </li>
+  <li>Communication Protocols
+  </li>
+</ol>
+<p>The <strong><span class="highlight-cyan">Communication Protocols</span></strong> we already know. There are three communication protocols, Programmed I/O (polling), Interrupt-Driven I/O and Direct Memory Access (DMA).</p>
+<p>The <strong><span class="highlight-cyan">Access Registers</span></strong> are basically memory locations. There are two ways in which memory locations can be accessed, Memory Mapped I/O and Isolated I/O. We touched on these briefly before, but will be looking into them in a bit more detail now.</p>
+
+<h3 id="memory-mapped-i-o" class="note-heading">Memory Mapped I/O <a href="#memory-mapped-i-o" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In <strong><span class="highlight-cyan">Memory Mapped I/O</span></strong>, we essentially reserve memory locations to be used by I/O devices. Thus, for <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">16</span></sup></span> logical ports, the memory locations from <span class="math-inline"><span class="math-run math-style-p">00000h</span></span> to <span class="math-inline"><span class="math-run math-style-p">0FFFFh</span></span> are reserved.</p>
+<p>For a specific memory location, say <span class="math-inline"><span class="math-run math-style-p">1234h</span></span>, the memory location is the logical port for a specific device connected to an interface. The data from that device will always be stored in that specific memory location. If the interface is connected to multiple devices, each device will have a separate memory location assigned to it.</p>
+<p>The limitation here is not that we only have one byte per device. We can assign more if needed. However, regardless of how we handle it, we are still losing memory locations.</p>
+<p>A huge advantage though, is that we can use the <code><span style="color:#2ACA7C;">MOV</span></code> operation instead of <code><span style="color:#2ACA7C;">IN</span></code> or <code><span style="color:#2ACA7C;">OUT</span></code> instructions. The <code><span style="color:#2ACA7C;">MOV</span></code> operation takes a memory address as a destination, so moving data to a memory location which is the logical port address for a device will cause the data to be sent to the data buffer of the interface.</p>
+<p>Other advantages include:</p>
+
+<ul class="note-list">
+  <li>Less complication
+  </li>
+  <li>Less circuitry
+  </li>
+  <li>Less decoding
+  </li>
+  <li>No need to use special signals
+  </li>
+</ul>
+
+<h3 id="isolated-i-o" class="note-heading">Isolated I/O <a href="#isolated-i-o" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In <strong><span class="highlight-cyan">Isolated I/O</span></strong>, we have a separate <span class="math-inline"><span class="math-run math-style-p">64KB</span></span> memory for logical port addresses. This allows the complete memory size of the original memory to be used by the MPU. This takes away the disadvantage of memory mapped I/O, but it also takes away the advantage of using <code><span style="color:#2ACA7C;">MOV</span></code> instructions instead of <code><span style="color:#2ACA7C;">IN</span></code> and <code><span style="color:#2ACA7C;">OUT</span></code> instructions. We also need separate signals.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-01-introduction-to-peripherals-interfacing-and-embedded-systems.html" class="prev">&larr; 01. Introduction to Peripherals, Interfacing and Embedded Systems</a>
+  <a href="note-03-microcontrollers.html" class="next">03. Microcontrollers &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

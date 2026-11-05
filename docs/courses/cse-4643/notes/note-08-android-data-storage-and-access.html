@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08. Android Data Storage and Access - CSE 4643 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4643</a><span>/</span><span class="current">08. Android Data Storage and Access</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4643: Mobile Application Development</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-types-of-mobile-applications.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Types of Mobile Applications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-android-versions.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Android Versions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-android-overview.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Android Overview</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-android-development-tools.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Android Development Tools</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-activities-and-intents.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Activities and Intents</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-android-basic-user-interface.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Android Basic User Interface: Layouts Overview</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-android-permissions.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Android Permissions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-android-data-storage-and-access.html" class="nav-link active">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Android Data Storage and Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-mobile-application-development-challenges.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Mobile Application Development Challenges</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-mobile-cloud-computing.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Mobile Cloud Computing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-android-sensors.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Android Sensors</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 08</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4643</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204643%20%28Mobile%20Application%20Development%29/Notes/08.%20Android%20Data%20Storage%20and%20Access.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Android Data Storage and Access</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (12 sections)</summary>
+  <ul>
+    <li ><a href="#data-storage-options">Data Storage Options</a></li>
+<li ><a href="#selecting-storage-type">Selecting Storage Type</a></li>
+<li ><a href="#app-specific-storage">App-Specific Storage</a></li>
+<li ><a href="#internal-storage">Internal Storage</a></li>
+<li ><a href="#external-storage">External Storage</a></li>
+<li ><a href="#shared-preferences">Shared Preferences</a></li>
+<li ><a href="#shared-storage">Shared Storage</a></li>
+<li ><a href="#database">Database</a></li>
+<li style="padding-left: 1rem;"><a href="#entities">Entities</a></li>
+<li style="padding-left: 1rem;"><a href="#daos">DAOs</a></li>
+<li style="padding-left: 1rem;"><a href="#databases">Databases</a></li>
+<li style="padding-left: 1rem;"><a href="#relationships">Relationships</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="data-storage-options" class="note-heading">Data Storage Options <a href="#data-storage-options" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">App-Specific Storage</span></strong> – This is used to store files meant to be used by the app alone. They are stored in dedicated directories within the internal or external storage volumes. The internal storage volume should be used to store sensitive information that other apps should not access.
+  </li>
+  <li><strong><span class="highlight-cyan">Shared Storage</span></strong> – This is used to store files meant to be shared with other apps, such as media, documents, etc.
+  </li>
+  <li><strong><span class="highlight-cyan">Preferences</span></strong> – This is used to store private, primitive data in key-value pairs.
+  </li>
+  <li><strong><span class="highlight-cyan">Databases</span></strong> – This is used to store structured data in a private database using the Room persistence library or SQLite.
+  </li>
+  <li><strong><span class="highlight-cyan">Network Storage</span></strong> – This is used to store and sync data across multiple clients using Firebase.
+  </li>
+</ul>
+<p>More detailed information about the different storage types can be found in the table below:</p>
+<p><br></p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th><p><strong>App-specific files</strong></p></th><th><p><strong>Media</strong></p></th><th><p><strong>Documents and other files</strong></p></th><th><p><strong>App preferences</strong></p></th><th><p><strong>Database</strong></p></th></tr></thead><tbody><tr><td><p><strong>Type of content</strong></p></td><td><p>Files meant for your app&#39;s use only</p></td><td><p>Shareable media files (images, audio files, videos)</p></td><td><p>Other types of shareable content, including downloaded files</p></td><td><p>Key-value pairs</p></td><td><p>Structured data</p></td></tr><tr><td><p><strong>Access method</strong></p></td><td><p>From internal storage, <code>getFilesDir()</code> or <code>getCacheDir()</code><br><br>From external storage, <code>getExternalFilesDir()</code> or <code>getExternalCacheDir()</code></p></td><td><p>MediaStore API</p></td><td><p>Storage Access Framework</p></td><td><p>Jetpack Preferences library</p></td><td><p>Room persistence library</p></td></tr><tr><td><p><strong>Permissions needed</strong></p></td><td><p>Never needed for internal storage<br><br>Not needed for external storage when your app is used on devices that run Android 4.4 (API level 19) or higher</p></td><td><p><code>READ_EXTERNAL_STORAGE</code> when accessing other apps&#39; files on Android 11 (API level 30) or higher<br><br><code>READ_EXTERNAL_STORAGE</code> or <code>WRITE_EXTERNAL_STORAGE</code> when accessing other apps&#39; files on Android 10 (API level 29)<br><br> Permissions are required for all files on Android 9 (API level 28) or lower</p></td><td><p>None</p></td><td><p>None</p></td><td><p>None</p></td></tr><tr><td><p><strong>Can other apps access?</strong></p></td><td><p>No</p></td><td><p>Yes, though the other app needs the <code>READ_EXTERNAL_STORAGE</code> permission</p></td><td><p>Yes, through the system file picker</p></td><td><p>No</p></td><td><p>No</p></td></tr><tr><td><p><strong>Files removed on app uninstall?</strong></p></td><td><p>Yes</p></td><td><p>No</p></td><td><p>No</p></td><td><p>Yes</p></td><td><p>Yes</p></td></tr></tbody></table></div><p><br></p>
+
+<h2 id="selecting-storage-type" class="note-heading">Selecting Storage Type <a href="#selecting-storage-type" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>To select which type of storage we should use, we need to consider several factors:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Space Requirements</span></strong> – Internal storage has a limited amount of space for app-specific data. If we have large amounts of data, we should consider other options.
+  </li>
+  <li><strong><span class="highlight-cyan">Access Reliability</span></strong> – If the app’s basic functionality requires some data, such as when starting the app, this data should be placed in the internal storage or in a database. Data stored in external storage will not always be accessible, since the external storage can be removed for some devices.
+  </li>
+  <li><strong><span class="highlight-cyan">Data Type</span></strong> – For data that is only meaningful to the app, use the internal storage. For shareable media content, used shared storage. For structured data, use either preferences (for key-value pairs) or a database (for multi-column data).
+  </li>
+  <li><strong><span class="highlight-cyan">Data Privacy</span></strong> – For sensitive data, we should use internal storage, preferences or a database. Internal storage has the added benefit of being hidden from users as well.
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="app-specific-storage" class="note-heading">App-Specific Storage <a href="#app-specific-storage" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>App-specific storage is either on internal or external storage.</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Internal Storage</span></strong> – These directories have two parts, one for storing persistent files and another for storing cache data. The system stops other apps from accessing these directories, and from Android 10 onwards, the directories are also encrypted. This means the internal storage is good for sensitive data that is to be used by the app alone.
+  </li>
+  <li><strong><span class="highlight-cyan">External Storage</span></strong> – These directories also have two parts, one for storing persistent data and the other for storing cache data. Although other apps can access these directories if they are given the proper permissions, that is not the intended use case. This data is supposed to be for our app alone. If the data is meant to be accessed by other apps, then it should be placed in the shared storage part of the external storage instead.
+  </li>
+</ul>
+
+<h2 id="internal-storage" class="note-heading">Internal Storage <a href="#internal-storage" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Using <strong><span class="highlight-cyan">internal storage</span></strong> does not require any permissions. They can be accessed and used using the <strong><span class="highlight-cyan">File API</span></strong>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">File file = new File(context.getFilesDir(), someFileName);</code></pre>
+</div>
+<p>The directory in which the app’s ordinary persistent files are stored can be accessed using the <code>FilesDir</code> property of a <code><span style="color:#B392F0;">Context</span></code> object.</p>
+<p>Alternatively, the <code><span style="color:#B392F0;">openFileOutput</span></code> method of a <code><span style="color:#B392F0;">Context</span></code> object can be used to retrieved a <code><span style="color:#B392F0;">FileOutputStream</span></code> object, which can be used to write to a file in the <code>FilesDir</code> directory.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">String fileName = &quot;myFile&quot;;
+String fileContents = &quot;Hello World!&quot;;
+try (FileOutputStream fos =
+             context.openFileOutput(fileName, Context.MODE_PRIVATE)) {
+    fos.write(fileContents.toByteArray());
+}</code></pre>
+</div>
+<p>To read a file instead, we can use the <code><span style="color:#B392F0;">openFileInput</span></code> method of a <code><span style="color:#B392F0;">Context</span></code> object to retrieve a <code><span style="color:#B392F0;">FileInputStream</span></code> object.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">FileInputStream fis = context.openFileInput(fileName);
+InputStreamReader inputStreamReader =
+        new InputStreamReader(fis, StandardCharsets.UTF_8);
+StringBuilder stringBuilder = new StringBuilder();
+try(BufferedReader reader = new BufferedReader(inputStreamReader)) {
+    String line = reader.readLine();
+    while (line != null) {  // reading line by line
+        stringBuilder.append(line).append(&quot;\n&quot;);
+        line = reader.readLine();
+    }
+} catch(IOException e) {
+    // error occurred when opening raw file for reading
+} finally {
+    String contents = stringBuilder.toString();
+}</code></pre>
+</div>
+<p>To allow other apps to access files stored in the <code>FilesDir</code> directory, we must use a <code><span style="color:#B392F0;">FileProvider</span></code> object with the <code>FLAG_GRANT_READ_URI_PERMISSION</code> attribute.</p>
+
+<h2 id="external-storage" class="note-heading">External Storage <a href="#external-storage" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">external storage</span></strong> should be used when the internal storage does not provide enough space. On Android 4.4 and higher, no special permissions are required to access the app-specific storage on the external storage. For Android 9 and lower, other apps can access this data given they have the appropriate permissions.</p>
+<p>Since the external storage <strong><span class="highlight-cyan">can be removed</span></strong>, we first need to check if it is even connected.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">// check if external storage is readable and writable
+private boolean isExternalStorageWritable() {
+    String writable = Environment.MEDIA_MOUNTED;
+    return Environment.getExternalStorageState().equals(writable);
+}
+
+// check if external storage is at least readable
+private boolean isExternalStorageReadable() {
+    String writable = Environment.MEDIA_MOUNTED;
+    String readable = Environment.MEDIA_MOUNTED_READ_ONLY;
+    return Environment.getExternalStorageState().equals(writable) ||
+            Environment.getExternalStorageState().equals(readable);
+}</code></pre>
+</div>
+<p>To access the external storage, we can use the <code><span style="color:#B392F0;">getExternalFilesDir</span></code> method of a <code><span style="color:#B392F0;">Context</span></code> object.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">File file = new File(context.getExternalFilesDir(), fileName);</code></pre>
+</div>
+<p>If we want to store media files that we do not want other apps to access, we can use the app-specific directory in the external storage.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@Nullable
+File getAppSpecificAlbumStorageDir(Context context, String albumName) {
+    // Get the pictures directory inside the app-specific directory
+    File file = new File(context.getExternalFilesDir(
+            Environment.DIRECTORY_PICTURES), albumName);
+    if (file == null || !file.mkdir()) {
+        Log.e(LOG_TAG, &quot;Directory not created.&quot;);
+    }
+    return file;
+}</code></pre>
+</div>
+<p>Common public directories include:</p>
+
+<ul class="note-list">
+  <li><code><span style="color:#B392F0;">Environment</span><span style="color:#D1D5DA;">.</span><em><span style="color:#FAFBFC;">DIRECTORY_ALARMS</span></em></code> - Audio files that should be in the list of alarms that the user can select
+  </li>
+  <li><code><span style="color:#B392F0;">Environment</span><span style="color:#D1D5DA;">.</span><em><span style="color:#FAFBFC;">DIRECTORY_DCIM</span></em></code> - Traditional location for pictures and videos when mounting the device as a camera
+  </li>
+  <li><code><span style="color:#B392F0;">Environment</span><span style="color:#D1D5DA;">.</span><em><span style="color:#FAFBFC;">DIRECTORY_DOWNLOADS</span></em></code>
+  </li>
+  <li><code><span style="color:#B392F0;">Environment</span><span style="color:#D1D5DA;">.</span><em><span style="color:#FAFBFC;">DIRECTORY_MOVIES</span></em></code>
+  </li>
+  <li><code><span style="color:#B392F0;">Environment</span><span style="color:#D1D5DA;">.</span><em><span style="color:#FAFBFC;">DIRECTORY_MUSIC</span></em></code>
+  </li>
+  <li><code><span style="color:#B392F0;">Environment</span><span style="color:#D1D5DA;">.</span><em><span style="color:#FAFBFC;">DIRECTORY_NOTIFICATIONS</span></em></code> - Audio files that should be in the list of notification sounds that the user can select
+  </li>
+  <li><code><span style="color:#B392F0;">Environment</span><span style="color:#D1D5DA;">.</span><em><span style="color:#FAFBFC;">DIRECTORY_PICTURES</span></em></code>
+  </li>
+  <li><code><span style="color:#B392F0;">Environment</span><span style="color:#D1D5DA;">.</span><em><span style="color:#FAFBFC;">DIRECTORY_PODCASTS</span></em></code>
+  </li>
+  <li><code><span style="color:#B392F0;">Environment</span><span style="color:#D1D5DA;">.</span><em><span style="color:#FAFBFC;">DIRECTORY_RINGTONES</span></em></code>
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="shared-preferences" class="note-heading">Shared Preferences <a href="#shared-preferences" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">Shared Preferences</span></strong> API should be used if we have a small collection of key-value pairs. A <code><em><span style="color:#B392F0;">SharedPreferences</span></em></code> object points to a single file with the key-value pairs and provides simple methods to read and write them.</p>
+<p>If we need access to <strong><span class="highlight-cyan">multiple</span></strong> shared preferences files, we can retrieve them by name.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">Context context = getActivity();
+SharedPreferences sharedPref = context.getSharedPreferences(
+        preference_file_key, Context.MODE_PRIVATE);</code></pre>
+</div>
+<p>The name should be uniquely identifiable. An easy way to ensure this is to use the application ID in the file name, e.g. <code>com.example.myapp.PREFERENCE_FILE_KEY</code>.</p>
+<p>If we need access to a <strong><span class="highlight-cyan">single</span></strong> shared preference file, we can use the default one that belongs to the activity. This does not require any name to be provided.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">SharedPreferences sharedPref = context.getPreferences(Context.MODE_PRIVATE);</code></pre>
+</div>
+<p>We can write to a shared preferences file like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">SharedPreferences.Editor editor = sharedPref.edit();
+editor.putInt(someKey, someValue);
+editor.apply(); // save</code></pre>
+</div>
+
+<h2 id="shared-storage" class="note-heading">Shared Storage <a href="#shared-storage" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">MediaStore</span><span class="highlight-cyan"> API</span></strong> provides an optimized index into media collections on the shared external storage that allows us to retrieve and update the media files easily. These media files are stored on <strong><span class="highlight-cyan">standard public directories</span></strong> accessible to anyone. The files remain on the device even if the app is uninstalled.</p>
+<p>To access these files, we run a query on a specific table. Possible tables include <code><span style="color:#B392F0;">MediaStore</span><span style="color:#D1D5DA;">.</span><span style="color:#B392F0;">Images</span></code>, <code><span style="color:#B392F0;">MediaStore</span><span style="color:#D1D5DA;">.</span><span style="color:#B392F0;">Video</span></code>, <code><span style="color:#B392F0;">MediaStore</span><span style="color:#D1D5DA;">.</span><span style="color:#B392F0;">Audio</span></code> and <code><span style="color:#B392F0;">MediaStore</span><span style="color:#D1D5DA;">.</span><span style="color:#B392F0;">Downloads</span></code>, the last of which is only available from Android 10 onwards.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">String[] projection = new String[] {};  // list of column names to get
+String selection = &quot;&quot;;  // SQL WHERE clause with placeholder variables
+String[] selectionArgs = new String[] {}; // placeholder values
+String sortOrder = &quot;&quot;; // SQL ORDER BY clause
+
+Cursor cursor = getApplicationContext().getContentResolver().query(
+        MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+        projection,
+        selection,
+        selectionArgs,
+        sortOrder
+);
+
+while (cursor.moveToNext()) {
+    /* Use an ID column from the projection to get a URI representing
+    the media itself. */
+}</code></pre>
+</div>
+
+<h2 id="database" class="note-heading">Database <a href="#database" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>To use a database, we use the <strong><span class="highlight-cyan">Room library</span></strong>. This library provides an abstraction over SQLite. SQLite itself is quite low-level and difficult to use. The Room library makes this easier for us.</p>
+<p>This database is <strong><span class="highlight-cyan">local</span></strong>, so it can be accessed <strong><span class="highlight-cyan">offline</span></strong>. Any changes can be synchronized if required when the user goes back online. The database should be used for non-trivial amounts of structured data. No permissions are required. Other apps cannot access this data.</p>
+<p>To use the Room library, we first need to add some <strong><span class="highlight-cyan">dependencies</span></strong> to the application level <code>build.gradle</code> file.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">dependencies {
+    def room_version = &quot;2.2.5&quot;
+
+    implementation &quot;androidx.room:room-runtime:$room_version&quot;
+    annotationProcessor &quot;androidx.room:room-compiler:$room_version&quot;
+
+    // optional - RxJava support for Room
+    implementation &quot;androidx.room:room-rxjava2:$room_version&quot;
+
+    // optional - Guava support for Room, with Optional and ListenableFuture
+    implementation &quot;androidx.room:room-guava:$room_version&quot;
+
+    // optional = Text helpers
+    implementation &quot;androidx.room:room-testing:$room_version&quot;
+}</code></pre>
+</div>
+<p><br></p>
+<p>The Room library has three major components:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Database</span></strong> – This contains the database holder and serves as the main access point for the underlying connection to the application’s persistent relational database.
+  </li>
+  <li><strong><span class="highlight-cyan">Entity</span></strong> – This represents a table in the database.
+  </li>
+  <li><strong><span class="highlight-cyan">DAO</span></strong> – This contains the methods used to access the database.
+  </li>
+</ul>
+<p>The application uses the Room database to get the <strong><span class="highlight-cyan">Data Access Objects</span></strong> (DAOs) associated with that database. Each of the DAOs are then used to access a separate entity and save changes to those entities back to the database. Each entity is used to get and set values that correspond to the table columns.</p>
+<figure class="note-figure"><img src="../images/note-08/image2.svg" alt="Picture 14" loading="lazy" class="note-img" width="416" height="254" style="width: min(100%, 416px); aspect-ratio: 416 / 254;" /></figure>
+<p><br></p>
+
+<h3 id="entities" class="note-heading">Entities <a href="#entities" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can create <strong><span class="highlight-cyan">entities</span></strong> as below. Two examples are provided to highlight the fact that some things (like names) are optional:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@Entity (tableName = &quot;users&quot;)
+public class User {
+    @PrimaryKey
+    public int id;
+
+    @ColumnInfo(name = &quot;first_name&quot;)
+    public String firstName;
+
+    @ColumnInfo(name = &quot;last_name&quot;)
+    public String lastName;
+}
+
+@Entity
+public class User {
+    @PrimaryKey public long userId;
+    public String name;
+    public int age;
+}</code></pre>
+</div>
+<p><br></p>
+
+<h3 id="daos" class="note-heading">DAOs <a href="#daos" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can use <strong><span class="highlight-cyan">DAOs</span></strong> to define methods to use with the entities. This is where the usefulness of the Room library should start to become obvious. It is modularizing complicated SQL queries into simple methods we can use elsewhere.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@Dao
+public interface UserDao {
+    @Query(&quot;SELECT * FROM user&quot;)
+    List&lt;User&gt; getAll();
+
+    @Query(&quot;SELECT * FROM user WHERE uid IN (:userIds)&quot;)
+    List&lt;User&gt; loadAllByIds(int[] userIds);
+
+    @Query(&quot;SELECT * FROM user WHERE first_name LIKE :first AND &quot; +
+            &quot;last_name LIKE :last LIMIT 1&quot;)
+    User findByName(String first, String last);
+
+    @Insert
+    void insertAll(User... users);
+
+    @Delete
+    void delete(User user);
+}</code></pre>
+</div>
+<p><br></p>
+
+<h3 id="databases" class="note-heading">Databases <a href="#databases" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">Database class</span></strong> must satisfy some requirements.</p>
+
+<ul class="note-list">
+  <li>It has to be an abstract class that extends <code><span style="color:#B392F0;">RoomDatabase</span></code>.
+  </li>
+  <li>It must include a list of entities that are associated with the database.
+  </li>
+  <li>It must contain an abstract method with no arguments which returns the DAO class.
+  </li>
+</ul>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@Database(entities = {User.class}, version = 1)
+public abstract class AppDatabase extends RoomDatabase {
+    public abstract UserDao userDao();
+}</code></pre>
+</div>
+<p>An instance of the database can be retrieved using <code><span style="color:#B392F0;">Room</span><span style="color:#D1D5DA;">.</span><em><span style="color:#B392F0;">databaseBuilder</span></em></code> or <code><span style="color:#B392F0;">Room</span><span style="color:#D1D5DA;">.</span><em><span style="color:#B392F0;">inMemoryDatabaseBuilder</span></em></code>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">AppDatabase db = Room.databaseBuilder(getApplicationContext(),
+        AppDatabase.class, &quot;database-name&quot;).build();</code></pre>
+</div>
+
+<h3 id="relationships" class="note-heading">Relationships <a href="#relationships" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A detailed overview of how relationships between tables work with the Room library can be found <a href="https://developer.android.com/training/data-storage/room/relationships" target="_blank" rel="noopener" class="doc-link">here</a>.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-07-android-permissions.html" class="prev">&larr; 07. Android Permissions</a>
+  <a href="note-09-mobile-application-development-challenges.html" class="next">09. Mobile Application Development Challenges &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

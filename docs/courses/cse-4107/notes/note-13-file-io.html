@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13. File I/O - CSE 4107 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4107</a><span>/</span><span class="current">13. File I/O</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4107: Structured Programming 1</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-c.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to C</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-operators.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Operators</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-control-statements.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Control Statements</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-ascii-values.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">ASCII Values</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-arrays-strings.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Arrays</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-time-complexity.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Time Complexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-selection-sort.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Selection Sort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-insertion-sort.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Insertion Sort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-functions.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Functions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-bubble-sort.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Bubble Sort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-pointers.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Pointers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-structures.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Structures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-file-io.html" class="nav-link active">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">File I/O</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-preprocessors.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Preprocessors</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-dynamic-memory-allocation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Dynamic Memory Allocation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-binary-vs-character-streams.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Binary VS Character Streams</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-star-patterns.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Star Patterns</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 13</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4107</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2001/CSE%204107%20%28Structured%20Programming%201%29/Notes/13.%20File%20IO.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">File I/O</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (1 sections)</summary>
+  <ul>
+    <li ><a href="#abstraction">Abstraction</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="abstraction" class="note-heading"><strong>Abstraction</strong> <a href="#abstraction" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A black box takes a certain type of input and gives a certain type of output. An example of a black box are predefined functions. It is not necessary to know the details of the abstraction layer. It simplifies things and also works as a security layer.</p>
+<p>Software does not interact with hardware. Here, the operating system acts as a layer of abstraction.</p>
+
+<ul class="note-list">
+  <li>Program&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline">→<span class="math-run math-style-p">Stream</span>→</span>&nbsp;&nbsp;&nbsp;&nbsp;Keyboard ()
+  </li>
+</ul>
+<p><span class="math-inline">→</span>&nbsp;&nbsp;&nbsp;&nbsp;Display ()</p>
+<p><span class="math-inline">→</span>&nbsp;&nbsp;&nbsp;&nbsp;File/Disk Operations</p>
+
+<ul class="note-list">
+  <li>Program&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline">→<span class="math-run math-style-p">Stream</span>→<span class="math-run math-style-p">Link</span>→</span>&nbsp;&nbsp;&nbsp;&nbsp;Disk
+  </li>
+</ul>
+<p><span class="math-inline">→</span>&nbsp;&nbsp;&nbsp;&nbsp;Open Operation</p>
+<p><span class="math-inline">→</span>&nbsp;&nbsp;&nbsp;&nbsp;Close Operation</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">#include &lt;stdio.h&gt;
+FILE *fp
+{
+    Name
+    Location
+    Access Permissions
+    Current Position
+}</code></pre>
+</div>
+<p>Name – This is the name of the file (text.txt).</p>
+<p>Location – This is the location of the file on the hard disk. This can either be an absolute path (C:/Acer/text.txt), or a relative path (/text.txt).</p>
+<p>Access Permissions – Read, write or execute permissions.</p>
+<p>Current Position – This keeps track of which part of the file is currently being used (the position of the cursor). This is connected with how the stream works.</p>
+<p>A stream can be of two types, a binary stream or a character stream. The binary stream works with binary values, while the character stream works with ASCII values.</p>
+<p>Working with Files</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">FILE *fopen(char *fname, char *mode);
+int fclose (FILE *fp);
+int fgetc (FILE *fp);
+int fputc(int ch, FILE *fp);
+int feof(FILE *fp);    //eof means End Of File
+int ferror(FILE *fp);
+C
+
+
+FILE *fp;
+if ((fp = fopen(&quot;text.txt&quot;, &quot;r&quot;)) == NULL)
+//if text.txt does not exist
+{
+    printf(&quot;Error&quot;);
+    return 0;  //exit(1) can also be used
+}</code></pre>
+</div>
+<p>The above code must always be included.</p>
+<p><code><span style="color:#2ACA7C;">r</span></code> = read character</p>
+<p><code><span style="color:#2ACA7C;">w</span></code> = write character</p>
+<p><code><span style="color:#2ACA7C;">a</span></code> = append character</p>
+<p><code><span style="color:#2ACA7C;">rb</span></code> = read binary code</p>
+<p><code><span style="color:#2ACA7C;">rw</span></code> = write binary code</p>
+<p><code><span style="color:#2ACA7C;">ra</span></code> = append binary code</p>
+<p>Using <code>fopen<span class="highlight-magenta">(</span><span style="color:#2ACA7C;">&quot;text.txt&quot;</span><span class="highlight-magenta">, </span><span style="color:#2ACA7C;">&quot;w&quot;</span><span class="highlight-magenta">)</span></code> either overwrites the current text.txt file, or creates one if it does not exist.</p>
+<p>Using <code>fopen<span class="highlight-magenta">(</span><span style="color:#2ACA7C;">&quot;text.txt&quot;</span><span class="highlight-magenta">, </span><span style="color:#2ACA7C;">&quot;a&quot;</span><span class="highlight-magenta">)</span></code> either adds new information to the current text.txt. file, or creates one if it does not exist.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">FILE *fopen(char *frame, char *mode);</code></pre>
+</div>
+<p>This function takes as input the path of the file and mode of opening, and returns the pointer to the file. It returns <code>NULL</code> if unsuccessful.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">int fclose (file *fp);</code></pre>
+</div>
+<p>This function takes as input the pointer to the file. It returns <code>EOF</code> (<code>EOF</code> = <code><span class="highlight-magenta">-</span><span style="color:#AE81FF;">1</span></code>) if unsuccessful and <code><span style="color:#AE81FF;">0</span></code> if successful.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">int fgetc(FILE *fp);</code></pre>
+</div>
+<p><code>fgetc<span class="highlight-magenta">()</span></code> reads the next character from <code><span style="color:#FE9720;">fp</span></code> and stores it in the lower order byte of the integer (an integer is of 4 bytes). It automatically moves to the next character and returns <code>EOF</code> when a character cannot be read.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">int fputc(char ch, FILE *fp);</code></pre>
+</div>
+<p><code>fputc<span class="highlight-magenta">()</span></code> writes the next character to <code><span style="color:#FE9720;">fp</span></code>. It behaves in a similar manner to <code>fgetc<span class="highlight-magenta">()</span></code>.</p>
+<p>Example 1:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">#include &lt;stdio.h&gt;
+int main ()
+{
+    char str[80] = &quot;This is a test&quot;;
+    FILE *fp, char *p, int i;
+    if ((fp = fopen(&#39;myfile&#39;, &quot;w&quot;)) == NULL)
+    {
+        printf(&quot;Could not open&quot;);
+        exit(1);
+    }
+    p = str;   // here str works like a pointer
+    // the value of p is &#39;T&#39; (the first character of str)
+    while (*p)
+    {
+        if (fputc(*p, fp) == EOF)
+        {
+            printf(&quot;Error writing&quot;);
+            exit(1);
+        }
+        p++;
+    }
+    fclose(fp);
+}</code></pre>
+</div>
+<p>Example 2:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">#include &lt;stdio.h&gt;
+int main ()
+{
+    char str[80] = &quot;This is a test&quot;;
+    FILE *fp, char *p, int i;
+    if ((fp = fopen(&#39;myfile&#39;, &quot;w&quot;)) == NULL)
+    {
+        printf(&quot;Could not open&quot;);
+        exit(1);
+    }
+    for ( ; ; )
+    {
+        i = fgetc(fp);
+        if (i == EOF)   break;
+        puts char(i);
+    }
+    fclose(fp);
+}
+C
+
+
+ch = fgetc()</code></pre>
+</div>
+<p>successful&nbsp;&nbsp;&nbsp;&nbsp;– returns character</p>
+<p>unsuccessful&nbsp;&nbsp;&nbsp;&nbsp;– returns <code>EOF</code></p>
+<p>This is when a character stream is used. If a binary stream is used, any value may be returned, including <code><span class="highlight-magenta">-</span><span style="color:#AE81FF;">1</span></code> (the integer used for <code>EOF</code>). This means it is impossible to differentiate between <code>EOF</code> and the value <code><span class="highlight-magenta">-</span><span style="color:#AE81FF;">1</span></code>.</p>
+<p><br></p>
+<p>Similarly, <code>feof<span class="highlight-magenta">()</span></code> will return <code>EOF</code> at the end of file and if there is an error, making it impossible to differentiate between the two.</p>
+<p><code>feof<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <code><span class="highlight-magenta">int </span>feof<span class="highlight-magenta">(</span>FILE <span class="highlight-magenta">*</span><span style="color:#FE9720;">fp</span><span class="highlight-magenta">);</span></code></p>
+<p><code>ferror<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;- <code><span class="highlight-magenta">int </span>ferror<span class="highlight-magenta">(</span>FILE <span class="highlight-magenta">*</span>fp<span class="highlight-magenta">);</span></code></p>
+<p>Normally, when a function returns a value <code><span style="color:#AE81FF;">0</span></code>, it means no, and a non-zero value means yes. For <code>feof<span class="highlight-magenta">()</span></code>, this is the opposite. A <code><span style="color:#AE81FF;">0</span></code> value means the end of file has not been reached while a non-zero value means the end of file has been reached. <code>ferror<span class="highlight-magenta">()</span></code> is the same.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">#include&lt;stdio.h&gt;
+#include&lt;stdlib.h&gt;
+int main(int argc, char *argv[])
+{
+    FILE *from, *to; char ch;
+    if (argc!=3)   printf(&quot;Wrong command\n&quot;), exit(1);
+    // 3 = current file, from file and to file
+    // if ((from = fopen(argv[1], &quot;rb&quot;)) == NULL)
+    // from file error
+    {
+        printf(&quot;Read error\n&quot;);
+        return 0;
+    }
+    if ((to = fopen(argv[2], &quot;wb&quot;)) == NULL)
+    // to file error
+    {
+        printf(&quot;Write error\n&quot;);
+        return 0;
+    }
+
+
+    while(!feof(from)) // stop when end of file is reached
+    {
+        ch = fgetc(from);
+        if(ferror(from))    puts(&quot;Error\n&quot;), exit(1);
+        if(!feof(from))     fputc(ch, to);
+        // if fgetc got the EOF,
+&#9;// don’t execute if(ferror(to))   puts(&quot;Error\n&quot;), exit(1);
+    }
+    fclose(from), fclose(to);
+}</code></pre>
+</div>
+<p>Teach Yourself C Chapter 09, Page - 272 (above code), 273 (comparing files)</p>
+<p><br></p>
+<p><code>gets<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;– takes only strings as input, stops taking input when enter is pressed</p>
+<p><code>puts<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;– prints only strings and puts a newline character</p>
+<p><code>scanf<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;– stops taking input when space/enter is pressed</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;– can take anything as input</p>
+<p><code>printf<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;– prints anything</p>
+<p>There are comparable functions for FILE data types.</p>
+<p><code>fgets<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;– <code><span class="highlight-magenta">char *</span>fgets<span class="highlight-magenta">(</span><span class="highlight-magenta">char *</span><span style="color:#FE9720;">str</span><span class="highlight-magenta">, </span><span class="highlight-magenta">int </span><span style="color:#FE9720;">num</span><span class="highlight-magenta">, </span>FILE <span class="highlight-magenta">*</span><span style="color:#FE9720;">fp</span><span class="highlight-magenta">); </span><em><span style="color:#808080;">// initialization</span></em></code></p>
+<p>- <code><span class="highlight-magenta">char *</span><span style="color:#FE9720;">str</span></code> is the input string</p>
+<p>- <code><span class="highlight-magenta">int </span><span style="color:#FE9720;">num</span></code> is the number of characters (takes <code>num – <span style="color:#AE81FF;">1</span></code> characters)</p>
+<p>- <code>FILE <span class="highlight-magenta">*</span><span style="color:#FE9720;">fp</span></code> is the file pointer</p>
+<p>- stops taking input at <code>NULL</code> character or <code><span class="highlight-cyan">EOF</span></code></p>
+<p><code>fputs<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;– <code><span class="highlight-magenta">int </span>fputs<span class="highlight-magenta">(</span><span class="highlight-magenta">char *</span><span style="color:#FE9720;">str</span><span class="highlight-magenta">, </span>FILE <span class="highlight-magenta">*</span><span style="color:#FE9720;">fp</span><span class="highlight-magenta">); </span><em><span style="color:#808080;">//initialization</span></em></code></p>
+<p>- <code><span class="highlight-magenta">char *</span><span style="color:#FE9720;">str</span></code> is the output string</p>
+<p>- <code>FILE <span class="highlight-magenta">*</span><span style="color:#FE9720;">fp</span></code> is the file pointer</p>
+<p>- works exactly like <code>puts<span class="highlight-magenta">()</span></code>, but doesn’t automatically add a new line</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">#include &lt;stdio.h&gt;
+int main()
+{
+    FILE *fp = fopen(&quot;text.txt&quot;, &quot;w&quot;);
+    fputs(&quot;This is the first line. &quot;, fp);
+    fputs(&quot;This is the second line.&quot;, fp);
+    fclose(fp);
+}</code></pre>
+</div>
+<figure class="note-figure"><img src="../images/note-13/legacy-ec5a0a698cdfde4022c4c237ad4286a57683bebafc2cac48fcba367c2fc65119.png" alt="This is the first line. This is the second line." loading="lazy" class="note-img" width="694" height="117" style="width: min(100%, 560px); aspect-ratio: 694 / 117;" /></figure><p>text.txt:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">#include &lt;stdio.h&gt;
+int main()
+{
+    FILE *fp = fopen(&quot;text.txt&quot;, &quot;r&quot;);
+    char str1[100], str2[100];
+    fgets(str1, 100, fp);
+    fgets(str2, 100, fp);
+    puts(str1);
+    puts(str2);
+    fclose(fp);
+}</code></pre>
+</div>
+<p>text.txt:</p>
+<figure class="note-figure"><img src="../images/note-13/legacy-780c7984b364a6560e8952d926f52b3823a3f8b1e75dd201e9f43ada7c49e811.png" alt="This is the first line. This   is   the   second   line." loading="lazy" class="note-img" width="693" height="104" style="width: min(100%, 560px); aspect-ratio: 693 / 104;" /></figure>
+<figure class="note-figure"><img src="../images/note-13/legacy-9d2e17fa7d0d88c31f5fd56fcdd96b75c977e5617368a07831ded0624bb52bfe.png" alt="This is the first line. This is the second line." loading="lazy" class="note-img" width="693" height="135" style="width: min(100%, 560px); aspect-ratio: 693 / 135;" /></figure><p>Screen:</p>
+<p>One extra line is printed after each sentence since <code>fgets<span class="highlight-magenta">()</span></code> adds one newline character and <code>puts<span class="highlight-magenta">()</span></code> adds another newline character.</p>
+<p><code>fscanf<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;– <code><span class="highlight-magenta">int </span>fscanf<span class="highlight-magenta">(</span>FILE <span class="highlight-magenta">*</span><span style="color:#FE9720;">fp</span><span class="highlight-magenta">, </span><span class="highlight-magenta">char *</span><span style="color:#FE9720;">control_string</span><span class="highlight-magenta">); </span><em><span style="color:#808080;">//initialization</span></em></code></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;- exactly like <code>scanf<span class="highlight-magenta">()</span></code></p>
+<p>- <code>fscanf<span class="highlight-magenta">(</span><span style="color:#2ACA7C;">&quot;%s %s&quot;</span><span class="highlight-magenta">, </span>a<span class="highlight-magenta">, </span>b<span class="highlight-magenta">, </span>fp<span class="highlight-magenta">);</span></code></p>
+<p>- <code>FILE <span class="highlight-magenta">*</span><span style="color:#FE9720;">fp</span></code> is the file pointer</p>
+<p>- <code><span class="highlight-magenta">har *</span><span style="color:#FE9720;">control_string</span></code> is the part inside <code><span style="color:#2ACA7C;">&quot;&quot;</span></code>. It’s the same thing.</p>
+<p><code>fprintf<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;– <code><span class="highlight-magenta">int </span>fprintf<span class="highlight-magenta">(</span>FILE <span class="highlight-magenta">*</span><span style="color:#FE9720;">fp</span><span class="highlight-magenta">, </span><span class="highlight-magenta">char *</span><span style="color:#FE9720;">control_string</span><span class="highlight-magenta">); </span><em><span style="color:#808080;">//initialization</span></em></code></p>
+<p>- exactly like <code>fprintf<span class="highlight-magenta">()</span></code></p>
+<p>- <code>fprintf<span class="highlight-magenta">(</span>fp<span class="highlight-magenta">, </span><span style="color:#2ACA7C;">&quot;%d %d&quot;</span><span class="highlight-magenta">, </span>a<span class="highlight-magenta">, </span>b<span class="highlight-magenta">);</span></code></p>
+<p>All four of these functions can be used to print/take input from the screen and from the file.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-12-structures.html" class="prev">&larr; 12. Structures</a>
+  <a href="note-14-preprocessors.html" class="next">14. Preprocessors &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

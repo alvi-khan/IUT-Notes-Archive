@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Chapter 04: Image Enhancement in the Frequency Domain - CSE 4733 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4733</a><span>/</span><span class="current">06. Chapter 04: Image Enhancement in the Frequency Domain</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4733: Digital Image Processing</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-digital-image-fundamentals.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 02 – Digital Image Fundamentals</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-intensity-transformations-and-spatial-filtering.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 03 - Intensity Transformations and Spatial Filtering</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-06-colour-image-processing.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 06: Colour Image Processing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-09-image-morphology.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 09: Image Morphology</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-04-image-enhancement-in-the-frequency-domain.html" class="nav-link active">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 04: Image Enhancement in the Frequency Domain</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-10-image-segmentation.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 10: Image Segmentation</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 06</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4733</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204733%20%28Digital%20Image%20Processing%29/Notes/06.%20Chapter%2004%20-%20Image%20Enhancement%20in%20the%20Frequency%20Domain.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 04: Image Enhancement in the Frequency Domain</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (15 sections)</summary>
+  <ul>
+    <li ><a href="#fourier-transform">Fourier Transform</a></li>
+<li ><a href="#discrete-fourier-transform">Discrete Fourier Transform</a></li>
+<li ><a href="#periodicity">Periodicity</a></li>
+<li ><a href="#conjugate-symmetry">Conjugate Symmetry</a></li>
+<li ><a href="#filtering">Filtering</a></li>
+<li ><a href="#notch-filter">Notch Filter</a></li>
+<li ><a href="#lowpass-and-highpass-filtering">Lowpass and Highpass Filtering</a></li>
+<li ><a href="#converting-between-spatial-and-frequency-domain-filters">Converting Between Spatial and Frequency Domain Filters</a></li>
+<li ><a href="#low-pass-filters">Low Pass Filters</a></li>
+<li style="padding-left: 1rem;"><a href="#ideal-filters">Ideal Filters</a></li>
+<li style="padding-left: 1rem;"><a href="#ringing-effect">Ringing Effect</a></li>
+<li style="padding-left: 1rem;"><a href="#butterworth-filter">Butterworth Filter</a></li>
+<li style="padding-left: 1rem;"><a href="#gaussian-filter">Gaussian Filter</a></li>
+<li ><a href="#padding">Padding</a></li>
+<li ><a href="#highpass-filters">Highpass Filters</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>All the processing techniques we have seen so far have been in the <strong><span style="color:#79B8FF;">spatial domain</span></strong>. It is, however, possible to transform images to move them to the frequency domain, called the <strong><span style="color:#79B8FF;">transform domain</span></strong>. Certain processing techniques become easier if we make this shift.</p>
+
+<h2 id="fourier-transform" class="note-heading">Fourier Transform <a href="#fourier-transform" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The specific type of transformation we will be studying is called the <strong><span style="color:#79B8FF;">Fourier Transform</span></strong>. The Fourier theorem says that a periodic function can be represented as a weighted sum of sines and cosines of different frequencies. This is called the Fourier Series.</p>
+<figure class="note-figure"><img src="../images/note-06/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="195" height="353" style="width: min(100%, 195px); aspect-ratio: 195 / 353;" /></figure>
+<p><strong><span style="color:#79B8FF;">Non-periodic functions</span></strong> can also be represented as the integral of sines and cosines multiplied by a weighing function. The only requirement is that the area beneath the curve for the function be finite. This is called the Fourier Transform. Images are basically 2D non-periodic functions.</p>
+<p>If <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span>)</span> is the non-periodic function we are dealing with, then the Fourier Transform is given by</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p" data-math-script="fraktur">ℑ</span>{<span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span>)}<span class="math-run math-style-p">=F</span>(<span class="math-run math-style-p">u</span>)<span class="math-run math-style-p">=</span><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">-∞</span></span><span class="math-nary-upper"><span class="math-run math-style-p">∞</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">-j2πux</span></sup><span class="math-run math-style-p">dx</span></span></span></span></div>
+<p>where <span class="math-inline"><span class="math-run math-style-p">j=</span>&radic;(<span class="math-run math-style-p">-1</span>)</span>.</p>
+<p>From the Euler formula, <span class="math-inline"><span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">jθ</span></sup><span class="math-run math-style-p">=</span><span class="math-func"><span class="math-run math-style-p">cos</span></span> <span class="math-run math-style-p">θ</span><span class="math-run math-style-p">+j</span><span class="math-func"><span class="math-run math-style-p">sin</span></span> <span class="math-run math-style-p">θ</span></span>. Here, <span class="math-inline"><span class="math-run math-style-p">θ=2πux</span></span>. <span class="math-inline"><span class="math-run math-style-p">u</span></span> is called the <strong><span style="color:#79B8FF;">frequency variable</span></strong>.</p>
+<p>To go back to the spatial domain, we can invert the equation above.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p" data-math-script="fraktur">ℑ</span><sup><span class="math-run math-style-p">-1</span></sup>{<span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u</span>)}<span class="math-run math-style-p">=f</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">-∞</span></span><span class="math-nary-upper"><span class="math-run math-style-p">∞</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u</span>)<span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">j2πux</span></sup><span class="math-run math-style-p">du</span></span></span></span></div>
+<p>The pair of equations above is called the Fourier transform pair.</p>
+<p>For two variables, as in images, the pair looks like this:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p" data-math-script="fraktur">ℑ</span>{<span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x,y</span>)}<span class="math-run math-style-p">=F</span>(<span class="math-run math-style-p">u,v</span>)<span class="math-run math-style-p">=</span><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span></span><span class="math-nary-body"><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">-∞</span></span><span class="math-nary-upper"><span class="math-run math-style-p">∞</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x,y</span>)<span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">-j2π</span>(<span class="math-run math-style-p">ux+vy</span>)</sup><span class="math-run math-style-p">dxdy</span></span></span></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p" data-math-script="fraktur">ℑ</span><sup><span class="math-run math-style-p">-1</span></sup>{<span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u,v</span>)}<span class="math-run math-style-p">=f</span>(<span class="math-run math-style-p">x,y</span>)<span class="math-run math-style-p">=</span><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span></span><span class="math-nary-body"><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">-∞</span></span><span class="math-nary-upper"><span class="math-run math-style-p">∞</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u,v</span>)<span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">j2π</span>(<span class="math-run math-style-p">ux+vy</span>)</sup><span class="math-run math-style-p">dudv</span></span></span></span></span></span></div>
+<p>The values of <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u</span>)</span> or <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u,v</span>)</span> are <strong><span style="color:#79B8FF;">complex numbers</span></strong>, meaning they have the form <span class="math-inline"><span class="math-run math-style-p">R</span>(<span class="math-run math-style-p">u</span>)<span class="math-run math-style-p">+jI</span>(<span class="math-run math-style-p">u</span>)</span>. However, it is difficult to graphically represent a complex number, so we display the <strong><span style="color:#79B8FF;">magnitude</span></strong> or <strong><span style="color:#79B8FF;">Fourier Spectrum</span></strong> instead.</p>
+<div class="math-block"><span class="math-inline">|<span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u</span>)|<span class="math-run math-style-p">=</span>&radic;(<span class="math-run math-style-p">R</span>(<span class="math-run math-style-p">u</span>)<sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">u</span>)<sup><span class="math-run math-style-p">2</span></sup>)</span></div>
+<p>We can also use <strong><span style="color:#79B8FF;">polar coordinates</span></strong> to represent the function.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u</span>)<span class="math-run math-style-p">=</span>|<span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u</span>)|<span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">jϕ</span>(<span class="math-run math-style-p">u</span>)</sup></span></div>
+<p>where <span class="math-inline"><span class="math-run math-style-p">ϕ</span>(<span class="math-run math-style-p">u</span>)<span class="math-run math-style-p">=</span><span class="math-func"><span class="math-run math-style-p">tan</span><sup><span class="math-run math-style-p">-1</span></sup></span> [<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">I</span>(<span class="math-run math-style-p">u</span>)</span><span class="math-den"><span class="math-run math-style-p">R</span>(<span class="math-run math-style-p">u</span>)</span></span>]</span>. <span class="math-inline"><span class="math-run math-style-p">ϕ</span>(<span class="math-run math-style-p">u</span>)</span> is called the <strong><span style="color:#79B8FF;">phase angle</span></strong>.</p>
+<p>The square of the spectrum is called the <strong><span style="color:#79B8FF;">power spectrum</span></strong> of <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span>)</span>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">u</span>)<span class="math-run math-style-p">=</span>|<span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u</span>)|<sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">=</span><span class="math-run math-style-p">R</span><sup><span class="math-run math-style-p">2</span></sup>(<span class="math-run math-style-p">u</span>)<span class="math-run math-style-p">+</span><span class="math-run math-style-p">I</span><sup><span class="math-run math-style-p">2</span></sup>(<span class="math-run math-style-p">u</span>)</span></div>
+<p>Suppose we have a 1D signal <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span>)</span> and its corresponding Fourier Spectrum.</p>
+<figure class="note-figure"><img src="../images/note-06/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="602" height="189" style="width: min(100%, 560px); aspect-ratio: 602 / 189;" /></figure>
+<p>In the diagram above, <span class="math-inline"><span class="math-run math-style-p">M</span></span> refers to the image size. From the <span class="math-inline"><span class="math-run math-style-p">M</span></span> pixels, <span class="math-inline"><span class="math-run math-style-p">K</span></span> of them have an amplitude of <span class="math-inline"><span class="math-run math-style-p">A</span></span>. This graph is given by the equation <span class="math-inline"><span class="math-func"><span class="math-run math-style-p">sinc</span></span> (x)=<span class="math-frac"><span class="math-num"><span class="math-func"><span class="math-run math-style-p">sin</span></span> πx</span><span class="math-den">πx</span></span>=<span class="math-frac"><span class="math-num">AK</span><span class="math-den">M</span></span></span>.</p>
+<p>If the value of <span class="math-inline"><span class="math-run math-style-p">K</span></span> is doubled, the Fourier Spectrum changes.</p>
+<figure class="note-figure"><img src="../images/note-06/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="602" height="292" style="width: min(100%, 560px); aspect-ratio: 602 / 292;" /></figure>
+<p>The centre of the Fourier Transform shows the highest value, which is equal to the <strong><span style="color:#79B8FF;">average intensity</span></strong> of the image. The fact that this value occurs at <span class="math-inline"><span class="math-run math-style-p">u=0</span></span> means that this value has a <span class="math-inline"><span class="math-run math-style-p">0</span></span> frequency. Thus, this is the <strong><span style="color:#79B8FF;">DC component</span></strong> of the image.</p>
+<p>In the graph, we also see some smaller non-zero values occurring at regular intervals. If there are <span class="math-inline"><span class="math-run math-style-p">w</span></span> points in the image which have non-zero values, the graph will have a non-zero value at every <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">w</span></span></span></span> interval.</p>
+
+<h2 id="discrete-fourier-transform" class="note-heading">Discrete Fourier Transform <a href="#discrete-fourier-transform" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Digital images have <strong><span style="color:#79B8FF;">discrete signals</span></strong>, so instead of integration, we should be using a summation. The continuous function <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span>)</span> can be discretized into the following sequence:</p>
+<div class="math-block"><span class="math-inline">{<span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">0</span></sub>)<span class="math-run math-style-p">,f</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+∆x</span>)<span class="math-run math-style-p">,f</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">,2∆x</span>)<span class="math-run math-style-p">,…,f</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">,</span>[<span class="math-run math-style-p">N-1</span>]<span class="math-run math-style-p">∆x</span>)}</span></div>
+<p>Thus, we have <span class="math-inline"><span class="math-run math-style-p">N</span></span> samples, each <span class="math-inline"><span class="math-run math-style-p">∆x</span></span> units apart.</p>
+<figure class="note-figure"><img src="../images/note-06/image4.png" alt="Z:\DIP\3-4.bmp" loading="lazy" class="note-img" width="496" height="243" style="width: min(100%, 496px); aspect-ratio: 496 / 243;" /></figure>
+<p>Thus, <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=f</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+x∆x</span>)</span>.</p>
+<p>From this, we can re-create the Fourier transform function pair:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">M</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">x=0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">M-1</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">e</span><sup><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">-j2πux</span></span><span class="math-den"><span class="math-run math-style-p">M</span></span></span></sup></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">u=0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">M-1</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u</span>)<span class="math-run math-style-p">e</span><sup><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">j2πux</span></span><span class="math-den"><span class="math-run math-style-p">M</span></span></span></sup></span></span></span></div>
+<p>For two dimensions, this becomes:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u,v</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">MN</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">x=0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">M-1</span></span></span><span class="math-nary-body"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">y=0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">N-1</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x,y</span>)<span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">-j2π</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">ux</span></span><span class="math-den"><span class="math-run math-style-p">M</span></span></span><span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">vy</span></span><span class="math-den"><span class="math-run math-style-p">N</span></span></span>)</sup></span></span></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x,y</span>)<span class="math-run math-style-p">=</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">u=0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">M-1</span></span></span><span class="math-nary-body"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">v=0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">N-1</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u,v</span>)<span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">j2π</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">ux</span></span><span class="math-den"><span class="math-run math-style-p">M</span></span></span><span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">vy</span></span><span class="math-den"><span class="math-run math-style-p">N</span></span></span>)</sup></span></span></span></span></span></div>
+<p>Both <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u,v</span>)</span> and <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x,y</span>)</span> (and their one-dimensional counterparts) are <strong><span style="color:#79B8FF;">complex values</span></strong>, meaning they have a real and an imaginary part. If we want to display any image, we have to compute the <strong><span style="color:#79B8FF;">magnitude</span></strong> of the values and display that instead.</p>
+<p>Notice that the value of <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">0,0</span>)</span> works out to <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">MN</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">x=0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">M-1</span></span></span><span class="math-nary-body"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">y=0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">N-1</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x,y</span>)</span></span></span></span></span>, meaning the value at the <span class="math-inline">(<span class="math-run math-style-p">0,0</span>)</span> is the <strong><span style="color:#79B8FF;">average intensity</span></strong>.</p>
+
+<h2 id="periodicity" class="note-heading">Periodicity <a href="#periodicity" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The values of <span class="math-inline"><span class="math-run math-style-p">u</span></span> range from <span class="math-inline"><span class="math-run math-style-p">0</span></span> to <span class="math-inline"><span class="math-run math-style-p">M-1</span></span>. Since <span class="math-inline"><span class="math-run math-style-p">u</span></span> is the measure of frequency, the range is from low-frequency pixels to high-frequency pixels. <span class="math-inline"><span class="math-run math-style-p">u</span></span> is said to have a <strong><span style="color:#79B8FF;">period</span></strong> of <span class="math-inline"><span class="math-run math-style-p">M</span></span>.</p>
+<p>If we try to go beyond this range, then the values will loop around, meaning <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">M</span>)<span class="math-run math-style-p">=F</span>(<span class="math-run math-style-p">0</span>)</span>, <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">M+1</span>)<span class="math-run math-style-p">=F</span>(<span class="math-run math-style-p">1</span>)</span> and so on. Thus, <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u</span>)<span class="math-run math-style-p">=F</span>(<span class="math-run math-style-p">u+M</span>)</span>, which is why <span class="math-inline"><span class="math-run math-style-p">M</span></span> is the period.</p>
+<p>The same applies for the negative direction, i.e., <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">-1</span>)<span class="math-run math-style-p">=F</span>(<span class="math-run math-style-p">M-1</span>)</span>.</p>
+<p>Normally, with <span class="math-inline"><span class="math-run math-style-p">u</span></span> values ranging from <span class="math-inline"><span class="math-run math-style-p">0</span></span> to <span class="math-inline"><span class="math-run math-style-p">M-1</span></span>, we would have a Fourier transform graph like this:</p>
+<figure class="note-figure"><img src="../images/note-06/image5.png" alt="Picture 4" loading="lazy" class="note-img" width="451" height="177" style="width: min(100%, 451px); aspect-ratio: 451 / 177;" /></figure>
+<p>Because of the periodicity property, we have a <strong><span style="color:#79B8FF;">repeating pattern</span></strong>. This allows us to <strong><span style="color:#79B8FF;">shift</span></strong> the signal and make it range from <span class="math-inline"><span class="math-run math-style-p">-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">M</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></span> to <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">M</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></span>. This does not cause us to lose any information.</p>
+<figure class="note-figure"><img src="../images/note-06/image6.png" alt="Picture 5" loading="lazy" class="note-img" width="459" height="183" style="width: min(100%, 459px); aspect-ratio: 459 / 183;" /></figure>
+<p>In two-dimensions, this is seen as moving the parts with the lowest frequencies from the edges to the centre.</p>
+<figure class="note-figure"><img src="../images/note-06/image7.png" alt="Picture 6" loading="lazy" class="note-img" width="440" height="220" style="width: min(100%, 440px); aspect-ratio: 440 / 220;" /></figure>
+<p>Visualizing this in four sections makes it clear that there is simply an exchange between sections <span class="math-inline"><span class="math-run math-style-p">A</span></span> and <span class="math-inline"><span class="math-run math-style-p">D</span></span> and sections <span class="math-inline"><span class="math-run math-style-p">B</span></span> and <span class="math-inline"><span class="math-run math-style-p">C</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-06/image8.png" alt="Picture 5" loading="lazy" class="note-img" width="377" height="121" style="width: min(100%, 377px); aspect-ratio: 377 / 121;" /></figure>
+<p>The reason we make this shift is to bring the <strong><span style="color:#79B8FF;">low-frequencies</span></strong> closer to the origin. These values fluctuate less, which makes them easier to deal with. Having them close to the origin is useful to work with.</p>
+<p>The reason we can make this shift at all without causing ourselves any headaches later is because <strong><span style="color:#79B8FF;">this is not an image</span></strong>. This is just a set of spectrum values. As long as we are not losing any information, we will be able to get back the exact same image as we had before.</p>
+<p>Since we are making these shifts, it is important to remember the difference between an <strong><span style="color:#79B8FF;">index</span></strong> and a <strong><span style="color:#79B8FF;">frequency index</span></strong>. The index values still range from <span class="math-inline"><span class="math-run math-style-p">0</span></span> to <span class="math-inline"><span class="math-run math-style-p">M-1</span></span>, but the frequency index values range from <span class="math-inline"><span class="math-run math-style-p">-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">M</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></span> to <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">M</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></span>. Thus, the value at index <span class="math-inline"><span class="math-run math-style-p">0</span></span> is the value of frequency index <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">M</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></span>.</p>
+<p>A common way to perform the shift is to multiply the image in the spatial domain with <span class="math-inline">(<span class="math-run math-style-p">-1</span>)<sup><span class="math-run math-style-p">x+y</span></sup></span>, i.e.,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p" data-math-script="fraktur">ℑ</span>[<span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x,y</span>)(<span class="math-run math-style-p">-1</span>)<sup><span class="math-run math-style-p">x+y</span></sup>]<span class="math-run math-style-p">=F</span>(<span class="math-run math-style-p">u-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">M</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span><span class="math-run math-style-p">,v-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span>)</span></div>
+<p>We will not be looking into the mathematics behind why this works.</p>
+
+<h2 id="conjugate-symmetry" class="note-heading">Conjugate Symmetry <a href="#conjugate-symmetry" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">complex conjugate</span></strong> of a complex number <span class="math-inline"><span class="math-run math-style-p">R+jI</span></span> is <span class="math-inline"><span class="math-run math-style-p">R-jI</span></span>. In terms of Fourier transform values, <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u,v</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">F</span><sup><span class="math-run math-style-p">*</span></sup>(<span class="math-run math-style-p">-u,-v</span>)</span>. Practically, this means <span class="math-inline">|<span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u,v</span>)|<span class="math-run math-style-p">=</span>|<span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">-u,-v</span>)|</span>.</p>
+<p><br></p>
+<p>Example</p>
+<p>The images below show a 2D image and the corresponding Fourier transform (shifted).</p>
+<figure class="note-figure"><img src="../images/note-06/image9.png" alt="Picture 3" loading="lazy" class="note-img" width="602" height="320" style="width: min(100%, 560px); aspect-ratio: 602 / 320;" /></figure>
+<p>Notice the black <strong><span style="color:#79B8FF;">horizontal lines</span></strong> along the <span class="math-inline"><span class="math-run math-style-p">u</span></span> direction. These correspond to the zero-values we saw in the Fourier transform graph. This means that if we have a larger number of non-zero values in our image, the <strong><span style="color:#79B8FF;">spacing</span></strong> between the lines will decrease. Since the image above is longer in the <span class="math-inline"><span class="math-run math-style-p">y</span></span> direction, the <strong><span style="color:#79B8FF;">vertical lines</span></strong> along the <span class="math-inline"><span class="math-run math-style-p">v</span></span> direction have a smaller amount of space between them.</p>
+<figure class="note-figure"><img src="../images/note-06/image2.png" alt="Picture 7" loading="lazy" class="note-img" width="602" height="189" style="width: min(100%, 560px); aspect-ratio: 602 / 189;" /></figure>
+<figure class="note-figure"><img src="../images/note-06/image3.png" alt="Picture 8" loading="lazy" class="note-img" width="602" height="292" style="width: min(100%, 560px); aspect-ratio: 602 / 292;" /></figure>
+<p>Moreover, we can also see that the central region is brighter than the other regions. This also corresponds to the graph.</p>
+<p>In the actual image, we have edges along the vertical and horizontal directions. This causes the strong responses along those directions in the Fourier transform. Thus, we are also able to obtain some <strong><span style="color:#79B8FF;">edge information</span></strong>. If the edges were at a <span class="math-inline"><span class="math-run math-style-p">45&#176;</span></span> angle, we would see a strong response along the <span class="math-inline"><span class="math-run math-style-p">-45&#176;</span></span> angle. Thus, the direction of the response is rotated by <span class="math-inline"><span class="math-run math-style-p">90&#176;</span></span>. A more complicated image should make this more obvious.</p>
+<figure class="note-figure"><img src="../images/note-06/image10.png" alt="Picture 3" loading="lazy" class="note-img" width="392" height="356" style="width: min(100%, 392px); aspect-ratio: 392 / 356;" /></figure>
+<p>We can also analyse some information about the <strong><span style="color:#79B8FF;">smooth regions</span></strong>. The intensities are changing slowly in the smooth regions, meaning they have a <strong><span style="color:#79B8FF;">low frequency</span></strong>. The edges by contrast have a fast change in intensity, so they have a <strong><span style="color:#79B8FF;">high frequency</span></strong>.</p>
+<p>We will now start examining different ways in which we can manipulate images in the frequency domain.</p>
+<figure class="note-figure"><img src="../images/note-06/image10.png" alt="Picture 3" loading="lazy" class="note-img" width="368" height="335" style="width: min(100%, 368px); aspect-ratio: 368 / 335;" /></figure>
+<p>In the image above, we can see that there are some white defects in roughly the horizontal direction. The corresponding response in the Fourier transform can be seen in roughly the vertical direction.</p>
+
+<h2 id="filtering" class="note-heading">Filtering <a href="#filtering" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The basic steps to perform filtering in the frequency domain are as follows:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Multiply the image by <span class="math-inline">(<span class="math-run math-style-p">-1</span>)<sup><span class="math-run math-style-p">x+y</span></sup></span> to centre the transform to <span class="math-inline"><span class="math-run math-style-p">u=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">M</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></span> and <span class="math-inline"><span class="math-run math-style-p">v=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></span> (assuming <span class="math-inline"><span class="math-run math-style-p">M</span></span> and <span class="math-inline"><span class="math-run math-style-p">N</span></span> are even numbers).
+  </li>
+  <li>Compute <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u,v</span>)</span>.
+  </li>
+  <li>Multiply <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">u,v</span>)</span> by a <strong><span style="color:#79B8FF;">filter function</span></strong> <span class="math-inline"><span class="math-run math-style-p">H</span>(<span class="math-run math-style-p">u,v</span>)</span>.
+  </li>
+  <li>Compute <span class="math-inline"><span class="math-run math-style-p">g</span>(<span class="math-run math-style-p">x,y</span>)</span>.
+  </li>
+  <li>Obtain the real part of the results.
+  </li>
+  <li>Multiply the results by <span class="math-inline">(<span class="math-run math-style-p">-1</span>)<sup><span class="math-run math-style-p">x+y</span></sup></span> to cancel out the effects of step 1.
+  </li>
+</ol>
+<p>Notice that, unlike in the spatial domain, the filter is not performing a convolution operation. Instead, we do simple <strong><span style="color:#79B8FF;">element-wise multiplication</span></strong>. This requires the filter to be of size <span class="math-inline"><span class="math-run math-style-p">M&#215;N</span></span>.</p>
+<p>Since we are doing element-wise multiplication, every pixel in the input affects every pixel in the output, unlike in the spatial domain.</p>
+
+<h2 id="notch-filter" class="note-heading">Notch Filter <a href="#notch-filter" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">notch filter</span></strong> has a 1 everywhere except at the centre (index <span class="math-inline">(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">M</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span><span class="math-run math-style-p">,</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span>)</span>). Thus, a 3x3 filter would look like this:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">H=</span>[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span></span></span>]</span></div>
+<p>The result of <span class="math-inline"><span class="math-run math-style-p">FH</span></span> will thus remove the value at the centre. This removes most of the smooth areas from the image but <strong><span style="color:#79B8FF;">retains edge information</span></strong>. All of the low frequencies are not removed.</p>
+<figure class="note-figure"><img src="../images/note-06/image11.png" alt="Picture 3" loading="lazy" class="note-img" width="408" height="187" style="width: min(100%, 408px); aspect-ratio: 408 / 187;" /></figure>
+<p>If we make the central value <span class="math-inline"><span class="math-run math-style-p">0</span></span>, theoretically, the average intensity of the image should be <span class="math-inline"><span class="math-run math-style-p">0</span></span>. However, this cannot be displayed, since it would require <strong><span style="color:#79B8FF;">negative grey levels</span></strong>. Instead, we just display the magnitude.</p>
+
+<h2 id="lowpass-and-highpass-filtering" class="note-heading">Lowpass and Highpass Filtering <a href="#lowpass-and-highpass-filtering" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">lowpass filter</span></strong> allows only lower frequencies to pass. Thus, smooth regions of the image remain while edge regions are removed. This causes a <strong><span style="color:#79B8FF;">blurring effect</span></strong>. Thus, the lowpass filter is comparable to the average filter from the spatial domain.</p>
+<p>A <strong><span style="color:#79B8FF;">highpass</span><span style="color:#79B8FF;"> filter</span></strong> does the opposite, allowing only high frequencies to pass. Thus, edge information remains while smooth regions are removed. Note that this in itself does not cause sharpening. It only gives us the edge information. Adding this to the original image is what will give us a sharpened image. Thus, the highpass filter is comparable to the Laplacian filter from the spatial domain.</p>
+<figure class="note-figure"><img src="../images/note-06/image12.png" alt="Picture 3" loading="lazy" class="note-img" width="355" height="332" style="width: min(100%, 355px); aspect-ratio: 355 / 332;" /></figure>
+<p>To design a filter that only allows lower frequencies to pass, we need to remember that the lower frequencies are around the centre of the Fourier transform. Thus, a filter like this would work:</p>
+<figure class="note-figure"><img src="../images/note-06/image13.png" alt="Picture 10" loading="lazy" class="note-img" width="159" height="114" style="width: min(100%, 159px); aspect-ratio: 159 / 114;" /></figure>
+<p>For a highpass filter, the values would just be flipped. Additionally, since we need to add the edge information to the original image to obtain sharpening when using the highpass filter, it is practically the same if we start the filter values from suppose 1.5 instead of 1 in this case. On the flip side, we cannot multiply the lower frequencies with 0. Instead, we use some low value, suppose 0.5. Thus, we are adding a <strong><span style="color:#79B8FF;">constant value</span></strong>, 0.5 in this case.</p>
+<figure class="note-figure"><img src="../images/note-06/image14.png" alt="Picture 4" loading="lazy" class="note-img" width="441" height="199" style="width: min(100%, 441px); aspect-ratio: 441 / 199;" /></figure>
+<p>Instead of directly assigning a specific portion to 1, we can also change the values <strong><span style="color:#79B8FF;">gradually</span></strong>, somewhat like a gaussian filter.</p>
+<figure class="note-figure"><img src="../images/note-06/image15.png" alt="Picture 11" loading="lazy" class="note-img" width="171" height="176" style="width: min(100%, 171px); aspect-ratio: 171 / 176;" /></figure>
+<p>We can also have a corresponding version for a highpass filter. This is the manner in which lowpass and highpass filters are practically applied.</p>
+
+<h2 id="converting-between-spatial-and-frequency-domain-filters" class="note-heading">Converting Between Spatial and Frequency Domain Filters <a href="#converting-between-spatial-and-frequency-domain-filters" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Interestingly, filters in the spatial domain and the frequency domain form pairs. This means that given a filter in the frequency domain, we can get the corresponding filters in the spatial domain by performing an inverse Fourier transform operation on it and vice versa.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x,y</span>)<span class="math-run math-style-p">*h</span>(<span class="math-run math-style-p">x,y</span>)<span class="math-run math-style-p">⟺F</span>(<span class="math-run math-style-p">u,v</span>)<span class="math-run math-style-p">H</span>(<span class="math-run math-style-p">u,v</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">δ</span>(<span class="math-run math-style-p">x,y</span>)<span class="math-run math-style-p">*h</span>(<span class="math-run math-style-p">x,y</span>)<span class="math-run math-style-p" data-math-script="fraktur">⟺ℑ</span>[<span class="math-run math-style-p">δ</span>(<span class="math-run math-style-p">x,y</span>)]<span class="math-run math-style-p" data-math-script="fraktur">ℑ</span>[<span class="math-run math-style-p">h</span>(<span class="math-run math-style-p">x,y</span>)]</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">h</span>(<span class="math-run math-style-p">x,y</span>)<span class="math-run math-style-p">⟺H</span>(<span class="math-run math-style-p">u,v</span>)</span></div>
+<figure class="note-figure"><img src="../images/note-06/image16.png" alt="Picture 3" loading="lazy" class="note-img" width="502" height="349" style="width: min(100%, 502px); aspect-ratio: 502 / 349;" /></figure>
+<p>Notice how the upwards translation applied to the highpass filter to achieve sharpening results in the modified form of the Laplacian filter we studied earlier that was created to achieve the same effect.</p>
+<p>However, there is one issue. We saw that the filters in the spatial domain were all <strong><span style="color:#79B8FF;">smaller</span></strong> than the image and that we had to apply convolution on the images. Converting a filter from the spatial domain the frequency domain should thus also give a filter that is smaller than the image. In the frequency domain however, we need the filter to be of the same size as the image. We have the opposite problem in the reverse direction.</p>
+<p>These problems are fortunately automatically solved for us by the process. Converting from <span class="math-inline"><span class="math-run math-style-p">H</span>(<span class="math-run math-style-p">u,v</span>)</span> to <span class="math-inline"><span class="math-run math-style-p">h</span>(<span class="math-run math-style-p">x,y</span>)</span> results in a filter is <strong><span style="color:#79B8FF;">padded</span></strong> with 0s, which we can <strong><span style="color:#79B8FF;">discard</span></strong>. When converting from <span class="math-inline"><span class="math-run math-style-p">h</span>(<span class="math-run math-style-p">x,y</span>)</span> to <span class="math-inline"><span class="math-run math-style-p">H</span>(<span class="math-run math-style-p">x,y</span>)</span>, we must pad the filter with 0s.</p>
+
+<h2 id="low-pass-filters" class="note-heading">Low Pass Filters <a href="#low-pass-filters" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We will be studying three different types of low-pass filters, Ideal filters, Butterworth filters, and Gaussian filters.</p>
+
+<h3 id="ideal-filters" class="note-heading">Ideal Filters <a href="#ideal-filters" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>An <strong><span style="color:#79B8FF;">ideal filter</span></strong> is the first filter that we saw. We pick some distance <span class="math-inline"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">0</span></sub></span> and set all pixels that are less than that distance from the centre to <span class="math-inline"><span class="math-run math-style-p">1</span></span> and all pixels that are more than that distance from the centre to <span class="math-inline"><span class="math-run math-style-p">0</span></span>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">H</span>(<span class="math-run math-style-p">u,v</span>)<span class="math-run math-style-p">=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">1 if D</span>(<span class="math-run math-style-p">u,v</span>)<span class="math-run math-style-p">≤</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">0</span></sub></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0 if D</span>(<span class="math-run math-style-p">u,v</span>)<span class="math-run math-style-p">&gt;</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">0</span></sub></span></span></span></span></div>
+<p>The distance is calculated as <span class="math-inline"><span class="math-run math-style-p">D</span>(<span class="math-run math-style-p">u,v</span>)<span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">u</span><sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">v</span><sup><span class="math-run math-style-p">2</span></sup>)<sup><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></sup></span>.</p>
+<figure class="note-figure"><img src="../images/note-06/image17.png" alt="Picture 3" loading="lazy" class="note-img" width="510" height="216" style="width: min(100%, 510px); aspect-ratio: 510 / 216;" /></figure>
+<p>Inside the circle, there is said to be <strong><span style="color:#79B8FF;">no attenuation</span></strong>, while outside it, all the pixels are said to be completely <strong><span style="color:#79B8FF;">attenuated</span></strong>. The point at which this transition occurs is called the <strong><span style="color:#79B8FF;">cutoff frequency</span></strong>.</p>
+<p>The square of a spectrum value is said to be the <strong><span style="color:#79B8FF;">power</span></strong> of that value. The power values are actually decreasing as we go further away from the centre. If the entire domain contains 100% of the power in the image below, the smallest circle with a radius of 5 has 92% of the power.</p>
+<figure class="note-figure"><img src="../images/note-06/image18.png" alt="Picture 3" loading="lazy" class="note-img" width="441" height="288" style="width: min(100%, 441px); aspect-ratio: 441 / 288;" /></figure>
+<p>This means that most of the power lies in the low frequency components. The larger the cutoff frequency of our ideal filter, the more power we retain. The image is less likely to change much if we have larger cutoff frequencies.</p>
+<figure class="note-figure"><img src="../images/note-06/image19.png" alt="Picture 3" loading="lazy" class="note-img" width="319" height="480" style="width: min(100%, 319px); aspect-ratio: 319 / 480;" /></figure>
+<p>For lower cutoff frequencies, the filter in the spatial domain will be larger. For higher cutoff frequencies, the filter in the spatial domain will be smaller.</p>
+<p>The opposite effect will be seen for highpass filters. With a larger cutoff frequency, we will lose more power while with a smaller cutoff frequency, we will lose less power.</p>
+<p><br></p>
+
+<h3 id="ringing-effect" class="note-heading">Ringing Effect <a href="#ringing-effect" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>For the smaller cutoff frequencies in the ideal lowpass filter, notice that we start to see some ripples. This effect is called the <strong><span style="color:#79B8FF;">ringing effect</span></strong>.</p>
+<p>Suppose we have a filter in the frequency domain that is just a point at the centre of the image.</p>
+<figure class="note-figure"><img src="../images/note-06/image20.png" alt="Picture 12" loading="lazy" class="note-img" width="197" height="199" style="width: min(100%, 197px); aspect-ratio: 197 / 199;" /></figure>
+<p>Such a filter, when converted to the spatial domain, will create an image with a ripple effect centred at that point.</p>
+<figure class="note-figure"><img src="../images/note-06/image21.png" alt="Picture 13" loading="lazy" class="note-img" width="196" height="199" style="width: min(100%, 196px); aspect-ratio: 196 / 199;" /></figure>
+<p>If we have multiple 1-bit points on an image in the space domain and we apply the above filter on that image, each point will cause a separate ripple.</p>
+<figure class="note-figure"><img src="../images/note-06/image22.png" alt="Picture 14" loading="lazy" class="note-img" width="195" height="197" style="width: min(100%, 195px); aspect-ratio: 195 / 197;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-06/image23.png" alt="Picture 15" loading="lazy" class="note-img" width="193" height="196" style="width: min(100%, 193px); aspect-ratio: 193 / 196;" /></figure>
+<p>Taking a look at the graph for the filter converted to the spatial domain should make it clear why we have repeating patterns of high and low values (thus causing ripples).</p>
+<figure class="note-figure"><img src="../images/note-06/image24.png" alt="Picture 16" loading="lazy" class="note-img" width="172" height="121" style="width: min(100%, 172px); aspect-ratio: 172 / 121;" /></figure>
+
+<h3 id="butterworth-filter" class="note-heading">Butterworth Filter <a href="#butterworth-filter" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span style="color:#79B8FF;">Butterworth Filter</span></strong> looks quite similar to the Gaussian filter.</p>
+<figure class="note-figure"><img src="../images/note-06/image25.png" alt="Picture 17" loading="lazy" class="note-img" width="238" height="214" style="width: min(100%, 238px); aspect-ratio: 238 / 214;" /></figure>
+<p>The difference is that this filter has an additional parameter, <span class="math-inline"><span class="math-run math-style-p">n</span></span>, which can be tuned. The cross-sectional view shows the variation of the curve as <span class="math-inline"><span class="math-run math-style-p">n</span></span> changes.</p>
+<figure class="note-figure"><img src="../images/note-06/image26.png" alt="Picture 18" loading="lazy" class="note-img" width="324" height="254" style="width: min(100%, 324px); aspect-ratio: 324 / 254;" /></figure>
+<p>A unique trend for the Butterworth filter is that at the point where <span class="math-inline">D=D<sub>0</sub></span>, the value of <span class="math-inline">H</span> is exactly <span class="math-inline">0.5</span>.</p>
+<p>As the value of <span class="math-inline"><span class="math-run math-style-p">n</span></span> increases, the curve becomes sharper and will eventually become the same as the ideal filter.</p>
+<p>The Butterworth filter can be represented mathematically as:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">H</span>(<span class="math-run math-style-p">u,v</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">1+</span>[<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">D</span>(<span class="math-run math-style-p">u,v</span>)</span><span class="math-den"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">0</span></sub></span></span>]<sup><span class="math-run math-style-p">2n</span></sup></span></span></span></div>
+<p>Like the Ideal filter, the Butterworth filter also shows increased blurring with a lower cutoff frequency.</p>
+<figure class="note-figure"><img src="../images/note-06/image27.png" alt="Picture 3" loading="lazy" class="note-img" width="266" height="387" style="width: min(100%, 266px); aspect-ratio: 266 / 387;" /></figure>
+<p>However, notice that there is no ringing effect. This is because of the gradual transition. However, if we increase the order, the transition will become sharper. Eventually, we will start seeing the ringing effect.</p>
+<figure class="note-figure"><img src="../images/note-06/image28.png" alt="Picture 3" loading="lazy" class="note-img" width="490" height="296" style="width: min(100%, 490px); aspect-ratio: 490 / 296;" /></figure>
+
+<h3 id="gaussian-filter" class="note-heading">Gaussian Filter <a href="#gaussian-filter" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span style="color:#79B8FF;">Gaussian Filter</span></strong> varies its steepness based on where we define the value of <span class="math-inline"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">0</span></sub></span>. Similar to the Butterworth filter, the Gaussian filter also shows a unique trend. Here, at the point where <span class="math-inline">D=D<sub>0</sub></span>, <span class="math-inline">H=0.667</span>.</p>
+<figure class="note-figure"><img src="../images/note-06/image29.png" alt="Picture 3" loading="lazy" class="note-img" width="457" height="198" style="width: min(100%, 457px); aspect-ratio: 457 / 198;" /></figure>
+<p>The mathematical representation for this filter is:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">H</span>(<span class="math-run math-style-p">u,v</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">D</span><sup><span class="math-run math-style-p">2</span></sup>(<span class="math-run math-style-p">u,v</span>)</span><span class="math-den"><span class="math-run math-style-p">2</span><span class="math-run math-style-p">σ</span><sup><span class="math-run math-style-p">2</span></sup></span></span></sup></span></div>
+<p>Here, <span class="math-inline"><span class="math-run math-style-p">σ=</span><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">0</span></sub></span> is the cutoff frequency.</p>
+<p>Lower values of <span class="math-inline"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">0</span></sub></span> means we have lower cutoff frequencies, which in turn makes the image blurrier.</p>
+<figure class="note-figure"><img src="../images/note-06/image30.png" alt="Picture 3" loading="lazy" class="note-img" width="270" height="400" style="width: min(100%, 270px); aspect-ratio: 270 / 400;" /></figure>
+<p>Since we cannot modify the value of <span class="math-inline"><span class="math-run math-style-p">n</span></span>, we cannot make the Gaussian filter behave like an Ideal filter. Consequently, there is no ringing effect.</p>
+
+<h2 id="padding" class="note-heading">Padding <a href="#padding" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>If the image we are working with requires <strong><span style="color:#79B8FF;">padding</span></strong>, we cannot add 0s all around the image anymore. This is because we will be shifting the image. Instead, we add 0s to the right and the bottom.</p>
+<figure class="note-figure"><img src="../images/note-06/image31.png" alt="Picture 19" loading="lazy" class="note-img" width="134" height="125" style="width: min(100%, 134px); aspect-ratio: 134 / 125;" /></figure>
+<p>After shifting (multiplying with <span class="math-inline"><span class="math-run math-style-p">-</span><span class="math-run math-style-p">1</span><sup><span class="math-run math-style-p">x+y</span></sup></span>), the image becomes like this:</p>
+<figure class="note-figure"><img src="../images/note-06/image32.png" alt="Picture 20" loading="lazy" class="note-img" width="242" height="213" style="width: min(100%, 242px); aspect-ratio: 242 / 213;" /></figure>
+
+<h2 id="highpass-filters" class="note-heading">Highpass Filters <a href="#highpass-filters" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Each of the filters that we have seen as lowpass filters can also be defined for <strong><span style="color:#79B8FF;">highpass</span><span style="color:#79B8FF;"> filters</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-06/image33.png" alt="Picture 21" loading="lazy" class="note-img" width="602" height="347" style="width: min(100%, 560px); aspect-ratio: 602 / 347;" /></figure>
+<p>The properties for each of the filters still hold.</p>
+<p>For the ideal filter, the ringing effect and the amount of smooth region information retained both decrease as we increase the cutoff frequency.</p>
+<figure class="note-figure"><img src="../images/note-06/image34.png" alt="Picture 3" loading="lazy" class="note-img" width="498" height="222" style="width: min(100%, 498px); aspect-ratio: 498 / 222;" /></figure>
+<p>A similar situation occurs for the Butterworth filter. The ringing effect will be comparatively lower than that of an Ideal filter, given that we use a low value of <span class="math-inline"><span class="math-run math-style-p">n</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-06/image35.png" alt="Picture 3" loading="lazy" class="note-img" width="473" height="209" style="width: min(100%, 473px); aspect-ratio: 473 / 209;" /></figure>
+<p>The Gaussian filter achieves the same results without the risk of any ringing effect.</p>
+<figure class="note-figure"><img src="../images/note-06/image36.png" alt="Picture 3" loading="lazy" class="note-img" width="471" height="208" style="width: min(100%, 471px); aspect-ratio: 471 / 208;" /></figure>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-05-chapter-09-image-morphology.html" class="prev">&larr; 05. Chapter 09: Image Morphology</a>
+  <a href="note-07-chapter-10-image-segmentation.html" class="next">07. Chapter 10: Image Segmentation &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Adversarial Search - CSE 4711 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4711</a><span>/</span><span class="current">06. Adversarial Search</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4711: Artificial Intelligence</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-uninformed-search.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Uninformed Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-informed-search.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Informed Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-constraint-satisfaction-problems-i.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Constraint Satisfaction Problems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-constraint-satisfaction-problems-ii.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Constraint Satisfaction Problems II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-adversarial-search.html" class="nav-link active">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Adversarial Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-uncertainty-and-utilities.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Uncertainty and Utilities</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-markov-decision-processes-i.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Markov Decision Processes I</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-markov-decision-processes-ii.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Markov Decision Processes II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-reinforcement-learning-i.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Reinforcement Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-reinforcement-learning-ii.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Reinforcement Learning II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-probability.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Probability</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 06</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4711</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204711%20%28Artificial%20Intelligence%29/Notes/06.%20Adversarial%20Search.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Adversarial Search</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (12 sections)</summary>
+  <ul>
+    <li ><a href="#game-playing">Game Playing</a></li>
+<li ><a href="#adversarial-games">Adversarial Games</a></li>
+<li style="padding-left: 1rem;"><a href="#deterministic-games">Deterministic Games</a></li>
+<li style="padding-left: 1rem;"><a href="#zero-sum-games">Zero-Sum Games</a></li>
+<li ><a href="#single-agent-trees">Single Agent Trees</a></li>
+<li ><a href="#adversarial-game-trees">Adversarial Game Trees</a></li>
+<li style="padding-left: 1rem;"><a href="#minimax-properties">Minimax Properties</a></li>
+<li style="padding-left: 1rem;"><a href="#minimax-efficiency">Minimax Efficiency</a></li>
+<li ><a href="#game-tree-pruning">Game Tree Pruning</a></li>
+<li style="padding-left: 1rem;"><a href="#properties">Properties</a></li>
+<li ><a href="#resource-limitations">Resource Limitations</a></li>
+<li ><a href="#evaluation-function">Evaluation Function</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="game-playing" class="note-heading">Game Playing <a href="#game-playing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ul class="note-list">
+  <li>Checkers
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>1950 – First computer player
+    </li>
+    <li>1994 – First computer champion
+    </li>
+    <li>2007 – Solved (all possible terminal states reachable)
+    </li>
+  </ul>
+  </li>
+  <li>Chess
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>1997 – Deep Blue defeats human champion. Examined 200 million positions per second.
+    </li>
+    <li>Current programs are even better
+    </li>
+  </ul>
+  </li>
+  <li>Go
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Branching factor of more than 300 makes this more difficult. Classic programs use pattern knowledge while recent ones use the Monte Carlo expansion method.
+    </li>
+    <li>2016 – Alpha GO defeats human champion. Uses Monte Carlo Tree Search and the Odd-Even evaluation function.
+    </li>
+  </ul>
+  </li>
+</ul>
+
+<h2 id="adversarial-games" class="note-heading">Adversarial Games <a href="#adversarial-games" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>So far, we have explored methods which calculated everything at the beginning and then followed a certain series of actions to reach a goal. This can help us solve things such as the shortest path required to eat all the dots in PACMAN. However, real games have opponents, and since we cannot know beforehand what moves the opponent will make, this requires real time computation. The <strong><span style="color:#79B8FF;">behaviour</span></strong> of our agents are then modified based on the <strong><span style="color:#79B8FF;">computational results</span></strong>.</p>
+<p><strong><span style="color:#79B8FF;">Adversarial Games</span></strong> are ones which have players competing towards opposite goals. For example, PACMAN is an adversarial game since PACMAN’s goal is to eat all the dots as quickly as possible and the goal of the ghosts is to eat PACMAN as quickly as possible. Notice how it is not necessary for the other ‘player’ to even be an actual player for the game to be considered an adversarial game. We just need an opponent.</p>
+<p>There are several ways in which we can categorize adversarial games:</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Deterministic vs Stochastic</span></strong> – A deterministic game is one in which we know all possible outcomes, such as Tic-Tac-Toe or Chess. A stochastic game is one in which the outcome is unknown, such as Monopoly.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Number of Players</span></strong> – We can have single player games such as Solitaire, 2-Player games like Checkers or multi-player games such as Dungeons and Dragons.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Zero Sum</span></strong> – Zero sum games are ones where the total results of all the players involved cancel out. For example, in Football, if one team wins, the other must lose. This makes it a zero-sum game. However, something like nuclear war (not really a game but okay) is non-zero-sum since there are no winners.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Perfect Information</span></strong> – There are games in which we know everything that is happening, such as in Tic-Tac-Toe since the move the opponent has made is known, and ones where we do not, such as Poker since the cards the opponent has is unknown.
+  </li>
+</ul>
+<p>Our goal is to create an algorithm which calculates a strategy which will recommend a move for us to make at every state.</p>
+
+<h3 id="deterministic-games" class="note-heading">Deterministic Games <a href="#deterministic-games" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are many possible formalizations for deterministic games, but one which will look familiar goes like this:</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">States</span></strong> – <span class="math-inline">S</span>, starting with state <span class="math-inline">S<sub>0</sub></span>
+  </li>
+  <li><strong><span style="color:#79B8FF;">Players</span></strong> – <span class="math-inline">P</span>, which can be a number between <span class="math-inline">1</span> and <span class="math-inline">N</span>. Usually, the players take turns to make moves.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Actions</span></strong> – <span class="math-inline">A</span>, which might depend on the player and the state at which the action is being taken.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Transition Functions</span></strong> - <span class="math-inline">S&#215;A→S</span>, which just takes the current state and the action to be made and provides the new state.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Terminal Tests</span></strong> - <span class="math-inline">S→{t,f}</span>, which checks if a terminal state has been reached.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Terminal Utilities</span></strong> - <span class="math-inline">S&#215;P→R</span>. Each outcome has a utility attached to it. For example, the utility in Monopoly might be a positive or negative cash value.
+  </li>
+</ul>
+<p>The solution to be given for a specific player is a <strong><span style="color:#79B8FF;">policy</span></strong>, <span class="math-inline">S→A</span>.</p>
+
+<h3 id="zero-sum-games" class="note-heading">Zero-Sum Games <a href="#zero-sum-games" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In <strong><span style="color:#79B8FF;">Zero-Sum Games</span></strong>, the agents have opposing utilities. Consider this a single value that one agent attempts to maximize, and the other agent attempts to minimize. This is truly adversarial.</p>
+<p>This is opposed to <strong><span style="color:#79B8FF;">general games</span></strong>, which the agents have independent utilities. For example, we could have one agent trying to find gems of one colour from a pile while the other agent is trying to find gems of a different colour. Here, the agents could cooperate, be indifferent to each other, compete and more. For example, one agent removing a gem of their colour reduces the search space for the other agent, which makes it a form of cooperation (albeit perhaps unwilling cooperation).</p>
+
+<h2 id="single-agent-trees" class="note-heading">Single Agent Trees <a href="#single-agent-trees" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Adversarial Search</span></strong> works like this: For our current state, we think about what move we will make, and then what move the opponent will make if we make that move, and then what move we will make when the opponent makes that move, and then what move the opponent will make when we make that move, and so on.</p>
+<p>To get into adversarial search, let’s first start with a simple situation. Suppose we are the only agent in the PACMAN game. From a given simple starting state, there are several branches we can explore.</p>
+<figure class="note-figure"><img src="../images/note-06/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="502" height="278" style="width: min(100%, 502px); aspect-ratio: 502 / 278;" /></figure>
+<p>Let’s assign a cost of -1 to making any move and a reward of +10 for eating a food pellet. Thus, the above diagram shows that the right-most branch is the optimal path, with the total points earnt being 8. This value is assigned to the root and is called the <strong><span style="color:#79B8FF;">utility</span></strong>.</p>
+<p>The only places where we actually know a value are the <strong><span style="color:#79B8FF;">terminal states</span></strong>, since we can calculate the value at that point based on how many moves we took to get there. Let the value at a terminal state be <span class="math-inline">V(s)</span>.</p>
+<p>At <strong><span style="color:#79B8FF;">non-terminal states</span></strong>, the value is found as maximum value from all the children of that state. The value of each child is in turn found from its children and so on. Thus, the value for every state can only be calculated by going to the terminal states and working our way backwards. We can only find a root value if we manage to get to a terminal state.</p>
+<p>A game is only considered ‘solved’ once we know the root value, which in turn means that we need to have reached every possible terminal state (how else would we know that the current value we have is the best possible one?). This is the reason why some games, such as Tic-Tac-Toe, which have a low branching factor, are considered solved, while others, such as Chess, which have a high branching factor are not considered solved. Chess has its terminal states very deep in the tree. So deep in fact, that current computers are unable to reach them.</p>
+<p><br></p>
+
+<h2 id="adversarial-game-trees" class="note-heading">Adversarial Game Trees <a href="#adversarial-game-trees" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Moving on to our actual game. In adversarial game tress, each player takes a turn. For simplicity, we will consider that we make the first move. For a simple scenario, we could have a tree like this:</p>
+<figure class="note-figure"><img src="../images/note-06/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="522" height="283" style="width: min(100%, 522px); aspect-ratio: 522 / 283;" /></figure>
+<p>Thus, we are making one of two moves, which takes us to one of two new states. From each of those states, the opponent might make one of two moves.</p>
+<p>For the time being, suppose we somehow know the values of the terminal states and have a situation such as the one shown above. Remember how we said that the value at each state is the maximum value amongst all its children? We choose which move is the optimal one based on this information. Well, that is only true for us. This is an adversarial game, so the opposite is true for our opponents. The ghost will pick the child which gives the <strong><span style="color:#79B8FF;">minimum value</span></strong>.</p>
+<p>Since the states at each row use the maximum and the minimum values in turn, these are called <strong><span style="color:#79B8FF;">minimax values</span></strong>. This is used in all deterministic zero-sum games.</p>
+<p>Coming back to Tic-Tac-Toe, a part of the possible branches is shown below.</p>
+<figure class="note-figure"><img src="../images/note-06/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="564" height="327" style="width: min(100%, 560px); aspect-ratio: 564 / 327;" /></figure>
+<p>Thus, for us, the best possible outcome is +1, while the best possible outcome for the opponent is -1. The middle ground is 0. If both players are playing optimally (taking the best move at every state), we will end up with a score of 0. This is why it is a zero-sum game.</p>
+<p>A similar scenario can be created for checkers, which is also solved. However, it cannot be done for chess, which is why it is not solved.</p>
+<p>The implementation for <strong><span style="color:#79B8FF;">minimax search</span></strong> is provided below:</p>
+<figure class="note-figure"><img src="../images/note-06/image4.png" alt="Picture 4" loading="lazy" class="note-img" width="602" height="229" style="width: min(100%, 560px); aspect-ratio: 602 / 229;" /></figure>
+
+<h3 id="minimax-properties" class="note-heading">Minimax Properties <a href="#minimax-properties" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span style="color:#79B8FF;">Minimax Search</span></strong> is optimal against a perfect player. However, real players make mistakes, so we should also prepare for that scenario. In addition, if we are the ones designing a game (meaning we are the opponent), we should also design our agents to make mistakes on purpose sometimes. Otherwise, if we always play optimally, it becomes impossible for the player to beat us. No one wants to play an unbeatable game. On the other hand, if we are the player and we somehow know that the opponent is going to make a suboptimal move, we need to make sure to catch that and exploit it to get better results.</p>
+<p>We will be exploring all of these properties in more depth soon. For the time being, just keep these things in mind.</p>
+
+<h3 id="minimax-efficiency" class="note-heading">Minimax Efficiency <a href="#minimax-efficiency" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Minimax search is literally just an exhaustive DFS. This has a time complexity of <span class="math-inline">O(b<sup>m</sup>)</span> and a space complexity of <span class="math-inline">O(bm)</span>. For a game like chess with a branching factor <span class="math-inline">b=35</span> and depth of <span class="math-inline">m=100</span>, this becomes impossible to solve.</p>
+<p>Next, we will be exploring ways in which we can exploit certain scenarios to avoid having to exhaustively search the entire tree and still solve the game.</p>
+
+<h2 id="game-tree-pruning" class="note-heading">Game Tree Pruning <a href="#game-tree-pruning" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-06/image5.png" alt="Picture 6" loading="lazy" class="note-img" width="495" height="171" style="width: min(100%, 495px); aspect-ratio: 495 / 171;" /></figure>
+<p>Suppose we have an adversarial search tree like the one shown. We make the first move, and the opponent makes the second move. After the first move, we will be at the second layer, which has three nodes. We do not know which node to pick, so we explore its children.</p>
+<p>Remember that the second layer is the opponents move, so each node will have the minimum value. The leftmost node thus has a value of 3. At the central node, the first value is 2. We can in fact skip the rest of the children.</p>
+<p>The leftmost node has a value of 3 so that is our best possible value so far. The first child of the central node has a value of 2. At this point we know that the central node will have a value of at most 2 (since the opponent will try to pick the lowest value). Thus, we will not be using the central node and there is no point in exploring further.</p>
+<figure class="note-figure"><img src="../images/note-06/image6.png" alt="Picture 7" loading="lazy" class="note-img" width="490" height="166" style="width: min(100%, 490px); aspect-ratio: 490 / 166;" /></figure>
+<p>This process is called <strong><span style="color:#79B8FF;">game tree pruning</span></strong> or <strong><span style="color:#79B8FF;">alpha-beta pruning</span></strong>. The implementation for this is provided below:</p>
+<figure class="note-figure"><img src="../images/note-06/image7.png" alt="Picture 8" loading="lazy" class="note-img" width="602" height="239" style="width: min(100%, 560px); aspect-ratio: 602 / 239;" /></figure>
+
+<h3 id="properties" class="note-heading">Properties <a href="#properties" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Alpha-beta pruning has no effect on the final root value. However, the <strong><span style="color:#79B8FF;">intermediate values</span></strong> might be incorrect. In a situation where two sub-branches have equal values (due to incorrect calculations), it is possible to make a wrong move.</p>
+<figure class="note-figure"><img src="../images/note-06/image8.png" alt="Picture 9" loading="lazy" class="note-img" width="171" height="183" style="width: min(100%, 171px); aspect-ratio: 171 / 183;" /></figure>
+<p>In the above tree, the branch with 0 at the end would be pruned, so we will not see it. Both of the nodes at the second level have the same value, so we might pick the right node (randomly). Unfortunately, this will take us to the 0 outcome (since the opponent will pick that node).</p>
+<p>There are two possible solutions to this. The first is to prune only on <strong><span style="color:#79B8FF;">inequalities</span></strong>. The second is to keep track of which node was calculated first, since we know for sure that that node has the correct calculation.</p>
+<p>The <strong><span style="color:#79B8FF;">order of the children</span></strong> is also important. A good ordering will allow us to prune more branches. With ‘perfect’ ordering, the time complexity can be reduced to <span class="math-inline">O(b<sup><span class="math-frac"><span class="math-num">m</span><span class="math-den">2</span></span></sup>)</span>, which doubles the solvable depth.</p>
+<p>Alpha-beta pruning is an example of <strong><span style="color:#79B8FF;">meta-reasoning</span></strong>, which is computing things to decide what to compute.</p>
+
+<h2 id="resource-limitations" class="note-heading">Resource Limitations <a href="#resource-limitations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In realistic games, it is usually not possible to search the tree to the leaves. The solution is to perform <strong><span style="color:#79B8FF;">depth-limited search</span></strong>. At each state, we search the tree up to a limited depth. Instead of using the terminal utilities at the ‘leaves’, we use an <strong><span style="color:#79B8FF;">evaluation function</span></strong> which gives us an estimate for the value at that state. By doing this, our agent becomes a <strong><span style="color:#79B8FF;">replanning agent</span></strong>.</p>
+<p>Unfortunately, by doing this, we lose our guarantee of <strong><span style="color:#79B8FF;">optimality</span></strong>. In fact, it can lead to lots of problematic situations, such as the one below.</p>
+<figure class="note-figure"><img src="../images/note-06/image9.png" alt="Picture 5" loading="lazy" class="note-img" width="462" height="162" style="width: min(100%, 462px); aspect-ratio: 462 / 162;" /></figure>
+<p>In the above situation, the PACMAN can only see up two moves ahead. Thus, going west (to eat a dot) and then east seems just as good as going east and then west. This leads to PACMAN going back and forth without moving forward. This situation is called <strong><span style="color:#79B8FF;">thrashing</span></strong>.</p>
+
+<h2 id="evaluation-function" class="note-heading">Evaluation Function <a href="#evaluation-function" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Ideally, the evaluation function would return the true value at that state, but of course, this is not possible practically. In reality, it is usually the <strong><span style="color:#79B8FF;">weighted linear sum</span></strong> of the features, such as the number of each type of piece left in a game of chess.</p>
+<p>There is no standard way of measure how good an evaluation function is. Instead, we use different example scenarios and check if the evaluation function is returning lower scores for worse situations. For example, in chess, a state with fewer important pieces left should return a lower value than a state with more important pieces left.</p>
+<p>Evaluation functions will always be imperfect. The <strong><span style="color:#79B8FF;">further ahead</span></strong> we can see without having to use the evaluation function, the <strong><span style="color:#79B8FF;">better our results</span></strong> are going to be.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-05-constraint-satisfaction-problems-ii.html" class="prev">&larr; 05. Constraint Satisfaction Problems II</a>
+  <a href="note-07-uncertainty-and-utilities.html" class="next">07. Uncertainty and Utilities &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

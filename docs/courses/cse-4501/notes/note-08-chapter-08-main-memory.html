@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08. Chapter 08: Main Memory - CSE 4501 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4501</a><span>/</span><span class="current">08. Chapter 08: Main Memory</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4501: Operating Systems</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1: Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-operating-system-structures.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 02: Operating System Structures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-processes.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Processes</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-threads.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 04: Threads</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-process-synchronization.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 05: Process Synchronization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-cpu-scheduling.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 06: CPU Scheduling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-deadlocks.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 07: Deadlocks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-main-memory.html" class="nav-link active">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 08: Main Memory</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 08</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4501</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204501%20%28Operating%20Systems%29/Notes/Chapter%2008%20-%20Main%20Memory.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 08: Main Memory</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (16 sections)</summary>
+  <ul>
+    <li ><a href="#1-introduction">8.1 Introduction</a></li>
+<li style="padding-left: 1rem;"><a href="#basic-hardware">Basic Hardware</a></li>
+<li style="padding-left: 1rem;"><a href="#address-binding">Address Binding</a></li>
+<li style="padding-left: 1rem;"><a href="#logical-and-physical-address-spaces">Logical and Physical Address Spaces</a></li>
+<li style="padding-left: 1rem;"><a href="#dynamic-loading">Dynamic Loading</a></li>
+<li style="padding-left: 1rem;"><a href="#dynamic-linking-and-shared-libraries">Dynamic Linking and Shared Libraries</a></li>
+<li ><a href="#2-swapping">8.2 Swapping</a></li>
+<li style="padding-left: 1rem;"><a href="#standard-swapping">Standard Swapping</a></li>
+<li ><a href="#3-contiguous-memory-allocation">8.3 Contiguous Memory Allocation</a></li>
+<li style="padding-left: 1rem;"><a href="#memory-allocation">Memory Allocation</a></li>
+<li style="padding-left: 1rem;"><a href="#fragmentation">Fragmentation</a></li>
+<li ><a href="#4-segmentation">8.4 Segmentation</a></li>
+<li style="padding-left: 1rem;"><a href="#segmentation-hardware">Segmentation Hardware</a></li>
+<li ><a href="#5-paging">8.5 Paging</a></li>
+<li style="padding-left: 1rem;"><a href="#internal-fragmentation">Internal Fragmentation</a></li>
+<li style="padding-left: 1rem;"><a href="#translation-lookaside-buffer">Translation Lookaside Buffer</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="1-introduction" class="note-heading">8.1 Introduction <a href="#1-introduction" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We know that <strong><span class="highlight-cyan">main memory</span></strong> is a large <strong><span class="highlight-cyan">array of bytes</span></strong>, with each element of the array having its <strong><span class="highlight-cyan">own address</span></strong>. The value of the <strong><span class="highlight-cyan">program counter</span></strong> stores one of these addresses, and based on that address, <strong><span class="highlight-cyan">instructions</span></strong> are fetched. This involves some LOAD and STORE instructions.</p>
+
+<h3 id="basic-hardware" class="note-heading">Basic Hardware <a href="#basic-hardware" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">M</span><span class="highlight-cyan">ain memory</span></strong> or <strong><span class="highlight-cyan">RAM</span></strong> and some built-in <strong><span class="highlight-cyan">registers</span></strong> are the only memory types that the processor can <strong><span class="highlight-cyan">directly access</span></strong>. Code that we write in higher level languages are converted to <strong><span class="highlight-cyan">machine code</span></strong>, which uses <strong><span class="highlight-cyan">machine instructions</span></strong>. These instructions take <strong><span class="highlight-cyan">memory addresses</span></strong> as arguments, but never disk addresses. This means that for the CPU to be able to operate on some data, it <strong><span class="highlight-cyan">must be in memory</span></strong>.</p>
+<p><strong><span class="highlight-cyan">Register contents</span></strong> can typically be accessed within a <strong><span class="highlight-cyan">single clock cycle</span></strong>. This allows the CPU to decode instructions and perform simple operations on the register contents at a rate of 1 or more per clock tick. However, <strong><span class="highlight-cyan">RAM</span></strong> is not so fast. The <strong><span class="highlight-cyan">memory bus</span></strong> gets involved and <strong><span class="highlight-cyan">multiple CPU cycles</span></strong> might be used to access RAM. This is unacceptable due to how frequently memory is accessed.</p>
+<p>To deal with this, <strong><span class="highlight-cyan">cache</span></strong> is built into the CPU. Modern CPUs have at least <strong><span class="highlight-cyan">three levels</span></strong> of cache. Instructions that come after the last loaded one are stored on the cache so that they can be loaded directly from there.</p>
+<p>Memory is typically <strong><span class="highlight-cyan">divided</span></strong> between different processes and even different users. The OS does not intervene between the CPU and its memory accesses, so the hardware must be responsible for <strong><span class="highlight-cyan">protecting</span></strong> one section of data from others. One possible way to do this is with the help of <strong><span class="highlight-cyan">base registers</span></strong> and <strong><span class="highlight-cyan">limit registers</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-08/image2.svg" alt="Picture 2" loading="lazy" class="note-img" width="269" height="293" style="width: min(100%, 269px); aspect-ratio: 269 / 293;" /></figure>
+<p>The <strong><span class="highlight-cyan">base register</span></strong> holds the <strong><span class="highlight-cyan">memory address</span></strong> of the <strong><span class="highlight-cyan">starting point</span></strong> of the address space for a particular process. The <strong><span class="highlight-cyan">limit register</span></strong> holds the <strong><span class="highlight-cyan">length</span></strong> of the address space. Thus, the last legal address is the address space is found by adding the value of the limit register to the value of the base registers (and subtracting 1).</p>
+<p>When the CPU generates an address in the <strong><span class="highlight-cyan">user mode</span></strong>, we check if the address is within the legal address space. If it is not, a <strong><span class="highlight-cyan">trap</span></strong> is generated, which is a software generated interrupt.</p>
+<p>The base and limit registers can only be loaded using a special <strong><span class="highlight-cyan">privileged instruction</span></strong>, which of course requires execution in the <strong><span class="highlight-cyan">kernel mode</span></strong>.</p>
+<p><br></p>
+
+<h3 id="address-binding" class="note-heading">Address Binding <a href="#address-binding" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When we code in a higher-level language, we typically use <strong><span class="highlight-cyan">symbolic addresses</span></strong> for variables. We do not specify a particular memory location in which to store a value.</p>
+<p>The compiler binds the symbolic addresses to <strong><span class="highlight-cyan">relocatable addresses</span></strong>, i.e. a particular variable may be 14 bytes from the start of the module. However, this is still not a memory location. We are essentially using a <strong><span class="highlight-cyan">relative address</span></strong> at this point. The base address is generated from hardware and we will be looking into how that is done later.</p>
+<p>The actual memory location, the <strong><span class="highlight-cyan">absolute address</span></strong>, is bound by the linker during <strong><span class="highlight-cyan">load time</span></strong>.</p>
+<p>Physical addresses can be generated at one of three times:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Compile </span><span class="highlight-cyan">T</span><span class="highlight-cyan">ime</span></strong> - If we know where the source code will reside in memory, we can directly use the compiler to generate the absolute addresses. If the starting location changes, the code will need to be recompiled.
+  </li>
+  <li><strong><span class="highlight-cyan">Load </span><span class="highlight-cyan">T</span><span class="highlight-cyan">ime</span></strong> – If it is not possible to know the location of the source code in memory beforehand, then the compiler generates relocatable code, as described above. The physical addresses are bound when the code is being loaded into memory. If the starting address changes, we just reload the code.
+  </li>
+  <li><strong><span class="highlight-cyan">Execution </span><span class="highlight-cyan">T</span><span class="highlight-cyan">ime</span></strong> – Programs can shift from one memory segment to another, for example if we move from the CPU to the I/O queue, then to the ready queue and back to the CPU. In these cases, the addresses will change, which means we cannot bind physical addresses even during load time. They must be bound during runtime, using special hardware.
+  </li>
+</ol>
+
+<h3 id="logical-and-physical-address-spaces" class="note-heading">Logical and Physical Address Spaces <a href="#logical-and-physical-address-spaces" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>An address generated by the CPU is a <strong><span class="highlight-cyan">Logical Address</span></strong>, whereas an address in memory is a <strong><span class="highlight-cyan">Physical Address</span></strong>. For Compile Time and Load Time binding, the Logical and Physical Addresses are the same, but for Execution Time binding, they are different. In this case, the Logical Address is also called the <strong><span class="highlight-cyan">Virtual Address</span></strong>.</p>
+<p>Logical Addresses are <strong><span class="highlight-cyan">mapped</span></strong> to Physical ones by the <strong><span class="highlight-cyan">Memory Management Unit</span></strong>. One possible way to perform this mapping is with the help of a <strong><span class="highlight-cyan">base register</span></strong>, called the <strong><span class="highlight-cyan">relocation register</span></strong>. Essentially, the Logical Addresses are relative to the address in the base register.</p>
+
+<h3 id="dynamic-loading" class="note-heading">Dynamic Loading <a href="#dynamic-loading" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">limitation</span></strong> to all of the above is that programs cannot be larger than the <strong><span class="highlight-cyan">physical memory space</span></strong>. To solve this, we use <strong><span class="highlight-cyan">dynamic loading</span></strong>. Essentially, a routine is not loaded until it is called. For example, one class might refer to a procedure from another class, but that procedure is not loaded into memory until that line of code is reached during execution.</p>
+
+<h3 id="dynamic-linking-and-shared-libraries" class="note-heading">Dynamic Linking and Shared Libraries <a href="#dynamic-linking-and-shared-libraries" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Dynamically linked libraries</span></strong> are <strong><span class="highlight-cyan">pre-compiled </span><span class="highlight-cyan">libraries</span></strong> that are linked to the user programs when the programs are run. This is different from <strong><span class="highlight-cyan">static libraries</span></strong>, which we include as <strong><span class="highlight-cyan">header files</span></strong>. This is slightly different from dynamic loading, in that the actual <strong><span class="highlight-cyan">linking</span></strong> takes place during runtime. This results in the libraries not having to be included with the source code, which allows several different processes to use the dynamically linked libraries as <strong><span class="highlight-cyan">shared libraries</span></strong>.</p>
+<p>Instead of including the libraries itself, the source code includes a <strong><span class="highlight-cyan">stub</span></strong>. This stub is a small piece of code that can <strong><span class="highlight-cyan">locate</span></strong> the library in memory or <strong><span class="highlight-cyan">load</span></strong> it into memory if it is not already present. The stub <strong><span class="highlight-cyan">replaces itself</span></strong> with the <strong><span class="highlight-cyan">address of the routine</span></strong> and executes it. This same loaded routine can then be used by other processes, which removes the cost of dynamic linking.</p>
+<p>If the library is <strong><span class="highlight-cyan">updated</span></strong>, all programs that reference the library will automatically use the updated version. Without dynamic linking, the programs would need to be <strong><span class="highlight-cyan">relinked</span></strong>. <strong><span class="highlight-cyan">Version information</span></strong> is also included in the programs and the libraries so that programs use the correct version of the library if multiple are available.</p>
+<p><br></p>
+
+<h2 id="2-swapping" class="note-heading">8.2 Swapping <a href="#2-swapping" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="standard-swapping" class="note-heading">Standard Swapping <a href="#standard-swapping" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We know that the CPU executes processes by taking them from the <strong><span class="highlight-cyan">ready queue</span></strong> and when a process requires some I/O device, it is moved to the <strong><span class="highlight-cyan">I/O Queue</span></strong>. A process that is being moved out of CPU execution and into the I/O queue is said to be <strong><span class="highlight-cyan">swapped out</span></strong> and a process that is being moved into CPU execution is said to be <strong><span class="highlight-cyan">swapped in</span></strong>.</p>
+<p>Suppose we have two processes in the <strong><span class="highlight-cyan">ready queue</span></strong>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span>. <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> is <strong><span class="highlight-cyan">swapped in</span></strong>, and after some time, it is <strong><span class="highlight-cyan">swapped out</span></strong> because it needs an I/O device and <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> is <strong><span class="highlight-cyan">swapped in</span></strong>. At the moment, say some other process, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">x</span></sub></span>, is already in the <strong><span class="highlight-cyan">I/O queue</span></strong>, so that <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> must wait.</p>
+<p>When swapping a process, we need to ensure that the <strong><span class="highlight-cyan">process is idle</span></strong>. Pending I/O operations are particularly concerning. For the above scenario, where <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> is waiting for an I/O device, if we try to move it, the I/O device may end up trying to access memory locations that no longer belong to <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span>.</p>
+<p>There are two ways in which we can handle this:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Never swap a process with <strong><span class="highlight-cyan">pending I/O operations</span></strong>
+  </li>
+  <li>Perform I/O operations in the <strong><span class="highlight-cyan">OS buffer</span></strong>
+  </li>
+</ol>
+<p>For the second case, when the proper process is using the CPU again, it will <strong><span class="highlight-cyan">communicate with the OS buffer</span></strong> to retrieve the output of the I/O operations. There is a <strong><span class="highlight-cyan">double buffer</span></strong> here, extra memory being used, which is obviously an overhead.</p>
+<p>This sort of swapping is called <strong><span class="highlight-cyan">standard swapping</span></strong>. This is not directly used in modern computers. Instead, modifications are done to the process and the modified versions are used.</p>
+<p><br></p>
+
+<h2 id="3-contiguous-memory-allocation" class="note-heading">8.3 Contiguous Memory Allocation <a href="#3-contiguous-memory-allocation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We know that processes can belong to either the OS or to user programs. The <strong><span class="highlight-cyan">main memory</span></strong> needs to handle data from both types of processes in the most <strong><span class="highlight-cyan">efficient</span></strong> manner possible. In this section, we will discuss an early method of doing this, called <strong><span class="highlight-cyan">contiguous memory allocation</span></strong>.</p>
+<p>Consider that we have a bunch of <strong><span class="highlight-cyan">device drivers</span></strong>, some of which we use frequently and some of which we use very rarely. However, all of them are taking up <strong><span class="highlight-cyan">memory space</span></strong> in the part of the main memory which the OS occupies. Say we take the <strong><span class="highlight-cyan">rarely used</span></strong> device drivers, place them on <strong><span class="highlight-cyan">disk</span></strong> and give the freed memory to <strong><span class="highlight-cyan">user processes</span></strong>. This will increase efficiency. We can reload the rarely used device drivers when we need them.</p>
+<p>Essentially, we have made the part of the memory space occupied by the OS <strong><span class="highlight-cyan">variable</span></strong>. The code we are keeping sometimes in memory and sometimes on disk is called <strong><span class="highlight-cyan">transient code</span></strong>. Contiguous memory allocation allows us to do this.</p>
+
+<h3 id="memory-allocation" class="note-heading">Memory Allocation <a href="#memory-allocation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>One of the simplest methods of memory allocation is to use <strong><span class="highlight-cyan">partitions</span></strong>. Instead of using the entire memory as a whole, we divide it into parts. The numbers of partitions we can make directly corresponds to the number of <strong><span class="highlight-cyan">processes</span></strong> we can have running at the same time. Spaces in memory that are unused are called <strong><span class="highlight-cyan">holes</span></strong>.</p>
+<p>Suppose we have three processes, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span>, which require <span class="math-inline"><span class="math-run math-style-p">100</span></span>, <span class="math-inline"><span class="math-run math-style-p">200</span></span> and <span class="math-inline"><span class="math-run math-style-p">150</span></span> bytes of memory respectively. However, we only have <span class="math-inline"><span class="math-run math-style-p">400</span></span> bytes available. If we allocate memory to <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span> will have to wait.</p>
+<p>Now, we might not have the freedom to allocate memory to processes side by side. We might have to deal with <strong><span class="highlight-cyan">holes</span></strong>. There are several schemes we can use to decide which location of memory to place a process in based on this.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">First Fit</span></strong> – Find the first hole and place the process there. Searching can begin at the start or where the last search ended.
+  </li>
+  <li><strong><span class="highlight-cyan">Best Fit</span></strong> – Find the smallest hole that is big enough to hold the process.
+  </li>
+  <li><strong><span class="highlight-cyan">Worst Fit</span></strong> – Find the largest hole available. This is useful for processes that might dynamically increase in size.
+  </li>
+</ol>
+
+<h3 id="fragmentation" class="note-heading">Fragmentation <a href="#fragmentation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">first-fit</span></strong> and <strong><span class="highlight-cyan">best-fit</span></strong> strategies both suffer from <strong><span class="highlight-cyan">external fragmentation</span></strong>. As processes are loaded and removed repeatedly, the holes get broken into <strong><span class="highlight-cyan">small pieces</span></strong>. Eventually, we will have a situation where there is enough space to hold a process, but the holes are <strong><span class="highlight-cyan">not contiguous</span></strong>, which prevents us from using them. The small holes are called <strong><span class="highlight-cyan">external fragments</span></strong>.</p>
+<p>The <strong><span class="highlight-cyan">worst-fit</span></strong> strategy on the other hand, suffers from <strong><span class="highlight-cyan">internal fragmentation</span></strong>. This is when a process is assigned to a hole that is <strong><span class="highlight-cyan">too large</span></strong>, which leaves unused memory internal to the partition.</p>
+<p>When we <strong><span class="highlight-cyan">defragment</span></strong> memory, things are moved around to bring the holes together, thus improving memory utilization. This is also called <strong><span class="highlight-cyan">compaction</span></strong>.</p>
+<p><br></p>
+
+<h2 id="4-segmentation" class="note-heading">8.4 Segmentation <a href="#4-segmentation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We already know that <strong><span class="highlight-cyan">logical address</span></strong> do not correspond to <strong><span class="highlight-cyan">physical addresses</span></strong>. If we create an array, the actual storage of values may not be one after another like we imagine. If we have a bunch of functions in a program, each function may be stored in a different memory location.</p>
+<p>The <strong><span class="highlight-cyan">logical address space</span></strong> generated by the CPU is a collection of <strong><span class="highlight-cyan">segments</span></strong>, each of which has a number and length. The different logical addresses specify the segment number and the <strong><span class="highlight-cyan">offset</span></strong> within the segment, i.e. <code>&lt;segment-number, offset&gt;</code>.</p>
+
+<h3 id="segmentation-hardware" class="note-heading">Segmentation Hardware <a href="#segmentation-hardware" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>To convert the segment number and offset of a logical address to a physical address, we need <strong><span class="highlight-cyan">segmentation hardware</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-08/image4.svg" alt="Picture 1" loading="lazy" class="note-img" width="445" height="313" style="width: min(100%, 445px); aspect-ratio: 445 / 313;" /></figure>
+<p>The <strong><span class="highlight-cyan">segment number</span></strong> is used to locate a segment within the <strong><span class="highlight-cyan">segment table</span></strong>. This table consists of records that contain the <strong><span class="highlight-cyan">limit</span></strong> and <strong><span class="highlight-cyan">base</span></strong> of different segments. Once this data is located, we check whether the <strong><span class="highlight-cyan">offset</span></strong> provided is within the limit or not. If it is not, then we throw an <strong><span class="highlight-cyan">error</span></strong>. If it is, we add it to the <strong><span class="highlight-cyan">base address</span></strong>, which gives us the physical address.</p>
+<p><br></p>
+
+<h2 id="5-paging" class="note-heading">8.5 Paging <a href="#5-paging" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Paging</span></strong> gives us the same benefits as segmentation, but without the issues presented by <strong><span class="highlight-cyan">external fragmentation</span></strong>. Here, <strong><span class="highlight-cyan">logical memory</span></strong> is divided into <strong><span class="highlight-cyan">pages</span></strong>. </p>
+<p>In paging, we divide both the logical memory and the physical memory into <strong><span class="highlight-cyan">blocks</span></strong> of the same size. For the logical memory, the blocks are called <strong><span class="highlight-cyan">pages</span></strong>. For physical memory, the blocks are called <strong><span class="highlight-cyan">frames</span></strong>.</p>
+<p>A specific logical address consists of a <strong><span class="highlight-cyan">page number</span></strong> (<span class="math-inline"><span class="math-run math-style-p">p</span></span>) and an <strong><span class="highlight-cyan">offset</span></strong> (<span class="math-inline"><span class="math-run math-style-p">d</span></span>). The page number is used to retrieve the <strong><span class="highlight-cyan">base address</span></strong> of the page from a <strong><span class="highlight-cyan">page table</span></strong>.</p>
+<p>A page number cannot be defined arbitrarily. There are some rules.</p>
+<p>Say the <strong><span class="highlight-cyan">page size</span></strong> we are dealing with is <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">n</span></sup></span>. Having the size as a <strong><span class="highlight-cyan">power of </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">2</span></span></span> has lots of benefits. The total <strong><span class="highlight-cyan">logical memory</span></strong> that we have can be represented as <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">m</span></sup></span>, meaning there are <span class="math-inline"><span class="math-run math-style-p">m</span></span> bits.</p>
+<p>The <strong><span class="highlight-cyan">left-most</span></strong> <span class="math-inline"><span class="math-run math-style-p">m-n</span></span> bits from the logical address create the <strong><span class="highlight-cyan">page number</span></strong>, while the <strong><span class="highlight-cyan">right-most</span></strong> <span class="math-inline"><span class="math-run math-style-p">n</span></span> bits create the <strong><span class="highlight-cyan">page offset</span></strong>. This should be clearer with an example.</p>
+<p>Consider that <span class="math-inline"><span class="math-run math-style-p">m=4</span></span> and <span class="math-inline"><span class="math-run math-style-p">n=2</span></span>, so that we have a <strong><span class="highlight-cyan">page size</span></strong> of <strong><span class="highlight-cyan">4 bytes</span></strong> and a <strong><span class="highlight-cyan">logical address space</span></strong> of <strong><span class="highlight-cyan">16 bytes</span></strong>. Say the <strong><span class="highlight-cyan">physical memory</span></strong> is of <strong><span class="highlight-cyan">32 bytes</span></strong>, so that it can hold a total of <strong><span class="highlight-cyan">8 pages</span></strong>.</p>
+<p>Since <span class="math-inline"><span class="math-run math-style-p">m=4</span></span>, and we are using the left-most two bits for <strong><span class="highlight-cyan">page numbers</span></strong>, the only valid page numbers are <span class="math-inline"><span class="math-run math-style-p">0</span></span>, <span class="math-inline"><span class="math-run math-style-p">1</span></span>, <span class="math-inline"><span class="math-run math-style-p">2</span></span> and <span class="math-inline"><span class="math-run math-style-p">3</span></span>. From this, we can use the different <strong><span class="highlight-cyan">logical addresses</span></strong> to calculate the page number and the offset.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">p</span></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">d</span></span></div></th></tr></thead><tbody><tr><td><p>LA(0)</p></td><td><p>00</p></td><td><p>00</p></td></tr><tr><td><p>LA(3)</p></td><td><p>00</p></td><td><p>11</p></td></tr><tr><td><p>LA(4)</p></td><td><p>01</p></td><td><p>00</p></td></tr><tr><td><p>LA(13)</p></td><td><p>11</p></td><td><p>01</p></td></tr></tbody></table></div><p>In the <strong><span class="highlight-cyan">page table</span></strong>, the indices for each page number has a <strong><span class="highlight-cyan">frame number</span></strong>. We use this to locate the frame in the physical memory.</p>
+<figure class="note-figure"><img src="../images/note-08/image6.svg" alt="Picture 1" loading="lazy" class="note-img" width="64" height="118" style="width: min(100%, 64px); aspect-ratio: 64 / 118;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-08/image8.svg" alt="Picture 2" loading="lazy" class="note-img" width="447" height="74" style="width: min(100%, 447px); aspect-ratio: 447 / 74;" /></figure>
+<p>Finally, we can calculate the <strong><span class="highlight-cyan">physical address</span></strong> as <span class="math-inline"><span class="math-run math-style-p">Frame Number&#215;Page Size+Offset</span></span>. For example, LA(3) would be stored in memory location <span class="math-inline"><span class="math-run math-style-p">5&#215;4+3=23</span></span>.</p>
+
+<h3 id="internal-fragmentation" class="note-heading">Internal Fragmentation <a href="#internal-fragmentation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Paging does not suffer from external fragmentation, but it does suffer from <strong><span class="highlight-cyan">internal fragmentation</span></strong>. If we have pages of <span class="math-inline">2048</span> bytes for example, and a process of <span class="math-inline">72766</span> bytes, the process will need 35 pages and would leave <span class="math-inline">1086</span> bytes left. In the worst case, we could have <span class="math-inline">2047</span> bytes left, with just 1 byte being used by a process.</p>
+<p>To avoid this, the <strong><span class="highlight-cyan">page sizes</span></strong> need to be <strong><span class="highlight-cyan">optimally defined</span></strong>, not so small that there is too much overhead and not so large that there is a lot of internal fragmentation.</p>
+
+<h3 id="translation-lookaside-buffer" class="note-heading">Translation Lookaside Buffer <a href="#translation-lookaside-buffer" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">page table</span></strong> we are using is itself stored on the physical memory. Thus, we need to access the physical memory once to get the frame number and once more to get the data. <strong><span class="highlight-cyan">Two accesses</span></strong> will cost us twice the time. If a single access takes <span class="math-inline"><span class="math-run math-style-p">100 ns</span></span>, we will need <span class="math-inline"><span class="math-run math-style-p">200 ns</span></span> for a single access.</p>
+<p>To avoid this, the <strong><span class="highlight-cyan">translation lookaside buffer</span></strong> (TLB) is used. This stores all the recently used entries from the page table on the <strong><span class="highlight-cyan">main memory</span></strong>. The TLB is more commonly called the <strong><span class="highlight-cyan">L1 or L2 cache</span></strong>.</p>
+<p>If we cannot find a page we need in the TLB, it still needs to be retrieved from the page table. This is called a <strong><span class="highlight-cyan">TLB miss</span></strong>. The ratio of the number of times we find a page on the TLB to the number of times we have a TLB miss is called the <strong><span class="highlight-cyan">hit ratio</span></strong>.</p>
+<p>This directly corresponds to the <strong><span class="highlight-cyan">average access time</span></strong> we have. If we have a 80% hit ratio, we will need <span class="math-inline"><span class="math-run math-style-p">100 ns</span></span> to access our data 80% of the time and <span class="math-inline"><span class="math-run math-style-p">200 ns</span></span> to access our data 20% of the time. Thus, the average access time is <span class="math-inline"><span class="math-run math-style-p">0.8&#215;100+0.2&#215;200=120 ns</span></span>. The higher the hit ratio, the lower the average access time.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-07-chapter-07-deadlocks.html" class="prev">&larr; 07. Chapter 07: Deadlocks</a>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

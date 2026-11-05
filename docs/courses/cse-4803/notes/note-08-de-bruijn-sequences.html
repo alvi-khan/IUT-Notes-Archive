@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08. De Bruijn Sequences - CSE 4803 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4803</a><span>/</span><span class="current">08. De Bruijn Sequences</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4803: Graph Theory</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-00-pre-introduction-discarded-materials.html" class="nav-link ">
+    <span class="nav-num">00.</span>
+    <span class="nav-text">Pre-Introduction (Discarded Materials)</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-paths-and-circuits.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Paths and Circuits</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-trees.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-cut-sets-and-cut-vertices.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 04: Cut-Sets and Cut-Vertices</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-planar-and-dual-graphs.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 05: Planar and Dual Graphs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-08-coloring-covering-and-partitioning.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 08: Coloring, Covering and Partitioning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-09-directed-graphs.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 09: Directed Graphs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-de-bruijn-sequences.html" class="nav-link active">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">De Bruijn Sequences</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-graph-traversal-algorithms.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Graph Traversal Algorithms</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 08</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4803</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2008/CSE%204803%20%28Graph%20Theory%29/Notes/08.%20De%20Bruijn%20Sequences.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">De Bruijn Sequences</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (4 sections)</summary>
+  <ul>
+    <li ><a href="#applications">Applications</a></li>
+<li style="padding-left: 1rem;"><a href="#brute-force-attacks">Brute Force Attacks</a></li>
+<li style="padding-left: 1rem;"><a href="#angle-detection">Angle Detection</a></li>
+<li style="padding-left: 1rem;"><a href="#stream-ciphers">Stream Ciphers</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>Suppose we have the following sequence:</p>
+<figure class="note-figure"><img src="../images/note-08/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="204" height="215" style="width: min(100%, 204px); aspect-ratio: 204 / 215;" /></figure>
+<p>If we consider groups of 4 bits, then there are 16 possible combinations. All 16 of these combinations can be formed using the sequence above. As shown by the braces, we are considering groups to be formed by shifting 1 bit at a time and also joining the end of the sequence to the start.</p>
+<p>The sequence above is a <strong><span style="color:#79B8FF;">De Bruijn Sequence</span></strong> because it is able to cover all of the combinations. We can represent this graphically. In the graph below, each node represents a 3-bit number and the edge indicates a change in which the left-most digit is dropped and the number shown on the edge is added to the right.</p>
+<figure class="note-figure"><img src="../images/note-08/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="602" height="275" style="width: min(100%, 560px); aspect-ratio: 602 / 275;" /></figure>
+<p>We can use the edges to form a sequence: 000<strong><span style="color:#79B8FF;">0</span></strong>, 000<strong><span style="color:#79B8FF;">1</span></strong>, 001<strong><span style="color:#79B8FF;">0</span></strong>, …. Essentially, we are consider the node we are currently on and the edge used to get there (the number in bold being the edge). If we follow this sequence, we will find that it is the same as the sequence shown earlier. This sequence covers <strong><span style="color:#79B8FF;">all the edges</span></strong>, thus making it an Euler line. If we change the order in which we traverse the edges while still forming an Euler line, we will end up with a different sequence that is also a De Bruijn sequence. There are <span class="math-inline">2<sup>r</sup></span> possible sequences, where <span class="math-inline">r</span> is the number of bits. Thus, for our case, there are <span class="math-inline">2<sup>4</sup>=16</span> possible sequences.</p>
+
+<h2 id="applications" class="note-heading">Applications <a href="#applications" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="brute-force-attacks" class="note-heading">Brute Force Attacks <a href="#brute-force-attacks" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Consider a lock with a 4 digit pin. There are 10 possible digits at each position, meaning there are <span class="math-inline">10<sup>4</sup>=10000</span> combinations. If we want to try all the combinations, entering each combination will require 4 button presses, giving us 40000 button presses in total. However, if we create a De Bruijn sequence and follow that, we can cover all the combinations with just 10003 button presses. For an <span class="math-inline">r</span> digit pin with <span class="math-inline">b</span> possible digits at each position, there are <span class="math-inline">b<sup>r</sup>+(r-1)</span> button presses.</p>
+<p><br></p>
+
+<h3 id="angle-detection" class="note-heading">Angle Detection <a href="#angle-detection" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>De Bruijn cycles are also used for <strong><span style="color:#79B8FF;">angle detection</span></strong> in some cases.</p>
+<figure class="note-figure"><img src="../images/note-08/image1.png" alt="Picture 4" loading="lazy" class="note-img" width="204" height="215" style="width: min(100%, 204px); aspect-ratio: 204 / 215;" /></figure>
+<p>Suppose we choose a number, 15. The start of the sequence is always fixed at the top of the circle. Thus, the number represented by 15, 1111, starts at the left-hand side. This forms an angle, as shown below:</p>
+<figure class="note-figure"><img src="../images/note-08/image3.png" alt="Picture 5" loading="lazy" class="note-img" width="250" height="266" style="width: min(100%, 250px); aspect-ratio: 250 / 266;" /></figure>
+<p>We will always consider the start of the angle to be at the bottom of the circle and go anti-clockwise. Thus, we can represent the angle (270 degrees) using just the number 15.</p>
+
+<h3 id="stream-ciphers" class="note-heading">Stream Ciphers <a href="#stream-ciphers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>De Bruijn sequences are used directly in <strong><span style="color:#79B8FF;">stream ciphers</span></strong>. A sequence is generated which is XORed with the bits of some plain text to create the cipher text. Since the number of possible Euler lines grows exponentially as we increase the sizes of the groups being considered in the sequence, the encryption can be difficult to crack.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-07-chapter-09-directed-graphs.html" class="prev">&larr; 07. Chapter 09: Directed Graphs</a>
+  <a href="note-09-graph-traversal-algorithms.html" class="next">09. Graph Traversal Algorithms &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

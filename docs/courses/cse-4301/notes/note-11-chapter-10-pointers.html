@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11. Chapter 10: Pointers - CSE 4301 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4301</a><span>/</span><span class="current">11. Chapter 10: Pointers</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4301: Object-Oriented Programming</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction-to-object-oriented-programming.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Object-Oriented Programming</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 2</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 3</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 5</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-objects-and-classes.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-arrays-and-strings.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-07-overview-of-basic-concepts-in-c.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Overview of Basic Concepts in C++ - Chapter 7</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-08-operator-overloading.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 8</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-09-inheritence.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 9: Inheritance</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-10-pointers.html" class="nav-link active">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 10: Pointers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-11-virtual-functions.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 11: Virtual Functions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-chapter-12-streams-and-files.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Chapter 12: Stream and Files</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-chapter-13-multifile-programs.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Chapter 13: Multifile Programs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-chapter-14-templates-and-exceptions.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Chapter 14: Templates and Exceptions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-chapter-15-the-standard-template-library.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Chapter 15: The Standard Template Library</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 11</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4301</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204301%20%28Object-Oriented%20Programming%29/Notes/Chapter%2010%20-%20Pointers.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 10: Pointers</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (6 sections)</summary>
+  <ul>
+    <li ><a href="#pointer-to-void">Pointer to void</a></li>
+<li ><a href="#pointers-and-arrays">Pointers and Arrays</a></li>
+<li ><a href="#pointers-to-string-constants">Pointers to String Constants</a></li>
+<li ><a href="#const-modifiers-and-pointers">const Modifiers and Pointers</a></li>
+<li ><a href="#pointers-and-objects">Pointers and Objects</a></li>
+<li ><a href="#memory-management">Memory Management</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>Pointers hold the address of a particular variable.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">int *ptr;   //declaring the pointer
+int p = 10;
+ptr = &amp;p;  //assigning memory address
+cout&lt;&lt;ptr; //prints address;
+cout&lt;&lt;*ptr;    //prints value at address, i.e. value of p</code></pre>
+</div>
+<p>The <code><span class="highlight-magenta">&amp;</span></code> operator is called the address-of operator, and is used to access the address of a variable. The <code><span class="highlight-magenta">*</span></code> operator is called the pointer to operator when used in the declaration, and the dereference operator, or indirection operator, or contents of operator, and essentially means &#39;the value of the variable pointed to by&#39;, when used to access the value of the variable being pointed to.</p>
+<p>Variables of different types store data in different ways. Thus, we need to specify the type while declaring a pointer, so that the memory address it will store can be interpreted in the correct manner.</p>
+<p><strong><br></strong></p>
+
+<h2 id="pointer-to-void" class="note-heading">Pointer to void <a href="#pointer-to-void" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>It is possible to create a pointer with no data type, that can point to any data type.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">void *ptr;</code></pre>
+</div>
+<p>It is also possible to convert data of one type into another type before setting its address to a pointer.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">ptrint = reinterpret_cast&lt;int*&gt;(flovar);
+ptrflo = reinterpret_cast&lt;float*&gt;(intvar);</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="pointers-and-arrays" class="note-heading">Pointers and Arrays <a href="#pointers-and-arrays" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Arrays take up consecutive spaces in memory. Thus, if a pointer is set to the first element, we can simply increment it to get the second element like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">int ar[10];
+int *ptr = ar; //points to ar[0];
+ptr++; //points to ar[1];</code></pre>
+</div>
+<p>Incrementing a pointer like this does not necessarily mean increasing the address by 1, say from 100 to 101. Integers for example, take up 4 bytes of memory, so incrementing the pointer would increase the address by 4 bytes, say from 100 to 104.</p>
+<p><br></p>
+
+<h2 id="pointers-to-string-constants" class="note-heading">Pointers to String Constants <a href="#pointers-to-string-constants" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Writing this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">char str1[] = &quot;Hello&quot;;</code></pre>
+</div>
+<p>is the same as writing this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">char *str2 = &quot;Hello&quot;;</code></pre>
+</div>
+<p>The difference is that the array form is a pointer constant, an address itself, and thus cannot be changed, while the pointer form is a pointer variable, directions to an address, and can be changed. If we simply write <code><span class="highlight-cyan">str2</span><span class="highlight-magenta">++</span></code>, the ‘<code><span style="color:#2ACA7C;">H</span></code>’ will disappear. Every other function, including accessing characters at specific indexes, is the same.</p>
+<p><code><span class="highlight-magenta"><br></span></code></p>
+
+<h2 id="const-modifiers-and-pointers" class="note-heading"><code><span class="highlight-magenta">const</span></code> Modifiers and Pointers <a href="#const-modifiers-and-pointers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">const int *ptr;</code></pre>
+</div>
+<p>Here, <code>ptr</code> points to a <code><span class="highlight-magenta">const</span></code> integer, so we cannot change the value of what <code>ptr</code> points to, but we can change what <code>ptr</code> points to.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">int * const ptr;</code></pre>
+</div>
+<p>Here, <code>ptr</code> itself is a <code><span class="highlight-magenta">const</span></code>, so we cannot make it point to something else, but we can change the value of what it is pointing to.</p>
+<p><br></p>
+
+<h2 id="pointers-and-objects" class="note-heading">Pointers and Objects <a href="#pointers-and-objects" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>When we create a pointer to an object, it points to the memory address of the object. The data contained within the object has other, separate memory addresses.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">MyClass *ptr;
+ptr = &amp;obj;    //ptr now points to an object, obj, of MyClass</code></pre>
+</div>
+<p>An important thing to note about pointers, related to classes and structures, is that while they can hold pointers to objects of their own type, they cannot hold their own objects.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class SomeClass
+{
+    SomeClass *ptr;    //this is fine
+};
+class SomeClass
+{
+    SomeClass obj; //this is not; error
+};</code></pre>
+</div>
+<p><strong><br></strong></p>
+
+<h2 id="memory-management" class="note-heading">Memory Management <a href="#memory-management" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The C language had a very difficult process to allocate memory dynamically. C++ makes it much easier.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">MyClass *ptr;
+ptr = new MyClass();</code></pre>
+</div>
+<p>The keyword <code><span class="highlight-magenta">new</span></code> is used to allocate memory for an object of <code><span style="color:#2ACA7C;">M</span><span style="color:#2ACA7C;">yClass</span></code> and <code>ptr</code> is made to point to it. Notice that the object has no name and cannot be accessed without <code>ptr</code>. Thus, if we made <code>ptr</code> point to something else, we would lose access to this object. This creates a very dangerous situation, since we allocated memory and then lost track of the object. This can cause a lot of problems. Thus, whenever we allocate memory like this, we need to make sure to remove the memory space before ending the program, since it will not be removed automatically. We can free the memory space like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">delete ptr;</code></pre>
+</div>
+<p>Note that this does not clear the memory space, but makes the data there invalid. If we somehow printed the data in that specific memory space, there is a good chance that we will no longer get the data we originally had since it has been overwritten.</p>
+<p><br></p>
+<p>Destructor functions come in handy in this scenario. We can use them to automatically clear up memory used by our objects. Consider the following class:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">class String
+{
+    char *ptr;
+public:
+    string (const char *ch)
+    {
+        int len = strlen(ch);
+        ptr = new char[len+1]; //allocating memory
+        strcpy(ptr, ch);
+    }
+    ~String()
+    {
+        delete[] ptr;  //remove memory
+    }
+};</code></pre>
+</div>
+<p>Notice that <code><span class="highlight-magenta">delete[]</span></code> is being used here instead of <code><span class="highlight-magenta">delete</span></code>. This is done since <code>ptr</code> points to an array of characters. <code><span class="highlight-magenta">delete[]</span></code> is used to delete arrays while <code><span class="highlight-magenta">delete</span></code> is used to delete non-array objects.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-10-chapter-09-inheritence.html" class="prev">&larr; 10. Chapter 9: Inheritance</a>
+  <a href="note-12-chapter-11-virtual-functions.html" class="next">12. Chapter 11: Virtual Functions &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

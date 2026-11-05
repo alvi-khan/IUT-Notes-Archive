@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09. Chapter 9: Introduction to Data-Link Layer - CSE 4405 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4405</a><span>/</span><span class="current">09. Chapter 9: Introduction to Data-Link Layer</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4405: Data and Telecommunications</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction-to-data-and-telecommunications.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1 - Introduction to Data and Telecommunications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-network-models.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Network Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-data-and-signals.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Data and Signals</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-digital-transmission.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Digital Transmission</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-analogue-transmission.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Analogue Transmission</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-bandwidth-utilization.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6: Bandwidth Utilization – Multiplexing and Spreading</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-transmission-media.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7: Transmission Media</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-switching.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 8: Switching</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-09-introduction-to-data-link-layer.html" class="nav-link active">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 9: Introduction to Data-Link Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-10-error-detection-and-correction.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 10: Error Detection and Correction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-11-data-link-control.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Data Link Control</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-12-multiple-access.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Multiple Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-gsm.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">GSM</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-the-cellular-concept.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">The Cellular Concept</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 09</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4405</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2004/CSE%204405%20%28Data%20and%20Telecommunications%29/Notes/Chapter%2009%20-%20Introduction%20to%20Data-Link%20Layer.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 9: Introduction to Data-Link Layer</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (9 sections)</summary>
+  <ul>
+    <li ><a href="#1-introduction">9.1 Introduction</a></li>
+<li style="padding-left: 1rem;"><a href="#nodes-and-links">Nodes and Links</a></li>
+<li style="padding-left: 1rem;"><a href="#framing">Framing</a></li>
+<li style="padding-left: 1rem;"><a href="#error-control">Error Control</a></li>
+<li style="padding-left: 1rem;"><a href="#flow-control">Flow Control</a></li>
+<li style="padding-left: 1rem;"><a href="#access-control">Access Control</a></li>
+<li ><a href="#2-link-layer-addressing">9.2 Link-Layer Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#types-of-addressing">Types of Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#address-resolution-protocol">Address Resolution Protocol</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><code><span style="color:#F03A47;"><br></span></code></p>
+<p><code><span style="color:#F03A47;">For this chapter, make sure to follow the 5</span><sup><span style="color:#F03A47;">th</span></sup><span style="color:#F03A47;"> edition of the book. The 4</span><sup><span style="color:#F03A47;">th</span></sup><span style="color:#F03A47;"> edition has different content in this chapter. There are no slides available for this chapter.</span></code></p>
+<p><br></p>
+
+<h2 id="1-introduction" class="note-heading">9.1 Introduction <a href="#1-introduction" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The main work of the data-link layer involves framing, access control, flow control and error control.</p>
+
+<h3 id="nodes-and-links" class="note-heading">Nodes and Links <a href="#nodes-and-links" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The data-link layer is also responsible for physical addressing, done using MAC addressing in ethernet. It is responsible for node-to-node delivery. Nodes refer to any devices on the network, including any routers. There are links in between the nodes, referring to the physical networks between them.</p>
+
+<h3 id="framing" class="note-heading">Framing <a href="#framing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The physical address changes from one hop to another, since the jurisdiction of the physical address is limited to that scope. This needs to be done since the global IP addressing that can identify any device on the internet is too large for routers to handle.</p>
+<figure class="note-figure"><img src="../images/note-09/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="529" height="205" style="width: min(100%, 529px); aspect-ratio: 529 / 205;" /></figure>
+<p>In the above diagram, we can see that the source data link layer encapsulates one frame, the intermediate device decapsulates it and encapsulates a different frame and that is finally decapsulated at the destination. The encapsulation and decapsulation may seem like overkill for a process in which just the physical address is changing, but in reality, this needs to be done because the entire frame changes. The link between the source and the intermediate device is not necessarily the same as that between the intermediate device and the destination. For example, maybe the first link is an ethernet cable while the second is a wireless connection. The frame created at each hop is created based on the physical connection the frame will be travelling through, so each frame is different.</p>
+
+<h3 id="error-control" class="note-heading">Error Control <a href="#error-control" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When being transported, some of the data may become corrupted due to a variety of reasons. This is handled by error control. In data communication, when errors are detected, the data is just retransmitted since that is easier than actually correcting the data. Sometimes however, especially in real-time communication, it might not be feasible to retransmit data since that would cause problems like jitter. In those cases, error correction is attempted.</p>
+
+<h3 id="flow-control" class="note-heading">Flow Control <a href="#flow-control" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>It is possible that the sender is sending data so fast that the receiver cannot process it in time. This would cause the receiver’s buffer to overflow leading to data loss. To ensure this does not happen, flow control balances the rate of data transmission. Flow control needs assistance from the receiver’s side to work properly</p>
+
+<h3 id="access-control" class="note-heading">Access Control <a href="#access-control" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Access control may seem a little unfamiliar. This essentially means that if multiple users are using the network at the same time, as happens in multidrop networks, it is the data-link layer’s job to ensure everyone is able to mutually exclusively use the network. To do this, the data-link layer is divided into two sublayers, medium access control (MAC) and logical link control or data link layer. The MAC layer deals with access control.</p>
+<p><br></p>
+
+<h2 id="2-link-layer-addressing" class="note-heading">9.2 Link-Layer Addressing <a href="#2-link-layer-addressing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In a frame, the way addresses are setup follows this pattern:</p>
+<p>Destination Physical Address → Source Physical Address → Source Logical Address → Destination Logical Address → Data</p>
+<figure class="note-figure"><img src="../images/note-09/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="205" height="55" style="width: min(100%, 205px); aspect-ratio: 205 / 55;" /></figure>
+<p>The inner portion of the frame, the part with the two logical addresses and the data, is called the datagram. This portion was created by the network layer. It remains unchanged between hops.</p>
+<figure class="note-figure"><img src="../images/note-09/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="501" height="353" style="width: min(100%, 501px); aspect-ratio: 501 / 353;" /></figure>
+<p>This diagram shows an example of the path a datagram takes. It simply shows that the frames are changing at every hop.</p>
+<p>There is one important thing to notice. Consider the router R1. When a frame was arriving at R1, the destination for the frame was L2. However, when leaving R1, the source is not L2, but rather L4. This is again because a completely different connection is being entered now and a completely new frame must be created. This frame cannot use the destination address for the previous frame as its source address because the type of connection is different. If the same address was used, the new connection would be unable to use it.</p>
+<p>Also notice that the routers have multiple IP addresses, one at each interface. This is because an IP address or a logical address defines a point of connection in the internet. Since the router is connected at multiple points, it gets multiple IP addresses. This is like having a house at the corner of two streets with a gate at each street. To be able to identify which gate to use, we need a different address at each gate related to the street it is on.</p>
+<p>Thus, the router has a different physical and logical address at every interface.</p>
+<p>Another important question to answer is, how does the source know the IP address of the destination and the physical address of the next hop in the first place? The IP address of the destination is collected through the DNS service, which will be discussed in detail later on. The next hop is identified using the routing table available at the source machine, but this routing table only provides the IP address of the next hop. We still need the physical address to be able to create the frame. The physical address of the next hop is determined using the address resolution protocol (ARP), which we will discuss soon. This process occurs at every hop.</p>
+<p><br></p>
+
+<h3 id="types-of-addressing" class="note-heading">Types of Addressing <a href="#types-of-addressing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are three types of addressing used in the data-link layer:</p>
+
+<ol class="note-list" style="list-style-type: lower-roman;">
+  <li>Unicast Address
+  </li>
+  <li>Multicast Address
+  </li>
+  <li>Broadcast Address
+  </li>
+</ol>
+<p>All of these are physical addresses obviously. They are all 12-digit hexadecimal codes, with every 2 digits separated by colons. Thus, there are a total of 48 bits.</p>
+<p>A unicast address is used with a unicast packet, which is intended for one entity in a link. This is one example:</p>
+<p><code>A3:34:45:11:92:F1</code></p>
+<p>A multicast address is used with a multicast packet, which is intended for more than one entity in a link. This is an example:</p>
+<p><code>A2:34:45:11:92:F1</code></p>
+<p>A question may now arise as to how we would differentiate a multicast address from a unicast one, since they are similar. If the second digit from the left is an even number, then this is a multicast address. Every two digits represents 8 bits. Thus, there are 6 octets. In the first octet, if the LSB is 0, it always produces an even number in the second digit.</p>
+<p>A broadcast address is used with a broadcast packet, intended for every single entity on the link. The broadcast address is unique. It is all 1s. In hexadecimal, this means</p>
+<p><code>FF:FF:FF:FF:FF:FF</code></p>
+
+<h3 id="address-resolution-protocol" class="note-heading">Address Resolution Protocol <a href="#address-resolution-protocol" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>As discussed previously, once a node has identified the next hop’s IP address using the routing table, it still needs to know its physical address. This is where the ARP comes in. The ARP sends out a broadcast packet with a request for the IP address to identify itself. Every hop on the link gets the request, but only the one who has the specified IP address responds with its physical address. This response is a unicast packet.</p>
+<p><br></p>
+<p>An example for the entire process described in this chapter is given below:</p>
+<figure class="note-figure"><img src="../images/note-09/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="459" height="339" style="width: min(100%, 459px); aspect-ratio: 459 / 339;" /></figure>
+<figure class="note-figure"><img src="../images/note-09/image10.svg" alt="Picture 5" loading="lazy" class="note-img" width="468" height="335" style="width: min(100%, 468px); aspect-ratio: 468 / 335;" /></figure>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-08-chapter-08-switching.html" class="prev">&larr; 08. Chapter 8: Switching</a>
+  <a href="note-10-chapter-10-error-detection-and-correction.html" class="next">10. Chapter 10: Error Detection and Correction &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

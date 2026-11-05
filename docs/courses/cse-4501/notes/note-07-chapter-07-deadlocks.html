@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07. Chapter 07: Deadlocks - CSE 4501 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4501</a><span>/</span><span class="current">07. Chapter 07: Deadlocks</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4501: Operating Systems</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1: Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-operating-system-structures.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 02: Operating System Structures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-processes.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Processes</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-threads.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 04: Threads</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-process-synchronization.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 05: Process Synchronization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-cpu-scheduling.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 06: CPU Scheduling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-deadlocks.html" class="nav-link active">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 07: Deadlocks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-main-memory.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 08: Main Memory</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 07</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4501</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204501%20%28Operating%20Systems%29/Notes/Chapter%2007%20-%20Deadlocks.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 07: Deadlocks</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (21 sections)</summary>
+  <ul>
+    <li ><a href="#system-model">System Model</a></li>
+<li ><a href="#deadlock-characterizations">Deadlock Characterizations</a></li>
+<li ><a href="#resource-allocation-graphs">Resource Allocation Graphs</a></li>
+<li ><a href="#handling-deadlocks">Handling Deadlocks</a></li>
+<li ><a href="#deadlock-prevention">Deadlock Prevention</a></li>
+<li style="padding-left: 1rem;"><a href="#preventing-mutual-exclusion">Preventing Mutual Exclusion</a></li>
+<li style="padding-left: 1rem;"><a href="#preventing-hold-and-wait">Preventing Hold and Wait</a></li>
+<li style="padding-left: 1rem;"><a href="#preventing-no-pre-emption">Preventing No Pre-Emption</a></li>
+<li style="padding-left: 1rem;"><a href="#preventing-circular-wait">Preventing Circular Wait</a></li>
+<li style="padding-left: 1rem;"><a href="#side-effects">Side Effects</a></li>
+<li ><a href="#deadlock-avoidance">Deadlock Avoidance</a></li>
+<li style="padding-left: 1rem;"><a href="#safe-state">Safe State</a></li>
+<li style="padding-left: 1rem;"><a href="#resource-allocation-graph-algorithm">Resource Allocation Graph Algorithm</a></li>
+<li style="padding-left: 1rem;"><a href="#banker-s-algorithm">Banker’s Algorithm</a></li>
+<li style="padding-left: 1rem;"><a href="#safety-algorithm">Safety Algorithm</a></li>
+<li style="padding-left: 1rem;"><a href="#resource-request-algorithm">Resource-Request Algorithm</a></li>
+<li ><a href="#6-deadlock-detection">7.6 Deadlock Detection</a></li>
+<li style="padding-left: 1rem;"><a href="#single-instance-for-each-resource">Single Instance for Each Resource</a></li>
+<li style="padding-left: 1rem;"><a href="#several-instance-of-a-resource-type">Several Instance of a Resource Type</a></li>
+<li style="padding-left: 1rem;"><a href="#detection-algorithm-usage">Detection-Algorithm Usage</a></li>
+<li ><a href="#7-recovery-from-deadlock">7.7 Recovery from Deadlock</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>A <strong><span class="highlight-cyan">deadlock</span></strong> is a set of <strong><span class="highlight-cyan">blocked processes</span></strong>, each holding one <strong><span class="highlight-cyan">resource</span></strong> while waiting to acquire another resource, which is in turn held by a different process in the set.</p>
+<p>For example, say a system has two tape drives and each one is being held by a different process. If both processes need both tape drives to continue, we have a deadlock.</p>
+<p>Deadlocks can cause <strong><span class="highlight-cyan">starvation</span></strong>.</p>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="system-model" class="note-heading">System Model <a href="#system-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For the different deadlock situations we will be examining next, we will be using a specific system model, as defined here.</p>
+<p>A system consists of a <strong><span class="highlight-cyan">finite</span></strong> number of <strong><span class="highlight-cyan">resources</span></strong> that are to be <strong><span class="highlight-cyan">distributed</span></strong> among several computing processes. The resource types could be <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">…</span></span>, <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">m</span></sub></span>. Examples of different resource types are CPU cycles, memory space, I/O devices, etc.</p>
+<p>Each resource type in turn has several identical <strong><span class="highlight-cyan">instances</span></strong>. The <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">i</span></sub></span>th resources has <span class="math-inline"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">i</span></sub></span> instances.</p>
+<p>A process may request as many resources as it requires, given that this number is not greater than the total number of resources available in the system. Each process utilizes a single resource as follows:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Request
+  </li>
+  <li>Use
+  </li>
+  <li>Release
+  </li>
+</ol>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="deadlock-characterizations" class="note-heading">Deadlock Characterizations <a href="#deadlock-characterizations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For a deadlock to occur, <strong><span class="highlight-cyan">four conditions</span></strong> must be met <strong><span class="highlight-cyan">simultaneously</span></strong>:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Mutual Exclusion</span></strong> – A single resource can only be used by a single process at a time.
+  </li>
+  <li><strong><span class="highlight-cyan">Hold and Wait</span></strong> – A process that is holding at least one resource must be waiting to acquire other resources that are held by other processes.
+  </li>
+  <li><strong><span class="highlight-cyan">No Pre-emption</span></strong> – A resource can only be released voluntarily by the process holding it, after that process has completed its task. This means the system cannot force a process to release the resource.
+  </li>
+  <li><strong><span class="highlight-cyan">Circular Wait</span></strong> – There exists a set of processes, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">…</span></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">n</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub></span>, such that the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th process is waiting for a resource held by the <span class="math-inline">(<span class="math-run math-style-p">i+1</span>)</span>th process. Thus, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub></span> is waiting for a resource held by <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> is waiting for a resource held by <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> and so on, until we reach <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">n</span></sub></span>, which is waiting for a resource held by <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub></span>.
+  </li>
+</ol>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="resource-allocation-graphs" class="note-heading">Resource Allocation Graphs <a href="#resource-allocation-graphs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span class="highlight-cyan">Resource Allocation Graph</span></strong> is a set of vertices, <span class="math-inline"><span class="math-run math-style-p">V</span></span>, and edges, <span class="math-inline"><span class="math-run math-style-p">E</span></span>.</p>
+<p><span class="math-inline"><span class="math-run math-style-p">V</span></span> is partitioned into two types, <span class="math-inline"><span class="math-run math-style-p">P</span></span>, the set consisting of all the <strong><span class="highlight-cyan">processes</span></strong> in the system, and <span class="math-inline"><span class="math-run math-style-p">R</span></span>, the set consisting of all the <strong><span class="highlight-cyan">resources</span></strong> in the system.</p>
+<p><span class="math-inline"><span class="math-run math-style-p">E</span></span> can also be of two types, a <strong><span class="highlight-cyan">request edge</span></strong>, which is a directed edge from <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">→</span><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">j</span></sub></span>, and an <strong><span class="highlight-cyan">assignment edge</span></strong>, which is a directed edge from <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">→</span><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">i</span></sub></span>.</p>
+<figure class="note-figure"><img src="../images/note-07/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="179" height="263" style="width: min(100%, 179px); aspect-ratio: 179 / 263;" /></figure>
+<p>The <strong><span class="highlight-cyan">dots</span></strong> inside the resources indicate <strong><span class="highlight-cyan">instances</span></strong>. Notice that request edges go from the process to the resource, but assignment edges go from the instance to the process.</p>
+<p>In the graph above, there is no deadlock, even though <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> are both still waiting. <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span> will eventually release <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">3</span></sub></span>, which will allow <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> to execute, which will eventually cause the release of <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span>, allowing <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> to execute.</p>
+<p>However, we only need to make a small change to cause a deadlock.</p>
+<figure class="note-figure"><img src="../images/note-07/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="189" height="277" style="width: min(100%, 189px); aspect-ratio: 189 / 277;" /></figure>
+<p>Now we will have a deadlock. <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span> will keep waiting for <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span>, but will never be able to get it, which will lead to a deadlock.</p>
+<p>The way to identify a deadlock is to look for <strong><span class="highlight-cyan">cycles</span></strong> in the graph. However, just having a cycle is not enough to cause a deadlock. Consider this scenario:</p>
+<figure class="note-figure"><img src="../images/note-07/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="192" height="245" style="width: min(100%, 192px); aspect-ratio: 192 / 245;" /></figure>
+<p>In this case, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">4</span></sub></span> will eventually release an instance of <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span>, which will allow <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span> to execute, thus breaking the cycle. Similarly, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> may release <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">1</span></sub></span> first, which will allow <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> to execute, also breaking the cycle.</p>
+
+<h2 id="handling-deadlocks" class="note-heading">Handling Deadlocks <a href="#handling-deadlocks" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are three methods to handling deadlocks:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Deadlock Prevention</span></strong> – We can ensure that the system never enters a deadlock state at all.
+  </li>
+  <li><strong><span class="highlight-cyan">Deadlock Avoidance</span></strong> – We can pretend that deadlocks never occur. This is used by most operating systems.
+  </li>
+  <li><strong><span class="highlight-cyan">Deadlock Detection and Recovery</span></strong> – We can allow a deadlock to occur and then recover from it once it does.
+  </li>
+</ol>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="deadlock-prevention" class="note-heading">Deadlock Prevention <a href="#deadlock-prevention" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In order to prevent deadlocks from occurring, we must restrain the ways in which requests can be made. All we need to do is ensure that one of the <strong><span class="highlight-cyan">four conditions</span></strong> required to cause a deadlock is <strong><span class="highlight-cyan">not met</span></strong>.</p>
+
+<h3 id="preventing-mutual-exclusion" class="note-heading">Preventing Mutual Exclusion <a href="#preventing-mutual-exclusion" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>It is <strong><span class="highlight-cyan">not possible</span></strong> to completely prevent deadlocks by denying mutual exclusion. This is because some resources are inherently <strong><span class="highlight-cyan">non-shareable</span></strong>.</p>
+
+<h3 id="preventing-hold-and-wait" class="note-heading">Preventing Hold and Wait <a href="#preventing-hold-and-wait" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can remove the hold-and-wait condition by ensuring that, whenever a process <strong><span class="highlight-cyan">requests</span></strong> a resource, it <strong><span class="highlight-cyan">does not hold</span></strong> other resources.</p>
+<p>One approach to doing this would be to ensure that a process has requested and has been allocated <strong><span class="highlight-cyan">all the resources</span></strong> it requires before it begins execution.</p>
+<p>Another approach is to allow a process to request resources only when it <strong><span class="highlight-cyan">has none</span></strong>. This would mean that a process can request some resources, use them and then be forced to release them before it can request more resources.</p>
+<p>Consider that a process copies data from a CD to a disk file and then prints the file with a printer. Under the first approach, it would take up the CD drive, the disk file and the printer throughout the whole execution. Under the second approach, it would take up the CD drive and disk file initially, and the disk file and the printer later on.</p>
+<p>The two approaches have two types of problems. For the first, it is that there is <strong><span class="highlight-cyan">low resource utilization</span></strong>. Processes are essentially being forced to take up resources for longer than they need them. For the second, <strong><span class="highlight-cyan">starvation</span></strong> could occur. A process that needs several resources simultaneously may end up waiting forever.</p>
+
+<h3 id="preventing-no-pre-emption" class="note-heading">Preventing No Pre-Emption <a href="#preventing-no-pre-emption" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If a process is <strong><span class="highlight-cyan">holding</span></strong> resources and <strong><span class="highlight-cyan">requests</span></strong> a resource that cannot immediately be allocated to it, all held resources are <strong><span class="highlight-cyan">released</span></strong>. The released resources become part of the list of resources the process is waiting for. The process will be started only when it can get a hold of all the resources it needs.</p>
+
+<h3 id="preventing-circular-wait" class="note-heading">Preventing Circular Wait <a href="#preventing-circular-wait" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>To prevent circular wait from occurring, we can impose an <strong><span class="highlight-cyan">order</span></strong> for resources by assigning a numeric value to each resource type. Each process will then be allowed to request resources in an <strong><span class="highlight-cyan">increasing order</span></strong> only, i.e. if the process requests resource 5, it can then only go on to request resource 1, 2, 3 or 4.</p>
+
+<h3 id="side-effects" class="note-heading">Side Effects <a href="#side-effects" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Side effects to using deadlock prevention mechanisms include:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Low Device Utilization</span></strong>
+  </li>
+  <li><strong><span class="highlight-cyan">Reduced System Throughput</span></strong>
+  </li>
+</ul>
+
+<h2 id="deadlock-avoidance" class="note-heading">Deadlock Avoidance <a href="#deadlock-avoidance" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Deadlock avoidance is by far the most sophisticated method of handling deadlocks and is the one used by most operating systems. To be able to avoid deadlocks, it is required that the system have some <strong><span class="highlight-cyan">a priori information</span></strong>. For example, if the system knows beforehand that one process will request the CD drive and then the printer and another process will request the printer and then the CD drive, it can make the second process wait in order to avoid a deadlock.</p>
+<p>There are multiple algorithms for deadlock avoidance. The simplest and most useful model requires each process to declare the <strong><span class="highlight-cyan">maximum number</span></strong> of each resource type it will require. The <strong><span class="highlight-cyan">deadlock avoidance algorithm</span></strong> then dynamically <strong><span class="highlight-cyan">examines</span></strong> the <strong><span class="highlight-cyan">resource allocation state</span></strong> to ensure that a <strong><span class="highlight-cyan">circular wait condition</span></strong> can never occur. The resource allocation state is defined by the number of <strong><span class="highlight-cyan">available and allocated resources</span></strong> and the <strong><span class="highlight-cyan">maximum demands</span></strong> of the process.</p>
+
+<h3 id="safe-state" class="note-heading">Safe State <a href="#safe-state" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When a process requests an available resource, the system must decide if allocating the resource leaves the system in a <strong><span class="highlight-cyan">safe state</span></strong>. The system is in a safe state if there is a <strong><span class="highlight-cyan">safe sequence of all processes</span></strong>.</p>
+<p>A sequence <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">…</span></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">n</span></sub></span>, is a safe sequence of processes if for each process <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">i</span></sub></span>, the resources it might still request can be satisfied using the <strong><span class="highlight-cyan">available resources</span></strong> and the resources currently held by the <strong><span class="highlight-cyan">processes before it</span></strong>. If a resource requested by the process <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">i</span></sub></span> is not available, it can simply wait until some process before it releases it.</p>
+<p>If a system is in a safe state, deadlocks will not occur. If it is not, there is a possibility of deadlocks. Avoidance essentially ensures that the system never enters an unsafe state.</p>
+<figure class="note-figure"><img src="../images/note-07/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="190" height="190" style="width: min(100%, 190px); aspect-ratio: 190 / 190;" /></figure>
+
+<h3 id="resource-allocation-graph-algorithm" class="note-heading">Resource Allocation Graph Algorithm <a href="#resource-allocation-graph-algorithm" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If each resource in our system has only <strong><span class="highlight-cyan">one instance</span></strong>, we can use the <strong><span class="highlight-cyan">Resource Allocation Graph Algorithm</span></strong> for deadlock avoidance. This uses the Resource Allocation Graph as described earlier, but introduces a new edge, a <strong><span class="highlight-cyan">claim edge</span></strong>.</p>
+<p>A claim edge goes from the process <span class="math-inline"><span class="math-run math-style-p">P</span></span> to the resource <span class="math-inline"><span class="math-run math-style-p">R</span></span>, but uses a <strong><span class="highlight-cyan">dashed arrow</span></strong>, as in <span class="math-inline"><span class="math-run math-style-p">P⇢R</span></span>. It represents the fact that the process <span class="math-inline"><span class="math-run math-style-p">P</span></span> <strong><span class="highlight-cyan">may request</span></strong> the resource <span class="math-inline"><span class="math-run math-style-p">R</span></span> in the future. When the actual request is made, the claim edge becomes a request edge. When a resource is released by a process, the assignment edge becomes a claim edge.</p>
+<p>Note that before a process begins execution, all its claim edge must be present, i.e. resources must be claimed a priori.</p>
+<figure class="note-figure"><img src="../images/note-07/image10.svg" alt="Picture 5" loading="lazy" class="note-img" width="196" height="196" style="width: min(100%, 196px); aspect-ratio: 196 / 196;" /></figure>
+<p>If a process makes a request, the request will only be granted if <strong><span class="highlight-cyan">converting</span></strong> the claim edge to an assignment edge does not put the system in an <strong><span class="highlight-cyan">unsafe state</span></strong>, i.e. a cycle is not produced.</p>
+<p>In the above graph, even if <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> requests <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span>, we cannot allocate it, since we will be put in a cycle. If <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> makes a request for <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">2</span></sub></span> later on then we will enter a deadlock.</p>
+
+<h3 id="banker-s-algorithm" class="note-heading">Banker’s Algorithm <a href="#banker-s-algorithm" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We already know that each resource can have <strong><span class="highlight-cyan">multiple instances</span></strong> and each process must declare <strong><span class="highlight-cyan">how many instances</span></strong> of each resource it will use at most. When a process requests a resource, it <strong><span class="highlight-cyan">may have to wait</span></strong> and when it does end up getting all the required resources, it must <strong><span class="highlight-cyan">return</span></strong> them in within a <strong><span class="highlight-cyan">finite time</span></strong>.</p>
+<p>In the <strong><span class="highlight-cyan">Banker’s Algorithm</span></strong>, we make use of a few data structures, which we will look at first. Here, keep in mind that <span class="math-inline"><span class="math-run math-style-p">n</span></span> is the number of processes and <span class="math-inline"><span class="math-run math-style-p">m</span></span> is the number of resource types.</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Available</span></strong> – This is a <strong><span class="highlight-cyan">vector</span></strong> of length <span class="math-inline"><span class="math-run math-style-p">m</span></span>. <span class="math-inline"><span class="math-run math-style-p">available</span>[<span class="math-run math-style-p">j</span>]<span class="math-run math-style-p">=k</span></span> indicates that the <span class="math-inline"><span class="math-run math-style-p">j</span></span>th resource has <span class="math-inline"><span class="math-run math-style-p">k</span></span> instances available.
+  </li>
+  <li><strong><span class="highlight-cyan">Max</span></strong> – This is an <span class="math-inline"><span class="math-run math-style-p">n&#215;m</span></span> matrix. <span class="math-inline"><span class="math-func"><span class="math-run math-style-p">max</span></span> [<span class="math-run math-style-p">i, j</span>]<span class="math-run math-style-p">=k</span></span> indicates that the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th process may request at most <span class="math-inline"><span class="math-run math-style-p">k</span></span> instances of the <span class="math-inline"><span class="math-run math-style-p">j</span></span>th resource.
+  </li>
+  <li><strong><span class="highlight-cyan">Allocation</span></strong> – This is also an <span class="math-inline"><span class="math-run math-style-p">n&#215;m</span></span> matrix. <span class="math-inline"><span class="math-run math-style-p">allocation</span>[<span class="math-run math-style-p">i, j</span>]<span class="math-run math-style-p">=k</span></span> indicates that the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th process has currently been allocated <span class="math-inline"><span class="math-run math-style-p">k</span></span> instances of the <span class="math-inline"><span class="math-run math-style-p">j</span></span> resource.
+  </li>
+  <li><strong><span class="highlight-cyan">Need</span></strong> – This is also an <span class="math-inline"><span class="math-run math-style-p">n&#215;m</span></span> matrix. <span class="math-inline"><span class="math-run math-style-p">need</span>[<span class="math-run math-style-p">i, j</span>]<span class="math-run math-style-p">=k</span></span> indicates that the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th process may still need <span class="math-inline"><span class="math-run math-style-p">k</span></span> instances of the <span class="math-inline"><span class="math-run math-style-p">j</span></span>th resource to complete its task.
+  </li>
+</ul>
+<p>Inconclusion, <span class="math-inline"><span class="math-run math-style-p">need</span>[<span class="math-run math-style-p">i, j</span>]<span class="math-run math-style-p">=</span><span class="math-func"><span class="math-run math-style-p">max</span></span> [<span class="math-run math-style-p">i, j</span>]<span class="math-run math-style-p">-allocation</span>[<span class="math-run math-style-p">i, j</span>]</span>.</p>
+<p>There are several parts to the Banker’s algorithm, each of which can be defined as their own algorithms.</p>
+
+<h3 id="safety-algorithm" class="note-heading">Safety Algorithm <a href="#safety-algorithm" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">Safety Algorithm</span></strong> determines whether or not the system is currently in a safe state. In this algorithm, we try to find a <strong><span class="highlight-cyan">safety sequence</span></strong>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">// i = process number, j = resource number
+// Step 1: Initialization
+for all i, j:
+    work[i, j] = available[i, j]      // we don&#39;t want to edit actual data
+    finish[i] = false     // keeping track of processes that can be finished
+&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+// Step 2: Find a process that can be finished
+find i such that:
+    finish[i] == false              // process is running
+    AND
+
+
+    for all j:
+       need[i, j] &lt; work[i, j]       // but the process CAN be finished
+&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+// Step 3: Take the process&#39;s resources&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+finish[i] = true;                // pretend process has finished
+for all j:
+   work[i, j] += allocation[i, j]    // take its resources
+// go back to Step 2
+
+
+// Step 4: cannot find process to end
+for all i:
+   if finish[i] == true      // safe state
+&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+   else:
+   // not all processes are finished
+   // but we cannot find a process that CAN be finished
+   // thus, deadlock</code></pre>
+</div>
+<p>First, we create a <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">work</span></span></span> vector, which is just a copy of the <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">available</span></span></span> vector. We also create a new <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">finish</span></span></span> vector that will hold the status of each of the processes. As such, every index of the <span class="math-inline"><span class="math-run math-style-p">finish</span></span> vector is initialized to <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">false</span></span></span>, to indicate that none of the processes have finished execution.</p>
+<p>Next, we try to find a process such that it is <strong><span class="highlight-cyan">unfinished</span></strong> and the number of resources of each type it <strong><span class="highlight-cyan">needs</span></strong> is less than the number of resources available as defined in the <span class="math-inline"><span class="math-run math-style-p">work</span></span> vector.</p>
+<p>Say we find a process that matches this criteria. We can then claim the resources it is currently using, as defined in the <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">allocation</span></span></span> matrix, and add it to the <span class="math-inline"><span class="math-run math-style-p">work</span></span> matrix. We can then mark that process as <strong><span class="highlight-cyan">finished</span></strong>.</p>
+<p><br></p>
+<p>Consider why this makes sense. If we are trying to determine if the system is <strong><span class="highlight-cyan">safe</span></strong>, we need to check that all processes currently executing can <strong><span class="highlight-cyan">finish executing</span></strong>. This means ensuring that there are as many resources <strong><span class="highlight-cyan">available</span></strong> as each process <strong><span class="highlight-cyan">requires</span></strong>.</p>
+<p>If we find a process that we know can <strong><span class="highlight-cyan">successfully finish</span></strong>, we can <strong><span class="highlight-cyan">add</span></strong> its resources to the <strong><span class="highlight-cyan">working set</span></strong>, since any other processes that require resources will <strong><span class="highlight-cyan">eventually</span></strong> get those resources, once this process has finished executing.</p>
+<p>We keep <strong><span class="highlight-cyan">looping</span></strong> and checking the different processes until we find that all the processes can <strong><span class="highlight-cyan">successfully finish</span></strong>. If we have a <strong><span class="highlight-cyan">deadlock</span></strong>, then at some point, we will be forced to go through <strong><span class="highlight-cyan">step 2 completely</span></strong> and be unable to enter <strong><span class="highlight-cyan">step 3</span></strong> for any of the processes. At this point, we will know that the system is not in a safe state. Otherwise, if no deadlock exists, we will find that all the processes are <strong><span class="highlight-cyan">finished</span></strong>. Then, we can say that the system is in a <strong><span class="highlight-cyan">safe state</span></strong>.</p>
+<p>The graph below shows an example usage. The <strong><span class="highlight-cyan">nodes</span></strong> contain the <strong><span class="highlight-cyan">current </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">work</span></span></span><strong><span class="highlight-cyan"> values</span></strong>, while the <strong><span class="highlight-cyan">edges</span></strong> indicate different <strong><span class="highlight-cyan">processes</span></strong> that we can consider to have finished. Each process has its <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">need</span></span></span><strong><span class="highlight-cyan"> value</span></strong> marked on the edge, and we can only follow an edge if the <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">need</span></span></span><strong><span class="highlight-cyan"> value</span></strong> for the process on that edge is <strong><span class="highlight-cyan">less than</span></strong> the <strong><span class="highlight-cyan">current </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">work</span></span></span><strong><span class="highlight-cyan"> value</span></strong>. If we follow an edge, we can add the <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">allocation</span></span></span><strong><span class="highlight-cyan"> value</span></strong> for that process to the current <span class="math-inline"><span class="math-run math-style-p">work</span></span> value.</p>
+<figure class="note-figure"><img src="../images/note-07/image12.svg" alt="Picture 1" loading="lazy" class="note-img" width="529" height="382" style="width: min(100%, 529px); aspect-ratio: 529 / 382;" /></figure>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th colspan="3"><p>Allocation</p></th><th colspan="3"><p>Max</p></th><th colspan="3"><p>Available</p></th><th colspan="3"><p>Need</p></th></tr></thead><tbody><tr><td></td><td><p>A</p></td><td><p>B</p></td><td><p>C</p></td><td><p>A</p></td><td><p>B</p></td><td><p>C</p></td><td><p>A</p></td><td><p>B</p></td><td><p>C</p></td><td><p>A</p></td><td><p>B</p></td><td><p>C</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">0</span></sub></span></div></td><td><p>0</p></td><td><p>1</p></td><td><p>0</p></td><td><p>7</p></td><td><p>5</p></td><td><p>3</p></td><td><p>3</p></td><td><p>3</p></td><td><p>2</p></td><td><p>7</p></td><td><p>4</p></td><td><p>3</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span></div></td><td><p>2</p></td><td><p>0</p></td><td><p>0</p></td><td><p>3</p></td><td><p>2</p></td><td><p>2</p></td><td></td><td></td><td></td><td><p>1</p></td><td><p>2</p></td><td><p>2</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span></div></td><td><p>3</p></td><td><p>0</p></td><td><p>2</p></td><td><p>9</p></td><td><p>0</p></td><td><p>2</p></td><td></td><td></td><td></td><td><p>6</p></td><td><p>0</p></td><td><p>0</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span></div></td><td><p>2</p></td><td><p>1</p></td><td><p>1</p></td><td><p>2</p></td><td><p>2</p></td><td><p>2</p></td><td></td><td></td><td></td><td><p>0</p></td><td><p>1</p></td><td><p>1</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">4</span></sub></span></div></td><td><p>0</p></td><td><p>0</p></td><td><p>2</p></td><td><p>4</p></td><td><p>3</p></td><td><p>3</p></td><td></td><td></td><td></td><td><p>4</p></td><td><p>3</p></td><td><p>1</p></td></tr></tbody></table></div><p>Thus, for each node, we can have <strong><span class="highlight-cyan">multiple edges</span></strong> to go forward, which will give us <strong><span class="highlight-cyan">multiple different paths</span></strong>. Some, but not all, possible paths for this scenario are shown. Notice how regardless of which path we follow, we always end up at the <strong><span class="highlight-cyan">same result</span></strong>. The actual system will only follow <strong><span class="highlight-cyan">one</span></strong> of these paths. Indeed, even the algorithm will only follow one of these paths.</p>
+<p>Note that the <strong><span class="highlight-cyan">actual system</span></strong> is <strong><span class="highlight-cyan">not changed</span></strong> in this algorithm, which is why we are creating a copy of the <span class="math-inline"><span class="math-run math-style-p">available</span></span> vector. None of the processes are actually finishing either. We are simply checking the different possibilities and ensuring that there is at least one sequence of events that leads to a deadlock not arising.</p>
+<p><br></p>
+
+<h3 id="resource-request-algorithm" class="note-heading">Resource-Request Algorithm <a href="#resource-request-algorithm" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">Resource-Request Algorithm</span></strong> is fairly simple, since it utilizes the <strong><span class="highlight-cyan">Safety Algorithm</span></strong>.</p>
+<p>We have a <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">request</span></span></span> vector, which is the vector containing the resources being requested.</p>
+<p>We first check that that <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">request&lt;need</span></span><span style="color:#66D9EE;">[<span style="color:#66D9EE;"><span class="math-run math-style-b">i</span></span>]</span></span>, to ensure that the process is not requesting <strong><span class="highlight-cyan">more resources</span></strong> than it said it would.</p>
+<p>Next, we check that <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">request&lt;available</span></span></span>. If it is not, then the process must <strong><span class="highlight-cyan">wait</span></strong>.</p>
+<p>Finally, we can conclude that the required resources <strong><span class="highlight-cyan">can be allocated</span></strong>, but we still need to check that the system will not go into an <strong><span class="highlight-cyan">unsafe state</span></strong> by doing this. For this, we allocated the resources in the form of a <strong><span class="highlight-cyan">transaction</span></strong>. We update the vectors and matrices as required, and then we check whether the system is still in a safe state. If it is not, we <strong><span class="highlight-cyan">rollback</span></strong> the changes.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">if request &lt;= need[i] &amp;&amp; request &lt;= available
+   available = available - request
+   allocation[i] += request
+   need[i] -= request
+   // check safe state</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="6-deadlock-detection" class="note-heading">7.6 Deadlock Detection <a href="#6-deadlock-detection" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>If we do not <strong><span class="highlight-cyan">prevent</span></strong> or <strong><span class="highlight-cyan">avoid</span></strong> deadlocks, then we will eventually enter a <strong><span class="highlight-cyan">deadlock state</span></strong>. In this case, we must provide a <strong><span class="highlight-cyan">deadlock detection algorithm</span></strong> and also a <strong><span class="highlight-cyan">recovery scheme</span></strong>.</p>
+
+<h3 id="single-instance-for-each-resource" class="note-heading">Single Instance for Each Resource <a href="#single-instance-for-each-resource" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If we consider that each resource only has a <strong><span class="highlight-cyan">single instance</span></strong>, then we develop a deadlock detection algorithm that uses a variant of the <strong><span class="highlight-cyan">resource-allocation graph</span></strong>, called a <strong><span class="highlight-cyan">wait-for</span></strong> graph. We take the resource-allocation graph, <strong><span class="highlight-cyan">remove</span></strong> the <strong><span class="highlight-cyan">resource nodes</span></strong> and finally <strong><span class="highlight-cyan">collapse</span></strong> the <strong><span class="highlight-cyan">edges</span></strong>. Thus, an edge from process <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">i</span></sub></span> to <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">j</span></sub></span> indicates that <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">i</span></sub></span> is waiting for some resource that is held by <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">j</span></sub></span>.</p>
+<figure class="note-figure"><img src="../images/note-07/image14.svg" alt="Picture 4" loading="lazy" class="note-img" width="443" height="267" style="width: min(100%, 443px); aspect-ratio: 443 / 267;" /></figure>
+<p>As before, a <strong><span class="highlight-cyan">deadlock</span></strong> exists if there is a <strong><span class="highlight-cyan">cycle</span></strong>. Thus, we will maintain this graph and periodically invoke an algorithm to check for cycles.</p>
+
+<h3 id="several-instance-of-a-resource-type" class="note-heading">Several Instance of a Resource Type <a href="#several-instance-of-a-resource-type" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We cannot use the previous algorithm if we have <strong><span class="highlight-cyan">several instances</span></strong> of each resource. In this case, we need to make use of a few <strong><span class="highlight-cyan">data structures</span></strong>, similar to the ones we used with Banker’s Algorithm. These include the <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">available</span></span></span> vector, the <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">allocation</span></span></span> matrix and the <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">request</span></span></span> matrix. Note that the <span class="math-inline"><span class="math-run math-style-p">request</span></span> matrix is different from the <span class="math-inline"><span class="math-run math-style-p">request</span></span> vector we saw previously, in that we are not accounting for all <span class="math-inline"><span class="math-run math-style-p">n</span></span> processes.</p>
+<p>This algorithm is exactly the same as the <strong><span class="highlight-cyan">Banker’s Algorithm</span></strong>, except that instead of checking that <span class="math-inline"><span class="math-run math-style-p">need</span>[<span class="math-run math-style-p">i</span>]<span class="math-run math-style-p">≤work</span></span>, we check that <span class="math-inline"><span class="math-run math-style-p">request</span>[<span class="math-run math-style-p">i</span>]<span class="math-run math-style-p">≤work</span></span>. If, at the end of it, we find some value of <span class="math-inline"><span class="math-run math-style-p">i</span></span> such that <span class="math-inline"><span class="math-run math-style-p">finish</span>[<span class="math-run math-style-p">i</span>]<span class="math-run math-style-p">==false</span></span>, then there is a deadlock.</p>
+
+<h3 id="detection-algorithm-usage" class="note-heading">Detection-Algorithm Usage <a href="#detection-algorithm-usage" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When and how often we should invoke the detection algorithm depends on two things:</p>
+
+<ul class="note-list">
+  <li>How often is a deadlock likely to occur?
+  </li>
+  <li>How many processes are affected by a deadlock?
+  </li>
+</ul>
+<p>Invoking the algorithm for <strong><span class="highlight-cyan">every request</span></strong> will cause <strong><span class="highlight-cyan">significant overhead</span></strong>. We could invoke it at <strong><span class="highlight-cyan">intervals</span></strong>, but then it is possible that there will be multiple cycles and we will be unable to tell <strong><span class="highlight-cyan">which process</span></strong> caused the deadlock.</p>
+<p><br></p>
+
+<h2 id="7-recovery-from-deadlock" class="note-heading">7.7 Recovery from Deadlock <a href="#7-recovery-from-deadlock" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are two options to <strong><span class="highlight-cyan">break</span></strong> a deadlock:</p>
+
+<ul class="note-list">
+  <li>Simply <strong><span class="highlight-cyan">abort</span></strong> one of more processes to break the circular wait
+  </li>
+  <li><strong><span class="highlight-cyan">Pre-empt</span></strong> some resources from one or more of the deadlocked processes
+  </li>
+</ul>
+<p>For <strong><span class="highlight-cyan">abortion</span></strong>, we could just abort all the deadlocked processes, or we could abort processes one by one until the deadlock breaks. For the latter case, the <strong><span class="highlight-cyan">order</span></strong> of abortion could depend on:</p>
+
+<ul class="note-list">
+  <li>Priority of processes
+  </li>
+  <li>How long the process has been running and how far it is from completion
+  </li>
+  <li>Resources the process has used
+  </li>
+  <li>Resources the process needs to finish execution
+  </li>
+  <li>How many processes will need to be terminated
+  </li>
+  <li>Whether the process is interactive or batch
+  </li>
+</ul>
+<p>For <strong><span class="highlight-cyan">resource pre-emption</span></strong>, we need to address three issues:</p>
+
+<ul class="note-list">
+  <li>Selecting a victim – We need to select victims in a way so as to minimize the cost.
+  </li>
+  <li>Rollback – We need to return the process to some safe state and restart it from that state.
+  </li>
+  <li>Starvation – We need to ensure we are not starving a process by repeatedly pre-empting from it.
+  </li>
+</ul>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-06-chapter-06-cpu-scheduling.html" class="prev">&larr; 06. Chapter 06: CPU Scheduling</a>
+  <a href="note-08-chapter-08-main-memory.html" class="next">08. Chapter 08: Main Memory &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

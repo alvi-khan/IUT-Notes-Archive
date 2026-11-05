@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07. Uncertainty and Utilities - CSE 4711 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4711</a><span>/</span><span class="current">07. Uncertainty and Utilities</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4711: Artificial Intelligence</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-uninformed-search.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Uninformed Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-informed-search.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Informed Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-constraint-satisfaction-problems-i.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Constraint Satisfaction Problems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-constraint-satisfaction-problems-ii.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Constraint Satisfaction Problems II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-adversarial-search.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Adversarial Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-uncertainty-and-utilities.html" class="nav-link active">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Uncertainty and Utilities</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-markov-decision-processes-i.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Markov Decision Processes I</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-markov-decision-processes-ii.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Markov Decision Processes II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-reinforcement-learning-i.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Reinforcement Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-reinforcement-learning-ii.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Reinforcement Learning II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-probability.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Probability</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 07</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4711</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204711%20%28Artificial%20Intelligence%29/Notes/07.%20Uncertainty%20and%20Utilities.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Uncertainty and Utilities</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (17 sections)</summary>
+  <ul>
+    <li ><a href="#worst-vs-average-case">Worst VS Average Case</a></li>
+<li ><a href="#expectimax-search">Expectimax Search</a></li>
+<li ><a href="#performance-improvements">Performance Improvements</a></li>
+<li style="padding-left: 1rem;"><a href="#pruning">Pruning</a></li>
+<li style="padding-left: 1rem;"><a href="#depth-limited-search">Depth Limited Search</a></li>
+<li ><a href="#probability-values">Probability Values</a></li>
+<li ><a href="#informed-probabilities">Informed Probabilities</a></li>
+<li ><a href="#modelling-assumptions">Modelling Assumptions</a></li>
+<li ><a href="#other-types-of-games">Other Types of Games</a></li>
+<li style="padding-left: 1rem;"><a href="#mixed-layer-types">Mixed Layer Types</a></li>
+<li style="padding-left: 1rem;"><a href="#multi-agent-utilities">Multi-Agent Utilities</a></li>
+<li ><a href="#utilities">Utilities</a></li>
+<li style="padding-left: 1rem;"><a href="#what-utilities-to-use">What Utilities to Use</a></li>
+<li style="padding-left: 1rem;"><a href="#creating-utilities">Creating Utilities</a></li>
+<li style="padding-left: 1rem;"><a href="#preferences">Preferences</a></li>
+<li style="padding-left: 1rem;"><a href="#rational-preferences">Rational Preferences</a></li>
+<li ><a href="#human-utilities">Human Utilities</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="worst-vs-average-case" class="note-heading">Worst VS Average Case <a href="#worst-vs-average-case" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-07/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="244" height="220" style="width: min(100%, 244px); aspect-ratio: 244 / 220;" /></figure>
+<p>Consider the minimax tree above. We know through minimax search that the outcome from this tree should be 10. If we try to reach the 100 mark, then our opponent will take us to the 9 mark. However, this is the <strong><span style="color:#79B8FF;">worst-case result</span></strong>. What if our opponent is not playing optimally? What if uncertainty about the outcome becomes involved?</p>
+<p>Suppose there is a 50% chance of our opponent going either way. Thus, for the left sub-tree, the expected value is 10 and for the right sub-tree the expected value is 54.5. In this scenario, we should choose the right sub-tree, even though minimax search tells us not to do that, purely because we have a <strong><span style="color:#79B8FF;">higher expected value</span></strong>. The uncertain part of the equation is controlled by chance, not by our opponent. We are able to take this opportunity because we know that the adversary is not optimal.</p>
+<p><br></p>
+
+<h2 id="expectimax-search" class="note-heading">Expectimax Search <a href="#expectimax-search" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are a few scenarios where we might not know for sure what the outcome of our actions will be.</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Explicit Randomness</span></strong> – These are situations where the game explicitly introduces randomness, such as a dice being rolled.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Unpredictable Opponents</span></strong> – Sometimes, opponents might not play optimally.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Failed Actions</span></strong> – In certain situations (not likely in board games), there is a possibility of an action failing. For example, a moving robot could slip on a certain surface.
+  </li>
+</ul>
+<p>In situations like this, using minimax search will give us worse results since we are being more pessimistic than we need to be. Instead, we should use <strong><span style="color:#79B8FF;">expectimax search</span></strong>, which will give us the average results.</p>
+<figure class="note-figure"><img src="../images/note-07/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="221" height="191" style="width: min(100%, 221px); aspect-ratio: 221 / 191;" /></figure>
+<p>In expectimax search, instead of having a minimizer, we have a <strong><span style="color:#79B8FF;">chance node</span></strong>. At these nodes, we calculate the <strong><span style="color:#79B8FF;">expected value</span></strong> instead of the minimum one. Note that the actual value during gameplay will be different from this expected value, but over a large number of plays, the average value will be the expected value.</p>
+<p>The pseudocode for expectimax search is provided below:</p>
+<div class="code-container">
+  <div class="code-header"><span class="code-lang">PSEUDOCODE · Math annotations</span></div>
+  <pre><code class="math-annotated-code">def value(state):
+    if the state if a terminal state: return the state’s utility
+    if the next agent is MAX: return max-value(state)
+    if the next agent is EXP: return exp-value(state)
+
+def max-value(state):
+    initialize <span class="math-inline">v=-∞</span>
+    for each successor of state:
+        <span class="math-inline">v=<span class="math-func"><span class="math-run math-style-p">max</span></span> (c,value(successor))</span>
+    return <span class="math-inline">v</span>
+
+def exp-value(state):
+    initialize <span class="math-inline">v=-∞</span>
+    for each successor of state:
+        <span class="math-inline">p=probability(successor)</span>
+        <span class="math-inline">v+=p&#215;value(successor)</span>
+    return <span class="math-inline">v</span></code></pre>
+</div>
+<h2 id="performance-improvements" class="note-heading">Performance Improvements <a href="#performance-improvements" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="pruning" class="note-heading">Pruning <a href="#pruning" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Unlike in minimax search, we cannot perform <strong><span style="color:#79B8FF;">pruning</span></strong> in expectimax seach. In pruning, we used the fact that the minimum value will be picked by our opponent. If we found that the minimum value down a sub-branch after partial exploration was already lower than the minimum value down a different sub-branch, we knew beforehand that we should not use that sub-branch. We cannot make this same prediction for expectimax search, since we are no longer dealing with minimum values, but rather with average ones. We cannot know if the average value down a sub-branch will be higher or lower than our current maximum value without fully exploring the sub-branch.</p>
+
+<h3 id="depth-limited-search" class="note-heading">Depth Limited Search <a href="#depth-limited-search" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span style="color:#79B8FF;">Depth-Limited Search</span></strong>, however, is a perfectly valid technique to use with expectimax search. Just like minimax search, we will have a prediction function which will predict the <strong><span style="color:#79B8FF;">expected outcome</span></strong> from a sub-branch rather than the minimum outcome.</p>
+<p>One interesting observation here is, due to the huge amount of uncertainty involved in a large search tree, making an incorrect move at any single point makes much less of a difference to our overall results. Thus, we can make one or two mistakes, which also reduces the pressure on the evaluation function to be perfect.</p>
+
+<h2 id="probability-values" class="note-heading">Probability Values <a href="#probability-values" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In expectimax search, we are using a <strong><span style="color:#79B8FF;">probabilistic model</span></strong>. The probabilities could follow a simple uniform distribution (such as a dice roll) or something that is far more sophisticated and requires a great deal of computation. For the moment, we will assume that the probability values will be provided for us.</p>
+<p><br></p>
+
+<h2 id="informed-probabilities" class="note-heading">Informed Probabilities <a href="#informed-probabilities" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Suppose we know that our opponent is running a depth-2 minimax, using the results 80% of the time and moving randomly otherwise. In this scenario, we should use expectimax search since chance is involved.</p>
+<p>However, to find the value of each chance node, we need to run a simulation of the opponent. This can quickly make things very difficult as we go deeper into the tree, since the number of branches will increase quickly. It gets even worse if we have an opponent that is simulating us as well, since we need to simulate them simulating us. Unlike in minimax search, where we know what the opponent will do, the existence of chance makes life difficult for us in expectimax search. Because of this, most of the time, we use a depth-limited expectimax search.</p>
+
+<h2 id="modelling-assumptions" class="note-heading">Modelling Assumptions <a href="#modelling-assumptions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>When talking about chance and expected outcomes, we are making a few assumptions about the behaviour of our adversaries. What if we are optimistic and assume that the opponent makes moves based on chance when in reality, they are an optimal opponent? What if we assume that they are optimal but in reality, they make moves randomly? In each of these scenarios, we end up with suboptimal results.</p>
+<figure class="note-figure"><img src="../images/note-07/image3.png" alt="Picture 4" loading="lazy" class="note-img" width="356" height="219" style="width: min(100%, 356px); aspect-ratio: 356 / 219;" /></figure>
+<p>Thus, it is important for us to make sure our assumptions are accurate reflections of reality to the best of our abilities.</p>
+
+<h2 id="other-types-of-games" class="note-heading">Other Types of Games <a href="#other-types-of-games" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="mixed-layer-types" class="note-heading">Mixed Layer Types <a href="#mixed-layer-types" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>For <strong><span style="color:#79B8FF;">mixed layer games</span></strong>, the environment itself acts as an extra player which behaves randomly. Thus, we have our player which uses a maximizer, the adversary which uses a minimizer and a random agent, such as a dice roll, which uses a chance node. The search in this scenario is called an <strong><span style="color:#79B8FF;">expectiminimax</span></strong>.</p>
+<p>Games with more layers have a higher branching factor, adding to the computational complexity.</p>
+
+<h3 id="multi-agent-utilities" class="note-heading">Multi-Agent Utilities <a href="#multi-agent-utilities" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can also have non-zero-sum games or games that have multiple players. In this case, the terminal nodes are <strong><span style="color:#79B8FF;">tuples</span></strong> of utility values with each player trying to maximize their own utility. This can give rise to cooperation, competition, etc.</p>
+<figure class="note-figure"><img src="../images/note-07/image4.png" alt="Picture 5" loading="lazy" class="note-img" width="457" height="256" style="width: min(100%, 457px); aspect-ratio: 457 / 256;" /></figure>
+
+<h2 id="utilities" class="note-heading">Utilities <a href="#utilities" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Think for a moment about why we are taking the expected value in cases where chance is involved and not just using minimax. If we have a possible outcome that has a very high value but a low probability, we will end up choosing that if we use minimax, even though it is very unlikely that we will ever get that outcome. Remember that our agent should be <strong><span style="color:#79B8FF;">maximizing the expected utility</span></strong>.</p>
+<p>When discussing utilities, we need to answer a few questions:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Where do the utilities come from?
+  </li>
+  <li>How do we know that some utility even exists?
+  </li>
+  <li>Why does averaging the utilities make sense?
+  </li>
+  <li>What if the desired behaviour cannot be expressed as a utility?
+  </li>
+</ol>
+
+<h3 id="what-utilities-to-use" class="note-heading">What Utilities to Use <a href="#what-utilities-to-use" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>For minimax search, all that matters is the order of the utility values, meaning that better states should have higher values. For the two situations below, we will end up with the same set of actions to take.</p>
+<figure class="note-figure"><img src="../images/note-07/image5.png" alt="Picture 6" loading="lazy" class="note-img" width="481" height="122" style="width: min(100%, 481px); aspect-ratio: 481 / 122;" /></figure>
+<p>This property is called <strong><span style="color:#79B8FF;">insensitivity to monotonic transformations</span></strong>.</p>
+<p>For expectimax search however, this property does not hold and we will end up with a different set of actions.&nbsp;&nbsp;&nbsp;&nbsp;The <strong><span style="color:#79B8FF;">magnitudes</span></strong> have meaning in this case.</p>
+
+<h3 id="creating-utilities" class="note-heading">Creating Utilities <a href="#creating-utilities" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Utilities are functions that map some real state of the world to a number representing the agent’s preferences. The games we have looked at so far have been ones where we can simply assign a +1 or a -1 to certain outcomes to denote desirable and undesirable outcomes.</p>
+<p>Not every situation is this intuitive though. For example, consider that we have the choice between getting 1 or 2 scoops of ice cream. Obviously, the choice with the higher number of scoops has a higher utility. However, that choice also has a chance of us dropping the ice cream leaving us with nothing. Thus, it is no longer sufficient to just say 2 scoops of ice cream is better than 1 scoop. We need to assign a value to each choice to denote exactly how much better it is so that we can calculated expected values.</p>
+
+<h3 id="preferences" class="note-heading">Preferences <a href="#preferences" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The first step is to define our <strong><span style="color:#79B8FF;">preferences</span></strong>, which are the different outcomes, or prizes, that we can get. On top of this, we need to consider situations where we have <strong><span style="color:#79B8FF;">lotteries</span></strong>, where the prize is uncertain. These are denoted as <span class="math-inline">L=[p, A;(1-p), B]</span>, meaning we will get <span class="math-inline">A</span> with the probability <span class="math-inline">p</span> and we will get <span class="math-inline">B</span> with the probability <span class="math-inline">1-p</span>.</p>
+<p>In the discussion ahead, we use <span class="math-inline">A≻B</span> to denote that <span class="math-inline">A</span> is preferred over <span class="math-inline">B</span> and we use <span class="math-inline">A~B</span> to denote that it does not matter, we are indifferent.</p>
+
+<h3 id="rational-preferences" class="note-heading">Rational Preferences <a href="#rational-preferences" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>To avoid situations where our chosen preferences make it impossible to create a rational agent, we should follow some constraints.</p>
+
+<ul class="note-list">
+  <li><span class="math-inline">(A≻B)∧(B≻C)⟹(A≻C)</span> – Axiom of Transitivity
+  </li>
+  <li><span class="math-inline">(A≻B)∨(B≻A)∨(A~B)</span> – Axiom of Orderability
+  </li>
+  <li><span class="math-inline">A≻B≻C⟹∃p[p,A;1-p,C]~B</span> – Axiom of Continuity
+  </li>
+  <li><span class="math-inline">A~B⟹[p,A;1-p,C]~[p,B;1-p,C]</span> – Axiom of Substitutability
+  </li>
+  <li><span class="math-inline">A≻B⟹(p≥q⟺[p,A;1-p,B]≽[q,A;1-q,B])</span> – Axiom of Monotonicity
+  </li>
+</ul>
+<p>If we have a set of preferences that abide by these axioms for all prizes, then the preferences are rational. This is turn implies behaviour that can be described as maximizing some expected utility, i.e., there exists some function <span class="math-inline">U</span> such that</p>
+<div class="math-block"><span class="math-inline">U(A)≥U(B)⟺A≽B</span></div>
+<div class="math-block"><span class="math-inline">U([p<sub>1</sub>,S<sub>1</sub>;…;p<sub>n</sub>,S<sub>n</sub>])=<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">i</span></span><span class="math-nary-body">p<sub>i</sub>U(S<sub>i</sub>)</span></span></span></div>
+<p>meaning values assigned by <span class="math-inline">U</span> preserve the preferences of both prizes and lotteries.</p>
+<p>This equation comes from the <strong><span style="color:#79B8FF;">Maximum Expected Utility</span></strong> (MEU) principle, which simply states that we should choose the action that maximizes the expected utility.</p>
+<p>Note that it is entirely possible to build a rational agent without ever representing or manipulating utilities and probabilities, for example by using a lookup table that tells us the correct move to make in each situation for simple games like Tic-Tac-Toe.</p>
+
+<h2 id="human-utilities" class="note-heading">Human Utilities <a href="#human-utilities" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>If we rescale the utility values to be between 0 and 1, the values become manageable without having any effect on the outcome. We do this by assigning the worst possible outcome to the value 0 and the best possible outcome to the value 1 and rescaling everything in between accordingly. Utility values are said to be <strong><span style="color:#79B8FF;">invariant under positive linear transformations</span></strong>.</p>
+<p><span class="math-inline">U<sup>&#39;</sup>(x)=k<sub>1</sub>U(x)+k<sub>2</sub></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline">k<sub>1</sub>&gt;0</span></p>
+<p>With deterministic prizes only (i.e., no lottery choices), the only thing that matters is the order. The magnitude does not matter.</p>
+<p>One practical use case for the world we live in is trying to decide how much we are willing to pay to reduce the risk of a product literally killing someone. Suppose there is a one-millionth chance of someone dying. This is called the <strong><span style="color:#79B8FF;">micromort</span></strong> value.</p>
+<p>Another way this can also be described is using <strong><span style="color:#79B8FF;">Quality-Adjusted Life Years</span></strong> (QALYs), which assigns a value based on how long you live along with the quality of your life. Thus, death at birth would be 0, a long happy life would be 1, dying in a car accident at age 30 would maybe be 0.4 and so on. This can be used in Trolley Problem situations, for example to decide whether we want to cure cancer for 3 people or cure the blindness of 5 people.</p>
+<p>Utilities map states to real numbers, so we need to figure out how to calculate these numbers. The standard approach to assessing human utilities is to compare a prize <span class="math-inline">A</span> to a standard lotter <span class="math-inline">L<sub>p</sub></span> with has a best possible outcome with the value <span class="math-inline">1</span> and a worst possible outcome with the value <span class="math-inline">0</span>.</p>
+<p>Suppose the situation is such that we need to spin a wheel with a nominal chance of us getting killed. We can avoid spinning the wheel altogether by paying some amount of money. How much are we willing to pay? Thus, we need to adjust the probability of death until a point where <span class="math-inline">A~L<sub>p</sub></span>.</p>
+<p>A similar setup can also be created for money, even though money itself does not behave like a utility function (since rich people literally do not care about money), having money or being in debt does. Given a lotter <span class="math-inline">L=[p,$X;(1-p),$Y]</span>, the <strong><span style="color:#79B8FF;">expected monetary value</span></strong> is given by <span class="math-inline">EMV(L)=pX+(1-p)Y</span> while the utility is given by <span class="math-inline">U(L)=pU(X)+(1-p)U(Y)</span>. Typically, <span class="math-inline">U(L)&lt;U(EMV(L))</span>, meaning that the utility of having a possibility of winning some money is usually lower than the utility of actually getting some money, even if the latter amount is lower. The (lower) amount of money that people are willing to accept for certain is called the <strong><span style="color:#79B8FF;">certainty equivalent</span></strong>. This is because people are risk-averse. However, this behaviour changes when people are in debt, where they become more risk-prone. The difference between the expected monetary value and the certainty equivalent is the <strong><span style="color:#79B8FF;">insurance premium</span></strong>. The entire insurance industry exists because people are willing to pay to reduce the risk of having to paying more in case of an accident.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-06-adversarial-search.html" class="prev">&larr; 06. Adversarial Search</a>
+  <a href="note-08-markov-decision-processes-i.html" class="next">08. Markov Decision Processes I &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

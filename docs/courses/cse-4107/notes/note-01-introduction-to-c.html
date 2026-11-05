@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. Introduction to C - CSE 4107 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4107</a><span>/</span><span class="current">01. Introduction to C</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4107: Structured Programming 1</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-c.html" class="nav-link active">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to C</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-operators.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Operators</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-control-statements.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Control Statements</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-ascii-values.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">ASCII Values</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-arrays-strings.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Arrays</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-time-complexity.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Time Complexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-selection-sort.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Selection Sort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-insertion-sort.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Insertion Sort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-functions.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Functions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-bubble-sort.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Bubble Sort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-pointers.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Pointers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-structures.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Structures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-file-io.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">File I/O</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-preprocessors.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Preprocessors</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-dynamic-memory-allocation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Dynamic Memory Allocation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-binary-vs-character-streams.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Binary VS Character Streams</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-star-patterns.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Star Patterns</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 01</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4107</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2001/CSE%204107%20%28Structured%20Programming%201%29/Notes/01.%20Introduction%20to%20C.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Introduction to C</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (8 sections)</summary>
+  <ul>
+    <li ><a href="#tokens">Tokens</a></li>
+<li ><a href="#data-types">Data Types</a></li>
+<li ><a href="#rules-of-identifiers">Rules of Identifiers</a></li>
+<li ><a href="#arrays">Arrays</a></li>
+<li ><a href="#scope-of-variables">Scope of Variables</a></li>
+<li ><a href="#files">Files</a></li>
+<li ><a href="#format-specifiers">Format Specifiers</a></li>
+<li ><a href="#comments">Comments</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="tokens" class="note-heading">Tokens <a href="#tokens" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A token is the smallest individual unit of coding. In the case of the C language, these are called C tokens. (Ref: Page 25 – ANSCII Book)</p>
+<p>C Tokens:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Keywords – words that are fixed for C and cannot be used by the user (e.g. <code><span class="highlight-magenta">float</span></code>, <code><span class="highlight-magenta">int</span></code>, <code><span class="highlight-magenta">while</span></code> etc.)
+  </li>
+  <li>Identifiers – any words that are used in the program (except keywords)
+  </li>
+  <li>Constants – numbers used in the program (can be decimals)
+  </li>
+  <li>Strings – characters used in the statement (e.g. “<code><span style="color:#2ACA7C;">cat</span></code>”, “<code><span style="color:#2ACA7C;">dog</span></code>”)
+  </li>
+  <li>Special Symbols – symbols used for specific purposes in coding (e.g. <code><span class="highlight-magenta">()</span></code>, <code><span class="highlight-magenta">{}</span></code>, <code><span class="highlight-magenta">;</span></code> etc.)
+  </li>
+  <li>Operators – symbols of addition, subtraction etc.
+  </li>
+</ol>
+
+<h2 id="data-types" class="note-heading">Data Types <a href="#data-types" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><code><span class="highlight-magenta">i</span><span class="highlight-magenta">nt</span><span class="highlight-magenta">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="highlight-magenta">&nbsp;&nbsp;&nbsp;&nbsp;</span></code>– integers&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;– 16 bit/32 bit size</p>
+<p><code><span class="highlight-magenta">char</span><span class="highlight-magenta">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="highlight-magenta">&nbsp;&nbsp;&nbsp;&nbsp;</span></code>– characters&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;– 8 bit</p>
+<p><code><span class="highlight-magenta">long int</span><span class="highlight-magenta">&nbsp;&nbsp;&nbsp;&nbsp;</span></code>– long integers&nbsp;&nbsp;&nbsp;&nbsp;– 32 bit size always</p>
+<p><code><span class="highlight-magenta">long long int</span>&nbsp;&nbsp;&nbsp;&nbsp;</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;– 64 bit size always</p>
+<p><code><span class="highlight-magenta">float</span><span class="highlight-magenta">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="highlight-magenta">&nbsp;&nbsp;&nbsp;&nbsp;</span></code>– decimal numbers&nbsp;&nbsp;&nbsp;&nbsp;– 32 bit size</p>
+<p><code><span class="highlight-magenta">double</span><span class="highlight-magenta">&nbsp;&nbsp;&nbsp;&nbsp;</span></code><span class="highlight-magenta">&nbsp;&nbsp;&nbsp;&nbsp;</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;– 64 bit</p>
+<p><code><span class="highlight-magenta">long double</span>&nbsp;&nbsp;&nbsp;&nbsp;</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;– 80 bit</p>
+<p>Computers store the values in binary 0s and 1s. For 9 bits, the first bit is used for the sign and the other 7 bits are used to represent binary numbers from 0 to 2<sup>7</sup> – 1.</p>
+<p>The character “A”, for example, could be stored in a <code><span class="highlight-magenta">char</span></code> variable. In actual memory, it would be stored using something called ASCII code. The character “A” has a value of 65 in this code, “B” has a value of 66 and so on. These values are used to later identify the characters. There is a total of 256 characters in ASCII code, and only English characters can be stored.</p>
+<p><br></p>
+
+<h2 id="rules-of-identifiers" class="note-heading">Rules of Identifiers <a href="#rules-of-identifiers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>It can only contain alphabets, digits and underscores 
+  </li>
+  <li>It cannot start with a digit
+  </li>
+  <li>It cannot have spaces
+  </li>
+  <li>Cannot use keywords as identifiers
+  </li>
+</ol>
+<p>e.g.&nbsp;&nbsp;&nbsp;&nbsp;<code><span class="highlight-magenta">int</span> a&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>OK&nbsp;&nbsp;&nbsp;&nbsp;<code><span class="highlight-magenta">int</span> _AB</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OK</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<code><span class="highlight-magenta">int </span>x7</code>&nbsp;&nbsp;&nbsp;&nbsp;OK&nbsp;&nbsp;&nbsp;&nbsp;<code><span class="highlight-magenta">int </span>3ab</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NO</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<code><span class="highlight-magenta">int</span> _43</code>&nbsp;&nbsp;&nbsp;&nbsp;OK&nbsp;&nbsp;&nbsp;&nbsp;<code><span class="highlight-magenta">int </span>a b&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>NO</p>
+<p><code><span class="highlight-magenta">int </span><span class="highlight-cyan">a </span><span class="highlight-magenta">= </span><span style="color:#AE81FF;">3.5</span><span class="highlight-magenta">;</span></code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(constant)</p>
+<p><code><span style="color:#2ACA7C;">&quot;abcdef&quot;</span></code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- string (anything in double quotations)</p>
+<p><code><span class="highlight-magenta">int </span><span class="highlight-cyan">a </span><span class="highlight-magenta">= </span><span style="color:#AE81FF;">3 </span><span class="highlight-magenta">+ </span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">;</span></code>&nbsp;&nbsp;&nbsp;&nbsp;- declaration</p>
+<p>- operator (so in the program, <code><span class="highlight-cyan">a</span></code> = 7)</p>
+<p><br></p>
+
+<h2 id="arrays" class="note-heading">Arrays <a href="#arrays" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Arrays: used to add more than one element of a data type</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">char a[10] = &quot;ABC...&quot;</code></pre>
+</div>
+<p>If more than 10 characters are given, the characters after the tenth will be lost (not stored).</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">a[0] = &#39;A&#39;
+a[1] = &#39;B&#39;</code></pre>
+</div>
+<p>….and so on.</p>
+<p><br></p>
+
+<h2 id="scope-of-variables" class="note-heading">Scope of Variables <a href="#scope-of-variables" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">int main () // main function
+{
+            // (inside second brackets)
+    int a; // function: block of words
+            // scope: each scope has its own identifier
+    a = 3;
+}
+a = 3;      // not accepted since it is outside the scope</code></pre>
+</div>
+<p>If a variable is declared outside a scope, that can be declared in any scope.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">int a           // global variable
+int main ()
+{
+    int b       // local variable (can only be declared in this scope)
+}</code></pre>
+</div>
+<p>The same variable cannot be declared in different functions, as doing so would confuse the computer as to which value to accept.</p>
+<p>E.g.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">int a = 5                   // a = 5
+int b = 5                   // b = 3
+int c = a-b                 // c = 2
+double d = 5.7              // d = 5.7
+int e = 3.2                 // e = 3
+double f = d-e              // f = 2.7
+double g = d – (double)e    // g = 2.5</code></pre>
+</div>
+<p>In some code, if the main and local variable is the same and we change the declaration of the variable, the computer will prioritize the local variable.</p>
+
+<h2 id="files" class="note-heading">Files <a href="#files" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Files&nbsp;&nbsp;&nbsp;&nbsp;- C Files (file.c)</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;- H Files (file.h)&nbsp;&nbsp;&nbsp;&nbsp;- included using <code>#include</code> e.g. <code>#include <span style="color:#2ACA7C;">&lt;stdio.h&gt;</span></code></p>
+
+<ul class="note-list" style="list-style-type: none;">
+  <li><span class="word-number">-</span> ‘stdio’ means standard input and output. By including this, we can use basic functions like <code>printf</code>, <code>scanf</code> etc. in the program.
+  </li>
+  <li><span class="word-number">-</span> Writing the line <code>#include <span style="color:#2ACA7C;">&lt;</span><span style="color:#2ACA7C;">math</span><span style="color:#2ACA7C;">.h</span><span style="color:#2ACA7C;">&gt;</span></code> will allow the use of sin, cos, asin, acos etc.
+  </li>
+  <li><span class="word-number">-</span> While making projects, we can create our own header files by putting the required code in a specified folder.
+  </li>
+</ul>
+
+<h2 id="format-specifiers" class="note-heading">Format Specifiers <a href="#format-specifiers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>[Refer to Ch 4 Table 4.3]</p>
+<p>Understand format specifier from the book. It is used in the code to help the computer understand which type of variable is being used.</p>
+<p>Format Specifiers:</p>
+<p>int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <code><span style="color:#2ACA7C;">%d</span></code></p>
+<p>long&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <code><span style="color:#2ACA7C;">%ld</span></code></p>
+<p>long long&nbsp;&nbsp;&nbsp;&nbsp;- <code><span style="color:#2ACA7C;">%lld</span></code></p>
+<p>float&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <code><span style="color:#2ACA7C;">%f</span></code></p>
+<p>char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <code><span style="color:#2ACA7C;">%c</span></code></p>
+<p>string&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <code><span style="color:#2ACA7C;">%s</span></code></p>
+<p>If we want to include a variable with a string,</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">int a = 5;
+printf (&quot;Hello World %d&quot;, a);</code></pre>
+</div>
+<p>Output: <code>Hello World 5</code></p>
+<p><br></p>
+<p>The function <code>scanf</code> is the opposite of <code>printf</code>. It is used to gather input from the user.</p>
+<p>e.g.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">char ch [100];
+printf (&quot;Enter a sentence: &quot;);
+scanf (&quot;%s&quot;, &amp;ch);
+printf (&quot;%s&quot;, ch);</code></pre>
+</div>
+<p>Output:&nbsp;&nbsp;&nbsp;&nbsp;<code>Enter a sentence:</code> (Say the sentence “I am CSE” is entered)</p>
+<p>Prints: <code>I</code></p>
+<p>This occurs since <code><span style="color:#2ACA7C;">%s</span></code> works in such a way, that it will not accept any characters after a space. To fix this, <code>gets <span class="highlight-magenta">(</span>ch<span class="highlight-magenta">)</span></code> can be used instead of <code>scanf <span class="highlight-magenta">(</span><span style="color:#2ACA7C;">&quot;%s&quot;</span><span class="highlight-magenta">, </span><span class="highlight-magenta">&amp;</span>ch<span class="highlight-magenta">)</span></code>.</p>
+<p><a href="https://www.cppreference.com/" target="_blank" rel="noopener" class="doc-link"><span class="highlight-cyan">https://www.cppreference.com</span></a>&nbsp;&nbsp;&nbsp;&nbsp;- to see all header files in C</p>
+<p>These functions will help us understand what is included in the code:</p>
+<p><code>isnum<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;- numbers</p>
+<p><code>isalpha<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;- alphabets</p>
+<p><code>isdigit<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;- digits</p>
+<p><code>islower<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;- lower case</p>
+<p><code>ispunct<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;- punctuation</p>
+<p><code>isspace<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;- space</p>
+<p><code>isupper<span class="highlight-magenta">()</span></code>&nbsp;&nbsp;&nbsp;&nbsp;- upper case</p>
+<p>Note: In ANSCII, A = 65 and a = 97</p>
+<p>E.g.</p>
+<p>For <code><span style="color:#AE81FF;">4.8</span></code>, <code>isnum<span class="highlight-magenta">()</span></code> and <code>isdigit<span class="highlight-magenta">()</span></code> will show <code><span style="color:#AE81FF;">1</span></code> but other functions will show <code><span style="color:#AE81FF;">0</span></code>. For <code><span style="color:#2ACA7C;">&quot;.&quot;</span></code>, only <code>ispunct<span class="highlight-magenta">()</span></code> will show <code><span style="color:#AE81FF;">1</span></code>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">char ch[100], int a;
+printf (&quot;Enter a sentence \n&quot;);
+scanf (&quot;%d&quot;, &amp;a);   // insert getchar () here
+gets (ch);
+puts (ch);  // another way to write printf</code></pre>
+</div>
+<p>In this case, the user will be asked to write an integer. Say <code><span style="color:#AE81FF;">3</span></code> is written. <code><span style="color:#AE81FF;">3</span></code> will then be printed. A character wasn’t even taken, even though the program was asked to print the characters. To solve this, <code>getchar<span class="highlight-magenta">()</span></code> is used, which helps us take the characters in the code.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">int a = 1234;
+printf (&quot;%2d&quot;, a);</code></pre>
+</div>
+<p>Output: <code>12</code></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">int a = 1234;
+printf (&quot;%6d&quot;, a);</code></pre>
+</div>
+<p>Output: <code>001234</code></p>
+
+<h2 id="comments" class="note-heading">Comments <a href="#comments" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-c">/* multi-line
+ comment */
+// single line comment</code></pre>
+</div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <span></span>
+  <a href="note-02-operators.html" class="next">02. Operators &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

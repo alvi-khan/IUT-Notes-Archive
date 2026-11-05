@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Non-Deterministic Finite State Machines - CSE 4703 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4703</a><span>/</span><span class="current">03. Non-Deterministic Finite State Machines</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4703: Theory of Computing</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-finite-state-machines.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Finite State Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-non-deterministic-finite-state-machines.html" class="nav-link active">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Non-Deterministic Finite State Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-regular-expressions.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Regular Expressions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-pumping-lemma.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Pumping Lemma</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-context-free-grammar.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Context Free Grammar</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-pushdown-automata.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Pushdown Automata</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-turing-machines.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Turing Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-decidability.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Decidability</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 03</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4703</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204703%20%28Theory%20of%20Computing%29/Notes/03.%20Non-Deterministic%20Finite%20State%20Machines.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Non-Deterministic Finite State Machines</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (4 sections)</summary>
+  <ul>
+    <li ><a href="#examples">Examples</a></li>
+<li ><a href="#epsilon-values">Epsilon Values</a></li>
+<li ><a href="#concatenating-languages">Concatenating Languages</a></li>
+<li ><a href="#kleene-closure">Kleene Closure</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>So far, we have been studying <strong><span style="color:#79B8FF;">Deterministic Finite State Machines</span></strong>. The main attribute of these machines is that when we are at a given state and we are provided with an input symbol, we can only move to one other specified state.</p>
+<p>The main attributes of <strong><span style="color:#79B8FF;">Non-Deterministic Finite State Machines</span></strong> on the other hand, is that they allow us to move to one of multiple possible states from the current one when provided with some input symbol. In fact, we can even move to a different state without consuming any symbols (denoted by <span class="math-inline"><span class="math-run math-style-p">ε</span></span>).</p>
+<figure class="note-figure"><img src="../images/note-03/image2.svg" alt="Graphic 2" loading="lazy" class="note-img" width="201" height="191" style="width: min(100%, 201px); aspect-ratio: 201 / 191;" /></figure>
+<p>If we have the set of states <span class="math-inline"><span class="math-run math-style-p">Q=</span>{<span class="math-run math-style-p">A,B</span>}</span>, the possible states we can move to from the current one are nowhere or to <span class="math-inline"><span class="math-run math-style-p">A</span></span> or to <span class="math-inline"><span class="math-run math-style-p">B</span></span> or to <span class="math-inline"><span class="math-run math-style-p">A</span></span> and <span class="math-inline"><span class="math-run math-style-p">B</span></span> both. Thus, the possible states are <span class="math-inline"><span class="math-run math-style-p">P</span>(<span class="math-run math-style-p">Q</span>)<span class="math-run math-style-p">={{},{A},{B},{A,B}}</span></span>, i.e., the power set of <span class="math-inline"><span class="math-run math-style-p">Q</span></span>.</p>
+<p>NFAs are frequently far easier to create than DFAs, since they allow us to explore multiple paths in parallel. For example, consider the DFA for a language <span class="math-inline"><span class="math-run math-style-p">L</span></span> which accepts all strings where the second to last symbol is <span class="math-inline"><span class="math-run math-style-p">0</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-03/image4.svg" alt="Graphic 4" loading="lazy" class="note-img" width="263" height="207" style="width: min(100%, 263px); aspect-ratio: 263 / 207;" /></figure>
+<p>Now consider the NFA.</p>
+<figure class="note-figure"><img src="../images/note-03/image6.svg" alt="Graphic 5" loading="lazy" class="note-img" width="281" height="71" style="width: min(100%, 281px); aspect-ratio: 281 / 71;" /></figure>
+<p>For every possible NFA, there is always a corresponding DFA. However, more likely than not, the DFA will be more complicated.</p>
+<p>For NFAs:</p>
+
+<ul class="note-list">
+  <li><span class="math-inline"><span class="math-run math-style-p">Q=</span></span> all possible states
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">∈Q</span></span>
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">Σ=Σ∪</span>{<span class="math-run math-style-p">ϵ</span>}<span class="math-run math-style-p">=</span><span class="math-run math-style-p">Σ</span><sub><span class="math-run math-style-p">ϵ</span></sub></span>
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">F=F⊆Q</span></span>
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">δ=Q&#215;</span><span class="math-run math-style-p">Σ</span><sub><span class="math-run math-style-p">ϵ</span></sub><span class="math-run math-style-p">=P</span>(<span class="math-run math-style-p">Q</span>)</span>
+  </li>
+</ul>
+
+<h2 id="examples" class="note-heading">Examples <a href="#examples" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The machines we created for <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">∪</span><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">2</span></sub></span> in particular becomes way easier using NFAs. Consider that we have one machine that accepts strings containing <span class="math-inline"><span class="math-run math-style-p">0100</span></span> and another machine that accepts strings containing <span class="math-inline"><span class="math-run math-style-p">0111</span></span>. All we need to do is construct the two machines separately and join them a starting state connected via <span class="math-inline"><span class="math-run math-style-p">ϵ</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-03/image8.svg" alt="Graphic 6" loading="lazy" class="note-img" width="441" height="151" style="width: min(100%, 441px); aspect-ratio: 441 / 151;" /></figure>
+<p>Concatenation also becomes easier. Suppose we want <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">∘</span><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">2</span></sub></span>. This means that the input string can be split at some point such that the first half is accepted by <span class="math-inline"><span class="math-run math-style-p">M</span><sub><span class="math-run math-style-p">1</span></sub></span> and the second half is accepted by <span class="math-inline"><span class="math-run math-style-p">M</span><sub><span class="math-run math-style-p">2</span></sub></span>. This is difficult to achieve using a DFA, but with an NFA we can just split the string at all possible points and pass them to <span class="math-inline"><span class="math-run math-style-p">M</span><sub><span class="math-run math-style-p">1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">M</span><sub><span class="math-run math-style-p">2</span></sub></span> simultaneously.</p>
+<p>Find the NFA given by <span class="math-inline">M={{A,B,C}, (a,b),δ,A,{C}}</span></p>
+<p>where <span class="math-inline">δ</span>:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th><p>a</p></th><th><p>b</p></th></tr></thead><tbody><tr><td><p>A</p></td><td><p>A, B</p></td><td><p>C</p></td></tr><tr><td><p>B</p></td><td><p>A</p></td><td><p>B</p></td></tr><tr><td><p>C</p></td><td><p>-</p></td><td><p>A, B</p></td></tr></tbody></table></div><figure class="note-figure"><img src="../images/note-03/image10.svg" alt="Graphic 1" loading="lazy" class="note-img" width="173" height="169" style="width: min(100%, 173px); aspect-ratio: 173 / 169;" /></figure>
+<p>Find the NFA that accepts all strings over <span class="math-inline">{0, 1}<sup>k</sup></span> ending with <span class="math-inline">00</span>.</p>
+<figure class="note-figure"><img src="../images/note-03/image12.svg" alt="Graphic 3" loading="lazy" class="note-img" width="232" height="69" style="width: min(100%, 232px); aspect-ratio: 232 / 69;" /></figure>
+<p>We previously mentioned a theorem, that every NFA has an equivalent DFA. This inherently means that an NFA also requires <strong><span style="color:#79B8FF;">regular languages</span></strong>. Thus, NFAs are not necessarily better than DFAs from a processing perspective. However, if we need to check if a language works with a DFA, it is frequently easier to build an NFA first and check the language there before moving on to build the often more difficult DFA.</p>
+<figure class="note-figure"><img src="../images/note-03/image12.svg" alt="Graphic 7" loading="lazy" class="note-img" width="232" height="69" style="width: min(100%, 232px); aspect-ratio: 232 / 69;" /></figure>
+<p>For the above NFA, the possible states are <span class="math-inline">Q={A, B, C}</span>. For the equivalent DFA, the states would be <span class="math-inline">Q={∅, A, B, C, AB, BC, AC, ABC}</span>. Not all of these states will be present in the actual diagram. The final states in the DFA would be any of the states with <span class="math-inline">C</span> in them.</p>
+<p>For a given transition, we find the next state based on how many directions we can go to from the current state. For example, if we are currently at <span class="math-inline">A</span> and the next symbol we get is a <span class="math-inline">0</span>, we can go to either <span class="math-inline">A</span> or <span class="math-inline">B</span>. As a compensation, we go to <span class="math-inline">AB</span>.</p>
+<figure class="note-figure"><img src="../images/note-03/image14.svg" alt="Graphic 8" loading="lazy" class="note-img" width="271" height="109" style="width: min(100%, 271px); aspect-ratio: 271 / 109;" /></figure>
+<p>This was basically <strong><span style="color:#79B8FF;">proof by construction</span></strong>. We can also go about creating this DFA formally.</p>
+<p>For the NFA, <span class="math-inline">M={Q,<span class="math-run math-style-p">Σ</span>,δ,q<sub>0</sub>,F}</span>.</p>
+<p>For the corresponding DFA, <span class="math-inline">M<sup>&#39;</sup>={Q<sup>&#39;</sup>,<span class="math-run math-style-p">Σ</span>,δ<sup>&#39;</sup>,q<span class="math-scripts"><sub>0</sub><sup>&#39;</sup></span>,F<sup>&#39;</sup>}</span>.</p>
+<p>where</p>
+<p><span class="math-inline">Q<sup>&#39;</sup>=P(Q)</span>, meaning if <span class="math-inline">M</span> has <span class="math-inline">n</span> states, <span class="math-inline">M<sup>&#39;</sup></span> will have <span class="math-inline">2<sup>n</sup></span> states</p>
+<div class="math-block"><span class="math-inline">q<span class="math-scripts"><sub>0</sub><sup>&#39;</sup></span>={q<sub>0</sub>}</span></div>
+<div class="math-block"><span class="math-inline">F<sup>&#39;</sup>={R∈Q<sup>&#39;</sup> | R contains an &#39;accept&#39; state from Q}</span></div>
+<div class="math-block"><span class="math-inline">δ<sup>&#39;</sup>(R,a)={q | q∈Q and q∈δ(r,a)} for some r∈R</span></div>
+<p>Using these definition, for the same NFA, where <span class="math-inline">Q={A,B,C}</span>,</p>
+<div class="math-block"><span class="math-inline">Q<sup>&#39;</sup>={∅,A,B,C,AB,AC,BC,ABC}</span></div>
+<div class="math-block"><span class="math-inline">q<span class="math-scripts"><sub>0</sub><sup>&#39;</sup></span>=A</span></div>
+<div class="math-block"><span class="math-inline">F<sup>&#39;</sup>={C,AC,BC,ABC}</span></div>
+<p><span class="math-inline">δ<sup>&#39;</sup></span>:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th><p>0</p></th><th><p>1</p></th></tr></thead><tbody><tr><td><p>A</p></td><td><p>AB</p></td><td><p>A</p></td></tr><tr><td><p>AB</p></td><td><p>ABC</p></td><td><p>A</p></td></tr><tr><td><p>ABC</p></td><td><p>ABC</p></td><td><p>A</p></td></tr></tbody></table></div><p>For the following NFA, create the corresponding DFA.</p>
+<p>NFA:</p>
+<figure class="note-figure"><img src="../images/note-03/image16.svg" alt="Graphic 9" loading="lazy" class="note-img" width="318" height="141" style="width: min(100%, 318px); aspect-ratio: 318 / 141;" /></figure>
+<p>DFA:</p>
+<figure class="note-figure"><img src="../images/note-03/image18.svg" alt="Graphic 10" loading="lazy" class="note-img" width="296" height="131" style="width: min(100%, 296px); aspect-ratio: 296 / 131;" /></figure>
+
+<h2 id="epsilon-values" class="note-heading">Epsilon Values <a href="#epsilon-values" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-03/image20.svg" alt="Graphic 11" loading="lazy" class="note-img" width="442" height="136" style="width: min(100%, 442px); aspect-ratio: 442 / 136;" /></figure>
+<p>Suppose we are current at the state <span class="math-inline">R</span>. The <strong><span style="color:#79B8FF;">epsilon closure</span></strong> of <span class="math-inline">R</span> gives us the possible states we can go to from <span class="math-inline">R</span>. Formally,</p>
+<div class="math-block"><span class="math-inline">E(R)={q∈Q | q can be reached from a state in R by following 0 or more ϵ edges}</span></div>
+<p>For the diagram above, if <span class="math-inline">R=BCE</span>, the state reachable via epsilon closure is <span class="math-inline">BCDEGH</span>.</p>
+<p>Based on this information, we need to make two changes to how we define the NFA.</p>
+<div class="math-block"><span class="math-inline">δ(R,a)={q∈Q | q∈E(δ(r, a))} for some r∈R</span></div>
+<div class="math-block"><span class="math-inline">q<span class="math-scripts"><sub>0</sub><sup>&#39;</sup></span>=E({q<sub>0</sub>})</span></div>
+<p>Note that the start state is now all the states that are reachable from <span class="math-inline">q<sub>0</sub></span> via epsilon edges.</p>
+<figure class="note-figure"><img src="../images/note-03/image22.svg" alt="Graphic 12" loading="lazy" class="note-img" width="255" height="129" style="width: min(100%, 255px); aspect-ratio: 255 / 129;" /></figure>
+<p>For the above NFA,</p>
+<div class="math-block"><span class="math-inline">Q<sup>&#39;</sup>={∅, 1, 2, 3, 12, 13, 23, 123}</span></div>
+<div class="math-block"><span class="math-inline">q<span class="math-scripts"><sub>0</sub><sup>&#39;</sup></span>=13</span></div>
+<div class="math-block"><span class="math-inline">F<sup>&#39;</sup>={1, 12, 13, 123}</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Σ</span>={a, b}</span></div>
+<figure class="note-figure"><img src="../images/note-03/image24.svg" alt="Graphic 13" loading="lazy" class="note-img" width="252" height="257" style="width: min(100%, 252px); aspect-ratio: 252 / 257;" /></figure>
+<p>In the above DFA, notice that the states 1 and 12 cannot be reached. Thus, we can discard them.</p>
+<figure class="note-figure"><img src="../images/note-03/image26.svg" alt="Graphic 14" loading="lazy" class="note-img" width="219" height="257" style="width: min(100%, 219px); aspect-ratio: 219 / 257;" /></figure>
+
+<h2 id="concatenating-languages" class="note-heading">Concatenating Languages <a href="#concatenating-languages" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We previously saw that <span class="math-inline"><span class="math-run math-style-p">L=</span><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">∘</span><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">∈R</span></span>. For some string <span class="math-inline"><span class="math-run math-style-p">w=xy</span></span>, <span class="math-inline"><span class="math-run math-style-p">w∈L</span></span> means that <span class="math-inline"><span class="math-run math-style-p">x∈</span><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">y∈</span><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">2</span></sub></span>. The issue with this when working with DFAs was we have no way of knowing where <span class="math-inline"><span class="math-run math-style-p">x</span></span> ends and <span class="math-inline"><span class="math-run math-style-p">y</span></span> begins. This is solved by NFAs.</p>
+<p>With an NFA, we can simply connect the final states of some machine <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">1</span></sub></span> which accepts <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">1</span></sub></span> to the start state of some machine <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">2</span></sub></span> which accepts <span class="math-inline"><span class="math-run math-style-p">L</span><sub><span class="math-run math-style-p">2</span></sub></span>. The connection is made using <span class="math-inline"><span class="math-run math-style-p">ϵ</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-03/image28.svg" alt="Graphic 15" loading="lazy" class="note-img" width="508" height="132" style="width: min(100%, 508px); aspect-ratio: 508 / 132;" /></figure>
+<figure class="note-figure"><img src="../images/note-03/image30.svg" alt="Graphic 16" loading="lazy" class="note-img" width="508" height="132" style="width: min(100%, 508px); aspect-ratio: 508 / 132;" /></figure>
+<p>Suppose <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=</span>{<span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">,Σ,δ,</span><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">,</span><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">1</span></sub>}</span> and <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=</span>{<span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">,Σ,δ,</span><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">,</span><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">2</span></sub>}</span>. Thus,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">N=</span>{<span class="math-run math-style-p">Q,Σ,δ,</span><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">,F</span>}</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q=</span><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">∪</span><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">2</span></sub></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">1</span></sub></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F=</span><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">2</span></sub></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">δ</span>(<span class="math-run math-style-p">q,a</span>)<span class="math-run math-style-p">=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">δ</span><sub><span class="math-run math-style-p">1</span></sub>(<span class="math-run math-style-p">q,a</span>)</span><span class="math-matrix-cell"><span class="math-run math-style-p">if q∈</span><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">1</span></sub></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">δ</span><sub><span class="math-run math-style-p">2</span></sub>(<span class="math-run math-style-p">q,a</span>)</span><span class="math-matrix-cell"><span class="math-run math-style-p">if q∈</span><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">2</span></sub></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">δ</span><sub><span class="math-run math-style-p">1</span></sub>(<span class="math-run math-style-p">q,a</span>)<span class="math-run math-style-p">∪</span>{<span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">2</span></sub>}</span><span class="math-matrix-cell"><span class="math-run math-style-p">if q∈</span><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p"> and a=ϵ</span></span></span></span></span></div>
+
+<h2 id="kleene-closure" class="note-heading">Kleene Closure <a href="#kleene-closure" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Suppose <span class="math-inline"><span class="math-run math-style-p">L=</span>{<span class="math-run math-style-p">a,bb</span>}</span>. Thus, <span class="math-inline"><span class="math-run math-style-p">L</span><sup><span class="math-run math-style-p">*</span></sup><span class="math-run math-style-p">=</span>{<span class="math-run math-style-p">ϵ,a,bb,aa,bbbb,abb,aabbbba,…</span>}</span>. For such a language, we can use an NFA to build a machine.</p>
+<p>Machine for <span class="math-inline"><span class="math-run math-style-p">L</span></span>:</p>
+<figure class="note-figure"><img src="../images/note-03/image32.svg" alt="Graphic 17" loading="lazy" class="note-img" width="292" height="161" style="width: min(100%, 292px); aspect-ratio: 292 / 161;" /></figure>
+<p>Machine for <span class="math-inline"><span class="math-run math-style-p">L</span><sup><span class="math-run math-style-p">*</span></sup></span>:</p>
+<figure class="note-figure"><img src="../images/note-03/image34.svg" alt="Graphic 18" loading="lazy" class="note-img" width="372" height="260" style="width: min(100%, 372px); aspect-ratio: 372 / 260;" /></figure>
+<p>Here, we added a new state that is also a final state as the entry point. This captures the empty input. To capture repetitions, we simply joined the final states to the old start state.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-02-finite-state-machines.html" class="prev">&larr; 02. Finite State Machines</a>
+  <a href="note-04-regular-expressions.html" class="next">04. Regular Expressions &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

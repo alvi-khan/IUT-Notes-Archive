@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Chapter 06: CPU Scheduling - CSE 4501 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4501</a><span>/</span><span class="current">06. Chapter 06: CPU Scheduling</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4501: Operating Systems</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1: Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-operating-system-structures.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 02: Operating System Structures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-processes.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Processes</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-threads.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 04: Threads</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-process-synchronization.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 05: Process Synchronization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-cpu-scheduling.html" class="nav-link active">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 06: CPU Scheduling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-deadlocks.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 07: Deadlocks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-main-memory.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 08: Main Memory</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 06</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4501</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204501%20%28Operating%20Systems%29/Notes/Chapter%2006%20-%20CPU%20Scheduling.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 06: CPU Scheduling</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (11 sections)</summary>
+  <ul>
+    <li ><a href="#cpu-scheduler">CPU Scheduler</a></li>
+<li style="padding-left: 1rem;"><a href="#scheduling-criteria">Scheduling Criteria</a></li>
+<li ><a href="#first-come-first-served-scheduling">First-Come, First-Served Scheduling</a></li>
+<li ><a href="#shortest-job-first-scheduling">Shortest Job First Scheduling</a></li>
+<li style="padding-left: 1rem;"><a href="#non-pre-emptive">Non-Pre-Emptive</a></li>
+<li style="padding-left: 1rem;"><a href="#pre-emptive">Pre-Emptive</a></li>
+<li ><a href="#priority-scheduling">Priority Scheduling</a></li>
+<li style="padding-left: 1rem;"><a href="#starvation">Starvation</a></li>
+<li ><a href="#round-robin-scheduling">Round Robin Scheduling</a></li>
+<li ><a href="#multilevel-queue">Multilevel Queue</a></li>
+<li style="padding-left: 1rem;"><a href="#multilevel-feedback-queue-scheduling">Multilevel Feedback Queue Scheduling</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><strong><br></strong></p>
+<p><strong><span class="highlight-cyan">CPU Scheduling</span></strong> is the basis for <strong><span class="highlight-cyan">multi-programmed</span></strong> operating systems, which can run multiple processes in a single processor. Maximum CPU utilization is achieved through multiprogramming, since if the current process is not using the CPU, a different process is executed.</p>
+<p>In a <strong><span class="highlight-cyan">continuous cycle</span></strong>, a single process that is currently using the CPU may require an I/O device, for which it needs to wait. At that point, the CPU is taken away from that process and given to another. Process execution that consists of a cycle of CPU execution and I/O wait times is called <strong><span class="highlight-cyan">CPU-I/O Burst Cycles</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-06/image2.svg" alt="Picture 3" loading="lazy" class="note-img" width="208" height="396" style="width: min(100%, 208px); aspect-ratio: 208 / 396;" /></figure>
+<p><br></p>
+
+<h2 id="cpu-scheduler" class="note-heading">CPU Scheduler <a href="#cpu-scheduler" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">CPU Scheduler</span></strong> selects a process from the <strong><span class="highlight-cyan">ready queue</span></strong> and allocates the CPU to it. There are also other queues involved, such as FIFO queues, priority queues, trees and unordered linked lists.</p>
+<p>Scheduling decisions occur after specific events:</p>
+
+<ul class="note-list">
+  <li>A process switches from <strong><span class="highlight-cyan">running</span></strong> to <strong><span class="highlight-cyan">waiting</span></strong> state (I/O request).
+  </li>
+  <li>A process switches from <strong><span class="highlight-cyan">running</span></strong> to <strong><span class="highlight-cyan">ready</span></strong> state (interrupt).
+  </li>
+  <li>A process switches from <strong><span class="highlight-cyan">waiting</span></strong> to <strong><span class="highlight-cyan">ready</span></strong> state (I/O request satisfied).
+  </li>
+  <li>Process <strong><span class="highlight-cyan">termination</span></strong>.
+  </li>
+</ul>
+<p>Among these events, scheduling that occurs due to the first and last ones are said to be <strong><span class="highlight-cyan">non-pre-emptive</span></strong>, while scheduling that occurs due to the second and third are said to be <strong><span class="highlight-cyan">pre-emptive</span></strong>. Non-pre-emptive scheduling cannot be interrupted, meaning they are atomic, while pre-emptive ones can. The meaning behind this will become clear once we look at the actual scheduling algorithms.</p>
+
+<h3 id="scheduling-criteria" class="note-heading">Scheduling Criteria <a href="#scheduling-criteria" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">CPU Utilization</span></strong> – How busy the CPU is. We need to <strong><span class="highlight-cyan">maximize</span></strong> this.
+  </li>
+  <li><strong><span class="highlight-cyan">Throughput</span></strong> – The number of processes that complete their execution per unit time. We need to <strong><span class="highlight-cyan">maximize</span></strong> this.
+  </li>
+  <li><strong><span class="highlight-cyan">Turnaround Time</span></strong> – The amount of time required to execute a process, the time between when it is first arrives (enters the ready queue) to when it terminates, including any time spent waiting for I/O or waiting in the ready queue. We need to <strong><span class="highlight-cyan">minimize</span></strong> this.
+  </li>
+  <li><strong><span class="highlight-cyan">Waiting Time</span></strong> – The amount of time a process spends waiting in the ready queue. We need to <strong><span class="highlight-cyan">minimize</span></strong> this.
+  </li>
+  <li><strong><span class="highlight-cyan">Response Time</span></strong> – This is the amount of time between when a process arrives and when the first response is produced, i.e. the first time the process receives the CPU. We need to <strong><span class="highlight-cyan">minimize</span></strong> this.
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="first-come-first-served-scheduling" class="note-heading">First-Come, First-Served Scheduling <a href="#first-come-first-served-scheduling" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Suppose we have three processes, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span>, with <strong><span class="highlight-cyan">burst times</span></strong> <span class="math-inline"><span class="math-run math-style-p">24</span></span>, <span class="math-inline"><span class="math-run math-style-p">3</span></span> and <span class="math-inline"><span class="math-run math-style-p">3</span></span> respectively. The processes arrive in the order <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> and finally <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span>. All of them can be considered to have arrived almost together at time <span class="math-inline"><span class="math-run math-style-p">0</span></span>.</p>
+<p>We can visualize the order in which the processes are executed using a <strong><span class="highlight-cyan">Gantt Chart</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-06/image4.svg" alt="Picture 1" loading="lazy" class="note-img" width="525" height="62" style="width: min(100%, 525px); aspect-ratio: 525 / 62;" /></figure>
+<p>The <strong><span class="highlight-cyan">First-Come, First-Served</span></strong> (FCFS) Scheduling mechanism is an example of <strong><span class="highlight-cyan">non-pre</span><span class="highlight-cyan">-e</span><span class="highlight-cyan">mptive scheduling</span></strong>. Even if <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> arrives while <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> is executing, we will not start executing <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> until <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> terminates.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span></div></th><th><p>Average</p></th></tr></thead><tbody><tr><td><p>Turnaround Times</p></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">24-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">27-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">30-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">27</span></span></div></td></tr><tr><td><p>Waiting Times</p></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">24-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">27-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">17</span></span></div></td></tr><tr><td><p>Response Times</p></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">24-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">27-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">17</span></span></div></td></tr></tbody></table></div><p>Notice that the <strong><span class="highlight-cyan">Waiting Times</span></strong> and <strong><span class="highlight-cyan">Response Times</span></strong> are exactly the same. This is the case for all <strong><span class="highlight-cyan">non-pre</span><span class="highlight-cyan">-e</span><span class="highlight-cyan">mptive</span></strong> algorithms. For pre-emptive ones, we will later see that this will not be the case.</p>
+<p>The table above was easy to fill up in this case, but for other algorithms, it is not as easy. We will require formulae, which we will be looking into.</p>
+<p><br></p>
+<p>Instead of doing this, if we consider that the processes are served in the order <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span> and then <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span>, the table becomes like this:</p>
+<figure class="note-figure"><img src="../images/note-06/image6.svg" alt="Picture 4" loading="lazy" class="note-img" width="532" height="63" style="width: min(100%, 532px); aspect-ratio: 532 / 63;" /></figure>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span></div></th><th><p>Average</p></th></tr></thead><tbody><tr><td><p>Turnaround Times</p></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">30-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">3-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">6-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">13</span></span></div></td></tr><tr><td><p>Waiting Times</p></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">6-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">3-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">3</span></span></div></td></tr><tr><td><p>Response Times</p></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">6-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">3-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">3</span></span></div></td></tr></tbody></table></div><p>The results are much better. This is due to the <strong><span class="highlight-cyan">Convoy Effect</span></strong>, which occurs due to short processes being placed before longer ones. This is like if we decided to execute a CPU-bound process first before several I/O-bound ones, instead of the other way around. Obviously, this would be better.</p>
+<p>Sadly, the second scenario is not guaranteed to occur. Because of this, FCFS scheduling is not used for time-sensitive scenarios.</p>
+<p><br></p>
+
+<h2 id="shortest-job-first-scheduling" class="note-heading">Shortest Job First Scheduling <a href="#shortest-job-first-scheduling" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In <strong><span class="highlight-cyan">Shortest Job First</span></strong> (SJF) Scheduling, we schedule processes based on their <strong><span class="highlight-cyan">burst time</span></strong>. There are two schemes for this, non-pre-emptive and pre-emptive.</p>
+
+<h3 id="non-pre-emptive" class="note-heading">Non-Pre-Emptive <a href="#non-pre-emptive" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">non-pre</span><span class="highlight-cyan">-</span><span class="highlight-cyan">e</span><span class="highlight-cyan">m</span><span class="highlight-cyan">ptive</span></strong> scheme works exactly like <strong><span class="highlight-cyan">FCFS</span></strong>, except that we schedule the processes based on burst time instead of arrival time.</p>
+<p>Suppose we have the process <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">4</span></sub></span>, with burst times <span class="math-inline"><span class="math-run math-style-p">6</span></span>, <span class="math-inline"><span class="math-run math-style-p">8</span></span>, <span class="math-inline"><span class="math-run math-style-p">7</span></span> and <span class="math-inline"><span class="math-run math-style-p">3</span></span> respectively. All of them are considered to have arrived nearly together, at time <span class="math-inline"><span class="math-run math-style-p">0</span></span>. Thus, they are scheduled in the order <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">4</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span> and then <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span>.</p>
+<figure class="note-figure"><img src="../images/note-06/image8.svg" alt="Picture 5" loading="lazy" class="note-img" width="509" height="60" style="width: min(100%, 509px); aspect-ratio: 509 / 60;" /></figure>
+<p>Notice that, after the initial sorting, the method is exactly the same as FCFS.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">4</span></sub></span></div></th><th><p>Average</p></th></tr></thead><tbody><tr><td><p>Turnaround Times</p></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">9-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">24-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">16-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">3-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">13</span></span></div></td></tr><tr><td><p>Waiting Times</p></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">3-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">16-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">9-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">7</span></span></div></td></tr><tr><td><p>Response Times</p></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">3-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">16-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">9-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">7</span></span></div></td></tr></tbody></table></div><p>We will mostly be concerned about <strong><span class="highlight-cyan">Waiting Times</span></strong>, so it makes sense to derive a formula at this point. Waiting Time <span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">t</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">t</span></sub></span>, where <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">t</span></sub></span> is the time at which the process first gets the CPU and <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">t</span></sub></span> is the time at which the process first arrives. This seems simple for now, but as we move into other algorithms, we will see that there are other waiting times we need to consider.</p>
+<p>Under <strong><span class="highlight-cyan">non-pre-emptive SJF</span></strong>, say we have different <strong><span class="highlight-cyan">arrival times</span></strong> now.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th><p>Arrival<br>Times</p></th><th><p>Burst</p><p>Times</p></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">7</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">2</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">4</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">4</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">4</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">5</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">4</span></span></div></td></tr></tbody></table></div><figure class="note-figure"><img src="../images/note-06/image10.svg" alt="Picture 1" loading="lazy" class="note-img" width="586" height="101" style="width: min(100%, 560px); aspect-ratio: 586 / 101;" /></figure>
+<p><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> starts at <span class="math-inline"><span class="math-run math-style-p">0</span></span> and ends at <span class="math-inline"><span class="math-run math-style-p">7</span></span>. At <span class="math-inline"><span class="math-run math-style-p">7</span></span>, we have <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">4</span></sub></span> waiting. Now we can just sort based on burst time, which means <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span> is executed first and then <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">4</span></sub></span> are executed.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">4</span></sub></span></div></th><th><p>Average</p></th></tr></thead><tbody><tr><td><p>Waiting Times</p></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0-0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">8-2</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">7-4</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">12-5</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">4</span></span></div></td></tr></tbody></table></div><p><br></p>
+
+<h3 id="pre-emptive" class="note-heading">Pre-Emptive <a href="#pre-emptive" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Now consider a <strong><span class="highlight-cyan">pre-emptive SJF</span></strong>, also called the <strong><span class="highlight-cyan">Shortest Response Time Function</span></strong>, SRTF, of the same example as above.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th><p>Arrival<br>Times</p></th><th><p>Burst</p><p>Times</p></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">7</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">2</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">4</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">4</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">4</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">5</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">4</span></span></div></td></tr></tbody></table></div><p>This time, if a new process arrives, it will be given the CPU if it has a <strong><span class="highlight-cyan">shorter burst time</span></strong> than the burst time remaining for the existing process.</p>
+<figure class="note-figure"><img src="../images/note-06/image12.svg" alt="Picture 2" loading="lazy" class="note-img" width="586" height="108" style="width: min(100%, 560px); aspect-ratio: 586 / 108;" /></figure>
+<p>At time <span class="math-inline"><span class="math-run math-style-p">0</span></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> is executing.</p>
+<p>At time <span class="math-inline"><span class="math-run math-style-p">2</span></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> arrives. <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> has a burst time of <span class="math-inline"><span class="math-run math-style-p">4</span></span> while the remaining burst time of <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> is <span class="math-inline"><span class="math-run math-style-p">5</span></span>. Thus, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> starts executing.</p>
+<p>At time <span class="math-inline"><span class="math-run math-style-p">4</span></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span> arrives. <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span> has a burst time of <span class="math-inline"><span class="math-run math-style-p">1</span></span> while the remaining burst time of <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> is <span class="math-inline"><span class="math-run math-style-p">2</span></span>. Thus, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span> starts executing.</p>
+<p>At time <span class="math-inline"><span class="math-run math-style-p">5</span></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span> finishes execution. <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">4</span></sub></span> also arrives now with a burst time of <span class="math-inline"><span class="math-run math-style-p">4</span></span>. <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> has the shortest remaining burst time, so it is executed next.</p>
+<p>At time <span class="math-inline"><span class="math-run math-style-p">7</span></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> finishes execution. <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">4</span></sub></span> has the shortest burst time, so it is executed next.</p>
+<p>At time <span class="math-inline"><span class="math-run math-style-p">11</span></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">4</span></sub></span> finishes execution. <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> is the only remaining process, so it starts execution.</p>
+<p>In this case, calculating the <strong><span class="highlight-cyan">waiting time</span></strong> is a little complicated, so we will use a formula.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th><p>Waiting Time</p></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span></div></td><td><div class="math-block"><span class="math-inline">(<span class="math-run math-style-p">0-0</span>)<span class="math-run math-style-p">+</span>(<span class="math-run math-style-p">11-2</span>)<span class="math-run math-style-p">=9</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span></div></td><td><div class="math-block"><span class="math-inline">(<span class="math-run math-style-p">2-2</span>)<span class="math-run math-style-p">+</span>(<span class="math-run math-style-p">5-4</span>)<span class="math-run math-style-p">=1</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span></div></td><td><div class="math-block"><span class="math-inline">(<span class="math-run math-style-p">4-4</span>)<span class="math-run math-style-p">=0</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">4</span></sub></span></div></td><td><div class="math-block"><span class="math-inline">(<span class="math-run math-style-p">7-5</span>)<span class="math-run math-style-p">=2</span></span></div></td></tr><tr><td><p>Average</p></td><td><div class="math-block"><span class="math-inline">3</span></div></td></tr></tbody></table></div><p>Based on this, we can tell that the formula is:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">t</span></sub><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">t</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">t</span></sub>)<span class="math-run math-style-p">+</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span></span><span class="math-nary-body">(<span class="math-run math-style-p">CP</span><span class="math-run math-style-p">U</span><sub><span class="math-run math-style-p">A</span></sub><span class="math-run math-style-p">-CP</span><span class="math-run math-style-p">U</span><sub><span class="math-run math-style-p">LR</span></sub>)</span></span></span></div>
+<p>where <span class="math-inline"><span class="math-run math-style-p">W</span><sub><span class="math-run math-style-p">t</span></sub></span> is the total waiting time, <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">t</span></sub></span> is the time at which the process first gets the CPU, <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">t</span></sub></span> is the arrival time, <span class="math-inline"><span class="math-run math-style-p">CP</span><span class="math-run math-style-p">U</span><sub><span class="math-run math-style-p">LR</span></sub></span> is the time at which the CPU is lost and <span class="math-inline"><span class="math-run math-style-p">CP</span><span class="math-run math-style-p">U</span><sub><span class="math-run math-style-p">A</span></sub></span> is the time at which the CPU is achieved again.</p>
+<p>The response time on the other hand, remains the same:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">t</span></sub><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">t</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">t</span></sub>)</span></div>
+<p>Thus, the <strong><span class="highlight-cyan">response time</span></strong> and the <strong><span class="highlight-cyan">waiting time</span></strong> for pre-emptive algorithms will not be the same.</p>
+
+<h2 id="priority-scheduling" class="note-heading">Priority Scheduling <a href="#priority-scheduling" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In <strong><span class="highlight-cyan">Priority Scheduling</span></strong>, every process is given a <strong><span class="highlight-cyan">priority number</span></strong>. A lower value indicates higher priority.</p>
+<p>In <strong><span class="highlight-cyan">pre-emptive</span></strong> priority scheduling, we simply interrupt the currently running process if a process with higher priority arrives.</p>
+<p>In <strong><span class="highlight-cyan">non-pre-emptive</span></strong> priority scheduling, we execute the process with the highest priority, but without interrupting currently running processes.</p>
+<p>SJF is also arguably a type of priority scheduling.</p>
+
+<h3 id="starvation" class="note-heading">Starvation <a href="#starvation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>One major problem with priority scheduling is <strong><span class="highlight-cyan">starvation</span></strong>. Low priority processes may never be executed. The solution to this is to use <strong><span class="highlight-cyan">aging</span></strong>, where the priority of a process increases over time.</p>
+<p><br></p>
+
+<h2 id="round-robin-scheduling" class="note-heading">Round Robin Scheduling <a href="#round-robin-scheduling" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In the <strong><span class="highlight-cyan">Round Robin</span></strong> algorithm, each process gets a small amount of CPU time, called the <strong><span class="highlight-cyan">quantum</span></strong>. After this time has passed, the process is interrupted and placed at the end of the ready queue. Processes are not interrupted while they are being executed, so this algorithm is <strong><span class="highlight-cyan">non-pre-emptive</span></strong>.</p>
+<p>If we have <span class="math-inline"><span class="math-run math-style-p">n</span></span> processes and each process is allowed to execute for <span class="math-inline"><span class="math-run math-style-p">q</span></span> time units, a single process will end up waiting <span class="math-inline">(<span class="math-run math-style-p">n-1</span>)<span class="math-run math-style-p">q</span></span> time units at most.</p>
+<p>Say we have three processes, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span> with burst times <span class="math-inline"><span class="math-run math-style-p">24</span></span>, <span class="math-inline"><span class="math-run math-style-p">3</span></span> and <span class="math-inline"><span class="math-run math-style-p">3</span></span> respectively and the quantum time is <span class="math-inline"><span class="math-run math-style-p">4</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-06/image14.svg" alt="Picture 3" loading="lazy" class="note-img" width="458" height="53" style="width: min(100%, 458px); aspect-ratio: 458 / 53;" /></figure>
+<p>We could have given the remaining <span class="math-inline"><span class="math-run math-style-p">1</span></span> time unit after <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span> finishes execution to <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span> and then given the CPU to <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span> again at time <span class="math-inline"><span class="math-run math-style-p">8</span></span>, but that would involve more <strong><span class="highlight-cyan">context switching</span></strong>.</p>
+<p>Instead of dividing the blocks at the end into blocks, we could combine them. If we do, then the time should be shown as <span class="math-inline"><span class="math-run math-style-p">4&#215;5=20</span></span> to indicate that the blocks should be combined. If the remaining burst time were <span class="math-inline"><span class="math-run math-style-p">23</span></span>, we would have written <span class="math-inline">(<span class="math-run math-style-p">4&#215;5</span>)<span class="math-run math-style-p">+3=23</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-06/image16.svg" alt="Picture 4" loading="lazy" class="note-img" width="586" height="86" style="width: min(100%, 560px); aspect-ratio: 586 / 86;" /></figure>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th><p>Waiting Time</p></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">1</span></sub></span></div></td><td><div class="math-block"><span class="math-inline">(<span class="math-run math-style-p">0-0</span>)<span class="math-run math-style-p">+</span>(<span class="math-run math-style-p">10-4</span>)<span class="math-run math-style-p">=6</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">2</span></sub></span></div></td><td><div class="math-block"><span class="math-inline">(<span class="math-run math-style-p">4-0</span>)<span class="math-run math-style-p">=4</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">3</span></sub></span></div></td><td><div class="math-block"><span class="math-inline">(<span class="math-run math-style-p">7-0</span>)<span class="math-run math-style-p">=7</span></span></div></td></tr><tr><td><p>Average</p></td><td><div class="math-block"><span class="math-inline">5.66</span></div></td></tr></tbody></table></div><p>For a large value of <span class="math-inline"><span class="math-run math-style-p">q</span></span>, the algorithm behaves like a FIFO queue. For a small value of <span class="math-inline"><span class="math-run math-style-p">q</span></span>, the number of <strong><span class="highlight-cyan">context switches</span></strong> increases, which increases overhead. Thus, we need to balance the value of <span class="math-inline"><span class="math-run math-style-p">q</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-06/image18.svg" alt="Picture 8" loading="lazy" class="note-img" width="482" height="205" style="width: min(100%, 482px); aspect-ratio: 482 / 205;" /></figure>
+<p>A different interpretation of the Round Robin algorithm is to use <strong><span class="highlight-cyan">time blocks</span></strong> but not use the round robin method. Thus, after a single quantum ends, the next process to be executed could be determined based on <strong><span class="highlight-cyan">priority</span></strong> or on <strong><span class="highlight-cyan">remaining burst time</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-06/image20.svg" alt="Picture 5" loading="lazy" class="note-img" width="586" height="85" style="width: min(100%, 560px); aspect-ratio: 586 / 85;" /></figure>
+
+<h2 id="multilevel-queue" class="note-heading">Multilevel Queue <a href="#multilevel-queue" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Processes can be of two types, <strong><span class="highlight-cyan">foreground processes</span></strong>, which are interactive, and <strong><span class="highlight-cyan">background processes</span></strong>, which are batch processes. These different process types have different response-time requirements and thus different scheduling requirements. Foreground processes may have priority over background ones.</p>
+<p>To deal with the different scheduling requirements, we can divide processes into two or more <strong><span class="highlight-cyan">queues</span></strong>, with each queue having its own scheduling algorithm. The foreground process queue is scheduled using the <strong><span class="highlight-cyan">Round Robin</span></strong> algorithm while the background process queue is scheduled using the <strong><span class="highlight-cyan">First Come First Serve</span></strong> algorithm.</p>
+<p>However, we cannot execute multiple queues simultaneously, so we also need to figure out a way to schedule the queues themselves. This could be done in two ways:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Fixe</span><span class="highlight-cyan">d</span><span class="highlight-cyan"> Priority Pre-Emptive Scheduling</span></strong> – Essentially, this means all foreground processes will be served before background ones. If we use this, it may cause starvation.
+  </li>
+  <li><strong><span class="highlight-cyan">Time Slice</span></strong> – Each queue gets a certain fixed amount of CPU time which it must schedule amongst its processes. For example, the foreground queue could get 80% of the time for Round Robin scheduling while the background queue gets 20% for First Come First Serve scheduling.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-06/image22.svg" alt="Picture 10" loading="lazy" class="note-img" width="408" height="271" style="width: min(100%, 408px); aspect-ratio: 408 / 271;" /></figure>
+<p>Note that processes <strong><span class="highlight-cyan">do not travel</span></strong> between queues. System processes for example, will always stay in their own queue and not move to different ones.</p>
+
+<h3 id="multilevel-feedback-queue-scheduling" class="note-heading">Multilevel Feedback Queue Scheduling <a href="#multilevel-feedback-queue-scheduling" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The last bit, not allowing processes to shift between queues, is a bit a problem. It can sometimes lead to <strong><span class="highlight-cyan">starvation</span></strong>, with processes in lower priority queues not getting the opportunity to execute.</p>
+<p>In a <strong><span class="highlight-cyan">Multilevel Feedback Queue Scheduler</span></strong>, if a process is using <strong><span class="highlight-cyan">too much CPU time</span></strong>, it is moved to a <strong><span class="highlight-cyan">lower priority queue</span></strong>. If a process is <strong><span class="highlight-cyan">waiting too long</span></strong> in a low-priority queue, it is moved to a <strong><span class="highlight-cyan">higher priority queue</span></strong>.</p>
+<p>A Multilevel Feedback Queue Scheduler depends on a few parameters:</p>
+
+<ul class="note-list">
+  <li>The number of queues.
+  </li>
+  <li>The scheduling algorithms for each queue.
+  </li>
+  <li>The method used to determine when to promote a process.
+  </li>
+  <li>The method used to determine when to demote a process.
+  </li>
+  <li>The method used to determine which queue a process must enter.
+  </li>
+</ul>
+<p>Consider that we have three queues, a queue using Round Robin scheduling with a quantum value of <span class="math-inline">8</span>, another queue using Round Robin scheduling with a quantum value of <span class="math-inline">16</span> and a third queue using First Come First Serve scheduling.</p>
+<figure class="note-figure"><img src="../images/note-06/image24.svg" alt="Picture 11" loading="lazy" class="note-img" width="293" height="178" style="width: min(100%, 293px); aspect-ratio: 293 / 178;" /></figure>
+<p>A new process would enter the first queue, where it would get 8 time units to execute. This is the lowest priority queue. If the process does not finish executing, then it is placed in the next queue.</p>
+<p>In the second queue, it gets an additional 16 time units to finish executing. If it is still not done, it moves to the final queue.</p>
+<p>The final queue has the highest priority. It is First Come First Serve, so once the process gets the CPU, it will not be interrupted until it is done executing.</p>
+<p>Although the diagram does not show it, processes that have been waiting too long in the higher priority queues may be shifted to the lower priority ones as well, to avoid starving them.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-05-chapter-05-process-synchronization.html" class="prev">&larr; 05. Chapter 05: Process Synchronization</a>
+  <a href="note-07-chapter-07-deadlocks.html" class="next">07. Chapter 07: Deadlocks &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

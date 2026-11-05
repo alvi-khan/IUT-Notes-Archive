@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Chapter 06: Colour Image Processing - CSE 4733 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4733</a><span>/</span><span class="current">04. Chapter 06: Colour Image Processing</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4733: Digital Image Processing</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-digital-image-fundamentals.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 02 – Digital Image Fundamentals</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-intensity-transformations-and-spatial-filtering.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 03 - Intensity Transformations and Spatial Filtering</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-06-colour-image-processing.html" class="nav-link active">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 06: Colour Image Processing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-09-image-morphology.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 09: Image Morphology</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-04-image-enhancement-in-the-frequency-domain.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 04: Image Enhancement in the Frequency Domain</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-10-image-segmentation.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 10: Image Segmentation</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 04</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4733</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204733%20%28Digital%20Image%20Processing%29/Notes/04.%20Chapter%2006%20-%20Colour%20Image%20Processing.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 06: Colour Image Processing</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (18 sections)</summary>
+  <ul>
+    <li ><a href="#colour-fundamentals">Colour Fundamentals</a></li>
+<li ><a href="#colour-spaces">Colour Spaces</a></li>
+<li ><a href="#cie-xyz">CIE XYZ</a></li>
+<li ><a href="#rgb-colour-model">RGB Colour Model</a></li>
+<li style="padding-left: 1rem;"><a href="#safe-colours">Safe Colours</a></li>
+<li ><a href="#cmyk-model">CMYK Model</a></li>
+<li ><a href="#hsi-model">HSI Model</a></li>
+<li style="padding-left: 1rem;"><a href="#converting-between-hsi-and-rgb">Converting Between HSI and RGB</a></li>
+<li style="padding-left: 1rem;"><a href="#hsi-components">HSI Components</a></li>
+<li ><a href="#basics-of-full-colour-image-processing">Basics of Full Colour Image Processing</a></li>
+<li style="padding-left: 1rem;"><a href="#colour-complements">Colour Complements</a></li>
+<li ><a href="#histogram-processing">Histogram Processing</a></li>
+<li ><a href="#image-smoothing">Image Smoothing</a></li>
+<li ><a href="#image-sharpening">Image Sharpening</a></li>
+<li ><a href="#image-segmentation">Image Segmentation</a></li>
+<li ><a href="#edge-detection">Edge Detection</a></li>
+<li ><a href="#noise">Noise</a></li>
+<li ><a href="#image-compression">Image Compression</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>Use of colour in image processing can be extremely beneficial for human consumption. The human eye is only capable of distinguishing 20 to 30 shades of grey, but it can identify thousands of shades of colour.</p>
+<p>Colour image processing consists of two parts, pseudo-colour processing and full colour processing. In <strong><span style="color:#79B8FF;">pseudo-colour processing</span></strong>, we assign colours to a monochrome image based on the intensity values. The only purpose for this is to make the different structures of the image easily identifiable by the human eye. In <strong><span style="color:#79B8FF;">full colour processing</span></strong>, we process images that actually have colour.</p>
+
+<h2 id="colour-fundamentals" class="note-heading">Colour Fundamentals <a href="#colour-fundamentals" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The human eye contains <strong><span style="color:#79B8FF;">cones</span></strong> which are can each sense one of three colours, red, green and blue. This is called the <strong><span style="color:#79B8FF;">tri-stimulus model</span></strong>. The combination of these three colours produces every shade of colour that we are capable of seeing.</p>
+<figure class="note-figure"><img src="../images/note-04/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="355" height="272" style="width: min(100%, 355px); aspect-ratio: 355 / 272;" /></figure>
+<p>This phenomenon of combining these three colours to produce every other shade is described using two models, the additive model and the subtractive model. The <strong><span style="color:#79B8FF;">additive model</span></strong> is used in references to a source of light, where we try to describe the colour of light being emitted by measuring the amount of red, green and blue in it.</p>
+<figure class="note-figure"><img src="../images/note-04/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="281" height="213" style="width: min(100%, 281px); aspect-ratio: 281 / 213;" /></figure>
+<p>On the other hand, the <strong><span style="color:#79B8FF;">subtractive model</span></strong> is used in references to reflected light, where we remove some amount of red, green or blue to determine what colour remains.</p>
+<figure class="note-figure"><img src="../images/note-04/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="302" height="221" style="width: min(100%, 302px); aspect-ratio: 302 / 221;" /></figure>
+<p><br></p>
+
+<h2 id="colour-spaces" class="note-heading">Colour Spaces <a href="#colour-spaces" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>So far, we have been describing colours as some mixture of red, green and blue. This is actually just one way in which we can describe colour. It is called the <strong><span style="color:#79B8FF;">RGB Colour Space</span></strong> and is used when working with displays. We also have the <strong><span style="color:#79B8FF;">CMYK Colour Space</span></strong>, which stands for Cyan, Magenta, Yellow, Black and is used when working with printed material, and the <strong><span style="color:#79B8FF;">HSI Colour Space</span></strong>, which stands for Hue, Saturation and Intensity, and is used when manipulating colour components.</p>
+<p>There are a few terminologies that we should be familiar with before going further:</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Hue</span></strong> – This is the dominant wavelength which describes the colour we are seeing.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Saturation</span></strong> – This is a measure of the amount of white light mixed into the dominant wavelength.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Chromaticity</span></strong> – This is the combination of Hue and Saturation.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Tristimulus Values</span></strong> – The amount of red, green and blue used to form a particular colour.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Colour Gamut</span></strong> – A range of colours.
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="cie-xyz" class="note-heading">CIE XYZ <a href="#cie-xyz" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span style="color:#79B8FF;">International Commission on Illumination</span></strong> (CIE in French) provides a standard for sharing colour information between disciplines. This standard describes the entire visible gamut.</p>
+<figure class="note-figure"><img src="../images/note-04/image4.jpeg" alt="CIEchrom" loading="lazy" class="note-img" width="412" height="380" style="width: min(100%, 412px); aspect-ratio: 412 / 380;" /></figure>
+<p>This diagram is called the <strong><span style="color:#79B8FF;">CIE Chromaticity Diagram</span></strong>. We would have needed three axes for the three primary colours, but since red, green and blue values have been normalized, it all fits into 2 dimensions. Normalization means that <span class="math-inline">Z=1-X-Y</span>, which results in us being able to fit all three colours in the same plane.</p>
+<p>Towards the edges of the diagram, we have <strong><span style="color:#79B8FF;">fully saturated</span></strong> colours. As we go inside, the amount of white mixed increases. The centre point is called the <strong><span style="color:#79B8FF;">Point of Equal Energy</span></strong>, meaning there is an equal amount of red, green and blue at that point.</p>
+<p>Every digital device in the world uses a <strong><span style="color:#79B8FF;">point of reference</span></strong> for the three primary colours. The diagram below shows an example of this.</p>
+<figure class="note-figure"><img src="../images/note-04/image5.png" alt="Picture 5" loading="lazy" class="note-img" width="407" height="447" style="width: min(100%, 407px); aspect-ratio: 407 / 447;" /></figure>
+<p>The triangle formed by the three points is the range of colours the device is capable of displaying. The larger the triangle, the better the display of colours by the device. Printing devices tend to have an irregularly shaped colour gamut, such as the curvy shape shown.</p>
+<p><br></p>
+
+<h2 id="rgb-colour-model" class="note-heading">RGB Colour Model <a href="#rgb-colour-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We can describe the RGB Colour Model as a cube.</p>
+<figure class="note-figure"><img src="../images/note-04/image6.png" alt="Picture 6" loading="lazy" class="note-img" width="301" height="259" style="width: min(100%, 301px); aspect-ratio: 301 / 259;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-04/image7.png" alt="Picture 7" loading="lazy" class="note-img" width="216" height="194" style="width: min(100%, 216px); aspect-ratio: 216 / 194;" /></figure>
+<p>The cube holds <span class="math-inline">256&#215;256&#215;256=16777216</span> separate colours for an 8-bit model. There are colours inside the cube as well.</p>
+<p>If we draw a line between the backmost point (black) to the top-right-most point (white), the line will be a <strong><span style="color:#79B8FF;">greyscale line</span></strong>.</p>
+<p>For additive models used by hardware, this model is perfect. It is a part of CIE XYZ. However, it does not show all the visible colours, since the visible colour range is a continuous one and this is a discrete model.</p>
+<p><br></p>
+
+<h3 id="safe-colours" class="note-heading">Safe Colours <a href="#safe-colours" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A subset of the colours shown by the cube can be taken to produce the <strong><span style="color:#79B8FF;">safe-colour cube</span></strong>. These colours are likely to be reproduced faithfully, reasonably independently of the hardware producing it.</p>
+<figure class="note-figure"><img src="../images/note-04/image8.png" alt="Picture 9" loading="lazy" class="note-img" width="236" height="216" style="width: min(100%, 236px); aspect-ratio: 236 / 216;" /></figure>
+<p>There are 216 such colours. The values for each of the three components seem random, but the hexadecimal equivalents follow a pattern.</p>
+<figure class="note-figure"><img src="../images/note-04/image9.png" alt="Picture 10" loading="lazy" class="note-img" width="469" height="90" style="width: min(100%, 469px); aspect-ratio: 469 / 90;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image10.png" alt="Picture 11" loading="lazy" class="note-img" width="411" height="366" style="width: min(100%, 411px); aspect-ratio: 411 / 366;" /></figure>
+<p>Of the 216 shades, 16 are greyscale shades. Additionally, there are also 40 <strong><span style="color:#79B8FF;">OS-dependent</span></strong> colours which can be added to bring the total up to 256.</p>
+
+<h2 id="cmyk-model" class="note-heading">CMYK Model <a href="#cmyk-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Things like paint, ink or dye subtract colour from white light and reflect back the rest. Mixing paint pigments can subtract multiple colours. The <strong><span style="color:#79B8FF;">CMYK Model</span></strong> is the most common subtractive model. It is very important for printing devices.</p>
+<figure class="note-figure"><img src="../images/note-04/image11.png" alt="Picture 12" loading="lazy" class="note-img" width="362" height="237" style="width: min(100%, 362px); aspect-ratio: 362 / 237;" /></figure>
+<p>Theoretically, we can subtract all the colours to produce <strong><span style="color:#79B8FF;">black</span></strong>. However, this will not be as dark as true black, since it is difficult to absorb all of the light energy and not have any reflected.</p>
+
+<h2 id="hsi-model" class="note-heading">HSI Model <a href="#hsi-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>With the <strong><span style="color:#79B8FF;">HSI Model</span></strong>, the intensity component is decoupled from the colour components, as described by hue and saturation. This gives us a lot more power when processing or modifying images. Hue and saturation are closely related to how humans perceive colour, so modifying them without modifying intensity at the same time allows us to modify images in ways we cannot using the RGB or CMYK models.</p>
+<p>For the HSI model, it is best to consider a circle. <strong><span style="color:#79B8FF;">Hue</span></strong> determines the dominant colour we see and is a normalized measure (between 0 and 1) of the angle made with the <span class="math-inline">x</span>-axis. <strong><span style="color:#79B8FF;">Saturation</span></strong> determines the amount of white mixed in and is measured by how far between the centre of the circle and the circumference we are.</p>
+<figure class="note-figure"><img src="../images/note-04/image12.png" alt="Picture 13" loading="lazy" class="note-img" width="301" height="247" style="width: min(100%, 301px); aspect-ratio: 301 / 247;" /></figure>
+<p>The circle concept comes from a hexagon concept, which in turn comes directly from an RGB cube.</p>
+<figure class="note-figure"><img src="../images/note-04/image13.png" alt="Picture 14" loading="lazy" class="note-img" width="256" height="205" style="width: min(100%, 256px); aspect-ratio: 256 / 205;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-04/image14.png" alt="Picture 15" loading="lazy" class="note-img" width="245" height="259" style="width: min(100%, 245px); aspect-ratio: 245 / 259;" /></figure>
+<p>The hexagon is just a single <strong><span style="color:#79B8FF;">slice</span></strong> from the cube. Depending on where we slice it, we will get a different <strong><span style="color:#79B8FF;">intensity</span></strong> value.</p>
+<figure class="note-figure"><img src="../images/note-04/image15.png" alt="Picture 17" loading="lazy" class="note-img" width="448" height="296" style="width: min(100%, 448px); aspect-ratio: 448 / 296;" /></figure>
+
+<h3 id="converting-between-hsi-and-rgb" class="note-heading">Converting Between HSI and RGB <a href="#converting-between-hsi-and-rgb" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-04/image16.png" alt="Picture 18" loading="lazy" class="note-img" width="307" height="270" style="width: min(100%, 307px); aspect-ratio: 307 / 270;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image17.png" alt="Picture 19" loading="lazy" class="note-img" width="472" height="264" style="width: min(100%, 472px); aspect-ratio: 472 / 264;" /></figure>
+
+<h3 id="hsi-components" class="note-heading">HSI Components <a href="#hsi-components" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The different components of the HSI model, Hue, Saturation and Intensity, can be viewed in the RGB space as shown below.</p>
+<figure class="note-figure"><img src="../images/note-04/image18.png" alt="Picture 21" loading="lazy" class="note-img" width="460" height="185" style="width: min(100%, 460px); aspect-ratio: 460 / 185;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image19.png" alt="Picture 22" loading="lazy" class="note-img" width="488" height="325" style="width: min(100%, 488px); aspect-ratio: 488 / 325;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image20.png" alt="Picture 23" loading="lazy" class="note-img" width="489" height="326" style="width: min(100%, 489px); aspect-ratio: 489 / 326;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image21.wmf" alt="Picture 5" loading="lazy" class="note-img" width="483" height="529" style="width: min(100%, 483px); aspect-ratio: 483 / 529;" /></figure>
+<figure class="note-figure"><img src="../images/note-04/image22.png" alt="Picture 24" loading="lazy" class="note-img" width="562" height="326" style="width: min(100%, 560px); aspect-ratio: 562 / 326;" /></figure>
+
+<h2 id="basics-of-full-colour-image-processing" class="note-heading">Basics of Full Colour Image Processing <a href="#basics-of-full-colour-image-processing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Full </span><span style="color:#79B8FF;">Colour</span><span style="color:#79B8FF;"> Image Processing</span></strong> techniques fall into one of two categories. In the first category, we process each component of the image individually and combine them together. In the second category, we process the colour pixels directly.</p>
+<p>When processing a colour image, the way in which we have to process it to achieve the desired effect depends on the colour model we use. For example, suppose we have to decrease the intensity of an image. The graphs for the transformations required in each of the RGB, CMY and HSI models is shown below. Notice that the hue and saturation remain unchanged in the HSI model.</p>
+<figure class="note-figure"><img src="../images/note-04/image23.png" alt="Picture 8" loading="lazy" class="note-img" width="486" height="360" style="width: min(100%, 486px); aspect-ratio: 486 / 360;" /></figure>
+<p><br></p>
+
+<h3 id="colour-complements" class="note-heading">Colour Complements <a href="#colour-complements" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If we want to <strong><span style="color:#79B8FF;">invert</span></strong> the colours of an image and create a negative image, doing so in the RGB model is easy enough. In the HSI model, we have to shift the hue by <span class="math-inline">180&#176;</span> (to get the opposite colour), reverse the intensity value and leave saturation unchanged.</p>
+<figure class="note-figure"><img src="../images/note-04/image24.png" alt="Picture 16" loading="lazy" class="note-img" width="445" height="445" style="width: min(100%, 445px); aspect-ratio: 445 / 445;" /></figure>
+<p>Using the circle from the HSI model will make it easy to see which colours are complements of each other.</p>
+<figure class="note-figure"><img src="../images/note-04/image25.png" alt="Picture 20" loading="lazy" class="note-img" width="328" height="277" style="width: min(100%, 328px); aspect-ratio: 328 / 277;" /></figure>
+
+<h2 id="histogram-processing" class="note-heading">Histogram Processing <a href="#histogram-processing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>When performing <strong><span style="color:#79B8FF;">histogram equalization</span></strong>, in the RGB model, we just equalized each channel. In the HSI model however, we just equalize the intensity, since histogram equalization has nothing to do with colours.</p>
+<figure class="note-figure"><img src="../images/note-04/image26.png" alt="Picture 4" loading="lazy" class="note-img" width="470" height="474" style="width: min(100%, 470px); aspect-ratio: 470 / 474;" /></figure>
+<p>The bottom left image shown above is the result of histogram equalization on just the intensity channel. However, performing histogram equalization like this can lead to the colours looking <strong><span style="color:#79B8FF;">less vivid</span></strong> than they did before. To fix this, we can <strong><span style="color:#79B8FF;">increase saturation</span></strong> by a fixed amount. This is done in the image shown in the bottom right.</p>
+
+<h2 id="image-smoothing" class="note-heading">Image Smoothing <a href="#image-smoothing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>When <strong><span style="color:#79B8FF;">smoothing</span></strong> an image, we only care about the intensity values. So, as with the previous example, we will only modify the intensity channel for the HSI model. However, for the RGB model, we will be forced to modify all three channels.</p>
+<p>If we perform the same amount of smoothing on both the RGB model and the HSI model, there will be no visible differences. However, if we subtract one image from the other, we will see that there are slight differences, specifically at the edges of the different structures in the image. These differences are visible since, for the RGB model, the colours are also modified to a certain extent when we perform smoothing.</p>
+
+<h2 id="image-sharpening" class="note-heading">Image Sharpening <a href="#image-sharpening" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Similar to the smoothing process, the <strong><span style="color:#79B8FF;">sharpening</span></strong> process using Laplacian filters also has a slight difference depending on whether we apply the filter to the red, green and blue channels individually as with the RGB model or to the intensity channel alone as with the HSI model. The difference between the two will again be around the edges.</p>
+
+<h2 id="image-segmentation" class="note-heading">Image Segmentation <a href="#image-segmentation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In <strong><span style="color:#79B8FF;">Colour Image Segmentation</span></strong>, our goal is to segment an image based on colour. Suppose we have the following image and we want to segment out the region with red colours.</p>
+<figure class="note-figure"><img src="../images/note-04/image27.png" alt="Picture 25" loading="lazy" class="note-img" width="215" height="163" style="width: min(100%, 215px); aspect-ratio: 215 / 163;" /></figure>
+<p>In the RGB model, we simply choose a specific combination of intensities from the red, green and blue channels. Suppose this is some vector <span class="math-inline">c</span>. In reality, having a strict measure of a specific combination of intensities is unlikely to return a proper segmentation, since ‘segment out the red section’ is vague and most likely covers a range of intensity values. To accommodate this, we allow for some <strong><span style="color:#79B8FF;">variance</span></strong>, <span class="math-inline">σ</span>. This results in a spherical area of colours that we want to segment out.</p>
+<figure class="note-figure"><img src="../images/note-04/image28.png" alt="Picture 26" loading="lazy" class="note-img" width="218" height="197" style="width: min(100%, 218px); aspect-ratio: 218 / 197;" /></figure>
+<p>Since we are interested in the red region specifically, it makes sense to allow greater variance for the red channel than the blue or green channels. This gives us an <strong><span style="color:#79B8FF;">ellipsoidal shape</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-04/image29.png" alt="Picture 27" loading="lazy" class="note-img" width="224" height="197" style="width: min(100%, 224px); aspect-ratio: 224 / 197;" /></figure>
+<p>However, if we think about it, what we will actually end up getting is a <strong><span style="color:#79B8FF;">cube</span></strong>, not a sphere, since we are adding a constant term to each of the three dimensions.</p>
+<figure class="note-figure"><img src="../images/note-04/image30.png" alt="Picture 28" loading="lazy" class="note-img" width="226" height="202" style="width: min(100%, 226px); aspect-ratio: 226 / 202;" /></figure>
+<p>If we really want to get a sphere (or an ellipsoid), we need to add a <strong><span style="color:#79B8FF;">distance</span></strong>, i.e., instead of defining <span class="math-inline">c</span> as <span class="math-inline">c=[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">r+σ</span></span><span class="math-matrix-row"><span class="math-matrix-cell">g+σ</span></span><span class="math-matrix-row"><span class="math-matrix-cell">b+σ</span></span></span>]</span>, we define it as <span class="math-inline">c=[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">r</span></span><span class="math-matrix-row"><span class="math-matrix-cell">g</span></span><span class="math-matrix-row"><span class="math-matrix-cell">b</span></span></span>]+d</span>, where <span class="math-inline">d</span> is the maximum distance allowable from the refence point. There are two popular ways in which we can calculate the distance between the reference, <span class="math-inline">z</span>, and some other point, <span class="math-inline">a</span>. These are:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Euclidean Distance, which gives a spherical shape
+  </li>
+</ol>
+<div class="math-block"><span class="math-inline">D(z,a)=||z-a||</span></div>
+<div class="math-block"><span class="math-inline">=[(z-a)<sup>T</sup>(z-a)]<sup><span class="math-frac"><span class="math-num">1</span><span class="math-den">2</span></span></sup></span></div>
+<div class="math-block"><span class="math-inline">=[(z<sub>R</sub>-a<sub>R</sub>)<sup>2</sup>+(z<sub>G</sub>-a<sub>G</sub>)<sup>2</sup>+(z<sub>B</sub>-a<sub>B</sub>)<sup>2</sup>]<sup><span class="math-frac"><span class="math-num">1</span><span class="math-den">2</span></span></sup></span></div>
+
+<ol class="note-list" style="list-style-type: decimal;" start="2">
+  <li>Mahalanobi’s Distance, which allows for an elliptical shape
+  </li>
+</ol>
+<div class="math-block"><span class="math-inline">D(z,a)=[(z-a)<sup>T</sup>C<sup>-1</sup>(z-a)]<sup><span class="math-frac"><span class="math-num">1</span><span class="math-den">2</span></span></sup></span></div>
+<p>Here, <span class="math-inline">C</span> is the <strong><span style="color:#79B8FF;">covariance matrix</span></strong>, which can be manipulated to create an elliptical shape instead of a spherical one.</p>
+
+<h2 id="edge-detection" class="note-heading">Edge Detection <a href="#edge-detection" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For <strong><span style="color:#79B8FF;">edge detection</span></strong>, we can simply apply one of the edge detection filters, such as the Sobel filter, on each of the channels in the RGB model. We can then get the sum of the results from each of the channels to get the final output. For the following red, green and blue channels, we will get a <strong><span style="color:#79B8FF;">strong response</span></strong> for <span class="math-inline">G<sub>y</sub></span> at the edge, but no response for <span class="math-inline">G<sub>x</sub></span>.</p>
+<figure class="note-figure"><img src="../images/note-04/image31.png" alt="Picture 29" loading="lazy" class="note-img" width="373" height="124" style="width: min(100%, 373px); aspect-ratio: 373 / 124;" /></figure>
+<p>However, doing this can sometimes lead to <strong><span style="color:#79B8FF;">erroneous results</span></strong>. Suppose we have the following red, green and blue channels.</p>
+<figure class="note-figure"><img src="../images/note-04/image32.png" alt="Picture 30" loading="lazy" class="note-img" width="382" height="127" style="width: min(100%, 382px); aspect-ratio: 382 / 127;" /></figure>
+<p>These channels will produce the following image:</p>
+<figure class="note-figure"><img src="../images/note-04/image33.png" alt="Picture 31" loading="lazy" class="note-img" width="174" height="174" style="width: min(100%, 174px); aspect-ratio: 174 / 174;" /></figure>
+<p>We get a blue colour on the top-left corner because the intensity of red and green in that corner is 0 while the intensity of blue is high. We get a yellow colour on the bottom-right corner because the intensity of red and green is high in that corner while the intensity of blue is 0.</p>
+<p>If we try to get the <strong><span style="color:#79B8FF;">vertical edge</span></strong> from the different channels, we will get a response for the red and green channels, but no response for the blue channel. As a result, the total <span class="math-inline">G<sub>y</sub></span> will be <strong><span style="color:#79B8FF;">less strong</span></strong> that it was for the previous image. However, the <strong><span style="color:#79B8FF;">combined colour image</span></strong> shows us that there is a very <strong><span style="color:#79B8FF;">visible vertical edge</span></strong>, so we should be getting a <strong><span style="color:#79B8FF;">strong response</span></strong> for <span class="math-inline">G<sub>y</sub></span>.</p>
+<p>In order to bypass this error, we need to calculate the gradient in the <strong><span style="color:#79B8FF;">vector space</span></strong> instead of splitting the colour image into separate red, green and blue channels.</p>
+<p><span class="math-inline">u=<span class="math-frac"><span class="math-num">δR</span><span class="math-den">δx</span></span>r+<span class="math-frac"><span class="math-num">δG</span><span class="math-den">δx</span></span>g+<span class="math-frac"><span class="math-num">δB</span><span class="math-den">δx</span></span>b</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline">v=<span class="math-frac"><span class="math-num">δR</span><span class="math-den">δy</span></span>r+<span class="math-frac"><span class="math-num">δG</span><span class="math-den">δy</span></span>g+<span class="math-frac"><span class="math-num">δB</span><span class="math-den">δy</span></span>b</span></p>
+<p>Here, <span class="math-inline">r</span>, <span class="math-inline">g</span> and <span class="math-inline">b</span> are the unit vectors along the <span class="math-inline">R</span>, <span class="math-inline">G</span> and <span class="math-inline">B</span> axes respectively. Thus, <span class="math-inline">u</span> gives us the change in the <span class="math-inline">x</span>-direction for each channel and <span class="math-inline">v</span> gives us the change in the <span class="math-inline">y</span>-direction for each channel.</p>
+<p>From this,</p>
+<p><span class="math-inline">g<sub>xx</sub>=u<sup>T</sup>u</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline">g<sub>yy</sub>=v<sup>T</sup>v</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline">g<sub>xy</sub>=u<sup>T</sup>v</span></p>
+<div class="math-block"><span class="math-inline">θ(x,y)=<span class="math-frac"><span class="math-num">1</span><span class="math-den">2</span></span><span class="math-func"><span class="math-run math-style-p">tan</span><sup>-1</sup></span> [<span class="math-frac"><span class="math-num">2g<sub>xy</sub></span><span class="math-den">g<sub>xx</sub>-g<sub>yy</sub></span></span>]</span></div>
+<div class="math-block"><span class="math-inline">F<sub>θ</sub>(x,y)={<span class="math-frac"><span class="math-num">1</span><span class="math-den">2</span></span>[(g<sub>xx</sub>+g<sub>yy</sub>)+(g<sub>xx</sub>-g<sub>yy</sub>)<span class="math-func"><span class="math-run math-style-p">cos</span></span> 2θ(x,y)+2g<sub>xy</sub><span class="math-func"><span class="math-run math-style-p">sin</span></span> 2θ(x,y)]}<sup><span class="math-frac"><span class="math-num">1</span><span class="math-den">2</span></span></sup></span></div>
+<p>Typically, there is a large difference between the edges found using this complicated method and the previous simpler method. However, the lack in accuracy is usually ignored and the simpler method is used.</p>
+
+<h2 id="noise" class="note-heading">Noise <a href="#noise" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>If we have Gaussian noise in a colour image, under the RGB model, we can apply an averaging filter to each of the red, green and blue channels to remove the noise. If we shift to the <strong><span style="color:#79B8FF;">HSI model</span></strong>, we will see that surprisingly, the intensity channel is less affected by noise than the hue and saturation channels are.</p>
+<figure class="note-figure"><img src="../images/note-04/image34.png" alt="Picture 32" loading="lazy" class="note-img" width="520" height="176" style="width: min(100%, 520px); aspect-ratio: 520 / 176;" /></figure>
+<p>The reason this occurs is because the intensity channel is the <strong><span style="color:#79B8FF;">average</span></strong> of the red, green and blue channels.</p>
+<div class="math-block"><span class="math-inline">I=<span class="math-frac"><span class="math-num">1</span><span class="math-den">3</span></span>(R<sup>n</sup>+G<sup>n</sup>+B<sup>n</sup>)</span></div>
+<p>This averaging reduces the noise.</p>
+<p>The above scenario only occurs for Gaussian noise. In the case of salt-and-pepper noise, the averaging does not help to reduce noise. Thus, we will see noise in all of the hue, saturation and intensity channels.</p>
+
+<h2 id="image-compression" class="note-heading">Image Compression <a href="#image-compression" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Compression</span></strong> is the process of reducing or eliminating redundant and/or irrelevant data. Ideally, the compressed version of the image is not noticeably different from the original. This will be covered in later chapters, but the idea is essentially to use fewer bits to encode information when we have similar colours.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-03-chapter-03-intensity-transformations-and-spatial-filtering.html" class="prev">&larr; 03. Chapter 03 - Intensity Transformations and Spatial Filtering</a>
+  <a href="note-05-chapter-09-image-morphology.html" class="next">05. Chapter 09: Image Morphology &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

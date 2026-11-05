@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12. Basic Data Anonymization Techniques and K-Anonymity Model - HUM 4441 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">HUM 4441</a><span>/</span><span class="current">12. Basic Data Anonymization Techniques and K-Anonymity Model</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">HUM 4441: Engineering Ethics</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-role-and-responsibilities-of-engineers.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Role and Responsibilities of Engineers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-whistle-blowing.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Whistle-Blowing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-precautionary-principle.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Precautionary Principle</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-codes-of-conduct.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Codes of Conduct</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-conflicts-of-interests.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Conflicts of Interests</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-ethics-and-morality.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Ethics and Morality</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-ethical-theories.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Ethical Theories</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-the-ethical-cycle.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">The Ethical Cycle</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-ethics-in-the-design-process.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Ethics in the Design Process</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-technological-hazards-and-risk-assessments.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Technological Hazards and Risk Assessments</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-data-privacy-legislations.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Data Privacy Legislations</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-basic-data-anonymization-techniques-and-k-anonymity-model.html" class="nav-link active">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Basic Data Anonymization Techniques and K-Anonymity Model</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-ethical-and-security-issues-in-information-systems.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Ethical and Security Issues in Information Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-data-security.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Data Security</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-intellectual-property-rights.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Intellectual Property Rights</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 12</span>
+            <span class="sep">&bull;</span>
+            <span>HUM 4441</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2004/HUM%204441%20%28Engineering%20Ethics%29/Notes/12.%20Basic%20Data%20Anonymization%20Techniques%20and%20K-Anonymity%20Model.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Basic Data Anonymization Techniques and K-Anonymity Model</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (17 sections)</summary>
+  <ul>
+    <li ><a href="#anonymization-process">Anonymization Process</a></li>
+<li ><a href="#anonymization-techniques">Anonymization Techniques</a></li>
+<li style="padding-left: 1rem;"><a href="#attribute-suppression">Attribute Suppression</a></li>
+<li style="padding-left: 1rem;"><a href="#record-suppression">Record Suppression</a></li>
+<li style="padding-left: 1rem;"><a href="#character-masking">Character Masking</a></li>
+<li style="padding-left: 1rem;"><a href="#pseudonymization">Pseudonymization</a></li>
+<li style="padding-left: 1rem;"><a href="#generalization">Generalization</a></li>
+<li style="padding-left: 1rem;"><a href="#swapping">Swapping</a></li>
+<li style="padding-left: 1rem;"><a href="#data-perturbation">Data Perturbation</a></li>
+<li style="padding-left: 1rem;"><a href="#data-aggregation">Data Aggregation</a></li>
+<li style="padding-left: 1rem;"><a href="#synthetic-data-generation">Synthetic Data Generation</a></li>
+<li ><a href="#k-anonymity-model">K-Anonymity Model</a></li>
+<li style="padding-left: 1rem;"><a href="#description">Description</a></li>
+<li style="padding-left: 1rem;"><a href="#attacks-against-k-anonymity">Attacks Against K-Anonymity</a></li>
+<li style="padding-left: 1rem;"><a href="#unsorted-matching">Unsorted Matching</a></li>
+<li style="padding-left: 1rem;"><a href="#complementary-release">Complementary Release</a></li>
+<li style="padding-left: 1rem;"><a href="#temporal-attacks">Temporal Attacks</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>The following section is based on the Guide to Basic Data Anonymization Techniques, published by the Personal Data Protection Commission in Singapore. The complete document can be studied for further details. It is available in the resources section.</p>
+<p>Data anonymization is the process of converting personal data into anonymized data so that individuals can no longer be identified using the data. This is done through a range of techniques.</p>
+<p>Ideally, data anonymization is irreversible. However, there may be situations in which the organization performing the anonymization is also able to recreate the original data from the anonymized data, thus making the process reversible. In those situations, of course, the organization has to be able to explain the purpose behind the process being reversible.</p>
+<p><br></p>
+
+<h2 id="anonymization-process" class="note-heading">Anonymization Process <a href="#anonymization-process" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-12/image2.svg" alt="Picture 8" loading="lazy" class="note-img" width="437" height="281" style="width: min(100%, 437px); aspect-ratio: 437 / 281;" /></figure>
+<p>The diagram above shows the complete anonymization process. Essentially, personal data is taken and some anonymization techniques are applied. Afterwards, the risk of re-identification is assessed. If the risk is low or non-existent, the process is complete. Otherwise, more efforts need to be made. Here, it is possible to apply one’s expert opinion or legal controls to lower the risk.</p>
+<p><br></p>
+
+<h2 id="anonymization-techniques" class="note-heading">Anonymization Techniques <a href="#anonymization-techniques" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The different data anonymization techniques we will be looking at include:</p>
+
+<ul class="note-list">
+  <li>Attribute Suppression
+  </li>
+  <li>Record Suppression
+  </li>
+  <li>Character Masking
+  </li>
+  <li>Pseudonymization
+  </li>
+  <li>Generalization
+  </li>
+  <li>Swapping (Shuffling and Permutation)
+  </li>
+  <li>Data Perturbation
+  </li>
+  <li>Data Aggregation
+  </li>
+  <li>Synthetic Data Generation
+  </li>
+</ul>
+<p>Sometimes, multiple techniques could be used one after another if it is determined that the data is not anonymized enough to prevent re-identification.</p>
+<p><br></p>
+
+<h3 id="attribute-suppression" class="note-heading">Attribute Suppression <a href="#attribute-suppression" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Attribute suppression works by removing a part of the data. In a database or spreadsheet, this would be like removing a column. Remember that this is complete removal not just hiding the attribute. As such, attribute suppression is a form of irreversible data anonymization.</p>
+<p>Attribute suppression is used when the attribute being removed is not required in the anonymized dataset or when an attribute that can be used to re-identify individuals cannot be suitably anonymized using any of the other techniques. The more unnecessary data we keep around, the easier it is to use the data to identify individuals.</p>
+<p>It is best to apply attribute suppression at the beginning of the anonymization process, since it is easier to decrease identifiability at this point.</p>
+<p>One limitation of this approach is that the quality of the data is affected to some extent, since we are getting rid of part of the data.</p>
+<p>Consider the example below. Our objective here is to analyse the test scores of students under each trainer. As such, we do not need to know which score belongs to which student. Thus, we can remove that attribute.</p>
+<figure class="note-figure"><img src="../images/note-12/image4.svg" alt="Graphic 3" loading="lazy" class="note-img" width="287" height="138" style="width: min(100%, 287px); aspect-ratio: 287 / 138;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-12/image6.svg" alt="Graphic 4" loading="lazy" class="note-img" width="243" height="138" style="width: min(100%, 243px); aspect-ratio: 243 / 138;" /></figure>
+
+<h3 id="record-suppression" class="note-heading">Record Suppression <a href="#record-suppression" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In record suppression, an entire record is removed from the database, i.e. an entire row of data. Thus, record suppression is an irreversible data anonymization technique.</p>
+<p>Record suppression is used to remove outlier records or records that do not meet other criteria, such as <span class="math-inline"><span class="math-run math-style-p">k</span></span>-anonimity. We shall look into <span class="math-inline"><span class="math-run math-style-p">k</span></span>-anonimity in detail later, but essentially, the criterion demands that any given data point be similar to <span class="math-inline"><span class="math-run math-style-p">k-1</span></span> other data points so that that particular data point cannot be used to identify the individual. Essentially, we need to get rid of any record that is uniquely identifiable based on the data itself, i.e. outliers.</p>
+<p>Outliers specifically are dangerous to keep around since they are unique and can be used to easily identify individuals. For example, if there is one exceptionally bright student in a class, even if we have nothing other than just the grades of all the students, we will still be able to identify the bright student based on just their grades. Thus, we need to use record suppression here.</p>
+<p>Record suppression can be used before or after other data anonymization techniques have been applied. For example, we could remove the record for the exceptionally bright student right at the beginning, or we could perform generalization first and find that there is only one record in the highest graded sub-group, and then remove that record for being an outlier.</p>
+<p>Record suppression is also used for pre-processing purposes. For example, if a particular record has a lot of null values, it will not be useful to our analysis. Thus, that record can be suppressed.</p>
+<p><br></p>
+
+<h3 id="character-masking" class="note-heading">Character Masking <a href="#character-masking" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Character masking is the process of hiding a part of a specific data value, such as by using ‘X’s in place of a few digits of a bank account number. Character masking is typically done partially, i.e. to just a few of the characters in the attribute. Since we are replacing characters, character masking is irreversible.</p>
+<p>Character masking can be useful in the sense that no one other than the person the message is intended for can identify the value. It is useful when hiding just a part of the attribute is sufficient to provide the extent of anonymity required by the situation.</p>
+<p>For example, when account statements are supplied by banks, account numbers are anonymized using character masking. In this way, only the intended recipient will be able to understand the complete account number, since it is their own account number.</p>
+<p>Character masking is also used to reduce data granularity. For example, if we have the postal codes of our users, we can identify exactly which area of a city they live in. If we decide to mask the last few digits of the postal codes, we will be unable to tell which part of the city they live in, but we will still be able to identify which city they live in based on the first few digits.</p>
+<p>Obviously, character masking can only be used for specific string values, not for general data.</p>
+<p><br></p>
+
+<h3 id="pseudonymization" class="note-heading">Pseudonymization <a href="#pseudonymization" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In pseudonymization, data that can be used to identify individuals is replaced with made up values. It is also referred to as coding. For example, we could replace the names of the people in the records with numbers.</p>
+<p>Pseudonymization could be irreversible, such that original values are disposed of and the pseudonymization cannot be replicated, or reversible (only by the organization that originally had the data), where the original values are kept securely and can be retrieved and linked to the pseudonymized data using a mapping table if required. For example, say we want to perform some analysis and then inform the participants about how their performance was in comparison to the overall performance. In such a case, if we used pseudonymization, the process would need to be reversible.</p>
+<p>Pseudonymization is used when there is a need to uniquely distinguish the data, since we want to perform some analysis based on each record separately, and no other information that can be used to imply the original information is being kept.</p>
+<p>To increase security, two levels of pseudonymization can also be used.</p>
+<p><br></p>
+
+<h3 id="generalization" class="note-heading">Generalization <a href="#generalization" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Generalization is the process of deliberately reducing the precision of data. For example, instead of keeping the specific age of an individual, we could store a range in which their age falls, or instead of recording their exact address, we keep the general area in which they live. Generalization is also known as recoding. It is an irreversible technique.</p>
+<p>After generalization, if we find there are outliers, meaning records that are sitting alone in a particular range, we could consider record suppression to get rid of these outliers.</p>
+<p><br></p>
+
+<h3 id="swapping" class="note-heading">Swapping <a href="#swapping" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In swapping, the data in the dataset is rearranged such that the individual attribute values are all still present, but they do not correspond to the original records they were a part of. Swapping is also called shuffling and permutation. The original dataset is irreversibly changed.</p>
+<p>Swapping can be used when analysis will be done at the intra-attribute level only. Consider the example below:</p>
+<figure class="note-figure"><img src="../images/note-12/image8.svg" alt="Content Placeholder 6" loading="lazy" class="note-img" width="370" height="134" style="width: min(100%, 370px); aspect-ratio: 370 / 134;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-12/image10.svg" alt="Picture 8" loading="lazy" class="note-img" width="416" height="130" style="width: min(100%, 416px); aspect-ratio: 416 / 130;" /></figure>
+<p>If we want to analyse say, how many of the individuals are from each job field, we can easily do so even after swapping. We would be working with just one attribute, so shuffling it around makes no difference to our results. However, if we wanted to analyse the relationships between different attributes, swapping would prevent us from doing this. For example, if we want to know the average number of visits per month for Lawyers, we cannot do so since the values for average visits per month have been shuffled and no longer correspond to the records that have Lawyer as the job title.</p>
+<p><br></p>
+
+<h3 id="data-perturbation" class="note-heading">Data Perturbation <a href="#data-perturbation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In data perturbation, the original dataset is modified to be slightly different. This can be achieved by rounding data or by adding noise (adding or subtracting a small value). For example, if someone’s age is 28, we could round this to 30 or add noise and make it 27. Since the data is permanently changed, this technique is irreversible.</p>
+<p>Data perturbation should be used for quasi-identifiers, which are typically numbers and dates that can be combined with other data to identify individuals. By changing these values ever so slightly, we can ensure that they cannot be used to identify individuals indirectly.</p>
+<p>Data perturbation should only be used when the slight differences are acceptable and not when the accuracy of the data is crucial. For example, if we wanted to find the average value of some attribute after applying data perturbation, the result we would get would be an approximate result, not the actual one. This reduction of accuracy is one of the drawbacks of this technique.</p>
+<p><br></p>
+
+<h3 id="data-aggregation" class="note-heading">Data Aggregation <a href="#data-aggregation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Data aggregation is simply summarizing the values. For example, instead of storing all the individual ages available in all the records, we could store the average age. Other aggregation functions including sum, min, max, count, median, etc. </p>
+<figure class="note-figure"><img src="../images/note-12/image12.svg" alt="Picture 8" loading="lazy" class="note-img" width="283" height="266" style="width: min(100%, 283px); aspect-ratio: 283 / 266;" /></figure><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><figure class="note-figure"><img src="../images/note-12/image14.svg" alt="Picture 11" loading="lazy" class="note-img" width="275" height="108" style="width: min(100%, 275px); aspect-ratio: 275 / 108;" /></figure>
+<p>Obviously, data aggregation should only be used when individual data is not required and the aggregated data is enough.</p>
+
+<h3 id="synthetic-data-generation" class="note-heading">Synthetic Data Generation <a href="#synthetic-data-generation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Synthetic data generation is not really a data anonymization technique. It is different from the other methods in that it does not even deal with ‘real’ data. It is used to generate synthetic data based on the original data instead of modifying the original data.</p>
+<p>Synthetic data generation is typically used when a large amount of data is required to test a system, but very little is actually available. The actual data is not used, but the synthetically generated data is still realistic.</p>
+
+<h2 id="k-anonymity-model" class="note-heading">K-Anonymity Model <a href="#k-anonymity-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The K-Anonymity model aims to include the different data anonymization techniques we have seen so far in such a way so as to make re-identification impossible. The goal is to allow data holders to release a version of the private data that they have collected with the scientific guarantee that the subjects of the data cannot be re-identified, while still leaving the data practically useful.</p>
+
+<h3 id="description" class="note-heading">Description <a href="#description" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We have previously discussed quasi-identifiers, which are pieces of data that can be linked with external sources to identify the data subject. For example, say we have some anonymized medical data that does not reveal the names or addresses of the patients. However, the ZIP codes and birthdates are visible in this medical data. Additionally, say there is a voter list that does have people’s names and addresses on it and also lists their ZIP codes and birthdates. An attacker could use the common information in the two lists, i.e., the ZIP codes and birthdates, to identify exactly which people have particular diseases. In this case, the ZIP codes and birthdates acted as quasi-identifiers.</p>
+<p>The K-Anonymity model aims to ensure that in the final released data set, for every tuple there are at least <span class="math-inline"><span class="math-run math-style-p">k</span></span> tuples (including the current tuple itself) such that the data for the quasi-identifiers is the same. For example, if <span class="math-inline"><span class="math-run math-style-p">k=2</span></span>, for the example above, there would be at least one other record that had the same ZIP code and birthdate. Since there are then <span class="math-inline"><span class="math-run math-style-p">2</span></span> records with the same quasi-identifiers, attackers will be unable to differentiate which one is the one they are looking for. Obviously, the greater the value of <span class="math-inline"><span class="math-run math-style-p">k</span></span>, the better anonymity is achieved.</p>
+<p>Example</p>
+<p>For a release table (<span class="math-inline"><span class="math-run math-style-p">RT</span></span>) of size <span class="math-inline"><span class="math-run math-style-p">n</span></span>, with attributes <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">,…,</span><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">n</span></sub></span> let <span class="math-inline"><span class="math-run math-style-p">Q</span><span class="math-run math-style-p">I</span><sub><span class="math-run math-style-p">RT</span></sub></span> be the quasi-identifiers associated with the <span class="math-inline"><span class="math-run math-style-p">RT</span></span>. The <span class="math-inline"><span class="math-run math-style-p">RT</span></span> will be said to satisfy <span class="math-inline"><span class="math-run math-style-p">k</span></span>-anonimity if and only if each sequence of values (the rows basically) for <span class="math-inline"><span class="math-run math-style-p">Q</span><span class="math-run math-style-p">I</span><sub><span class="math-run math-style-p">RT</span></sub></span> appears with at least <span class="math-inline"><span class="math-run math-style-p">k</span></span> occurrences in the <span class="math-inline"><span class="math-run math-style-p">RT</span></span>.</p>
+<p>Consider the table below:</p>
+<figure class="note-figure"><img src="../images/note-12/image16.svg" alt="Picture 1" loading="lazy" class="note-img" width="392" height="211" style="width: min(100%, 392px); aspect-ratio: 392 / 211;" /></figure>
+<p>Here, the attributes for Race, Birth, Gender and ZIP are quasi-identifiers. This is because these are common attributes that will most likely be available in other data sources as well. Problem is not a quasi-identifier since this attribute is not a common attribute.</p>
+<p><span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">2</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">3</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">4</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">5</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">6</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">7</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">8</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">9</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">10</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">11</span></sub></span> respectively have the exact same values in the <span class="math-inline"><span class="math-run math-style-p">Q</span><span class="math-run math-style-p">I</span><sub><span class="math-run math-style-p">RT</span></sub></span> attributes. As such, the value of <span class="math-inline"><span class="math-run math-style-p">k</span></span> is <span class="math-inline"><span class="math-run math-style-p">2</span></span> here.</p>
+<p>This was achieved by using different anonymization techniques. Character masking was applied to the ZIP codes, birthdates were generalized to just the year and attributes like names and NIDs were suppressed. The combination of such things has led to a far greater level of anonymization than the anonymization techniques could achieve individually.</p>
+<p>Note that K-Anonymity will only hold for a finite set of data. If we add more tuples to our original data set (the private table <span class="math-inline"><span class="math-run math-style-p">PT</span></span>), the same anonymization process we have used might not be enough to ensure that K-Anonymity holds. We would need to go over the process again.</p>
+
+<h3 id="attacks-against-k-anonymity" class="note-heading">Attacks Against K-Anonymity <a href="#attacks-against-k-anonymity" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are a few different ways attackers could attempt to bypass K-Anonymity.</p>
+
+<h4 id="unsorted-matching" class="note-heading">Unsorted Matching <a href="#unsorted-matching" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Say we have a <span class="math-inline"><span class="math-run math-style-p">PT</span></span> where the <span class="math-inline"><span class="math-run math-style-p">Q</span><span class="math-run math-style-p">I</span><sub><span class="math-run math-style-p">PT</span></sub></span> is Race and ZIP. We release the data two different times, once by generalizing the Race of the tuples but leaving the ZIP codes intact, and once by applying character masking to the last digit of the ZIP codes but leaving the Race attribute intact.</p>
+<figure class="note-figure"><img src="../images/note-12/image18.svg" alt="Picture 5" loading="lazy" class="note-img" width="380" height="212" style="width: min(100%, 380px); aspect-ratio: 380 / 212;" /></figure>
+<p>An attacker could now try to match the tuples in the released tables one by one in the order in which they appear. For example, the first tuple from each released table would be matched to reveal both the Race and the ZIP code of that data subject.</p>
+<p>An unsorted matching attack is a very na&#239;ve attack, so the way to stay safe from one is also simple. We can simply randomly sort the tuples of the released tables. If we sort the first table by ZIP code and the next one by Race, then attackers will no longer be able to use this form of attack, or at least, the data they would retrieve by this method would be wrong.</p>
+
+<h4 id="complementary-release" class="note-heading">Complementary Release <a href="#complementary-release" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>A complementary release attack works by linking different releases of the same <span class="math-inline"><span class="math-run math-style-p">PT</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-12/image20.svg" alt="Picture 6" loading="lazy" class="note-img" width="283" height="207" style="width: min(100%, 283px); aspect-ratio: 283 / 207;" /></figure>
+<figure class="note-figure"><img src="../images/note-12/image22.svg" alt="Picture 7" loading="lazy" class="note-img" width="548" height="194" style="width: min(100%, 548px); aspect-ratio: 548 / 194;" /></figure>
+<p>The <span class="math-inline"><span class="math-run math-style-p">PT</span></span> has four <span class="math-inline"><span class="math-run math-style-p">Q</span><span class="math-run math-style-p">I</span><sub><span class="math-run math-style-p">PT</span></sub></span>s, Race, Birthdate, Gender and ZIP. Say we make two releases of the same <span class="math-inline"><span class="math-run math-style-p">PT</span></span>, perhaps to perform different types of analysis. In the first release, Race and ZIP were anonymized to achieve K-Anonymity. In the second release, Birthdate and Gender were anonymized to achieve K-Anonymity.</p>
+<p>An attacker would link both tables using the Problem attribute. This would reveal the linked table.</p>
+<figure class="note-figure"><img src="../images/note-12/image24.svg" alt="Picture 9" loading="lazy" class="note-img" width="272" height="204" style="width: min(100%, 272px); aspect-ratio: 272 / 204;" /></figure>
+<p>The linked table has all of the data and does not have K-Anonymity.</p>
+<p>The reason the attacker was able to do this is because we used anonymization on different attributes in the different releases. In the first release, we left the Birthdate and Gender attributes unanonymized and in the second release we left the Race and ZIP attributes unanonymized. Thus, the two tables could be combined to reveal all the data.</p>
+<p>Because of this, we should always make sure that all quasi-identifiers are anonymized, or at least, that any quasi-identifiers that were anonymized in one release are also anonymized in any future releases.</p>
+<p><br></p>
+
+<h4 id="temporal-attacks" class="note-heading">Temporal Attacks <a href="#temporal-attacks" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Temporal attacks are similar to complementary release attacks, except that instead of relying on unanonymized attributes from different releases of the same version of the <span class="math-inline"><span class="math-run math-style-p">PT</span></span> to reveal sensitive information, it relies on unanonymized attributes of different releases from different versions of the <span class="math-inline"><span class="math-run math-style-p">PT</span></span>.</p>
+<p>Say at time <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">0</span></sub></span> we have a <span class="math-inline"><span class="math-run math-style-p">PT</span></span>, <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">0</span></sub></span> and we release <span class="math-inline"><span class="math-run math-style-p">R</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">0</span></sub></span>. By time <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">t</span></sub></span>, more tuples have been added to the <span class="math-inline"><span class="math-run math-style-p">PT</span></span>, so it has become <span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">t</span></sub></span>. Now we release <span class="math-inline"><span class="math-run math-style-p">R</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">t</span></sub></span>. <span class="math-inline"><span class="math-run math-style-p">R</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">t</span></sub></span> might not respect the anonymization techniques used by <span class="math-inline"><span class="math-run math-style-p">R</span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">0</span></sub></span>, which will allow attackers to again use linking to retrieve supposedly anonymized data.</p>
+<p>The solution to temporal attacks is the same, in that we should either anonymize all quasi-identifiers, or we should at least anonymize any quasi-identifiers that were anonymized in any previous release.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-11-data-privacy-legislations.html" class="prev">&larr; 11. Data Privacy Legislations</a>
+  <a href="note-13-ethical-and-security-issues-in-information-systems.html" class="next">13. Ethical and Security Issues in Information Systems &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12. Trie/Prefix Tree - CSE 4303 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4303</a><span>/</span><span class="current">12. Trie/Prefix Tree</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4303: Data Structures</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-asymptotic-complexity-and-big-o-notation.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Asymptotic Complexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-binary-search-trees-and-avl-trees.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Binary Search Tree</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-hashing.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Hash Tables</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-heaps-and-heapsort.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Heaps and Heapsort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-insertion-sort.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Insertion Sort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-introduction-to-algorithms.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Introduction to Algorithms</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-linked-list.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Linked List</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-priority-queue.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Priority Queue</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-queue.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Queue</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-segment-trees.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Segment Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-stacks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Stacks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-trie-prefix-tree.html" class="nav-link active">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Trie/Prefix Tree</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 12</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4303</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204303%20%28Data%20Structures%29/Notes/Trie%20%28Prefix%20Tree%29.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Trie/Prefix Tree</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>A prefix tree is used to store strings based on prefixes. A prefix is a part of a string, starting from the beginning. For example, for the string &#39;fabacde&#39;, prefixes include &#39;f&#39;, &#39;fa&#39;, &#39;fab&#39; and so on.</p>
+<p>We make the tree using nodes. Say we are dealing with the English alphabets, from a to z, the small letters. Thus, every node must have a total of 26 pointers, one for each alphabet.</p>
+<p>Say we have this list of strings:</p>
+<p><code>algo</code>, <code>algea</code>, <code>also</code></p>
+<p>Using this list, we get the following tree: </p>
+<figure class="note-figure"><img src="../images/note-12/legacy-03b6041a26ce7f0532d29fa486f6e6326fc6480cb074d950a52216ac4ce3b6b6.png" alt="A LA G S E O O A" loading="lazy" class="note-img" width="177" height="395" style="width: min(100%, 154px); aspect-ratio: 177 / 395;" /></figure>
+<p>Note that we are not actually storing the alphabets in the nodes. The child number will be used to identify which alphabet is being pointed to. This will become clearer with the code.</p>
+<p>Starting from the root, we go down to each of the leaves to form a word. This is pretty effective, since normally, we would need to store the words separately, but here we can store them in a combined manner. With very large lists, this will save a lot of memory space.</p>
+<p>Now add a few more words to the list:</p>
+<p><code>bat</code>, <code>bad</code>, <code>bata</code></p>
+<p>The corresponding tree becomes:</p>
+<figure class="note-figure"><img src="../images/note-12/legacy-9a81e855f18c9d9f78cbd977b8923c0e04884ae50e682f9292a3aca1a7867c75.png" alt="A LA G S E O O A B D T A A" loading="lazy" class="note-img" width="329" height="395" style="width: min(100%, 287px); aspect-ratio: 329 / 395;" /></figure>
+<p>We have found a problem. The words <code>bat</code> and <code>bata</code> are in the same line, i.e. <code>bat</code> is a prefix of the word <code>bata</code>. Starting from the root, we have no way to know that there was a word that ended at <code>t</code>. To keep track of this, we must use an extra flag, to denote the end of a word. Thus, the alphabets are being stored implicitly, using the edges, while the nodes themselves are being used to store the flag.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">struct node
+{
+    bool endMark;  //word flag
+    node* next[26];    //array of pointers for alphabets
+    node ()       //constructor
+    {
+        endMark = false;
+        for (int i=0; i&lt;26; i++)    next[i] = NULL;
+    }
+};</code></pre>
+</div>
+<p>From the <code>main</code> function, we can use the structure like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">int main()
+{
+    node* root = new node();   //creating root
+    root-&gt;next[2];    //accessing ‘c’ from the root
+}</code></pre>
+</div>
+<p>Notice that the root itself does not provide any information, just a starting point.</p>
+<p>Now for the insertion function:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">void insert (char* str, node* x)
+{
+    int len = strlen(str);
+    for (int i=0; i&lt;len; i++)
+    {
+        int id = str[i] - &#39;a&#39;;   //finding which of the 26 nodes to use
+        if (x-&gt;next[id] == NULL)  x-&gt;next[id] = new node();
+        //if node did not exist, create it
+        x = x-&gt;next[id];    //go to next node
+    }
+    x-&gt;endMark = true;    //set endMark at end of word
+}</code></pre>
+</div>
+<p>The way this function has been implemented, which pointer to use is being decided depending on which character is in a particular position of the string. However, this makes use of ASCII codes and may not work if different characters from different places are being used. In the current implementation, even capital letters will cause the program to fail.</p>
+<p>Now the searching function. This is simple enough. It just keeps following the input string down the tree. If a character cannot be found, then the string does not exist.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">bool searchTree (char* str, node* x)
+{
+    int len = strlen(str);
+    for (int i=0; i&lt;len; i++)
+    {
+        int id = str[i] – ‘a’;
+        if (x-&gt;next[id] == NULL)  return false;    //word not found
+        else    x = x-&gt;next[id];
+    }
+    return x-&gt;endMark;    //check if prefix or word
+}</code></pre>
+</div>
+<p>The search function is more efficient than normal string searching. With a normal search, we would need to compare the input with every available string, which can take a very long time with a large database. Here however, we only need to perform the number of operations equal to the length of the input string. The function can also be used to detect invalid searches.</p>
+<p>We could have another implementation of the search function that does not perform the check for <code><span style="color:#AE81FF;">endMark</span></code> at the end. There, we would get a true result if the input was a word or a prefix for some word.</p>
+<p>In order to delete a word, we need to first ensure that the word exists. This means following the tree using the input, like we did with the search function, until we reach the end of the input, and then confirming that we have an <code><span style="color:#AE81FF;">endMark</span></code> there. Next, we delete the <code><span style="color:#AE81FF;">endMark</span></code>, and from that node we start travelling up, checking each parent. If a parent has an <code><span style="color:#AE81FF;">endMark</span></code>, it means some other word ends at that node and we cannot delete that node or any of its parents as they will also be a part of the word. If a parent has other pointers in the <code>next</code> array, that means it is parent of other words for which it is part of a prefix, so we cannot delete it in this case either. Otherwise, we can delete that node. We must be careful here to not delete the root. The deletion function is not really all that important to prefix trees. Note that we need to add a parent pointer and edit our insertion code to keep track of parents.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">void remove (char* str, node* x)
+{
+    int len = strlen(str);
+    for (int i=0; i&lt;len; i++)
+    {
+        int id = str[i] – ‘a’;
+        if (x-&gt;next[id] == NULL)  return;  //word does not exist
+        else    x = x-&gt;next[id];
+    }
+    x-&gt;endMark = false;    //removing marker for word
+    int j = len – 1;
+    //will be used to go from end to beginning of input
+    while (x != NULL)
+    {
+        if (x-&gt;endMark == true)    return;//another word ends here
+        for (int i=0; i&lt;26; i++)   if (x-&gt;next[i] != NULL)   return;
+        //node is part of other words
+        x = x-&gt;parent;
+        if (x == NULL)    return; //parent of root reached
+        int id = str[j] – ‘a’;    //locating alphabet of word
+        x-&gt;next[id] = NULL;       //removing alphabet
+        j--;
+    }
+}</code></pre>
+</div>
+<p>We can find the longest common prefix by starting at a particular node and going downwards until we find a node with an <code><span style="color:#AE81FF;">endMark</span></code> or one for which there is more than one <code><span style="color:#AE81FF;">next</span></code> node.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">char* longestPrefix(node* x, int j = 0, char* oldarr = new char)
+//allocate memory to array by default when no array present
+{
+    char* arr = oldarr;
+    //copy array so that allocated memory can be deleted
+    delete oldarr;
+    arr[j] = ‘\0’;    //arr is an array, end is marked
+    if (x-&gt;endMark) return arr;
+    //return the array if a word ends
+    int id, flag = 0;   //flag for multiple nodes
+    for (int i=0; i&lt;26; i++)
+    {
+        if (x-&gt;next[i] != NULL &amp;&amp; flag == 0)
+        {
+            flag = 1;
+            id = i; //id tracks next child position for single nodes
+        }
+        else if(x-&gt;next[i] != NULL &amp;&amp; flag == 1)    return arr;
+        //if multiple nodes, return arr
+    }
+    arr[j] = id + ‘a’;    //add next child to array
+    return longestPrefix(x-&gt;next[id], j+1, arr);
+    //recursive call on next child
+}</code></pre>
+</div>
+<p><br></p>
+<p>We can display all the words in the tree by recursively adding nodes to a queue and printing the queue if an <code><span style="color:#AE81FF;">end</span><span style="color:#AE81FF;">M</span><span style="color:#AE81FF;">ark</span></code><span style="color:#AE81FF;"> </span>is found.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">void display (node* x, int j = -1, queue &lt;char&gt; arr = queue &lt;char&gt;())
+//new queue by default when no queue is present
+{
+    if (j != -1)    arr.push(j+&#39;a&#39;);
+    //push character into queue if not at root
+    if (x-&gt;endMark == true)
+    {
+        queue &lt;char&gt; print = arr;   //make a copy
+        while (!print.empty())      //print the copy
+        {
+            cout&lt;&lt;print.front();
+            print.pop();
+        }
+        cout&lt;&lt;endl;
+    }
+    for (int i=0; i&lt;26; i++)
+        if (x-&gt;next[i] != NULL) display(x-&gt;next[i], i, arr);
+    //call recursively on all children
+}</code></pre>
+</div>
+<p><br></p>
+<p>We can create an autocomplete function by finding the last node of the input, adding the nodes before it to a queue and calling the <code>display</code> function on the last node.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">void autoComplete (char* arr, node* x)
+{
+    int len = strlen(arr);
+    int id;
+    for (int i=0; i&lt;len; i++)
+    {
+        id = arr[i] - &#39;a&#39;;    //next child index
+        if (x-&gt;next[id] == NULL)  return; //input not present
+        else    x = x-&gt;next[id];
+    }
+    queue &lt;char&gt; displayarr;    //queue for display function
+    for (int i=0; i&lt;len-1; i++) displayarr.push(arr[i]);
+    //adding prior alphabets to queue
+    display(x, id, displayarr);
+    //print from node cur, with queue containing prior alphabets
+}</code></pre>
+</div>
+<p>We can find how many words start with some prefix (how many results the autocomplete function will give) by keeping an extra integer at every node that keeps track of the number of words that include that node. Note that we need to edit the <code>insert</code> and <code>remove</code> functions. In the <code>insert</code> function, we increment the child count of each node as we go down the tree. In the<code> remove</code> function, we decrement the count going up the tree.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">int countChildren (char* arr, node* x) {
+    int id, len = strlen(arr);
+    for (int i=0; i&lt;len; i++)
+    {
+        id = arr[i] - &#39;a&#39;;
+        if (x-&gt;next[id] == NULL)  return 0;
+        else    x = x-&gt;next[id];
+    }
+    return x-&gt;words;
+}</code></pre>
+</div>
+<p>We can also have binary tries, which are just binary trees. They store numbers in binary format. The processes for insertion, removal and search are the same, and even easier to visualize since there are only two children per node. They must be edited however, to accommodate numbers instead of alphabets.</p>
+<p>We can have a slightly odd function with a binary trie. We can find the maximum XOR for an input. Say we have an input <code><span style="color:#AE81FF;">110</span></code>, and the tree only contains the number <code><span style="color:#AE81FF;">101</span></code>. The result of this function will then be <code><span style="color:#AE81FF;">011</span></code>, i.e. <code><span style="color:#AE81FF;">3</span></code>.</p>
+<p>For every digit of the input, we go to the opposite node, i.e. for the first digit, <code><span style="color:#AE81FF;">1</span></code>, we go to <code><span style="color:#AE81FF;">0</span></code>, for the second digit, <code><span style="color:#AE81FF;">1</span></code>, we go to <code><span style="color:#AE81FF;">0</span></code> and so on. If the digit we tried to go to, i.e. the opposite digit, is not <code><strong><span style="color:#2ACA7C;">NULL</span></strong></code> and we can go to it, then we add <code><span style="color:#AE81FF;">1</span></code> to a result array. If the digit is not available in the tree, then we will add <code><span style="color:#AE81FF;">0</span></code> to the result array and will be forced to go to the only available node. Finally, we can display the result array.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">char* maxXOR (char* str, node* x)
+{
+    char* res;
+    int i = 0, len = strlen(str);
+    for (i=0; i&lt;len; i++)
+    {
+        int id = str[i] – &#39;0&#39;;
+        if (x-&gt;next[!id] != NULL)   //if opposite digit is available
+        {
+            x = x-&gt;next[!id];
+            res[i] = &#39;1&#39;;   //result for digit is 1
+        }
+        else
+        {
+            x = x-&gt;next[id];
+            res[i] = &#39;0&#39;;   //result for digit is 0
+        }
+    }
+    res[i] = &#39;\0&#39;;  //ending the string
+    return res;
+}</code></pre>
+</div>
+<p>Note that in order for this to work, we need to have a fixed length for the inputs, and every binary number needs to include the preceding 0s.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-11-stacks.html" class="prev">&larr; 11. Stacks</a>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

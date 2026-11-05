@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Polynomial Regression - CSE 4621 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4621</a><span>/</span><span class="current">06. Polynomial Regression</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4621: Machine Learning</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-simple-linear-regression.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Simple Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-gradient-descent.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Gradient Descent</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-convexity.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Convexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multivariate-linear-regression.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multivariate Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-polynomial-regression.html" class="nav-link active">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Polynomial Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-normal-equation.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Normal Equation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-logistic-regression.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Logistic Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-multiclass-classification.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Multiclass Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-regularization.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Regularization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-neural-networks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-evaluating-a-learning-algorithm.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Evaluating a Learning Algorithm</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-convolutional-neural-networks.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Convolutional Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-na-ve-bayes-classifier.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Na&#239;ve Bayes Classifier</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-decision-trees.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Decision Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-unsupervised-learning.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Unsupervised Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-cluster-analysis.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Cluster Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-support-vector-machines.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Support Vector Machines</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 06</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4621</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204621%20%28Machine%20Learning%29/Notes/06.%20Polynomial%20Regression.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Polynomial Regression</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (2 sections)</summary>
+  <ul>
+    <li ><a href="#modifying-features">Modifying Features</a></li>
+<li ><a href="#overfitting">Overfitting</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>There are situations where linear regression does not give us all that good a fit, where a <strong><span class="highlight-cyan">polynomial</span></strong> equation would probably have done the job better. In cases like those, we can use <strong><span class="highlight-cyan">polynomial regression</span></strong>.</p>
+
+<h2 id="modifying-features" class="note-heading">Modifying Features <a href="#modifying-features" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Consider that we have a hypothesis <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub></span>, where <span class="math-inline"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub></span> is the height and <span class="math-inline"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub></span> is the width of some shape. This is a linear equation. However, if we feel that a polynomial equation would be a better fit for the data, we can turn this into a polynomial function by <strong><span class="highlight-cyan">modifying the features</span></strong>. For example, we can create a new parameter <span class="math-inline"><span class="math-run math-style-p">x=</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub></span>, the area of the shape. Thus, <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x</span></span>.</p>
+<p>Even if we have just one feature, we can use that in different ways to create a <strong><span class="highlight-cyan">polynomial function</span></strong>. For example, if <span class="math-inline"><span class="math-run math-style-p">x</span></span> is our only feature, we can still use <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">2</span></sup></span>.</p>
+<figure class="note-figure"><img src="../images/note-06/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="360" height="205" style="width: min(100%, 360px); aspect-ratio: 360 / 205;" /></figure>
+<p><strong><span class="highlight-cyan"><br></span></strong></p>
+<p><strong><span class="highlight-cyan">Quadratic equations</span></strong> like this tend to bend back downwards as we keep increasing <span class="math-inline"><span class="math-run math-style-p">x</span></span>. If this is undesirable (e.g. with housing prices, which should not decrease), we can use a <strong><span class="highlight-cyan">cubic</span></strong> function instead, i.e. <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">3</span></sup></span>. Alternatively, we can use an equation like <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">2</span></sub>&radic;(<span class="math-run math-style-p">x</span>)</span>, which also does not decrease. Really, the choice of the function is up to us. It can be whatever we feel will fit the data well.</p>
+<p>However, note that when we modify features in this way, <strong><span class="highlight-cyan">feature scaling</span></strong> is essentially. The first feature, <span class="math-inline"><span class="math-run math-style-p">x</span></span>, and the second feature, <span class="math-inline"><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">2</span></sup></span>, can have wildly different ranges, so we have to scale down both features accordingly.</p>
+
+<h2 id="overfitting" class="note-heading">Overfitting <a href="#overfitting" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>If using a polynomial function gives us a better fit for the data, we should keep going shouldn’t we? If <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">2</span></sup></span> is a good fit, surely <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">3</span></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">4</span></sup></span> will be an even better fit. While this is entirely true, it really will fit the data well, we will eventually run into the problem of <strong><span class="highlight-cyan">overfitting</span></strong>.</p>
+<p>Consider that we manage to somehow create a hypothesis that perfectly fits all our data points. There is no error at all. However, this was just the training data. The test data and real-world data will be different. There is no guarantee that our hypothesis will fit that data well. If we have a hypothesis that fits the training data really well but has a huge error for the test data, we have <strong><span class="highlight-cyan">overfitted</span></strong> the hypothesis. The hypothesis has essentially been created especially for the training data and won’t work with other data. This is not what we want.</p>
+<p><br></p>
+<p>So, what do we do if we just happen to have a hypothesis that has been overfitted. There may be cases where we have a <strong><span class="highlight-cyan">huge number of features</span></strong> that causes this problem to occur. In that case, we have to <strong><span class="highlight-cyan">remove</span></strong> some features. It is possible to do this manually, for example by removing redundant features, but this is difficult to do. A better method is to use <strong><span class="highlight-cyan">regularization</span></strong>. We will look into the details of how regularization works later on, but in summary, it sets the value of <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=0</span></span> if we want to remove the feature <span class="math-inline"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub></span>.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-05-multivariate-linear-regression.html" class="prev">&larr; 05. Multivariate Linear Regression</a>
+  <a href="note-07-normal-equation.html" class="next">07. Normal Equation &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

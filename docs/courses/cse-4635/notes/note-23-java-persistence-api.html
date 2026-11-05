@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>23. Java Persistence API - CSE 4635 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4635</a><span>/</span><span class="current">23. Java Persistence API</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4635: Web Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-web-architecture.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Web Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-http.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">HTTP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-xml.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">XML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-document-type-definition.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Document Type Definition</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-servlets.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Servlets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-request-dispatchers.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Request Dispatchers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-session-management.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Session Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-servlet-filters.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Servlet Filters</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-jsp.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">JSP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-javabeans.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">JavaBeans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-architectural-patterns.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Architectural Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-jsp-expression-language.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">JSP Expression Language</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-jsp-standard-tag-libraries.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">JSP Standard Tag Libraries</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-javascript.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">JavaScript</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-dom-manipulation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">DOM Manipulation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-json.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">JSON</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-distributed-objects.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Distributed Objects</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-web-services.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Web Services</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-component-architecture.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Component Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-20-jakarta-ee.html" class="nav-link ">
+    <span class="nav-num">20.</span>
+    <span class="nav-text">Jakarta EE</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-21-design-patterns.html" class="nav-link ">
+    <span class="nav-num">21.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-22-enterprise-java-beans.html" class="nav-link ">
+    <span class="nav-num">22.</span>
+    <span class="nav-text">Enterprise Java Beans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-23-java-persistence-api.html" class="nav-link active">
+    <span class="nav-num">23.</span>
+    <span class="nav-text">Java Persistence API</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 23</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4635</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204635%20%28Web%20Architecture%29/Notes/23.%20Java%20Persistence%20API.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Java Persistence API</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (13 sections)</summary>
+  <ul>
+    <li ><a href="#object-relational-mapping">Object Relational Mapping</a></li>
+<li ><a href="#entities">Entities</a></li>
+<li ><a href="#primary-keys">Primary Keys</a></li>
+<li ><a href="#identifier-generation">Identifier Generation</a></li>
+<li ><a href="#customization">Customization</a></li>
+<li style="padding-left: 1rem;"><a href="#table-names">Table Names</a></li>
+<li style="padding-left: 1rem;"><a href="#columns">Columns</a></li>
+<li ><a href="#relationships">Relationships</a></li>
+<li ><a href="#managing-entities">Managing Entities</a></li>
+<li style="padding-left: 1rem;"><a href="#application-managed-entitymanagers">Application-Managed EntityManagers</a></li>
+<li style="padding-left: 1rem;"><a href="#container-managed-entitymanager">Container Managed EntityManager</a></li>
+<li style="padding-left: 1rem;"><a href="#entity-operations">Entity Operations</a></li>
+<li style="padding-left: 1rem;"><a href="#persistence-units">Persistence Units</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p>The <strong><span class="highlight-cyan">Java Persistence API</span></strong> is a specification for managing relational data (i.e. databases) in Java applications. It is available for both Java EE and Java SE.</p>
+<p>Java persistence is composed of:</p>
+
+<ul class="note-list">
+  <li>The Java Persistence API
+  </li>
+  <li>The query language
+  </li>
+  <li>The Java Persistence Criteria API
+  </li>
+  <li>Object/relational mapping metadata
+  </li>
+</ul>
+
+<h2 id="object-relational-mapping" class="note-heading">Object Relational Mapping <a href="#object-relational-mapping" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Object Relational Mapping</span></strong> (ORM) refers to the process of mapping relations, i.e. tables, to objects. We can think of database tables as classes, with each column representing a separate property of the class, and records from the tables as objects. This is understandable since a table defines the properties of the objects that will fill it, but the actual values for the properties come from the records. This is exactly how classes and objects work.</p>
+<p><br></p>
+
+<h2 id="entities" class="note-heading">Entities <a href="#entities" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>An <strong><span class="highlight-cyan">Entity</span></strong> is a lightweight persistence domain object which represents a table in a relational database. Basically, it is just a class with some extra bells and whistles to make it obvious to our program that this refers to a database table. Each instance of this special entity class is thus a row of that table. The values we give these objects will be persisted in the database. If we want a particular attribute to not be persisted, we need to mark it with the <code><span style="color:#F97583;">@</span><span style="color:#F97583;">Transient</span></code> annotation.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@Entity // this identifies the class as a table
+public class Customer{
+    @Id // the next attribute is the primary key
+    private int customerId;
+    private String name;
+    public int getCustomerId() {
+        return customerId;
+    }
+    public void setCustomerId(int customerId) {
+        this.customerId = customerId;
+    }
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+}</code></pre>
+</div>
+<p>The attributes in entities can be of several types:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Primitives</span></strong> like strings, integers, etc.
+  </li>
+  <li><strong><span class="highlight-cyan">Serializable</span></strong> types, i.e. things that can be converted to byte streams
+  </li>
+  <li><strong><span class="highlight-cyan">Enumerated</span></strong> types like lists, sets, etc.
+  </li>
+  <li><strong><span class="highlight-cyan">Other entities</span></strong> or collections of entities
+  </li>
+  <li><strong><span class="highlight-cyan">Embeddable classes</span></strong>, i.e. classes which are separate for our convenience when coding, but will be stored in the same table
+  </li>
+</ul>
+<p>The comprehensive list can be found <a href="https://docs.oracle.com/javaee/7/tutorial/persistence-intro001.htm" target="_blank" rel="noopener" class="doc-link">here</a>.</p>
+<p>Some rules for entities:</p>
+
+<ul class="note-list">
+  <li>The entity must be annotated with <code><span style="color:#B392F0;">javax.persistence.</span><span style="color:#F97583;">Entity</span></code>.
+  </li>
+  <li>There has to be a public or protected no-argument constructor, but it’s okay to make other constructors.
+  </li>
+  <li>Entities can extend both other entities and non-entity classes and vice versa.
+  </li>
+  <li>Nothing can be declared final, not the class nor the methods and attributes.
+  </li>
+  <li>For detached entity instances (i.e. objects of the entity that are no longer under the entity’s control), if the instance is passed through a remote interface, it must implement the <code><em><span style="color:#B392F0;">Serializable</span></em></code> interface.
+  </li>
+  <li>The attributes must be private, protected or package-private.
+  </li>
+  <li>There are no required business or callback interfaces.
+  </li>
+</ul>
+
+<h2 id="primary-keys" class="note-heading">Primary Keys <a href="#primary-keys" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>To identify the primary key, we use the <code><span style="color:#F97583;">@Id</span></code> annotation above the required attribute. If we do this with one attribute, we get a <strong><span class="highlight-cyan">simple primary key</span></strong>. With multiple attributes, we get a <strong><span class="highlight-cyan">compound primary key</span></strong>. We can also use the <code><span style="color:#F97583;">@EmbeddedId</span></code> annotation if we want to refer to an embeddable class that will work as the primary key.</p>
+
+<h2 id="identifier-generation" class="note-heading">Identifier Generation <a href="#identifier-generation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In several databases, it is possible to automatically generated IDs. In order to do this using JPA, we can use <code><span style="color:#F97583;">@GeneratedValue</span></code> annotation above the relevant identifier.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@Id
+@GeneratedValue(strategy = GenerationType.AUTO)
+private int id;</code></pre>
+</div>
+<p>Four pre-defined <strong><span class="highlight-cyan">generation strategies</span></strong> are available, <code><em><span style="color:#79B8FF;">A</span><span style="color:#79B8FF;">UTO</span></em></code>, <code><em><span style="color:#79B8FF;">IDENTITY</span></em></code>, <code><em><span style="color:#79B8FF;">SEQUENCE</span></em></code> and <code><em><span style="color:#79B8FF;">TABLE</span></em></code>. The generators may be <strong><span class="highlight-cyan">custom</span></strong> or <strong><span class="highlight-cyan">pre-exist</span></strong> in the database.</p>
+<p>The default strategy is <code><em><span style="color:#79B8FF;">AUTO</span></em></code>, which means the database should decide what generation strategy to use. This is usually <code><em><span style="color:#79B8FF;">SEQUENCE</span></em></code>.</p>
+<p><code><em><span style="color:#79B8FF;">IDENTITY</span></em></code> means that each insert operation will cause the value to be incremented. This is very efficient for the database, since it does not require any additional statements.</p>
+<p><code><em><span style="color:#79B8FF;">SEQUENCE</span></em></code> uses a database sequence to generate unique values. This requires additional <code><span class="highlight-cyan">SELECT</span></code> statements, but has no performance impact for most applications.</p>
+<p><code><em><span style="color:#79B8FF;">TABLE</span></em></code> is rarely used. It simulates a sequence by storing and updating its value in a database table. This requires using pessimistic locks, which involves executing transactions one at a time. This is slow, which is why <code><em><span style="color:#79B8FF;">SEQUENCE</span></em></code> is preferred.</p>
+
+<h2 id="customization" class="note-heading">Customization <a href="#customization" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="table-names" class="note-heading">Table Names <a href="#table-names" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>By default, the Entity name refers directly to the table name in the database. However, it is possible to have a different table name. In that case, we must specify the table name.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@Entity(name = &quot;Table Name&quot;)
+public class entityName {}
+
+// alternative format
+@Entity
+@Table(name = &quot;Table Name&quot;)
+public class entityName {}</code></pre>
+</div>
+<p><br></p>
+
+<h3 id="columns" class="note-heading">Columns <a href="#columns" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Columns can be customized using the <code><span style="color:#F97583;">@Column</span></code> annotation.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@Column(name = &quot;Column Name in Database&quot;, nullable = false, length = 100)
+private String columnNameInEntity;</code></pre>
+</div>
+
+<h2 id="relationships" class="note-heading">Relationships <a href="#relationships" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are four annotations we can use to create relationships between entities, <code><span style="color:#F97583;">@OneToOne</span></code>, <code><span style="color:#F97583;">@OneToMany</span></code>, <code><span style="color:#F97583;">@ManyToOne</span></code> and <code><span style="color:#F97583;">@ManyToMany</span></code>. The direction of these relationships can either be <strong><span class="highlight-cyan">unidirectional</span></strong>, with the <strong><span class="highlight-cyan">owning side</span></strong> having a relationship field that refers to the other entity, or <strong><span class="highlight-cyan">bidirectional</span></strong>, with both the owning side and the <strong><span class="highlight-cyan">inverse side</span></strong> having fields that refer to each other. This difference will only become apparent when using the <code><span style="color:#F97583;">@OneToMany</span></code> and the <code><span style="color:#F97583;">@ManyToOne</span></code><em> </em>annotations, with the owning side having the first annotation and the inverse side having the other. For <code><span style="color:#F97583;">@ManyToMany</span></code>, either side can be the owning side. For <code><span style="color:#F97583;">@OneToOne</span></code>, the side with the foreign key is the owning side.</p>
+<p>For <strong><span class="highlight-cyan">bidirectional relationships</span></strong>, the inverse side must refer to the field in the owning side to which it is mapped using the <code><span style="color:#FFAB70;">mappedBy</span></code> element.</p>
+<p>To understand all of this better, consider the many-to-one relationship below:</p>
+<figure class="note-figure"><img src="../images/note-23/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="452" height="116" style="width: min(100%, 452px); aspect-ratio: 452 / 116;" /></figure>
+<p>If we want to create a <strong><span class="highlight-cyan">unidirectional</span></strong> relationship in this case, we can do so like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public class User {
+    private int id;
+    private String name;
+    private int phone;
+    @ManyToOne
+    @JoinColumn(name = &quot;group_id&quot;)
+    private Group group;
+}
+
+
+public class Group {
+    private int id;
+    private String grp_name;
+}</code></pre>
+</div>
+<p>Thus, the <code><span style="color:#B392F0;">User</span></code> class is saying that many of its members may have <code><span style="color:#B392F0;">Group</span></code> values that are the same.</p>
+<p>Instead, if we want a <strong><span class="highlight-cyan">bidirectional relationship</span></strong>, we can do so like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public class User {
+    private int id;
+    private String name;
+    private int phone;
+    @ManyToOne
+    @JoinColumn(name = &quot;group_id&quot;)
+    private Group group;
+}
+
+public class Group {
+    private int id;
+    private String grp_name;
+    @OneToMany(mappedBy = &quot;group&quot;)
+    private List&lt;User&gt; users;
+}</code></pre>
+</div>
+<p>Essentially, the <code><span style="color:#B392F0;">Group</span></code> class has become aware that there is a list of <code><span style="color:#B392F0;">User</span></code> objects that refer to it.</p>
+<p>For a more complicated example, consider the following many-to-many relationship:</p>
+<figure class="note-figure"><img src="../images/note-23/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="435" height="200" style="width: min(100%, 435px); aspect-ratio: 435 / 200;" /></figure>
+<p>In this case, we must create a <strong><span class="highlight-cyan">junction table</span></strong>. This will be created inside whichever entity we decide is the owning side.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public class Employee {
+    // other properties
+    @JoinTable(
+            // junction table name
+            name = &quot;employee_projects&quot;,
+            // columns from owning side
+            joinColumns = { @JoinColumn(name = &quot;employee_id&quot;) },
+            // columns from inverse side
+            inverseJoinColumns = { @JoinColumn(name = &quot;project_id&quot;) }
+    )
+    Set&lt;Project&gt; projects = new HashSet&lt;Project&gt;();
+}
+
+public class Project {
+    // other properties
+    @ManyToMany(mappedBy = &quot;projects&quot;, cascade = {CascadeType.ALL})
+    private Set&lt;Employee&gt; employees = new HashSet&lt;Employee&gt;();
+}</code></pre>
+</div>
+<p>Notice that the <code><span style="color:#F97583;">@ManyToMany</span></code> annotation is only used on the inverse side, not the owning side.</p>
+
+<h2 id="managing-entities" class="note-heading">Managing Entities <a href="#managing-entities" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>All the entity instances that exist within a single data store are said to be part of the same <strong><span class="highlight-cyan">persistence context</span></strong>. This defines the scope under which the entities are created, persisted and removed. To interact with a particular persistence context, we use an <code><em><span style="color:#B392F0;">EntityManager</span></em></code>, which is an interface which defines the methods that can be used with the persistence context.</p>
+<p>The EntityManager API:</p>
+
+<ul class="note-list">
+  <li>Manages the state and lifecycle of entities
+  </li>
+  <li>Creates and removes persistent entity instances
+  </li>
+  <li>Finds entities by their primary key
+  </li>
+  <li>Allows queries to be run on the entities
+  </li>
+</ul>
+<p>There are two types of EntityManagers, Application-Managed EntityManagers and Container-Managed EntityManagers.</p>
+
+<h3 id="application-managed-entitymanagers" class="note-heading">Application-Managed EntityManagers <a href="#application-managed-entitymanagers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In this method, the <code><span style="color:#B392F0;">Persistence</span></code> class is used to get a reference to an <code><em><span style="color:#B392F0;">EntityManagerFactor</span></em></code>. This is done using a named <strong><span class="highlight-cyan">persistence class</span></strong>, which we will be looking into soon. The <code><em><span style="color:#B392F0;">EntityManagerFactory</span></em></code> in turn creates the <code><em><span style="color:#B392F0;">EntityManager</span></em></code>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">EntityManagerFactory emf =
+        Persistence.createEntityManagerFactory(
+                &quot;Some Persistence Unit&quot;);
+EntityManager em = emf.createEntityManager();
+
+em.getTransaction().begin();
+// this is where all our queries go
+em.getTransaction().commit();
+em.close();
+emf.close();</code></pre>
+</div>
+
+<h3 id="container-managed-entitymanager" class="note-heading">Container Managed EntityManager <a href="#container-managed-entitymanager" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In this case, the lifecycle of the <code><em><span style="color:#B392F0;">EntityManager</span></em></code> is managed by the container itself. The persistence context in this case is injected in when needed.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public class BookmarkService {
+    @PersistenceContext
+    private EntityManager em;
+
+    public void save(Bookmark bookmark) {
+        // if id not in database, add
+        if (bookmark.getId() == null)    em.persist(bookmark);
+        else    em.merge(bookmark); // else override
+    }
+}</code></pre>
+</div>
+<p>Notice that in this case we did not need to specify which persistence unit to use, or use the <code><span style="color:#B392F0;">begin</span><span style="color:#D1D5DA;">()</span></code> or <code><span style="color:#B392F0;">commit</span><span style="color:#D1D5DA;">()</span></code> methods.</p>
+
+<h3 id="entity-operations" class="note-heading">Entity Operations <a href="#entity-operations" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are several operations we can perform using an EntityManager on Entity objects.</p>
+
+<ul class="note-list">
+  <li><code><span style="color:#B392F0;">persis</span><span style="color:#B392F0;">t</span><span style="color:#D1D5DA;">()</span></code> – Insert entity instance (i.e. insert a record)
+  </li>
+  <li><code><span style="color:#B392F0;">remove</span><span style="color:#D1D5DA;">()</span></code> – Delete entity instance
+  </li>
+  <li><code><span style="color:#B392F0;">refresh</span><span style="color:#D1D5DA;">()</span></code> – Reload the entity instance
+  </li>
+  <li><code><span style="color:#B392F0;">merge</span><span style="color:#D1D5DA;">()</span></code> – Synchronize database with entity instance
+  </li>
+  <li><code><span style="color:#B392F0;">find</span><span style="color:#D1D5DA;">()</span></code> – Execute a primary key query; takes primary key as parameter
+  </li>
+  <li><code><span style="color:#B392F0;">createQuery</span><span style="color:#D1D5DA;">()</span></code> – Creates a query instance using dynamic JP QL
+  </li>
+  <li><code><span style="color:#B392F0;">createNamedQuery</span><span style="color:#D1D5DA;">()</span></code> – Create a query instance for a predefined query
+  </li>
+  <li><code><span style="color:#B392F0;">createNativeQuery</span><span style="color:#D1D5DA;">()</span></code> – Create a query instance for an SQL query
+  </li>
+  <li><code><span style="color:#B392F0;">contains</span><span style="color:#D1D5DA;">()</span></code> – Determine if the entity is managed by the PC
+  </li>
+  <li><code><span style="color:#B392F0;">flush</span><span style="color:#D1D5DA;">()</span></code> – Replace entity instance in database
+  </li>
+</ul>
+
+<h3 id="persistence-units" class="note-heading">Persistence Units <a href="#persistence-units" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">persistence unit</span></strong> defines all the entity classes that should be associated with a single EntityManager. These are placed in a <code>persistence.xml</code> file.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">XML</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-markup">&lt;persistence xmlns=&quot;http://java.sun.com/xml/ns/persistence&quot;
+             xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+             xsi:schemaLocation=&quot;http://java.sun.com/xml/ns/persistence
+             http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd&quot;
+             version=&quot;2.0&quot;&gt;
+    &lt;persistence-unit name=&quot;default&quot; transaction-type=&quot;JTA&quot;&gt;
+        &lt;!-- provider only necessary when multiple available --&gt;
+        &lt;provider&gt;org.hibernate.ejb.HibernatePersistence&lt;/provider&gt;
+&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+
+
+
+        &lt;!-- JNDI name of datasource ; not needed for local database --&gt;
+        &lt;jta-data-source&gt;java:/DefaultDS&lt;/jta-data-source&gt;
+        &lt;!-- only need to add classes that are not annotated with @Entity --&gt;
+        &lt;class&gt;com.example.demo.Employee&lt;/class&gt;
+        &lt;class&gt;com.example.demo.Person&lt;/class&gt;
+        &lt;class&gt;com.example.demo.Address&lt;/class&gt;
+        &lt;properties&gt;
+            &lt;property name=&quot;hibernate.dialect&quot;
+                      value=&quot;org.hibernate.dialect.HSQLDialect&quot;/&gt;
+            &lt;property name=&quot;hibernate.hbm2ddl.auto&quot;
+                      value=&quot;create-drop&quot;/&gt;
+
+            &lt;!-- following lines needed for local database --&gt;
+            &lt;property name=&quot;javax.persistence.jdbc.driver&quot;
+                      value=&quot;oracle.jdbc.OracleDriver&quot;/&gt;
+            &lt;property name=&quot;javax.persistence.jdbc.url&quot;
+                      value=&quot;jdbc:oracle:thin:@localhost:5500/em&quot;/&gt;
+            &lt;property name=&quot;javax.persistence.jdbc.user&quot;
+                      value=&quot;username&quot;/&gt;
+            &lt;property name=&quot;javax.persistence.jdbc.password&quot;
+                      value=&quot;password&quot;/&gt;
+        &lt;/properties&gt;
+    &lt;/persistence-unit&gt;
+&lt;/persistence&gt;</code></pre>
+</div>
+<p>More information about persistence units can be found <a href="https://stackoverflow.com/questions/43243485/whats-the-meaning-of-properties-of-persistence-xml-file" target="_blank" rel="noopener" class="doc-link">here</a>.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-22-enterprise-java-beans.html" class="prev">&larr; 22. Enterprise Java Beans</a>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15. Decision Trees - CSE 4621 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4621</a><span>/</span><span class="current">15. Decision Trees</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4621: Machine Learning</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-simple-linear-regression.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Simple Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-gradient-descent.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Gradient Descent</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-convexity.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Convexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multivariate-linear-regression.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multivariate Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-polynomial-regression.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Polynomial Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-normal-equation.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Normal Equation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-logistic-regression.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Logistic Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-multiclass-classification.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Multiclass Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-regularization.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Regularization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-neural-networks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-evaluating-a-learning-algorithm.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Evaluating a Learning Algorithm</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-convolutional-neural-networks.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Convolutional Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-na-ve-bayes-classifier.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Na&#239;ve Bayes Classifier</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-decision-trees.html" class="nav-link active">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Decision Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-unsupervised-learning.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Unsupervised Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-cluster-analysis.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Cluster Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-support-vector-machines.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Support Vector Machines</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 15</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4621</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204621%20%28Machine%20Learning%29/Notes/15.%20Decision%20Trees.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Decision Trees</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (9 sections)</summary>
+  <ul>
+    <li ><a href="#purity-of-splits">Purity of Splits</a></li>
+<li ><a href="#test-functions">Test Functions</a></li>
+<li ><a href="#univariate-trees">Univariate Trees</a></li>
+<li ><a href="#impurity-measure">Impurity Measure</a></li>
+<li ><a href="#split-and-sub-tree-generation">Split and Sub-Tree Generation</a></li>
+<li ><a href="#important-factors">Important Factors</a></li>
+<li ><a href="#classification-tree">Classification Tree</a></li>
+<li ><a href="#regression-tree">Regression Tree</a></li>
+<li style="padding-left: 1rem;"><a href="#error-thresholds">Error Thresholds</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>A <strong><span class="highlight-cyan">decision tree</span></strong> is a hierarchical data structure that uses the <strong><span class="highlight-cyan">divide and conquer</span></strong> strategy. It is efficient and has <strong><span class="highlight-cyan">no parameters</span></strong>, plus it can be used to solve both classification and regression problems.</p>
+<figure class="note-figure"><img src="../images/note-15/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="168" height="230" style="width: min(100%, 168px); aspect-ratio: 168 / 230;" /></figure>
+<p>A decision tree, such as the one shown above, consists of <strong><span class="highlight-cyan">decision nodes</span></strong> and <strong><span class="highlight-cyan">terminal leaves</span></strong>. The goal is to create a model that predicts values based on simple decision rules. The advantage is that the tree can be converted into a set of if-then statements, as in if a decision node is taken, then the sub-branches can be explored. This characteristic is called <strong><span class="highlight-cyan">interpretability</span></strong>.</p>
+<p>The process of constructing a decision tree from training data is called <strong><span class="highlight-cyan">tree induction</span></strong>. There are several ways to correctly code a decision tree from a single set of training data.</p>
+<figure class="note-figure"><img src="../images/note-15/image2.png" alt="Picture 3" loading="lazy" class="note-img" width="432" height="250" style="width: min(100%, 432px); aspect-ratio: 432 / 250;" /></figure>
+<p>Consider the training data and the corresponding decision tree above. For a given input, at each decision node, one of the branches is taken based on the outcome of the decision. At each decision node, <span class="math-inline"><span class="math-run math-style-p">m</span></span>, a <strong><span class="highlight-cyan">test function</span></strong>, <span class="math-inline"><span class="math-run math-style-p">f</span><sub><span class="math-run math-style-p">m</span></sub>(<span class="math-run math-style-p">x</span>)</span>, is implemented which has discrete outcomes for each of the branches. This process starts at the root and is repeated recursively until a <strong><span class="highlight-cyan">leaf node</span></strong> is hit, at which point the outcome is found.</p>
+
+<h2 id="purity-of-splits" class="note-heading">Purity of Splits <a href="#purity-of-splits" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In this tree, we started by checking the value of <span class="math-inline"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub></span> and then checked the value of <span class="math-inline"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub></span>. However, we could also have checked <span class="math-inline"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub></span> first and then <span class="math-inline"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub></span>. So why did we not do that?</p>
+<p>Every time we break the tree into branches from a decision node, we are said to be creating a <strong><span class="highlight-cyan">split</span></strong>. The way we setup our tree depends on how <strong><span class="highlight-cyan">pure</span></strong> the splits are. A single sub-branch from a split is said to be completely pure if there is only one possible outcome from that sub-branch. We do not divide that sub-branch any further, i.e. we have reached a leaf node. Our goal is to maximize the purity of each split.</p>
+<p>For the above case, if we had checked <span class="math-inline"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub></span> first and then <span class="math-inline"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub></span>, then we would get multiple sub-branches that are not pure, instead of just getting 1 sub-branch that is not pure. There are also the details of choosing a threshold value, since we need to pick the appropriate threshold value as well to maximize the purity of our splits. We will be looking into the details of how to calculate the purity of a split and thus take decisions about how to setup the tree later.</p>
+<p>Even for the case where we check the value of <span class="math-inline"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub></span> first and then <span class="math-inline"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub></span>, the second split from the <span class="math-inline"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub></span> decision node results in two sub-branches, both of which are impure. However, that is still the best-case scenario for us. This means that we are not guaranteed to always get a completely pure sub-branch from a split. It is possible to have all our sub-branches be impure, in which case we can choose to keep splitting them further.</p>
+
+<h2 id="test-functions" class="note-heading">Test Functions <a href="#test-functions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The test function, <span class="math-inline"><span class="math-run math-style-p">f</span><sub><span class="math-run math-style-p">m</span></sub>(<span class="math-run math-style-p">x</span>)</span>, defines a discriminant in the <span class="math-inline"><span class="math-run math-style-p">d</span></span>-dimensional input space, dividing it into smaller regions. We can create different models for <span class="math-inline"><span class="math-run math-style-p">f</span><sub><span class="math-run math-style-p">m</span></sub></span>, which will give us different shapes and decision boundaries.</p>
+<p>The hierarchical placement of the decisions allows us to have <strong><span class="highlight-cyan">fast localization</span></strong>, i.e. we can reach a conclusion quickly. In the best case, the correct result can be found in <span class="math-inline"><span class="math-func"><span class="math-run math-style-p">log</span><sub><span class="math-run math-style-p">2</span></sub></span> <span class="math-run math-style-p">b</span></span> decisions.</p>
+
+<h2 id="univariate-trees" class="note-heading">Univariate Trees <a href="#univariate-trees" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In a <strong><span class="highlight-cyan">univariate tree</span></strong>, each decision node tests just one of the input dimensions (attributes), <span class="math-inline"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">j</span></sub></span>. At each node, for numerical data, we are able to define a <strong><span class="highlight-cyan">threshold</span></strong> value that allows us to have a binary split. However, if our data is <strong><span class="highlight-cyan">discrete</span></strong>, e.g. <span class="math-inline"><span class="math-run math-style-p">x</span></span> is red, green, blue, or yellow, the split will have <span class="math-inline"><span class="math-run math-style-p">n</span></span> sub-branches for the <span class="math-inline"><span class="math-run math-style-p">n</span></span> possible options.</p>
+<p>At each decision node, we have to firstly pick the input dimension that gives us the best possible split, and for numerical data, we also have to pick the threshold value that gives us the best possible split. Since we are trying to find the best possible split at each decision node, tree learning algorithms are <strong><span class="highlight-cyan">greedy algorithms</span></strong>.</p>
+<p>Example</p>
+<figure class="note-figure"><img src="../images/note-15/image3.emf" alt="Picture 5" loading="lazy" class="note-img" width="294" height="232" style="width: min(100%, 294px); aspect-ratio: 294 / 232;" /></figure>
+<p>For the above data, one possible tree is the one given below.</p>
+<figure class="note-figure"><img src="../images/note-15/image4.emf" alt="Picture 6" loading="lazy" class="note-img" width="386" height="201" style="width: min(100%, 386px); aspect-ratio: 386 / 201;" /></figure>
+<p>As can be seem here, we will sometimes end up with trees that do not even use some of the features. In this example, the Temperature feature was not use. In these cases, we can <strong><span class="highlight-cyan">discard</span></strong> those features.</p>
+
+<h2 id="impurity-measure" class="note-heading">Impurity Measure <a href="#impurity-measure" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For decision trees that are used for classification, called <strong><span class="highlight-cyan">classification trees</span></strong>, the goodness of a split is quantified using an <strong><span class="highlight-cyan">impurity measure</span></strong>.</p>
+<p>For 6 samples, having a branch with 3 positive and 3 negative samples in it is the worst case scenario. In any other case, we will have a lower impurity measure. ON the flip side, the best-case scenario would be to have all 6 samples in either the positive or the negative class. This can be understood to essentially mean the following graph:</p>
+<figure class="note-figure"><img src="../images/note-15/image5.emf" alt="Picture 8" loading="lazy" class="note-img" width="280" height="261" style="width: min(100%, 280px); aspect-ratio: 280 / 261;" /></figure>
+<p>This graph is for the <strong><span class="highlight-cyan">entropy function</span></strong> specifically for a two-class problem.</p>
+<p>For a particular decision node <span class="math-inline"><span class="math-run math-style-p">m</span></span>, if we have <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">m</span></sub></span> samples in total and the number of samples in the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th class is <span class="math-inline"><span class="math-run math-style-p">N</span><span class="math-scripts"><sub><span class="math-run math-style-p">m</span></sub><sup><span class="math-run math-style-p">i</span></sup></span></span>, then the total impurity for the split is given by</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">I</span><sub><span class="math-run math-style-p">m</span></sub><span class="math-run math-style-p">=-</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">K</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">p</span><span class="math-scripts"><sub><span class="math-run math-style-p">m</span></sub><sup><span class="math-run math-style-p">i</span></sup></span></span></span><span class="math-func"><span class="math-run math-style-p">log</span><sub><span class="math-run math-style-p">2</span></sub></span> <span class="math-run math-style-p">p</span><span class="math-scripts"><sub><span class="math-run math-style-p">m</span></sub><sup><span class="math-run math-style-p">i</span></sup></span></span></div>
+<p>where</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">p</span><span class="math-scripts"><sub><span class="math-run math-style-p">m</span></sub><sup><span class="math-run math-style-p">i</span></sup></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span><span class="math-scripts"><sub><span class="math-run math-style-p">m</span></sub><sup><span class="math-run math-style-p">i</span></sup></span></span><span class="math-den"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">m</span></sub></span></span></span></div>
+<p>For a binary split, we can also use</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">ϕ</span>(<span class="math-run math-style-p">p,1-p</span>)<span class="math-run math-style-p">=-p</span><span class="math-func"><span class="math-run math-style-p">log</span><sub><span class="math-run math-style-p">2</span></sub></span> <span class="math-run math-style-p">p</span><span class="math-run math-style-p">-</span>(<span class="math-run math-style-p">1-p</span>)<span class="math-func"><span class="math-run math-style-p">log</span><sub><span class="math-run math-style-p">2</span></sub></span> (<span class="math-run math-style-p">1-p</span>)</span></div>
+<p>where <span class="math-inline"><span class="math-run math-style-p">p</span></span> is for the positive class.</p>
+<p>This gives us a set of properties:</p>
+
+<ul class="note-list">
+  <li><span class="math-inline"><span class="math-run math-style-p">ϕ</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span><span class="math-run math-style-p">,</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span>)<span class="math-run math-style-p">≥ϕ</span>(<span class="math-run math-style-p">p,1-p</span>)</span> for any given <span class="math-inline"><span class="math-run math-style-p">p</span></span>, since the highest entropy occurs at <span class="math-inline"><span class="math-run math-style-p">p=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></span>.
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">ϕ</span>(<span class="math-run math-style-p">0,1</span>)<span class="math-run math-style-p">=ϕ</span>(<span class="math-run math-style-p">1,0</span>)<span class="math-run math-style-p">=0</span></span>, since placing all the samples in the same class gives us a <span class="math-inline"><span class="math-run math-style-p">0</span></span> entropy.
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">ϕ</span>(<span class="math-run math-style-p">p,1-p</span>)</span> is increasing as we move from <span class="math-inline"><span class="math-run math-style-p">p=0</span></span> to <span class="math-inline"><span class="math-run math-style-p">p=0.5</span></span> and decreasing as we move from <span class="math-inline"><span class="math-run math-style-p">p=0.5</span></span> to <span class="math-inline"><span class="math-run math-style-p">p=1</span></span>.
+  </li>
+</ul>
+<p>There are two other forms of the impurity test:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The <strong><span class="highlight-cyan">Gini Index</span></strong>
+  </li>
+</ol>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">ϕ</span>(<span class="math-run math-style-p">p,1-p</span>)<span class="math-run math-style-p">=2p</span>(<span class="math-run math-style-p">1-p</span>)</span></div>
+
+<ol class="note-list" style="list-style-type: decimal;" start="2">
+  <li>The <strong><span class="highlight-cyan">Misclassification Error</span></strong>
+  </li>
+</ol>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">ϕ</span>(<span class="math-run math-style-p">p,1-p</span>)<span class="math-run math-style-p">=1-</span><span class="math-func"><span class="math-run math-style-p">max</span></span> (<span class="math-run math-style-p">p,1-p</span>)</span></div>
+
+<h2 id="split-and-sub-tree-generation" class="note-heading">Split and Sub-Tree Generation <a href="#split-and-sub-tree-generation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We will now discuss how to actually split the tree. If a particular node <span class="math-inline"><span class="math-run math-style-p">m</span></span> is impure, we should split it to decrease the impurity. There can be multiple different attributes to choose from, and if the attribute is numeric, there are multiple threshold values at which we can split it.</p>
+<p>Among all the possible choices, we should take the split that <strong><span class="highlight-cyan">minimizes the impurity</span></strong> after the split. This process is locally optimal, and it does not guarantee that we will get the smallest decision tree. The process of finding the smallest tree is an NP-Complete problem (which basically means we cannot be 100% certain that we have found it). The size of the tree is measured in terms of the number of nodes as well as the complexity of the decisions at each node.</p>
+<p>At a particular node <span class="math-inline"><span class="math-run math-style-p">m</span></span>, if the attribute we are looking at has the class <span class="math-inline"><span class="math-run math-style-p">j</span></span> (e.g for the attribute colour, <span class="math-inline"><span class="math-run math-style-p">j</span></span> could be red, blue, green, etc.), then the probability that the outcome is of class <span class="math-inline"><span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">i</span></sub></span> is given by</p>
+<div class="math-block"><span class="math-inline"><span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body"><span class="math-run math-style-p">P</span></span></span>(<span class="math-run math-style-p">C</span><sub><span class="math-run math-style-p">i</span></sub>│<span class="math-run math-style-p">x,m,j</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">p</span><span class="math-scripts"><sub><span class="math-run math-style-p">mj</span></sub><sup><span class="math-run math-style-p">i</span></sup></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span><span class="math-scripts"><sub><span class="math-run math-style-p">mj</span></sub><sup><span class="math-run math-style-p">i</span></sup></span></span><span class="math-den"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">mj</span></sub></span></span></span></div>
+<p>and the total impurity after the split is given by</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">I</span><span class="math-scripts"><sub><span class="math-run math-style-p">m</span></sub><sup><span class="math-run math-style-p">&#39;</span></sup></span><span class="math-run math-style-p">=-</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">j=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">mj</span></sub></span><span class="math-den"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">m</span></sub></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">K</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">p</span><span class="math-scripts"><sub><span class="math-run math-style-p">mj</span></sub><sup><span class="math-run math-style-p">i</span></sup></span><span class="math-func"><span class="math-run math-style-p">log</span><sub><span class="math-run math-style-p">2</span></sub></span> <span class="math-run math-style-p">p</span><span class="math-scripts"><sub><span class="math-run math-style-p">mj</span></sub><sup><span class="math-run math-style-p">i</span></sup></span></span></span></span></span></span></div>
+<p>Thus, we are getting to a node and trying to decide which attribute to use to split it. For each attribute, we are computing the total impurity for all possible sub-branches (<span class="math-inline"><span class="math-run math-style-p">j</span></span> values) using each data point in the sub-branches (<span class="math-inline"><span class="math-run math-style-p">i</span></span> values). We will choose the attribute which gives us the minimum possible impurity.</p>
+<p>If we have <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">m</span></sub></span> data points, there are <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">m</span></sub><span class="math-run math-style-p">-1</span></span> possible positions at which we can split the data points. This can be a huge number of splits to test out. Because of this, it is best to test splits between adjacent points that belong to <strong><span class="highlight-cyan">different classes</span></strong>.</p>
+<p>For two separate sub-branches that are impure, it is even possible to carry out the further splitting <strong><span class="highlight-cyan">parallelly</span></strong>, since the two sub-branches are independent to each other.</p>
+<p><br></p>
+<p>Some common splitting algorithms are:</p>
+
+<ul class="note-list">
+  <li>CART
+  </li>
+  <li>ID3
+  </li>
+  <li>C4.5
+  </li>
+</ul>
+
+<h2 id="important-factors" class="note-heading">Important Factors <a href="#important-factors" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>One issue with the splitting process is that it favours attributes that have <strong><span class="highlight-cyan">many classes</span></strong>. Consider that we have an attribute with 10 possible classes and we end up getting sub-branches with 1 record in each sub-branch. This will give us 0% impurity. However, it is also making the tree more <strong><span class="highlight-cyan">complex</span></strong>. To avoid this, we can provide a condition that each sub-branch must have a minimum number of records in it for the attribute to be considered.</p>
+<p>Another issue is that <strong><span class="highlight-cyan">noise</span></strong> will cause the tree to become very large and also cause us to start overfitting. For example, if we have a sub section with 10 data points, 9 of which are from one class and the last data point is from a different class, it makes sense for us to be able to ignore that last data point. It is noise. However, under the splitting method, we will also try to split this (which will definitely decrease impurity), but in the process we will end up overfitting to the training data and creating an unnecessarily large tree. To deal with this issue, we can set a threshold value beyond which we will not split. For example, if the purity value is at least 80%, we can use the major class and stop splitting. However if we choose to do this, it is best to store the purity value since we are not 100% certain of the class we are assigning.</p>
+
+<h2 id="classification-tree" class="note-heading">Classification Tree <a href="#classification-tree" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Some pseudocode that can be used to generate a classification tree is provided below:</p>
+<div class="code-container">
+  <div class="code-header"><span class="code-lang">PSEUDOCODE · Math annotations</span></div>
+  <pre><code class="math-annotated-code">GenerateTree(X)
+    If NodeEntropy(X) &lt; <span class="math-inline"><span style="color:#D1D5DA;"><span style="color:#D1D5DA;"><span class="math-run math-style-p">θ</span></span><sub><span style="color:#D1D5DA;"><span class="math-run math-style-p">1</span></span></sub></span></span> /* equation 9.3 */
+        Create leaf labelled by majority class in X
+        Return
+    i ← SplitAttribute(X)
+    For each branch of x<sub>i</sub>
+        Find X<sub>i</sub> falling in branch
+        GenerateTree(X<sub>i</sub>)
+
+SplitAttribute(X)
+    MinEnt ← MAX
+    For all attributes i = 1, ..., d
+        if x<sub>i</sub> is discrete with n values
+            Split X into X<sub>i</sub>, ..., X<sub>n</sub> by x<sub>i</sub>
+            e ← SplitEntropy(X<sub>1</sub>, ..., X<sub>n</sub>)    /* equation 9.8 */
+            if e &lt; MinEnt MinEnt ← e; bestf ← i
+            else    /* x<sub>i</sub> is numeric */
+                For all possible splits
+                    Split X into X<sub>1</sub>, X<sub>2</sub> on x<sub>i</sub>
+                    e ← SplitEntropy(X<sub>1</sub>, X<sub>2</sub>)
+                    if e &lt; MinEnt MinEnt ← e; bestf ← i
+    Return bestf</code></pre>
+</div><p><br></p>
+<p>Example</p>
+<p>Consider that we have the following data:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Outlook</strong></p></th><th><p><strong>Temperature</strong></p></th><th><p><strong>Humidity</strong></p></th><th><p><strong>Windy</strong></p></th><th><p><strong>PlayGolf</strong></p></th></tr></thead><tbody><tr><td><p>Rainy</p></td><td><p>Hot</p></td><td><p>High</p></td><td><p>FALSE</p></td><td><p>No</p></td></tr><tr><td><p>Rainy</p></td><td><p>Hot</p></td><td><p>High</p></td><td><p>TRUE</p></td><td><p>No</p></td></tr><tr><td><p>Overcast</p></td><td><p>Hot</p></td><td><p>High</p></td><td><p>FALSE</p></td><td><p>Yes</p></td></tr><tr><td><p>Sunny</p></td><td><p>Mild</p></td><td><p>High</p></td><td><p>FALSE</p></td><td><p>Yes</p></td></tr><tr><td><p>Sunny</p></td><td><p>Cool</p></td><td><p>Normal</p></td><td><p>FALSE</p></td><td><p>Yes</p></td></tr><tr><td><p>Sunny</p></td><td><p>Cool</p></td><td><p>Normal</p></td><td><p>TRUE</p></td><td><p>No</p></td></tr><tr><td><p>Overcast</p></td><td><p>Cool</p></td><td><p>Normal</p></td><td><p>TRUE</p></td><td><p>Yes</p></td></tr><tr><td><p>Rainy</p></td><td><p>Mild</p></td><td><p>High</p></td><td><p>FALSE</p></td><td><p>No</p></td></tr><tr><td><p>Rainy</p></td><td><p>Cool</p></td><td><p>Normal</p></td><td><p>FALSE</p></td><td><p>Yes</p></td></tr><tr><td><p>Sunny</p></td><td><p>Mild</p></td><td><p>Normal</p></td><td><p>FALSE</p></td><td><p>Yes</p></td></tr><tr><td><p>Rainy</p></td><td><p>Mild</p></td><td><p>Normal</p></td><td><p>TRUE</p></td><td><p>Yes</p></td></tr><tr><td><p>Overcast</p></td><td><p>Mild</p></td><td><p>High</p></td><td><p>TRUE</p></td><td><p>Yes</p></td></tr><tr><td><p>Overcast</p></td><td><p>Hot</p></td><td><p>Normal</p></td><td><p>FALSE</p></td><td><p>Yes</p></td></tr><tr><td><p>Sunny</p></td><td><p>Mild</p></td><td><p>High</p></td><td><p>TRUE</p></td><td><p>No</p></td></tr></tbody></table></div><p>At the root node, we know that we played golf 9 out of 14 days, so the entropy values is <span class="math-inline"><span class="math-run math-style-p">E</span>(<span class="math-run math-style-p">PlayGolf</span>)<span class="math-run math-style-p">=E</span>(<span class="math-run math-style-p">5, 9</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">0.94</span></span>. Next, we need to pick an attribute to split by.</p>
+<p><br></p>
+<p>For outlook:</p>
+<div class="table-wrapper"><table class="note-table"><tbody><tr><th colspan="2" rowspan="2"></th><th colspan="2"><p>PlayGolf (14)</p></th><th></th></tr><tr><td><p>Yes</p></td><td><p>No</p></td><td></td></tr><tr><td rowspan="3"><p>Outlook</p></td><td><p>Sunny</p></td><td><p>3</p></td><td><p>2</p></td><td><p>5</p></td></tr><tr><td><p>Overcast</p></td><td><p>4</p></td><td><p>0</p></td><td><p>4</p></td></tr><tr><td><p>Rainy</p></td><td><p>2</p></td><td><p>3</p></td><td><p>5</p></td></tr></tbody></table></div><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">E</span>(<span class="math-run math-style-p">PlayGolf,Outlook</span>)<span class="math-run math-style-p">=E</span>(<span class="math-run math-style-p">Sunny</span>)<span class="math-run math-style-p">+E</span>(<span class="math-run math-style-p">Overcast</span>)<span class="math-run math-style-p">+E</span>(<span class="math-run math-style-p">Rainy</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">5</span></span><span class="math-den"><span class="math-run math-style-p">14</span></span></span><span class="math-run math-style-p">E</span>(<span class="math-run math-style-p">3,2</span>)<span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">4</span></span><span class="math-den"><span class="math-run math-style-p">14</span></span></span><span class="math-run math-style-p">E</span>(<span class="math-run math-style-p">4,0</span>)<span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">5</span></span><span class="math-den"><span class="math-run math-style-p">14</span></span></span><span class="math-run math-style-p">E</span>(<span class="math-run math-style-p">2,3</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-run math-style-p">0.693</span></span></div>
+<p>Similarly, <span class="math-inline"><span class="math-run math-style-p">E</span>(<span class="math-run math-style-p">PlayGolf,Temperature</span>)<span class="math-run math-style-p">=0.911</span></span>, <span class="math-inline"><span class="math-run math-style-p">E</span>(<span class="math-run math-style-p">PlayGolf,Humidity</span>)<span class="math-run math-style-p">=0.788</span></span> and <span class="math-inline"><span class="math-run math-style-p">E</span>(<span class="math-run math-style-p">PlayGolf,Windy</span>)<span class="math-run math-style-p">=0.892</span></span>.</p>
+<p>Thus, it becomes obvious that we should split by the Outlook.</p>
+<p>Another way of looking at this is the <strong><span class="highlight-cyan">Information Gain</span></strong>. This is the difference between the entropy before and after the split.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Gain</span>(<span class="math-run math-style-p">PlayGolf, Outlook</span>)<span class="math-run math-style-p">= E</span>(<span class="math-run math-style-p">PlayGolf</span>)<span class="math-run math-style-p">-E</span>(<span class="math-run math-style-p">PlayGolf, Outlook</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">= 0.94-0.693</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=0.247</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Gain</span>(<span class="math-run math-style-p">PlayGolf, Temperature</span>)<span class="math-run math-style-p">= E</span>(<span class="math-run math-style-p">PlayGolf</span>)<span class="math-run math-style-p">-E</span>(<span class="math-run math-style-p">PlayGolf, Temparature</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=0.94-0.911</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=0.029</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Gain</span>(<span class="math-run math-style-p">PlayGolf, Humidity</span>)<span class="math-run math-style-p">= E</span>(<span class="math-run math-style-p">PlayGolf</span>)<span class="math-run math-style-p">– E</span>(<span class="math-run math-style-p">PlayGolf, Humidity</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=0.94-0.788</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=0.152</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Gain</span>(<span class="math-run math-style-p">PlayGolf, Windy</span>)<span class="math-run math-style-p">=E</span>(<span class="math-run math-style-p">PlayGolf</span>)<span class="math-run math-style-p">-E</span>(<span class="math-run math-style-p">PlayGolf, Windy</span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=0.94-0.892</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">=0.048</span></span></div>
+<p>Once we have performed the first split, it is time to move on to the second one.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Outlook</strong></p></th><th><p><strong>Temperature</strong></p></th><th><p><strong>Humidity</strong></p></th><th><p><strong>Windy</strong></p></th><th><p><strong>PlayGolf</strong></p></th></tr></thead><tbody><tr><td rowspan="5"><p>Sunny</p></td><td><p>Mild</p></td><td><p>Normal</p></td><td><p>FALSE</p></td><td><p>Yes</p></td></tr><tr><td><p>Mild</p></td><td><p>High</p></td><td><p>FALSE</p></td><td><p>Yes</p></td></tr><tr><td><p>Cool</p></td><td><p>Normal</p></td><td><p>FALSE</p></td><td><p>Yes</p></td></tr><tr><td><p>Cool</p></td><td><p>Normal</p></td><td><p>TRUE</p></td><td><p>No</p></td></tr><tr><td><p>Mild</p></td><td><p>High</p></td><td><p>TRUE</p></td><td><p>No</p></td></tr><tr><td rowspan="4"><p>Overcast</p></td><td><p>Hot</p></td><td><p>High</p></td><td><p>FALSE</p></td><td><p>Yes</p></td></tr><tr><td><p>Mild</p></td><td><p>High</p></td><td><p>TRUE</p></td><td><p>Yes</p></td></tr><tr><td><p>Hot</p></td><td><p>Normal</p></td><td><p>FALSE</p></td><td><p>Yes</p></td></tr><tr><td><p>Cool</p></td><td><p>Normal</p></td><td><p>TRUE</p></td><td><p>Yes</p></td></tr><tr><td rowspan="5"><p>Rainy</p></td><td><p>Hot</p></td><td><p>High</p></td><td><p>FALSE</p></td><td><p>No</p></td></tr><tr><td><p>Hot</p></td><td><p>High</p></td><td><p>TRUE</p></td><td><p>No</p></td></tr><tr><td><p>Mild</p></td><td><p>High</p></td><td><p>FALSE</p></td><td><p>No</p></td></tr><tr><td><p>Cool</p></td><td><p>Normal</p></td><td><p>FALSE</p></td><td><p>Yes</p></td></tr><tr><td><p>Mild</p></td><td><p>Normal</p></td><td><p>TRUE</p></td><td><p>Yes</p></td></tr></tbody></table></div><p>For each possible branch of the Outlook attribute, we need to calculate the different entropy values for all the other attributes.</p>
+
+<h2 id="regression-tree" class="note-heading">Regression Tree <a href="#regression-tree" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The processes of generating a regression tree is exactly the same as that for a classification tree. The only difference is that the <strong><span class="highlight-cyan">entropy calculation</span></strong> is replaced with a new formula more appropriate to regression problems.</p>
+<div class="math-block"><span class="math-inline">E<sub>m</sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den">N<sub>m</sub></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">t</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">r</span><sup><span class="math-run math-style-p">t</span></sup><span class="math-run math-style-p">-</span><span class="math-run math-style-p">g</span><sub><span class="math-run math-style-p">m</span></sub>)<sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">m</span></sub>(<span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">t</span></sup>)</span></span></span></div>
+<p>where <span class="math-inline"><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">m</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">if x∈</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">m</span></sub><span class="math-run math-style-p">:x reaches node m</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">otherwise</span></span></span></span></span></p>
+<p>and <span class="math-inline"><span class="math-run math-style-p">g</span><sub><span class="math-run math-style-p">m</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">t</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">m</span></sub>(<span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">t</span></sup>)<span class="math-run math-style-p">r</span><sup><span class="math-run math-style-p">t</span></sup></span></span></span><span class="math-den"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">t</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">m</span></sub>(<span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">t</span></sup>)</span></span></span></span></span>.</p>
+<p>Here, <span class="math-inline"><span class="math-run math-style-p">t</span></span> is the sample number, <span class="math-inline"><span class="math-run math-style-p">r</span><sup><span class="math-run math-style-p">t</span></sup></span> is the actual value of the data point and <span class="math-inline"><span class="math-run math-style-p">g</span><sub><span class="math-run math-style-p">m</span></sub></span> is the estimated value (from the line of best fit).</p>
+<p>Examining a regression tree should make this easier to picture.</p>
+<figure class="note-figure"><img src="../images/note-15/image6.png" alt="Picture 2" loading="lazy" class="note-img" width="323" height="211" style="width: min(100%, 323px); aspect-ratio: 323 / 211;" /></figure>
+<p>Basically, instead of having a single line, we are using multiple lines based on the value of <span class="math-inline"><span class="math-run math-style-p">x</span></span>.</p>
+<p>At node <span class="math-inline"><span class="math-run math-style-p">m</span></span>, we have <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">m</span></sub></span> records. Let <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">mj</span></sub></span> be the number of records that take the <span class="math-inline"><span class="math-run math-style-p">j</span></span>th branch. Thus,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">mj</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">if x∈</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">mj</span></sub><span class="math-run math-style-p">:x reaches node m and takes branch j</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">otherwise</span></span></span></span></span></div>
+<p>and</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">g</span><sub><span class="math-run math-style-p">mj</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">t</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">mj</span></sub>(<span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">t</span></sup>)<span class="math-run math-style-p">r</span><sup><span class="math-run math-style-p">t</span></sup></span></span></span><span class="math-den"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">t</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">mj</span></sub>(<span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">t</span></sup>)</span></span></span></span></span></div>
+<p>The error after the split is given by</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">E</span><span class="math-scripts"><sub><span class="math-run math-style-p">m</span></sub><sup><span class="math-run math-style-p">&#39;</span></sup></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">m</span></sub></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">j</span></span></span><span class="math-nary-body"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">t</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">r</span><sup><span class="math-run math-style-p">t</span></sup><span class="math-run math-style-p">-</span><span class="math-run math-style-p">g</span><sub><span class="math-run math-style-p">mj</span></sub>)<sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">mj</span></sub>(<span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">t</span></sup>)</span></span></span></span></span></div>
+
+<h3 id="error-thresholds" class="note-heading">Error Thresholds <a href="#error-thresholds" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>As previously discussed, we also need to have a threshold beyond which we will not split the tree further. For different threshold values, we will get different accuracy levels.</p>
+<figure class="note-figure"><img src="../images/note-15/image7.png" alt="Picture 4" loading="lazy" class="note-img" width="457" height="370" style="width: min(100%, 457px); aspect-ratio: 457 / 370;" /></figure>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-14-na-ve-bayes-classifier.html" class="prev">&larr; 14. Na&#239;ve Bayes Classifier</a>
+  <a href="note-16-unsupervised-learning.html" class="next">16. Unsupervised Learning &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

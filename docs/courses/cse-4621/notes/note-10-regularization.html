@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10. Regularization - CSE 4621 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4621</a><span>/</span><span class="current">10. Regularization</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4621: Machine Learning</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-simple-linear-regression.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Simple Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-gradient-descent.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Gradient Descent</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-convexity.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Convexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multivariate-linear-regression.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multivariate Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-polynomial-regression.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Polynomial Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-normal-equation.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Normal Equation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-logistic-regression.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Logistic Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-multiclass-classification.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Multiclass Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-regularization.html" class="nav-link active">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Regularization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-neural-networks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-evaluating-a-learning-algorithm.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Evaluating a Learning Algorithm</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-convolutional-neural-networks.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Convolutional Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-na-ve-bayes-classifier.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Na&#239;ve Bayes Classifier</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-decision-trees.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Decision Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-unsupervised-learning.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Unsupervised Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-cluster-analysis.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Cluster Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-support-vector-machines.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Support Vector Machines</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 10</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4621</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204621%20%28Machine%20Learning%29/Notes/10.%20Regularization.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Regularization</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (5 sections)</summary>
+  <ul>
+    <li ><a href="#mathematical-approach">Mathematical Approach</a></li>
+<li style="padding-left: 1rem;"><a href="#iterative-approach">Iterative Approach</a></li>
+<li style="padding-left: 1rem;"><a href="#vectorized-approach">Vectorized Approach</a></li>
+<li ><a href="#logistic-regression">Logistic Regression</a></li>
+<li ><a href="#l1-and-l2-regularization">L1 and L2 Regularization</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>We have already discussed the problem of <strong><span class="highlight-cyan">overfitting</span></strong> a little. This occurs when we have <strong><span class="highlight-cyan">too many features</span></strong>. For a polynomial regression problem, we may end up with a situation like the one below:</p>
+<figure class="note-figure"><img src="../images/note-10/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="285" height="198" style="width: min(100%, 285px); aspect-ratio: 285 / 198;" /></figure>
+<p>For logistic regression, we could end up with something like this:</p>
+<figure class="note-figure"><img src="../images/note-10/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="288" height="226" style="width: min(100%, 288px); aspect-ratio: 288 / 226;" /></figure>
+<p>These cases are said to be overfitted, or have <strong><span class="highlight-cyan">high variance</span></strong>. The other extreme would be <strong><span class="highlight-cyan">underfitting</span></strong>, also called <strong><span class="highlight-cyan">high bias</span></strong>. We can deal with underfitting by adding features, as discussed when introducing polynomial linear regression. We can deal with overfitting by simply removing features, perhaps using some model selection algorithm, which we will cover later on.</p>
+<p><br></p>
+<p>However, just removing features is not a convenient solution. There are cases where some feature has some tiny effect on the outcome of our model, so removing it makes our model just a little less accurate. Instead, we can use regularization.</p>
+<p>In <strong><span class="highlight-cyan">regularization</span></strong>, we force the parameters of the higher order polynomials, such as <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">5</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">6</span></sub></span> and so one, to be very close to <span class="math-inline"><span class="math-run math-style-p">0</span></span>. By doing this, we can keep the features while also reducing the effect they have on the model. This prevents the model from being overfitted.</p>
+
+<h2 id="mathematical-approach" class="note-heading">Mathematical Approach <a href="#mathematical-approach" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Consider that we have the following hypothesis:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">3</span></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">x</span><sup><span class="math-run math-style-p">4</span></sup></span></div>
+<p>Here, suppose the parameters <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">3</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">4</span></sub></span> are causing overfitting, so we need to make them approximately <span class="math-inline"><span class="math-run math-style-p">0</span></span>.</p>
+<p>Using regularization, this is how we can do it:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span>)<span class="math-run math-style-p">=</span><span class="math-func"><span class="math-limit math-limLow"><span class="math-limit-body"><span class="math-run math-style-p">min</span></span><span class="math-limit-script"><span class="math-run math-style-p">θ</span></span></span></span> <span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2m</span></span></span>[<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">+1000</span><span class="math-run math-style-p">θ</span><span class="math-scripts"><sub><span class="math-run math-style-p">3</span></sub><sup><span class="math-run math-style-p">2</span></sup></span><span class="math-run math-style-p">+1000</span><span class="math-run math-style-p">θ</span><span class="math-scripts"><sub><span class="math-run math-style-p">4</span></sub><sup><span class="math-run math-style-p">2</span></sup></span><span class="math-run math-style-p"> </span></span></span>]</span></div>
+<p>Remember that our goal is to <strong><span class="highlight-cyan">minimize </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">J</span></span><span style="color:#66D9EE;">(<span style="color:#66D9EE;"><span class="math-run math-style-b">θ</span></span>)</span></span>. If we add <span class="math-inline"><span class="math-run math-style-p">1000</span><span class="math-run math-style-p">θ</span><span class="math-scripts"><sub><span class="math-run math-style-p">3</span></sub><sup><span class="math-run math-style-p">2</span></sup></span><span class="math-run math-style-p">+1000</span><span class="math-run math-style-p">θ</span><span class="math-scripts"><sub><span class="math-run math-style-p">4</span></sub><sup><span class="math-run math-style-p">2</span></sup></span></span> to this cost, in order to minimize it, the values of <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">3</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">4</span></sub></span> have to become very small.</p>
+<p>However, we do not know for sure that we need to make <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">3</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">4</span></sub></span> small. It could be that we need to make <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub></span> small to avoid overfitting. To deal with this, we simply add a large value for <strong><span class="highlight-cyan">all the parameters</span></strong>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span>)<span class="math-run math-style-p">=</span><span class="math-func"><span class="math-limit math-limLow"><span class="math-limit-body"><span class="math-run math-style-p">min</span></span><span class="math-limit-script"><span class="math-run math-style-p">θ</span></span></span></span> <span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2m</span></span></span>[<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p"> </span></span></span><span class="math-run math-style-p">+</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">j=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">λ</span><span class="math-run math-style-p">θ</span><span class="math-scripts"><sub><span class="math-run math-style-p">j</span></sub><sup><span class="math-run math-style-p">2</span></sup></span></span></span>]</span></div>
+<p>Here, <span class="math-inline"><span class="math-run math-style-p">λ</span></span> is the <strong><span class="highlight-cyan">regularization parameter</span></strong>, which was <span class="math-inline"><span class="math-run math-style-p">1000</span></span> in the previous example, and <span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">j=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">λ</span><span class="math-run math-style-p">θ</span><span class="math-scripts"><sub><span class="math-run math-style-p">j</span></sub><sup><span class="math-run math-style-p">2</span></sup></span></span></span></span> is the <strong><span class="highlight-cyan">regularization term</span></strong>.</p>
+<p>Consider why this works. Suppose all the parameters become approximately <span class="math-inline"><span class="math-run math-style-p">0</span></span>. This will cause the curve to become a straight line, which is <strong><span class="highlight-cyan">underfitted</span></strong>. This does not give us the minimum cost. This means that some parameters, which have a lower effect on the overall shape of the curve, will become <span class="math-inline"><span class="math-run math-style-p">≈0</span></span>, while other parameters, which describe the overall shape of the curve, will stay high. This allows us to essentially remove the parameters which cause overfitting without even knowing which ones they are.</p>
+<p>The regularization parameter is our choice. We need to gradually increase it, check the outcome and decide what value to use. If the value is too small, overfitting will remain. If the value is too large, we will have underfitting.</p>
+<p>Notice that the regularization term starts at <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub></span>. <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span>, the bias, is not included. This is because the bias cannot be causing overfitting. It’s like the intercept in <span class="math-inline"><span class="math-run math-style-p">y=mx+c</span></span>. It does not describe the shape itself.</p>
+
+<h3 id="iterative-approach" class="note-heading">Iterative Approach <a href="#iterative-approach" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>For the equation of <span class="math-inline"><span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span>)</span> above,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">≔</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">-α</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">0</span></sub><sup>(<span class="math-run math-style-p">i</span>)</sup></span></span></span>)</span></div>
+<p><span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">≔</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">-α</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">j</span></sub><sup>(<span class="math-run math-style-p">i</span>)</sup></span></span></span><span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub>)</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">j&gt;0</span></span></p>
+<p>The second equation can be re-written:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">≔</span>(<span class="math-run math-style-p">1-α</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span>)<span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">-α</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">j</span></sub><sup>(<span class="math-run math-style-p">i</span>)</sup></span></span></span>)</span></div>
+<p>Thus, an easy way to remember this is that we are multiplying <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub></span> with <span class="math-inline">(<span class="math-run math-style-p">1-α</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span>)</span> for <span class="math-inline"><span class="math-run math-style-p">j&gt;0</span></span>. Whatever value of <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub></span> we are getting, we decrease it a little bit, say by making <span class="math-inline">(<span class="math-run math-style-p">1-α</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span>)<span class="math-run math-style-p">=0.99</span></span>.</p>
+
+<h3 id="vectorized-approach" class="note-heading">Vectorized Approach <a href="#vectorized-approach" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">θ=</span>((<span class="math-run math-style-p">X</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">X+λ</span>[<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">…</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span></span></span>])<sup><span class="math-run math-style-p">-1</span></sup>)<span class="math-run math-style-p">X</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">y</span></span></div>
+<p>Here, we added <span class="math-inline"><span class="math-run math-style-p">λ</span></span> times a matrix. This matrix is special. It is the identity matrix, with one extra row and column of zeroes due to the fact that regularization is not applied on <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span>. We are basically adding <span class="math-inline"><span class="math-run math-style-p">λ</span></span> to every <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub></span> other than <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span>. The matrix is an <span class="math-inline">(<span class="math-run math-style-p">n+1</span>)<span class="math-run math-style-p">&#215;</span>(<span class="math-run math-style-p">n+1</span>)</span> matrix.</p>
+<p>A fun thing about this is that due to the addition of the identity matrix, there is no possibility anymore of this equation every being <strong><span class="highlight-cyan">non-invertible</span></strong>.</p>
+
+<h2 id="logistic-regression" class="note-heading">Logistic Regression <a href="#logistic-regression" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Regardless of whether we are performing linear regression or logistic regression, the equations will remain the <strong><span class="highlight-cyan">same</span></strong>. This is because we did not change <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)</span> at all. The only difference between linear and logistic regression is in there, since linear regression states that <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">θ</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">x</span></span> while logistic regression states that <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=g</span>(<span class="math-run math-style-p">θ</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">x</span>)</span>.</p>
+
+<h2 id="l1-and-l2-regularization" class="note-heading">L1 and L2 Regularization <a href="#l1-and-l2-regularization" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Regularization is actually of 2 types, L1 and L2.</p>
+<p>Everything we have seen so far falls under <strong><span class="highlight-cyan">L2 regularization</span></strong>, also called <strong><span class="highlight-cyan">Ridge Regularization</span></strong>. It is called L2 regularization because we added <span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">λ</span><span class="math-run math-style-p">θ</span><span class="math-scripts"><sub><span class="math-run math-style-p">j</span></sub><sup><span class="math-run math-style-p">2</span></sup></span></span></span></span> to the cost function. <strong><span class="highlight-cyan">L1 regularization</span></strong>, also called <strong><span class="highlight-cyan">Lasso Regularization</span></strong>, on the other hand, adds <span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">λ</span>|<span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub>|</span></span></span>.</p>
+<p>The difference, practically, is that in L2 regularization, we are trying to pull back the cost to prevent it from reaching the minimal possible value. We end up with <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub></span> values that are nearly <span class="math-inline"><span class="math-run math-style-p">0</span></span> but not exactly. This situation is called a <strong><span class="highlight-cyan">non-sparse</span></strong> situation. This can be seen from the part where we set the value of <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub></span> to <span class="math-inline">(<span class="math-run math-style-p">1-α</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">λ</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span>)</span>. By contrast, in L1 regularization, we are adding or subtracting some value of <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub></span> (the derivative of <span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">λ</span>|<span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub>|</span></span></span> is <span class="math-inline"><span class="math-run math-style-p">+λ</span></span> if <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">&gt;0</span></span> and <span class="math-inline"><span class="math-run math-style-p">-λ</span></span> if <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">&lt;0</span></span>). This means we can end up with some <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub></span> values that are <strong><span class="highlight-cyan">exactly </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">0</span></span></span>. This situation is called a <strong><span class="highlight-cyan">sparse</span></strong> situation. L1 regularization is arguably a form of <strong><span class="highlight-cyan">feature selection</span></strong>.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-09-multiclass-classification.html" class="prev">&larr; 09. Multiclass Classification</a>
+  <a href="note-11-neural-networks.html" class="next">11. Neural Networks &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

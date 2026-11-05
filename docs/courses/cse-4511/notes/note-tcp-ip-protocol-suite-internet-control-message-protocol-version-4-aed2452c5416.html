@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09. Chapter 09: Internet Control Message Protocol Version 4 - CSE 4511 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4511</a><span>/</span><span class="current">09. Chapter 09: Internet Control Message Protocol Version 4</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4511: Computer Networks</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-data-communications-and-networking-multiple-access-412d4797bce1.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 12: Multiple Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-wired-lans-ethernet-ab62eb68a1a9.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 13: Wired LANs – Ethernet</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-wireless-lans-c29d899abded.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 14: Wireless LANs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-data-communications-and-networking-connecting-lans-backbone-networks-and-virtual-lans-b8d7c0fb0f33.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Data Communications and Networking / Chapter 15: Connecting LANs, Backbone Networks and Virtual LANs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-network-layer-3f61895a14c2.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 04: Introduction to Network Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv4-addressing-f0a90b4a071e.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 05: IPv4 Addressing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-delivery-and-forwarding-of-ip-packets-ed4e7afa6f1e.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 06: Delivery and Forwarding of IP Packets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-internet-protocol-version-4-5e560e6dd3a8.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 07: Internet Protocol Version 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-address-resolution-protocol-1cf9ece8f997.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 08: Address Resolution Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-internet-control-message-protocol-version-4-aed2452c5416.html" class="nav-link active">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 09: Internet Control Message Protocol Version 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-unicast-routing-protocols-50b1750a9f91.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 11: Unicast Routing Protocols</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-introduction-to-the-transport-layer-9174f8f2422f.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 13: Introduction to the Transport Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-transmission-control-protocol-28d483a22010.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 15: Transmission Control Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-stream-control-transmission-protocol-06f443a8a8fd.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 16: Stream Control Transmission Protocol</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv6-addressing-ef5030667dc7.html" class="nav-link ">
+    <span class="nav-num">26.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 26: IPv6 Addressing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-tcp-ip-protocol-suite-ipv6-protocol-19ffa06b7a1b.html" class="nav-link ">
+    <span class="nav-num">27.</span>
+    <span class="nav-text">TCP IP Protocol Suite / Chapter 27: IPv6 Protocol</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 09</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4511</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204511%20%28Computer%20Networks%29/Notes/TCP%20IP%20Protocol%20Suite/09.%20Internet%20Control%20Message%20Protocol%20Version%204.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 09: Internet Control Message Protocol Version 4</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (6 sections)</summary>
+  <ul>
+    <li ><a href="#2-messages">9.2 Messages</a></li>
+<li style="padding-left: 1rem;"><a href="#redirection">Redirection</a></li>
+<li style="padding-left: 1rem;"><a href="#message-format">Message Format</a></li>
+<li ><a href="#3-debugging-tools">9.3 Debugging Tools</a></li>
+<li style="padding-left: 1rem;"><a href="#ping">Ping</a></li>
+<li style="padding-left: 1rem;"><a href="#traceroute">Traceroute</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>There are situations where things go wrong with the IP protocol.  Perhaps a router must discard a packet in the middle of the path because it cannot find the destination or because the time-to-live has expired. The IP protocol has no built-in mechanisms to notify the original host about the issue.</p>
+<p>To deal with this situation, we have the <strong><span class="highlight-cyan">Internet Control Message Protocol</span></strong> (ICMP). When a router drops a packet, it creates an <strong><span class="highlight-cyan">ICMP message</span></strong>. This could be either an <strong><span class="highlight-cyan">error reporting</span></strong> message or a <strong><span class="highlight-cyan">query</span></strong> message. This message is put in the <strong><span class="highlight-cyan">data section</span></strong> of a new <strong><span class="highlight-cyan">IP packet</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-aed2452c5416/image2.svg" alt="Picture 11" loading="lazy" class="note-img" width="398" height="116" style="width: min(100%, 398px); aspect-ratio: 398 / 116;" /></figure>
+<p>This also requires an <strong><span class="highlight-cyan">IP header</span></strong>, which must include a destination address. In this case, the destination is the original source, and its address can be found in the original IP packet. The source now becomes the router that dropped the packet.</p>
+<p><br></p>
+
+<h2 id="2-messages" class="note-heading">9.2 Messages <a href="#2-messages" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>ICMP supports two types of messages, <strong><span class="highlight-cyan">error reporting messages</span></strong> and <strong><span class="highlight-cyan">query messages</span></strong>, each of which can be divided into subcategories.</p>
+
+<ul class="note-list">
+  <li>Error Reporting Messages:
+  </li>
+</ul>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Destination Unreachable</span></strong>
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-aed2452c5416/image4.svg" alt="Picture 11" loading="lazy" class="note-img" width="482" height="89" style="width: min(100%, 482px); aspect-ratio: 482 / 89;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;" start="2">
+  <li><strong><span class="highlight-cyan">Source Quench</span></strong> – This means the data is coming at a higher rate than the destination can process. Thus, the source not only knows that the packet was dropped, but also that it needs to decrease the outgoing rate. We are achieving some <strong><span class="highlight-cyan">flow control</span></strong> by using ICMP.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-aed2452c5416/image6.svg" alt="Picture 12" loading="lazy" class="note-img" width="472" height="76" style="width: min(100%, 472px); aspect-ratio: 472 / 76;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;" start="3">
+  <li><strong><span class="highlight-cyan">Time Exceeded</span></strong> – The time to live has expired or the reassembly time for fragments has expired.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-aed2452c5416/image8.svg" alt="Picture 11" loading="lazy" class="note-img" width="501" height="84" style="width: min(100%, 501px); aspect-ratio: 501 / 84;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;" start="4">
+  <li><strong><span class="highlight-cyan">Parameter Problem</span></strong> – One of the parameters is wrong, for example if the version field says IPv10, or one of the options that is required cannot be performed.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-aed2452c5416/image10.svg" alt="Picture 11" loading="lazy" class="note-img" width="492" height="75" style="width: min(100%, 492px); aspect-ratio: 492 / 75;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;" start="5">
+  <li><strong><span class="highlight-cyan">Redirection</span></strong> – This is explained below.
+  </li>
+</ol>
+
+<ul class="note-list">
+  <li>Query Messages:
+  </li>
+</ul>
+<p>Query messages work as <strong><span class="highlight-cyan">request-reply pairs</span></strong>.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Echo Request or Reply</span></strong> – This is a ping. It is used to check whether a device is reachable.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-aed2452c5416/image12.svg" alt="Picture 10" loading="lazy" class="note-img" width="572" height="72" style="width: min(100%, 560px); aspect-ratio: 572 / 72;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;" start="2">
+  <li><strong><span class="highlight-cyan">Timestamp Request or Reply</span></strong> – This is used to calculate the round-trip time, even if the devices are not synchronized. If the exact one-way time duration is known, this can also be used to synchronize the devices.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-aed2452c5416/image14.svg" alt="Picture 10" loading="lazy" class="note-img" width="593" height="112" style="width: min(100%, 560px); aspect-ratio: 593 / 112;" /></figure>
+<p>Notice that the receive timestamp as well as the transmit timestamp are sent back.</p>
+<p><br></p>
+
+<h3 id="redirection" class="note-heading">Redirection <a href="#redirection" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-aed2452c5416/image16.svg" alt="Picture 1" loading="lazy" class="note-img" width="595" height="111" style="width: min(100%, 560px); aspect-ratio: 595 / 111;" /></figure>
+<p>Consider that device A wishes to send data to device B. It should be doing this through router R2. However, due to an error, A sends the data to R1 instead. R1 realizes that the data should have gone to R2, so it sends a <strong><span class="highlight-cyan">redirection message</span></strong> to device A to inform it about this mistake. Additionally, it <strong><span class="highlight-cyan">does not drop</span></strong> the packet. Instead, it sends it to R2.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-aed2452c5416/image18.svg" alt="Picture 10" loading="lazy" class="note-img" width="436" height="67" style="width: min(100%, 436px); aspect-ratio: 436 / 67;" /></figure>
+
+<h3 id="message-format" class="note-heading">Message Format <a href="#message-format" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-aed2452c5416/image20.svg" alt="Graphic 6" loading="lazy" class="note-img" width="602" height="350" style="width: min(100%, 560px); aspect-ratio: 602 / 350;" /></figure>
+<p>The first field is <strong><span class="highlight-cyan">type</span></strong>, which is an 8-bit field. This field defines the error reporting type, one of the types we saw above. Some of these, such as types 15 through 18, are deprecated.</p>
+<p>The second field is <strong><span class="highlight-cyan">code</span></strong>, which is also an 8-bit field. This specifies the specific error that has occurred. For example, a Type 3 error, destination unreachable, could be because the network is unreachable, the host is unreachable, the port is unreachable, or due to a variety of other reasons.</p>
+<p>The third and fourth fields are occupied by the <strong><span class="highlight-cyan">checksum</span></strong>, totalling 16 bits.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-aed2452c5416/image22.svg" alt="Picture 2" loading="lazy" class="note-img" width="421" height="151" style="width: min(100%, 421px); aspect-ratio: 421 / 151;" /></figure>
+<p>When creating the IP packet to send back, the ICMP protocol takes the <strong><span class="highlight-cyan">IP header</span></strong> from the original IP packet and the <strong><span class="highlight-cyan">first 8 bytes</span></strong> of the actual data. To the front of this, it adds the <strong><span class="highlight-cyan">ICMP header</span></strong>, which we saw above. All of this acts as the <strong><span class="highlight-cyan">data section</span></strong> of the new IP packet, so a <strong><span class="highlight-cyan">new IP header</span></strong> is added to all of it before sending the IP datagram.</p>
+<p>Notice that the <strong><span class="highlight-cyan">first 8 bytes</span></strong> of the original data was included. This is because those 8 bytes contain the <strong><span class="highlight-cyan">port numbers</span></strong> and <strong><span class="highlight-cyan">segmentation information</span></strong>, originally added by the transport layer of the sender.</p>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="3-debugging-tools" class="note-heading">9.3 Debugging Tools <a href="#3-debugging-tools" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are two debugging tools that use ICMP, <strong><span class="highlight-cyan">Ping</span></strong> and <strong><span class="highlight-cyan">Traceroute</span></strong>.</p>
+
+<h3 id="ping" class="note-heading">Ping <a href="#ping" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">Ping</span></strong> program can be used to check if a host is reachable. Several <strong><span class="highlight-cyan">ICMP echo requests</span></strong> are sent to the host, and the host responds with <strong><span class="highlight-cyan">ICMP echo replies</span></strong>. The sending-time is inserted into the data section of the message, and this time is used along with the time at which the reply arrives to determine the <strong><span class="highlight-cyan">round-trip time</span></strong> (RTT). A <strong><span class="highlight-cyan">sequence</span></strong> number is also used to track the order of the packets.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">$ ping fhda.edu
+PING fhda.edu (153.18.8.1) 56 (84) bytes of data.
+64 bytes from tiptoe.fhda.edu (153.18.8.1): icmp_seq=0 ttl=62 time=1.91 ms
+64 bytes from tiptoe.fhda.edu (153.18.8.1): icmp_seq=1 ttl=62 time=2.04 ms
+64 bytes from tiptoe.fhda.edu (153.18.8.1): icmp_seq=2 ttl=62 time=1.90 ms
+64 bytes from tiptoe.fhda.edu (153.18.8.1): icmp_seq=3 ttl=62 time=1.97 ms
+64 bytes from tiptoe.fhda.edu (153.18.8.1): icmp_seq=4 ttl=62 time=1.93 ms
+64 bytes from tiptoe.fhda.edu (153.18.8.1): icmp_seq=5 ttl=62 time=2.00 ms
+64 bytes from tiptoe.fhda.edu (153.18.8.1): icmp_seq=6 ttl=62 time=1.94 ms
+64 bytes from tiptoe.fhda.edu (153.18.8.1): icmp_seq=7 ttl=62 time=1.94 ms
+64 bytes from tiptoe.fhda.edu (153.18.8.1): icmp_seq=8 ttl=62 time=1.97 ms
+64 bytes from tiptoe.fhda.edu (153.18.8.1): icmp_seq=9 ttl=62 time=1.89 ms
+64 bytes from tiptoe.fhda.edu (153.18.8.1): icmp_seq=10 ttl=62 time=1.98 ms
+--- fhda.edu ping statistics ---
+11 packets transmitted, 11 received, 0% packet loss, time 10103 ms
+rtt min/avg/max = 1.899/1.955/2.041 ms
+CMD</code></pre>
+</div>
+<p><br></p>
+
+<h3 id="traceroute" class="note-heading">Traceroute <a href="#traceroute" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">traceroute</span></strong> program can be used to trace the route of a packet from source to destination. It makes use of two ICMP packets, the time exceeded packet and the destination unreachable packet, to do this.</p>
+<figure class="note-figure"><img src="../images/note-tcp-ip-protocol-suite-aed2452c5416/image24.svg" alt="Picture 4" loading="lazy" class="note-img" width="489" height="174" style="width: min(100%, 489px); aspect-ratio: 489 / 174;" /></figure>
+<p>First, Host A sends a packet to R1 with a TTL of 1. R1 receives the packet and decrements the TTL. It sees that the TTL is 0 now, so it discards the packet and returns a <strong><span class="highlight-cyan">time-exceeded</span></strong> message.</p>
+<p>Next, Host A sends a packet to R1 with a TTL of 2. R1 decrements the TTL value and sends the packet to R2. R2 decrements the TTL value, realizes that the value is 0, and sends a time-exceeded message to Host A.</p>
+<p>Similarly, the TTL value is incremented one by one and the same process repeats for every hop until the destination is reached. However, when the destination is reached, this will not work. This is because even if the TTL value becomes 0 when the packet reaches the destination, it will not be dropped and no time-exceeded message will be sent. To deal with this, Host A will set the <strong><span class="highlight-cyan">destination port</span></strong> for this last hop to an unacceptable value. The destination will see this and will send back a <strong><span class="highlight-cyan">destination unreachable</span></strong> message instead.</p>
+<p>The traceroute program also calculates the <strong><span class="highlight-cyan">round-trip time</span></strong>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">$ traceroute fhda.edu
+traceroute to fhda.edu  (153.18.8.1), 30 hops max, 38 byte packets
+1 Dcore.fhda.edu        (153.18.31.25)  0.995 ms    0.899 ms    0.878 ms
+2 Dbackup.fhda.edu      (153.18.251.4)  1.039 ms    1.064 ms    1.083 ms
+3 tiptoe.fhda.edu       (153.18.8.1)    1.797 ms    1.642 ms    1.757 ms
+CMD</code></pre>
+</div>
+<p>The traceroute program may seem similar to <strong><span class="highlight-cyan">strict source routing</span></strong>, but the key difference is that this is used for debugging. If one of the routers is down for example, strict source routing will not tell us which one. The traceroute program will.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-tcp-ip-protocol-suite-address-resolution-protocol-1cf9ece8f997.html" class="prev">&larr; 08. Chapter 08: Address Resolution Protocol</a>
+  <a href="note-tcp-ip-protocol-suite-unicast-routing-protocols-50b1750a9f91.html" class="next">11. Chapter 11: Unicast Routing Protocols &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

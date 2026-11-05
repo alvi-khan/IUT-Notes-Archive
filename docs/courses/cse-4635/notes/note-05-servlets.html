@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05. Servlets - CSE 4635 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4635</a><span>/</span><span class="current">05. Servlets</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4635: Web Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-web-architecture.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Web Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-http.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">HTTP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-xml.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">XML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-document-type-definition.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Document Type Definition</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-servlets.html" class="nav-link active">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Servlets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-request-dispatchers.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Request Dispatchers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-session-management.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Session Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-servlet-filters.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Servlet Filters</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-jsp.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">JSP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-javabeans.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">JavaBeans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-architectural-patterns.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Architectural Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-jsp-expression-language.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">JSP Expression Language</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-jsp-standard-tag-libraries.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">JSP Standard Tag Libraries</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-javascript.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">JavaScript</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-dom-manipulation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">DOM Manipulation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-json.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">JSON</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-distributed-objects.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Distributed Objects</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-web-services.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Web Services</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-component-architecture.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Component Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-20-jakarta-ee.html" class="nav-link ">
+    <span class="nav-num">20.</span>
+    <span class="nav-text">Jakarta EE</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-21-design-patterns.html" class="nav-link ">
+    <span class="nav-num">21.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-22-enterprise-java-beans.html" class="nav-link ">
+    <span class="nav-num">22.</span>
+    <span class="nav-text">Enterprise Java Beans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-23-java-persistence-api.html" class="nav-link ">
+    <span class="nav-num">23.</span>
+    <span class="nav-text">Java Persistence API</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 05</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4635</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204635%20%28Web%20Architecture%29/Notes/05.%20Servlets.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Servlets</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (11 sections)</summary>
+  <ul>
+    <li ><a href="#common-gateway-interfaces">Common Gateway Interfaces</a></li>
+<li ><a href="#get-and-post-requests">GET and POST Requests</a></li>
+<li ><a href="#terminology">Terminology</a></li>
+<li ><a href="#lifecycle">Lifecycle</a></li>
+<li ><a href="#html-forms-overview">HTML Forms Overview</a></li>
+<li style="padding-left: 1rem;"><a href="#text-and-passwords">Text and Passwords</a></li>
+<li style="padding-left: 1rem;"><a href="#checkboxes">Checkboxes</a></li>
+<li style="padding-left: 1rem;"><a href="#radio-buttons">Radio Buttons</a></li>
+<li style="padding-left: 1rem;"><a href="#text-area">Text Area</a></li>
+<li style="padding-left: 1rem;"><a href="#dropdown-list">Dropdown List</a></li>
+<li ><a href="#setting-up-servlets">Setting Up Servlets</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>A <strong><span class="highlight-cyan">servlet</span></strong> is a Java class that can extend the capabilities of servers that host applications which are accessed via a request-response model, although servlets can respond to any type of request. In simpler terms, it is a Java class that can take requests, process information, create an output and send back a response in the form of a web page.</p>
+<p>Thus, the difference between a normal response and a servlet response is that a servlet response is <strong><span class="highlight-cyan">dynamic</span></strong>, based on the information being processed, while a normal response is not. For example, we can send input to the servlet and get a response that provides us the output after processing was done on the input.</p>
+<p>There are many types of servlets, but we will be looking into <strong><span class="highlight-cyan">HTTP Servlets</span></strong> specifically.</p>
+
+<h2 id="common-gateway-interfaces" class="note-heading">Common Gateway Interfaces <a href="#common-gateway-interfaces" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>When the Internet was first created, the content on it was all <strong><span class="highlight-cyan">static</span></strong>. Soon after, people realized the need for <strong><span class="highlight-cyan">dynamic</span></strong> content and created <strong><span class="highlight-cyan">Common Gateway Interfaces</span></strong> (CGIs). With CGI, a webserver passes certain requests to an external program, gets the output from the program and sends back the output to the client instead of a static file.</p>
+<figure class="note-figure"><img src="../images/note-05/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="459" height="171" style="width: min(100%, 459px); aspect-ratio: 459 / 171;" /></figure>
+<p>As can be seen in the diagram above, for each client request for a particular CGI, a <strong><span class="highlight-cyan">new process</span></strong> is created for that CGI to deal with the request. This is a problem. For every new process, the server must pass a whole lot of information, such as environment variables and other input. This takes time and uses up a lot of resources, which limits how many requests we can serve at a time. Additionally, the CGIs are separate from the server itself, meaning information common to each has to be passed back and forth. For example, a CGI cannot write to the server’s log file.</p>
+<p>This is where <strong><span class="highlight-cyan">Java Servlets</span></strong> come in. A single servlet creates just <strong><span class="highlight-cyan">one process</span></strong>. When a client request arrives, a <strong><span class="highlight-cyan">new thread</span></strong> for the required process is created, which serves the request. As opposed to separate processes, separate threads of the same process share a memory space, so we do not need to pass a lot of information to each new thread. This saves time and resources. Additionally, threads can run parallelly, which also contributes to improving scalability. Java Servlets run inside a JVM, which makes them safe and portable. All major web servers support servlets.</p>
+<figure class="note-figure"><img src="../images/note-05/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="389" height="243" style="width: min(100%, 389px); aspect-ratio: 389 / 243;" /></figure>
+
+<h2 id="get-and-post-requests" class="note-heading">GET and POST Requests <a href="#get-and-post-requests" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>When a client connects to a server and makes an HTTP request, it can be of several types, called <strong><span class="highlight-cyan">methods</span></strong>. The most frequently used methods are GET and POST methods.</p>
+<p>The <strong><span class="highlight-cyan">GET method</span></strong> is used to get information, such as a document or results for a database query. It can include some extra information to better describe what is required, passed as a sequence of characters appended to the URL, called a <strong><span class="highlight-cyan">query string</span></strong>. Usually however, the length of the URL is limited to <strong><span class="highlight-cyan">240 characters</span></strong> by servers, which means the extra information we can send is limited. Additionally, the URL is visible to all, which makes it inappropriate to pass <strong><span class="highlight-cyan">sensitive information</span></strong> like login credentials.</p>
+<p>The <strong><span class="highlight-cyan">POST method</span></strong> is designed to post information to be stored in the database, such as new data. The data is passed as part of the HTTP <strong><span class="highlight-cyan">request body</span></strong>. This allows it to send data of <strong><span class="highlight-cyan">unlimited length</span></strong> and also pass <strong><span class="highlight-cyan">sensitive information</span></strong>.</p>
+<p><br></p>
+
+<h2 id="terminology" class="note-heading">Terminology <a href="#terminology" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Web Server</span></strong> – This is a server capable of handling HTTP requests sent by a client and responding back with an HTTP response.
+  </li>
+  <li><strong><span class="highlight-cyan">Web Container</span></strong> – Also called a Servlet Container or a Servlet Engine, this is a component inside the web server which is responsible for handling the life cycle of servlets. It uses a deployment descriptor to map URLs to the correct servlets and ensures that the client requesting the URL has the proper access rights. Some famous web containers are Apache Tomcat, Apache Geronimo, Glassfish from Oracle, etc.
+  </li>
+  <li><strong><span class="highlight-cyan">Deployment Descriptor</span></strong> – This is either an XML file or annotations.
+  </li>
+</ul>
+<p>For an XML file, web.xml, the servlet to be called for different requests are specified.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">XML</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-markup">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;web-app xmlns=&quot;http://xmlns.jcp.org/xml/ns/javaee&quot;
+         xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+         xmlns:schemaLocation=&quot;http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd&quot;
+         version=&quot;4.0&quot;&gt;
+    &lt;servlet&gt;
+        &lt;servlet-name&gt;HelloWorld&lt;/servlet-name&gt;
+        &lt;servlet-class&gt;HelloWorld&lt;/servlet-class&gt;
+    &lt;/servlet&gt;
+    &lt;servlet-mapping&gt;
+        &lt;servlet-name&gt;HelloWorld&lt;/servlet-name&gt;
+        &lt;url-pattern&gt;/HelloWorld&lt;/url-pattern&gt;
+    &lt;/servlet-mapping&gt;
+&lt;/web-app&gt;</code></pre>
+</div>
+<p>Annotations on the other hand, do not require an extra XML file. They are placed directly with the code of the servlet itself. Note however, that annotations are only available from Java Servlet version 3.0 onwards.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@WebServlet(name=&quot;HelloWorld&quot;)
+public class HelloWorld extends HttpServlet {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+    }
+}</code></pre>
+</div>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">WAR and WAR Exploded</span></strong> – Web Application Resource or Web Application Archive (WAR) is a packaged file that stores all the components of the web application and can be deployed to web servers. However, repeatedly packaging the components is troublesome during the development stage, so the components are directly used without packaging them. This is called WAR Exploded. It allows us to make immediate and quick changes to our code, called hot deployment.
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="lifecycle" class="note-heading">Lifecycle <a href="#lifecycle" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Consider the sample code for a servlet provided below:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">import java.io.*;
+import javax.servlet.http.*;
+import javax.servlet.annotation.*;
+
+@WebServlet(name = &quot;helloServlet&quot;, value = &quot;/hello-servlet&quot;)
+public class HelloServlet extends HttpServlet {
+    private String message;
+
+    public void init() {
+        message = &quot;Hello World!&quot;;
+    }
+
+    public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        response.setContentType(&quot;text/html&quot;);
+
+        // Hello
+        PrintWriter out = response.getWriter();
+        out.println(&quot;&lt;html&gt;&lt;body&gt;&quot;);
+        out.println(&quot;&lt;h1&gt;&quot; + message + &quot;&lt;/h1&gt;&quot;);
+        out.println(&quot;&lt;/body&gt;&lt;/html&gt;&quot;);
+    }
+
+    public void destroy() {
+    }
+}</code></pre>
+</div>
+<p>Over the lifecycle of a servlet, there are several methods which get called in a specific order.</p>
+<p>The first method that gets called is <code><span style="color:#D1D5DA;">init</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code>. This is called <strong><span class="highlight-cyan">only once</span></strong>, when the servlet is first created and not when users make requests.</p>
+<p>All Java servlets inherit from a <strong><span class="highlight-cyan">base servlet class</span></strong>. This class is not for any specific type of servlet, but is generic. The <code><span style="color:#D1D5DA;">HelloServlet</span></code> class also inherits from this.</p>
+<p>For every client request, the <code><span style="color:#D1D5DA;">service(</span><span style="color:#D1D5DA;">)</span></code> method gets called. This method comes from the base servlet class and is the one that actually performs the task. Depending on the type of task, i.e. whether it is a GET request, or a POST request, etc., a <strong><span class="highlight-cyan">new thread</span></strong> gets created and handed over to a different method, such as <code><span style="color:#D1D5DA;">doGet</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> or <code><span style="color:#D1D5DA;">do</span><span style="color:#D1D5DA;">Post</span><span style="color:#D1D5DA;">()</span></code>. The <code><span style="color:#D1D5DA;">HelloServlet</span></code> class does not override the <code><span style="color:#D1D5DA;">service(</span><span style="color:#D1D5DA;">)</span></code> method. It contains the <code><span style="color:#D1D5DA;">doGet</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> method, the <code><span style="color:#D1D5DA;">do</span><span style="color:#D1D5DA;">Post</span><span style="color:#D1D5DA;">()</span></code> method and so on. When we create a new servlet, we override these methods.</p>
+<figure class="note-figure"><img src="../images/note-05/image6.svg" alt="Picture 2" loading="lazy" class="note-img" width="479" height="148" style="width: min(100%, 479px); aspect-ratio: 479 / 148;" /></figure>
+<p>For example, in the sample code above, we use a <code><span style="color:#D1D5DA;">PrintWriter</span></code> object to write HTML text to the response.</p>
+<p>All methods that derive from the <code><span style="color:#D1D5DA;">service</span></code> method have two parameters, <code><span style="color:#D1D5DA;">H</span><span style="color:#D1D5DA;">ttpServletRequest</span></code> and <code><span style="color:#D1D5DA;">H</span><span style="color:#D1D5DA;">ttpServletResponse</span></code>, which correspond to the request from the client and the response to be sent to the client respectively.</p>
+<p>Finally, we have the <code><span style="color:#D1D5DA;">destroy(</span><span style="color:#D1D5DA;">)</span></code> method, which is called at the end of the servlet’s life cycle. Here, we can do things like close database connections, halt background threads, write cookie lists or hit counts to disk, etc. This method marks the servlet for garbage collection.</p>
+<p>Thus, the steps are:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The client sends a request.
+  </li>
+  <li>The web server accepts the request and forwards it to the web container.
+  </li>
+  <li>The web container searches the web.xml file for the requested URL pattern and retrieves the address of the servlet.
+  </li>
+  <li>If the servlet has not yet been initialized, the <code><span style="color:#D1D5DA;">init</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> method is called.
+  </li>
+  <li>The web container calls the public <code><span style="color:#D1D5DA;">service(</span><span style="color:#D1D5DA;">)</span></code> method, passing the <code><span style="color:#D1D5DA;">ServletRequest</span></code> and <code><span style="color:#D1D5DA;">ServletResponse</span></code> objects.
+  </li>
+  <li>The public <code><span style="color:#D1D5DA;">service(</span><span style="color:#D1D5DA;">)</span></code> method typecasts the <code><span style="color:#D1D5DA;">ServletRequest</span></code> and <code><span style="color:#D1D5DA;">ServletResponse</span></code> objects to <code><span style="color:#D1D5DA;">HttpServletRequest</span></code> and <code><span style="color:#D1D5DA;">HttpServletResponse</span></code> objects respectively.
+  </li>
+  <li>The public <code><span style="color:#D1D5DA;">service(</span><span style="color:#D1D5DA;">)</span></code> method calls the protected <code><span style="color:#D1D5DA;">service()</span></code> method, which checks the client request and calls the corresponding <code><span style="color:#D1D5DA;">do__()</span></code> method as required.
+  </li>
+  <li>The request is handled by sending the result generated by the <code><span style="color:#D1D5DA;">do_</span><span style="color:#D1D5DA;">_(</span><span style="color:#D1D5DA;">)</span></code> to the client.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-05/image8.svg" alt="Picture 3" loading="lazy" class="note-img" width="326" height="316" style="width: min(100%, 326px); aspect-ratio: 326 / 316;" /></figure>
+
+<h2 id="html-forms-overview" class="note-heading">HTML Forms Overview <a href="#html-forms-overview" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Handling forms is a very common task in HTML since it allows us to get information from the user. An HTML form is encapsulated using <code><span style="color:#E1E4E8;">&lt;</span><span style="color:#85E89D;">form</span><span style="color:#E1E4E8;">&gt;</span></code> tags and contains many input types.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">HTML</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-markup">&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Hello, I am a Java web app!&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;form method=&quot;get&quot; action=&quot;HelloWorld&quot;&gt;
+    &lt;input type=&quot;text&quot; name=&quot;sampleText&quot;/&gt;
+    &lt;input type=&quot;password&quot; name=&quot;samplePassword&quot;/&gt;
+    &lt;input type=&quot;submit&quot; value=&quot;submit&quot;/&gt;
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+<figure class="note-figure"><img src="../images/note-05/image10.svg" alt="Picture 1" loading="lazy" class="note-img" width="455" height="32" style="width: min(100%, 455px); aspect-ratio: 455 / 32;" /></figure>
+<p>The <code><span style="color:#E1E4E8;">&lt;</span><span style="color:#85E89D;">form</span><span style="color:#E1E4E8;">&gt;</span></code> tag itself has two attributes, <code><span style="color:#B392F0;">method</span></code> and <code><span style="color:#B392F0;">action</span></code>. The <code><span style="color:#B392F0;">method</span></code> tag defines the type of the request, <code><span style="color:#9ECBFF;">get</span></code>, <code><span style="color:#9ECBFF;">post</span></code>, etc. The <code><span style="color:#B392F0;">action</span></code> tag defines the name of the servlet which will handle the request.</p>
+<p>The <code><span style="color:#9ECBFF;">submit</span></code> input is special. It creates a button to allow the user to submit the form.</p>
+<p>We will now be looking into the different input types.</p>
+
+<h3 id="text-and-passwords" class="note-heading">Text and Passwords <a href="#text-and-passwords" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In the webpage:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">HTML</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-markup">Username: &lt;input type=&quot;text&quot; name=&quot;username&quot;/&gt;
+Password: &lt;input type=&quot;password&quot; name=&quot;pw&quot;/&gt;</code></pre>
+</div>
+<figure class="note-figure"><img src="../images/note-05/image12.svg" alt="Picture 10" loading="lazy" class="note-img" width="495" height="33" style="width: min(100%, 495px); aspect-ratio: 495 / 33;" /></figure>
+<p>In the servlet:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">String username = request.getParameter(&quot;username&quot;);
+String password = request.getParameter(&quot;pw&quot;);</code></pre>
+</div>
+<p>Note that the parameter value in the request is always a <strong><span class="highlight-cyan">string</span></strong>.</p>
+
+<h3 id="checkboxes" class="note-heading">Checkboxes <a href="#checkboxes" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Checkbox inputs that share the same name will be considered to be part of the same group.</p>
+<p>In the webpage:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">HTML</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-markup">&lt;input type=&quot;checkbox&quot; name=&quot;language&quot; value=&quot;english&quot;/&gt;English
+&lt;input type=&quot;checkbox&quot; name=&quot;language&quot; value=&quot;french&quot;/&gt;French</code></pre>
+</div>
+<figure class="note-figure"><img src="../images/note-05/image14.svg" alt="Picture 12" loading="lazy" class="note-img" width="163" height="25" style="width: min(100%, 163px); aspect-ratio: 163 / 25;" /></figure>
+<p>On the server end, we receive an array of the values of the checked box.</p>
+<p>In the servlet:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">String languages[] = request.getParameterValues(&quot;language&quot;);</code></pre>
+</div>
+
+<h3 id="radio-buttons" class="note-heading">Radio Buttons <a href="#radio-buttons" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Like checkboxes, radio buttons that have the same name will be consider part of the same group.</p>
+<p>In the webpage:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">HTML</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-markup">&lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;male&quot;/&gt;Male
+&lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;female&quot;/&gt;Female</code></pre>
+</div>
+<figure class="note-figure"><img src="../images/note-05/image16.svg" alt="Picture 11" loading="lazy" class="note-img" width="150" height="25" style="width: min(100%, 150px); aspect-ratio: 150 / 25;" /></figure>
+<p>In the servlet:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">String gender = request.getParameter(&quot;gender&quot;);</code></pre>
+</div>
+
+<h3 id="text-area" class="note-heading">Text Area <a href="#text-area" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">Text Area</span></strong> allows the user to enter a larger amount of text.</p>
+<p>In the webpage:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">HTML</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-markup">&lt;textarea rows=&quot;5&quot; cols=&quot;30&quot; name=&quot;feedback&quot;&gt;&lt;/textarea&gt;</code></pre>
+</div>
+<figure class="note-figure"><img src="../images/note-05/image18.svg" alt="Picture 13" loading="lazy" class="note-img" width="164" height="92" style="width: min(100%, 164px); aspect-ratio: 164 / 92;" /></figure>
+<p>In the servlet:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">String feedback = request.getParameter(&quot;feedback&quot;);</code></pre>
+</div>
+<p><br></p>
+
+<h3 id="dropdown-list" class="note-heading">Dropdown List <a href="#dropdown-list" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In the webpage:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">HTML</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-markup">Job Category:
+&lt;select name=&quot;jobCat&quot;&gt;
+    &lt;option value=&quot;tech&quot;&gt;Technology&lt;/option&gt;
+    &lt;option value=&quot;admin&quot;&gt;Administrator&lt;/option&gt;
+    &lt;option value=&quot;biology&quot;&gt;Biology&lt;/option&gt;
+    &lt;option value=&quot;science&quot;&gt;Science&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+</div>
+<figure class="note-figure"><img src="../images/note-05/image20.svg" alt="Picture 14" loading="lazy" class="note-img" width="238" height="140" style="width: min(100%, 238px); aspect-ratio: 238 / 140;" /></figure>
+<p>In the servlet:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">String jobCategory = request.getParameter(&quot;jobCat&quot;);</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="setting-up-servlets" class="note-heading">Setting Up Servlets <a href="#setting-up-servlets" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>To start with servlets, we will require <strong><span class="highlight-cyan">IntelliJ IDEA Ultimate Edition</span></strong> as well as <strong><span class="highlight-cyan">Apache Tomcat</span></strong>.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Start a new project in IntelliJ IDEA.
+  </li>
+  <li>Choose <strong><span class="highlight-cyan">Java Enterprise</span></strong>, <strong><span class="highlight-cyan">Web Application</span></strong> for the template, and <strong><span class="highlight-cyan">Tomcat</span></strong> for the application server. You will need to locate the Tomcat folder if this is the first time you are using it. Also choose <strong><span class="highlight-cyan">Java</span></strong> as the language, and <strong><span class="highlight-cyan">Maven</span></strong> as the build system.
+  </li>
+  <li>On the second page of the project setup, check <strong><span class="highlight-cyan">Web Profile</span></strong> under <strong><span class="highlight-cyan">Specifications</span></strong>.
+  </li>
+  <li>In the project folder, under <code><span style="color:#2ACA7C;">src</span><span style="color:#2ACA7C;"> → main → java</span></code>, we have <code><span style="color:#2ACA7C;">.java</span></code> files, under <code><span style="color:#2ACA7C;">src</span><span style="color:#2ACA7C;"> → main → webapp</span></code>, we have <code><span style="color:#2ACA7C;">.</span><span style="color:#2ACA7C;">jsp</span></code> files, which are a combination of Java and HTML and under <code><span style="color:#2ACA7C;">src</span><span style="color:#2ACA7C;"> → main → webapp → WEB-INF</span></code> we have the <code><span style="color:#2ACA7C;">web.xml</span></code> file. There should only be one <code><span style="color:#2ACA7C;">.</span><span style="color:#2ACA7C;">jsp</span></code> file, <code><span style="color:#2ACA7C;">index.jsp</span></code>. This is the starting point of our application, the first webpage.
+  </li>
+  <li>There should be a default <code><span style="color:#2ACA7C;">HelloServlet.java</span></code> file created and opened. Run the project using the <strong><span class="highlight-cyan">play button</span></strong> on the top-right to see what this looks like.
+  </li>
+  <li>If it does not say <strong><span class="highlight-cyan">Tomcat</span></strong> next to the play button, you may need to <strong><span class="highlight-cyan">add a configuration</span></strong>. Use a <strong><span class="highlight-cyan">Tomcat Local Server</span></strong>. Keep the default settings.
+  </li>
+  <li>While setting up the configuration, there may be a warning that says <strong><span class="highlight-cyan">No artifacts configured</span></strong>. Clicking the <strong><span class="highlight-cyan">Fix</span></strong> button should take you to a window where artifacts can be added. Add a <strong><span class="highlight-cyan">Web Application: Exploded</span></strong> artifact.
+  </li>
+  <li>Updates made to the servlets should automatically be reflected in the webpages. However, due to caching, the updates may not appear. In this case, <strong><span class="highlight-cyan">restart</span></strong> the server.
+  </li>
+</ol>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-04-document-type-definition.html" class="prev">&larr; 04. Document Type Definition</a>
+  <a href="note-06-request-dispatchers.html" class="next">06. Request Dispatchers &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10. Chapter 10: Error Detection and Correction - CSE 4405 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4405</a><span>/</span><span class="current">10. Chapter 10: Error Detection and Correction</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4405: Data and Telecommunications</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction-to-data-and-telecommunications.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1 - Introduction to Data and Telecommunications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-network-models.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Network Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-data-and-signals.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Data and Signals</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-digital-transmission.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Digital Transmission</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-analogue-transmission.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Analogue Transmission</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-bandwidth-utilization.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6: Bandwidth Utilization – Multiplexing and Spreading</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-transmission-media.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7: Transmission Media</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-switching.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 8: Switching</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-09-introduction-to-data-link-layer.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 9: Introduction to Data-Link Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-10-error-detection-and-correction.html" class="nav-link active">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 10: Error Detection and Correction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-11-data-link-control.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Data Link Control</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-12-multiple-access.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Multiple Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-gsm.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">GSM</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-the-cellular-concept.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">The Cellular Concept</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 10</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4405</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2004/CSE%204405%20%28Data%20and%20Telecommunications%29/Notes/Chapter%2010%20-%20Error%20Detection%20and%20Correction.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 10: Error Detection and Correction</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (20 sections)</summary>
+  <ul>
+    <li ><a href="#1-introduction">10.1 Introduction</a></li>
+<li style="padding-left: 1rem;"><a href="#types-of-errors">Types of Errors</a></li>
+<li style="padding-left: 1rem;"><a href="#redundancy">Redundancy</a></li>
+<li style="padding-left: 1rem;"><a href="#forward-error-correction">Forward Error Correction</a></li>
+<li style="padding-left: 1rem;"><a href="#retransmission">Retransmission</a></li>
+<li style="padding-left: 1rem;"><a href="#coding">Coding</a></li>
+<li ><a href="#2-block-coding">10.2 Block Coding</a></li>
+<li style="padding-left: 1rem;"><a href="#parity-checking">Parity Checking</a></li>
+<li style="padding-left: 1rem;"><a href="#parity-checking-1">Parity Checking</a></li>
+<li style="padding-left: 1rem;"><a href="#hamming-code">Hamming Code</a></li>
+<li ><a href="#3-linear-block-codes">10.3 Linear Block Codes</a></li>
+<li style="padding-left: 1rem;"><a href="#two-dimensional-parity-checker">Two-Dimensional Parity Checker</a></li>
+<li style="padding-left: 1rem;"><a href="#hamming-code-1">Hamming Code</a></li>
+<li style="padding-left: 1rem;"><a href="#parity-bit-generation">Parity Bit Generation</a></li>
+<li style="padding-left: 1rem;"><a href="#correcting-burst-errors">Correcting Burst Errors</a></li>
+<li ><a href="#4-cyclic-coding">10.4 Cyclic Coding</a></li>
+<li style="padding-left: 1rem;"><a href="#cyclic-redundancy-check">Cyclic Redundancy Check</a></li>
+<li ><a href="#5-checksum">10.5 Checksum</a></li>
+<li style="padding-left: 1rem;"><a href="#one-s-complement-method">One’s Complement Method</a></li>
+<li style="padding-left: 1rem;"><a href="#performance">Performance</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><code><span style="color:#F03A47;"><br></span></code></p>
+<p><code><span style="color:#F03A47;">For this chapter, there are some changes in the 5</span><sup><span style="color:#F03A47;">th</span></sup><span style="color:#F03A47;"> edition of the book. The changes are not massive, but it is still recommended to follow the 4</span><sup><span style="color:#F03A47;">th</span></sup><span style="color:#F03A47;"> edition of the book for this chapter.</span></code></p>
+<p>While sending data, some extra information is generated at both the sender and receiver sides. The sender sends this extra information along with the data and the receiver matches this with the information generated at their own end. This is essentially how errors are detected.</p>
+<p><br></p>
+
+<h2 id="1-introduction" class="note-heading">10.1 Introduction <a href="#1-introduction" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="types-of-errors" class="note-heading">Types of Errors <a href="#types-of-errors" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are two types of errors:</p>
+
+<ul class="note-list">
+  <li>Single Errors
+  </li>
+  <li>Burst Errors
+  </li>
+</ul>
+<p>Single errors are simple enough. They are errors where a single bit in the data unit has changed.</p>
+<p>Burst errors are when more than 1 bit has been changed. The length of the burst is measured from the first changed bit to the last one. In between, there may be bits that are unchanged.</p>
+<figure class="note-figure"><img src="../images/note-10/image2.svg" alt="Picture 8" loading="lazy" class="note-img" width="334" height="111" style="width: min(100%, 334px); aspect-ratio: 334 / 111;" /></figure>
+
+<h3 id="redundancy" class="note-heading">Redundancy <a href="#redundancy" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>To detect or correct errors, we need to send some extra, redundant bits with the original data, also called the dataword. The entire result, with the dataword and the redundant bits, is called the codeword. This process is called redundancy. These extra bits are discarded as soon as the accuracy of the transmission has been determined.</p>
+
+<h3 id="forward-error-correction" class="note-heading">Forward Error Correction <a href="#forward-error-correction" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Forward error correction is the process by which the receiver tries to guess the message and correct it using the redundant bits.</p>
+
+<h3 id="retransmission" class="note-heading">Retransmission <a href="#retransmission" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Retransmission is a technique where the receiver detects some error and asks the sender to resend that data unit. This is the normal error correction mechanism.</p>
+
+<h3 id="coding" class="note-heading">Coding <a href="#coding" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Redundancy can be achieved through various coding schemes. Two of these are block coding and convolution coding. We will only be discussing block coding for now.</p>
+<p>In coding schemes, redundant bits are added to the data through a process in a way such that there is a relationship between the redundant bits and the actual data bits.</p>
+<p>We have already seen block coding in previous chapters. In block coding, we replace a <span class="math-inline"><span class="math-run math-style-p">k</span></span>-bit block of code with an <span class="math-inline"><span class="math-run math-style-p">n</span></span>-bit block, thereby adding redundancy.</p>
+<p>In block coding, we will need modulo-2 arithmetic. In module-2 arithmetic, both addition and subtraction of bits follows the XOR operation. If both bits are the same, we will get a <span class="math-inline"><span class="math-run math-style-p">0</span></span> and if they are different, we will get a <span class="math-inline"><span class="math-run math-style-p">1</span></span>.</p>
+<p><br></p>
+
+<h2 id="2-block-coding" class="note-heading">10.2 Block Coding <a href="#2-block-coding" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In block coding, we divide the data into <span class="math-inline"><span class="math-run math-style-p">k</span></span> bit blocks, and then add <span class="math-inline"><span class="math-run math-style-p">r</span></span> bits to each of those blocks to produce <span class="math-inline"><span class="math-run math-style-p">n</span></span> bit blocks. The mapping is one-to-one. Since there are <span class="math-inline"><span class="math-run math-style-p">k</span></span> bits in a block, there are <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">k</span></sup></span> possible combinations. Each combination is called a dataword. For the <span class="math-inline"><span class="math-run math-style-p">n</span></span> bit blocks produced, there are <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">n</span></sup></span> possible combinations, each of which are called codewords.</p>
+<p>For example, if we take <span class="math-inline"><span class="math-run math-style-p">4</span></span>-bit datawords, there can be <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">4</span></sup><span class="math-run math-style-p">=16</span></span> possible combinations. If we add <span class="math-inline"><span class="math-run math-style-p">3</span></span> bits to each of the datawords, we will get <span class="math-inline"><span class="math-run math-style-p">7</span></span>-bit codewords. There are <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">7</span></sup><span class="math-run math-style-p">=128</span></span> codewords possible. We only need <span class="math-inline"><span class="math-run math-style-p">16</span></span> of these to represent the actual data. The other codewords provide redundancy.</p>
+<p>On the receiver side, the same process is repeated in the opposite direction. If the receiver finds an invalid codeword, it realizes that there is an error.</p>
+
+<h3 id="parity-checking" class="note-heading">Parity Checking <a href="#parity-checking" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are many ways to create codewords from datawords. One example is a parity checker. Consider the example below:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Datawords</p></th><th><p>Codewords</p></th></tr></thead><tbody><tr><td><p>00</p></td><td><p>000</p></td></tr><tr><td><p>01</p></td><td><p>011</p></td></tr><tr><td><p>10</p></td><td><p>101</p></td></tr><tr><td><p>11</p></td><td><p>110</p></td></tr></tbody></table></div><p>One extra bit, called the parity bit, is being added to the end of the datawords. This bit should make the codeword have even parity, i.e. a <span class="math-inline"><span class="math-run math-style-p">0</span></span> is added if there are an even number of <span class="math-inline"><span class="math-run math-style-p">1</span></span>s in the dataword and a <span class="math-inline"><span class="math-run math-style-p">1</span></span> is added if there are an odd number of <span class="math-inline"><span class="math-run math-style-p">1</span></span>s in the dataword.</p>
+<p>We will deal with two types of codewords, linear codewords and cyclic codewords. The above example is for a linear codeword. One property of a set of linear codewords is if we take any two of them and perform an XOR operation, the result will be another codeword. Thus, this is a linear block coding scheme. We will look into more details about this later on.</p>
+<p>The fundamental concept of block coding and redundancy is that the data being sent is divided into blocks of <span class="math-inline"><span class="math-run math-style-p">k</span></span> bits each, <span class="math-inline"><span class="math-run math-style-p">r</span></span> bits are added to each of the blocks and the resulting <span class="math-inline"><span class="math-run math-style-p">n</span></span> bit blocks are sent to the receiver. The receiver takes these <span class="math-inline"><span class="math-run math-style-p">n</span></span> bit codewords and matches them with a list of valid codewords. If it finds a mismatch, it realizes that there was an error during transmission and asks for that block to be retransmitted.</p>
+
+<h3 id="parity-checking-1" class="note-heading">Parity Checking <a href="#parity-checking-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Say <span class="math-inline"><span class="math-run math-style-p">k=3</span></span> and <span class="math-inline"><span class="math-run math-style-p">r=1</span></span>. The possible datawords are</p>
+<p><span class="math-inline"><span class="math-run math-style-p">000</span></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">001</span></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">010</span></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">011</span></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">100</span></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">101</span></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">110</span></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">111</span></span></p>
+<p>If we want to use even parity, the corresponding codewords will be</p>
+<p><span class="math-inline"><span class="math-run math-style-p">0000</span></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">0011</span></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">0101</span></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">0110</span></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">1001</span></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">1010</span></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">1100</span></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">1111</span></span></p>
+<p>The last bit that we added is called the parity bit. On the sender’s side, the parity bit is generated using a generator.</p>
+<p>The receiver knows these <span class="math-inline"><span class="math-run math-style-p">8</span></span> valid codewords. However, there are <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">4</span></sup><span class="math-run math-style-p">=16</span></span> possible codewords, so if the receiver receives one of the invalid codewords, it will know there is an error. The received codeword is checked using a checker and based on this, a value called the ‘syndrome’ is generated. This value is used with some logic to identify whether or not there was an error.</p>
+<p>The interesting part is that if a single bit is changed in the valid codewords, it is guaranteed to be one of the invalid codewords. Changing one bit from a codeword can never give us another valid codeword.</p>
+<p>Consider that <span class="math-inline"><span class="math-run math-style-p">110</span></span> is being sent. The valid codeword for this is <span class="math-inline"><span class="math-run math-style-p">1100</span></span>. If the second bit is changed somehow, it will become <span class="math-inline"><span class="math-run math-style-p">1000</span></span>. This is not a valid codeword, so the error will be detected.</p>
+<p>However, the problem here is that if two different bits are changed in a codeword, the receiver will be unable to detect it. This is because changing two bits from a valid codeword will produce another valid codeword.</p>
+<p>For the valid codeword <span class="math-inline"><span class="math-run math-style-p">1100</span></span>, if the second and third bits are both changed, it becomes <span class="math-inline"><span class="math-run math-style-p">1010</span></span>. This is another valid codeword.</p>
+<p>In reality, the parity checking scheme, whether we use even parity or odd parity, will be unable to detect an even number of errors.</p>
+<p><br></p>
+
+<h3 id="hamming-code" class="note-heading">Hamming Code <a href="#hamming-code" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A major limitation of parity checking is that it cannot tell us where exactly an error has occurred. To overcome this limitation, we can use hamming code.</p>
+<p>The hamming distance between two words is the number of differences in the words. Thus, for the words <span class="math-inline"><span class="math-run math-style-p">10101</span></span> and <span class="math-inline"><span class="math-run math-style-p">11110</span></span>, the hamming distance is <span class="math-inline"><span class="math-run math-style-p">d</span>(<span class="math-run math-style-p">10101, 11110</span>)<span class="math-run math-style-p">=3</span></span>. The hamming distance can be found by XORing the two words and counting the number of <span class="math-inline"><span class="math-run math-style-p">1</span></span>s in the result.</p>
+<p>The smallest hamming distance between all possible codewords in a set is the minimum hamming distance, <span class="math-inline"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">min</span></sub></span>. For the set <span class="math-inline"><span class="math-run math-style-p">00000</span></span>, <span class="math-inline"><span class="math-run math-style-p">01011</span></span>, <span class="math-inline"><span class="math-run math-style-p">10101</span></span> and <span class="math-inline"><span class="math-run math-style-p">11110</span></span>, <span class="math-inline"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">min</span></sub><span class="math-run math-style-p">=3</span></span>.</p>
+<p>The reason the minimum hamming distance is important is because any coding scheme can be defined using three parameters, <span class="math-inline"><span class="math-run math-style-p">k</span></span>, <span class="math-inline"><span class="math-run math-style-p">n</span></span> and <span class="math-inline"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">min</span></sub></span>. The coding scheme, <span class="math-inline"><span class="math-run math-style-p">C</span></span>, is written as <span class="math-inline"><span class="math-run math-style-p">C</span>(<span class="math-run math-style-p">n, k</span>)</span> and a separate expression is used for <span class="math-inline"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">min</span></sub></span>.</p>
+<p>For example, the first example we saw in this lecture can be defined as <span class="math-inline"><span class="math-run math-style-p">C</span>(<span class="math-run math-style-p">4, 3</span>)</span> with <span class="math-inline"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">min</span></sub><span class="math-run math-style-p">=2</span></span>.</p>
+<p>To be able to detect <span class="math-inline"><span class="math-run math-style-p">s</span></span> bits of error, the set of codewords must have a minimum hamming distance of <span class="math-inline"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">min</span></sub><span class="math-run math-style-p">=s+1</span></span>. This will ensure that the received codeword with errors does not match any of the valid codewords. This explains why the first example could only detect <span class="math-inline"><span class="math-run math-style-p">1</span></span> bit errors.</p>
+<p>Think about why this works. For the first example, the <span class="math-inline"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">min</span></sub></span> value is <span class="math-inline"><span class="math-run math-style-p">2</span></span>, meaning any two valid codewords have at least <span class="math-inline"><span class="math-run math-style-p">2</span></span> bits different. If we get a codeword that has only <span class="math-inline"><span class="math-run math-style-p">1</span></span> bit of difference, obviously this codeword cannot be any of the valid codewords and must therefore be an error. We shall later see that this formula holds for error detection, but for error correction, <span class="math-inline"><span class="math-run math-style-p">d</span><sub><span class="math-run math-style-p">min</span></sub><span class="math-run math-style-p">=2s+1</span></span>.</p>
+
+<h2 id="3-linear-block-codes" class="note-heading">10.3 Linear Block Codes <a href="#3-linear-block-codes" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For linear block codes, if we XOR any two valid codewords, the result will be a valid codeword. If we look at the examples we have seen so far, we will find that they were all linear block codes.</p>
+
+<h3 id="two-dimensional-parity-checker" class="note-heading">Two-Dimensional Parity Checker <a href="#two-dimensional-parity-checker" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We have previously seen a simple parity checker and come to the conclusion that we are unable to detect an even number of errors. We can extend this to detecting two errors by using a two-dimensional parity checker.</p>
+<figure class="note-figure"><img src="../images/note-10/image4.svg" alt="Picture 6" loading="lazy" class="note-img" width="268" height="174" style="width: min(100%, 268px); aspect-ratio: 268 / 174;" /></figure>
+<p>Here we have four rows of <span class="math-inline"><span class="math-run math-style-p">7</span></span>-bit blocks. Each row produces a parity bit. As we know, we can use those parity bits to check for single-bit errors in any of the rows. Additionally, each column also produces a parity bit, which gives us an extra row of column parities. Thus, a single-bit error will affect not only its own row parity bit but also its column parity bit, meaning we will get errors in two different parity bits.</p>
+<figure class="note-figure"><img src="../images/note-10/image6-view-466fa5eb328d.svg" alt="Picture 6" loading="lazy" class="note-img" width="228" height="158" style="width: min(100%, 228px); aspect-ratio: 228 / 158;" /></figure>
+<p>On the other hand, if there are two errors in a single row, the row parity bit will be unable to detect it. However, we will get errors in two different column parity bits.</p>
+<figure class="note-figure"><img src="../images/note-10/image8-view-8e748600c961.svg" alt="Picture 6" loading="lazy" class="note-img" width="235" height="168" style="width: min(100%, 235px); aspect-ratio: 235 / 168;" /></figure>
+<p>For three errors, we will still be able to detect it. We will even be able to detect four errors. The only time we cannot detect the errors is if we get into a situation like the one on the right below, with four errors in a square shape such that both row parities are unable to detect the errors and both column parities are also unable to detect the errors.</p>
+<figure class="note-figure"><img src="../images/note-10/image10.svg" alt="Picture 6" loading="lazy" class="note-img" width="490" height="148" style="width: min(100%, 490px); aspect-ratio: 490 / 148;" /></figure>
+<p><br></p>
+
+<h3 id="hamming-code-1" class="note-heading">Hamming Code <a href="#hamming-code-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Hamming code is defined as <span class="math-inline"><span class="math-run math-style-p">C</span>(<span class="math-run math-style-p">7, 4</span>)</span>, meaning the size of the dataword is <span class="math-inline"><span class="math-run math-style-p">4</span></span> bits and the size of the codeword is <span class="math-inline"><span class="math-run math-style-p">7</span></span> bits. It was originally designed with a minimum hamming distance of <span class="math-inline"><span class="math-run math-style-p">3</span></span>. Thus, it is capable of detecting up to <span class="math-inline"><span class="math-run math-style-p">2</span></span> bits of error and correcting <span class="math-inline"><span class="math-run math-style-p">1</span></span> bit of error.</p>
+<figure class="note-figure"><img src="../images/note-10/image12.svg" alt="Picture 6" loading="lazy" class="note-img" width="525" height="213" style="width: min(100%, 525px); aspect-ratio: 525 / 213;" /></figure>
+<p>We can see that on the receiver’s side, a <span class="math-inline"><span class="math-run math-style-p">3</span></span>-bit syndrome is generated. If this syndrome is <span class="math-inline"><span class="math-run math-style-p">000</span></span>, then it means that there is no error. However, if it is not <span class="math-inline"><span class="math-run math-style-p">0</span></span>, based on the value of the syndrome, we can tell which bit is corrupted. With <span class="math-inline"><span class="math-run math-style-p">3</span></span> bits, it can have values from <span class="math-inline"><span class="math-run math-style-p">0</span></span> to <span class="math-inline"><span class="math-run math-style-p">7</span></span>, and <span class="math-inline"><span class="math-run math-style-p">7</span></span> is the exact number of bits in the codeword.</p>
+
+<h4 id="parity-bit-generation" class="note-heading">Parity Bit Generation <a href="#parity-bit-generation" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The three parity bits are generated using the following formulae:</p>
+
+<ul class="note-list">
+  <li><span class="math-inline"><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">0</span></sub>)<span class="math-run math-style-p">%2</span></span>
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">1</span></sub>)<span class="math-run math-style-p">%2</span></span>
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=(</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">)%2</span></span>
+  </li>
+</ul>
+<p><br></p>
+<p>On the receiver’s side, the syndrome bits are generated using the following formulae:</p>
+
+<ul class="note-list">
+  <li><span class="math-inline"><span class="math-run math-style-p">s</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">0</span></sub>)<span class="math-run math-style-p">%2</span></span>
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">s</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">1</span></sub>)<span class="math-run math-style-p">%2</span></span>
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">s</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">2</span></sub>)<span class="math-run math-style-p">%2</span></span>
+  </li>
+</ul>
+<p>Now take a look at the table for syndrome values.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Syndrome</p></th><th><p>000</p></th><th><p>001</p></th><th><p>010</p></th><th><p>011</p></th><th><p>100</p></th><th><p>101</p></th><th><p>110</p></th><th><p>111</p></th></tr></thead><tbody><tr><td><p>Error</p></td><td><p>None</p></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">0</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">1</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">2</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">q</span><sub><span class="math-run math-style-p">2</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">0</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">3</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">1</span></sub></span></div></td></tr></tbody></table></div><p>Consider the value of <span class="math-inline"><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">1</span></sub></span>. <span class="math-inline"><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">1</span></sub></span> was originally <span class="math-inline"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">1</span></sub></span>. If you look carefully, <span class="math-inline"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">1</span></sub></span> was the only bit that was present in all three formulae. Thus, <span class="math-inline"><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">1</span></sub></span> has the value <span class="math-inline"><span class="math-run math-style-p">111</span></span> since if <span class="math-inline"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">1</span></sub></span> is changed, all three parity bits are affected. Similarly, <span class="math-inline"><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">0</span></sub></span> has the value <span class="math-inline"><span class="math-run math-style-p">101</span></span> since only the first and third parity bits are affected if <span class="math-inline"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">0</span></sub></span> is changed.</p>
+<p>However, there are no dataword bits that are present in only one of the formulae for generating parity bits. As such, if only one of the bits is changed, it means that the corresponding parity bit is the one that has an error.</p>
+<p><br></p>
+
+<h4 id="correcting-burst-errors" class="note-heading">Correcting Burst Errors <a href="#correcting-burst-errors" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Hamming code can be used intelligently to allow us to detect burst errors as well.</p>
+<figure class="note-figure"><img src="../images/note-10/image14.svg" alt="Picture 6" loading="lazy" class="note-img" width="477" height="318" style="width: min(100%, 477px); aspect-ratio: 477 / 318;" /></figure>
+<p>From the sender’s side, the codewords are broken up and sent as one long stream. The bits are grouped based on their position in the original codewords, i.e. the bits in the first position are all together, the bits in the second position are all together and so on.</p>
+<p>Now if a burst error occurs, it will affect multiple different codewords instead of affecting just one codeword. Whereas hamming code would fail to detect multiple errors in a single codeword, since the errors are spread out, hamming code can be used on each of the received codewords to detect and correct the errors.</p>
+<p>Of course, there are problems like the burst being so large that multiple bits in a single codeword are still affected. In those cases, even this will not work.</p>
+<p><br></p>
+
+<h2 id="4-cyclic-coding" class="note-heading">10.4 Cyclic Coding <a href="#4-cyclic-coding" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>With linear codes, the property was that if any two codewords are XORed, the result is another codeword. Cyclic codes are a special type of linear code that have an additional property. If any codeword is cyclically shifted, the result is another codeword.</p>
+<p>For example, if the codeword is <span class="math-inline"><span class="math-run math-style-p">1011000</span></span> and we perform a cyclic left-shift, the result, <span class="math-inline"><span class="math-run math-style-p">0110001</span></span> is also a codeword.</p>
+
+<h3 id="cyclic-redundancy-check" class="note-heading">Cyclic Redundancy Check <a href="#cyclic-redundancy-check" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>One of the most famous cyclic codes is cyclic redundancy check (CRC). In CRC, both the sender and receiver agree upon a divisor, normally <span class="math-inline"><span class="math-run math-style-p">1011</span></span>. The sender divides the data by this divisor, which results in some remainder. This remainder is added to the data as the CRC and the entire thing is sent to the receiver. On the receiver side, the entire data and CRC is divided by the divisor. If the result is <span class="math-inline"><span class="math-run math-style-p">0</span></span>, then the data is accepted as valid. Otherwise, it is rejected as an error.</p>
+<p>CRCs must have two properties:</p>
+
+<ol class="note-list" style="list-style-type: none;">
+  <li><span class="word-number">i)</span> It must have exactly <span class="math-inline"><span class="math-run math-style-p">1</span></span> bit less than the divisor.
+  </li>
+  <li><span class="word-number">ii)</span> The resulting bit sequence (data + CRC) must be exactly divisible by the divisor.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-10/image16.svg" alt="Picture 6" loading="lazy" class="note-img" width="491" height="371" style="width: min(100%, 491px); aspect-ratio: 491 / 371;" /></figure>
+<p>In this example, the dataword is <span class="math-inline"><span class="math-run math-style-p">1001</span></span>. Three <span class="math-inline"><span class="math-run math-style-p">0</span></span> bits are added to the right of the data word to create a <span class="math-inline"><span class="math-run math-style-p">7</span></span>-bit dividend. These three <span class="math-inline"><span class="math-run math-style-p">0</span></span> bits will be replaced by the remainder. Thus, like the parity bits in hamming code, CRC also has <span class="math-inline"><span class="math-run math-style-p">3</span></span> bits.</p>
+<p>If the MSB at any step is <span class="math-inline"><span class="math-run math-style-p">1</span></span>, the quotient has a <span class="math-inline"><span class="math-run math-style-p">1</span></span> added to it. Otherwise, the quotient has a <span class="math-inline"><span class="math-run math-style-p">0</span></span> added to it.</p>
+<p>On the receiver’s end, we could have two cases. Either there was no error, or there was an error. Examples of both cases are shown below.</p>
+<figure class="note-figure"><img src="../images/note-10/image18.svg" alt="Picture 6" loading="lazy" class="note-img" width="472" height="284" style="width: min(100%, 472px); aspect-ratio: 472 / 284;" /></figure>
+<p>We can perform the same operation using polynomial expressions. This might be a little easier to work out. Consider this other example:</p>
+<figure class="note-figure"><img src="../images/note-10/image20.svg" alt="Picture 6" loading="lazy" class="note-img" width="531" height="129" style="width: min(100%, 531px); aspect-ratio: 531 / 129;" /></figure>
+<figure class="note-figure"><img src="../images/note-10/image22.svg" alt="Picture 6" loading="lazy" class="note-img" width="393" height="270" style="width: min(100%, 393px); aspect-ratio: 393 / 270;" /></figure>
+<p>Because of the polynomial version of this, the divisor of a cyclic code is normally called the generator polynomial, or simply, the generator.</p>
+<p>There are two advantages to using polynomial expressions. Firstly, we can use the short form. This means we need fewer bits to represent the data, since the <span class="math-inline"><span class="math-run math-style-p">0</span></span>s are ignored. During the actual transmission though, we will still have to use binary, so this advantage is just for us during calculations. Secondly, in the original form, we technically had two divisors. For the example seen, the divisors were <span class="math-inline"><span class="math-run math-style-p">1011</span></span> and <span class="math-inline"><span class="math-run math-style-p">0000</span></span>. For the polynomial example, we did not need to take <span class="math-inline"><span class="math-run math-style-p">0000</span></span> into consideration. A single divisor was enough.</p>
+<p>CRCs are normally used in networks line LANs and WANs because they are very fast when implemented using hardware.</p>
+<p><br></p>
+
+<h2 id="5-checksum" class="note-heading">10.5 Checksum <a href="#5-checksum" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Say there are 5 integers, <span class="math-inline"><span class="math-run math-style-p">7</span></span>, <span class="math-inline"><span class="math-run math-style-p">11</span></span>, <span class="math-inline"><span class="math-run math-style-p">12</span></span>, <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">6</span></span>. The idea of checksum is that, along with this data, the sum of the data, which is <span class="math-inline"><span class="math-run math-style-p">36</span></span> in this case, will also be sent. On the receiver’s end, the data will again be added up and if the sum matches, then the conclusion will be reached that there were no errors. The process can be made a little easier if we send the negated sum, i.e. <span class="math-inline"><span class="math-run math-style-p">-36</span></span>. In that case, the receiver can just add up all the values, including the checksum, and if the result is <span class="math-inline"><span class="math-run math-style-p">0</span></span>, then there are no errors. This negated sum is called the checksum.</p>
+<p>If we had a message instead of integers, the message could still be converted to some values using encoding schemes like ASCII.</p>
+
+<h3 id="one-s-complement-method" class="note-heading">One’s Complement Method <a href="#one-s-complement-method" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There is one major drawback to the previous example. The four integers in the actual data can all be represented using <span class="math-inline"><span class="math-run math-style-p">4</span></span> bits, but the checksum cannot. If we had a limitation that we can only use <span class="math-inline"><span class="math-run math-style-p">4</span></span> bits, we would be in trouble here. The solution is to use One’s Complement.</p>
+<p>In one’s complement, if we need to represent a number in <span class="math-inline"><span class="math-run math-style-p">n</span></span> bits, the extra bits on the left are wrapped around and added. For example, <span class="math-inline"><span class="math-run math-style-p">36</span></span> is represented as <span class="math-inline"><span class="math-run math-style-p">100100</span></span>. The two left-most bits are wrapped around and added. Thus, <span class="math-inline"><span class="math-run math-style-p">0100+10=0110</span></span>. This value is <span class="math-inline"><span class="math-run math-style-p">6</span></span> in decimal.</p>
+<p>For the value <span class="math-inline"><span class="math-run math-style-p">6</span></span>, the checksum we get is the negation of <span class="math-inline"><span class="math-run math-style-p">6</span></span>. In one’s complement, negating a number means flipping all of its bits. Thus, the value we get is <span class="math-inline"><span class="math-run math-style-p">1001</span></span>, which is <span class="math-inline"><span class="math-run math-style-p">9</span></span> in decimal.</p>
+<p>We now send the data along with the checksum, <span class="math-inline"><span class="math-run math-style-p">7</span></span>, <span class="math-inline"><span class="math-run math-style-p">11</span></span>, <span class="math-inline"><span class="math-run math-style-p">12</span></span>, <span class="math-inline"><span class="math-run math-style-p">0</span></span>, <span class="math-inline"><span class="math-run math-style-p">6</span></span> and <span class="math-inline"><span class="math-run math-style-p">9</span></span>.</p>
+<p>On the receiver’s end, this data is received and summed up, resulting in <span class="math-inline"><span class="math-run math-style-p">45</span></span>, or <span class="math-inline"><span class="math-run math-style-p">101101</span></span>. Using the same wrapping, this gives us <span class="math-inline"><span class="math-run math-style-p">1101+10=1111</span></span>. Negating this, we get <span class="math-inline"><span class="math-run math-style-p">0000</span></span>, or <span class="math-inline"><span class="math-run math-style-p">0</span></span> in decimal. Thus, there were no errors.</p>
+
+<h3 id="performance" class="note-heading">Performance <a href="#performance" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Traditionally, <span class="math-inline"><span class="math-run math-style-p">16</span></span>-bit checksums are used for messages of any size. Checksums are not as strong as CRC, since if there are two errors where one value is incremented and another is decremented, the errors cannot be detected using checksums. There are some workarounds to this, but the tendency in the Internet is to use CRCs instead.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-09-chapter-09-introduction-to-data-link-layer.html" class="prev">&larr; 09. Chapter 9: Introduction to Data-Link Layer</a>
+  <a href="note-11-chapter-11-data-link-control.html" class="next">11. Chapter 11: Data Link Control &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

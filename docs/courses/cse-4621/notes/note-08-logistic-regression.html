@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08. Logistic Regression - CSE 4621 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4621</a><span>/</span><span class="current">08. Logistic Regression</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4621: Machine Learning</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-simple-linear-regression.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Simple Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-gradient-descent.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Gradient Descent</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-convexity.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Convexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multivariate-linear-regression.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multivariate Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-polynomial-regression.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Polynomial Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-normal-equation.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Normal Equation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-logistic-regression.html" class="nav-link active">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Logistic Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-multiclass-classification.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Multiclass Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-regularization.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Regularization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-neural-networks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-evaluating-a-learning-algorithm.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Evaluating a Learning Algorithm</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-convolutional-neural-networks.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Convolutional Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-na-ve-bayes-classifier.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Na&#239;ve Bayes Classifier</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-decision-trees.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Decision Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-unsupervised-learning.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Unsupervised Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-cluster-analysis.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Cluster Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-support-vector-machines.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Support Vector Machines</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 08</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4621</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204621%20%28Machine%20Learning%29/Notes/08.%20Logistic%20Regression.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Logistic Regression</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (5 sections)</summary>
+  <ul>
+    <li ><a href="#sigmoid-function">Sigmoid Function</a></li>
+<li ><a href="#decision-boundary">Decision Boundary</a></li>
+<li ><a href="#cost-function">Cost Function</a></li>
+<li ><a href="#gradient-descent">Gradient Descent</a></li>
+<li ><a href="#advanced-optimization">Advanced Optimization</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p><strong><span class="highlight-cyan">Logistic Regression</span></strong> is used with <strong><span class="highlight-cyan">classification</span></strong> problems. To start off, we will be dealing with <strong><span class="highlight-cyan">binary classification</span></strong>, meaning the output can be either <span class="math-inline"><span class="math-run math-style-p">0</span></span> or <span class="math-inline"><span class="math-run math-style-p">1</span></span>.</p>
+<p>Say we have a situation where we want to predict whether a tumour is harmless or cancerous. The parameter we are considering is the size of the tumour. We could apply <strong><span class="highlight-cyan">Gradient Descent</span></strong> to this problem.</p>
+<figure class="note-figure"><img src="../images/note-08/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="312" height="172" style="width: min(100%, 312px); aspect-ratio: 312 / 172;" /></figure>
+<p>Using Gradient Descent, we get some line for <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)</span>. If <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">≥0.5</span></span>, then <span class="math-inline"><span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body"><span class="math-run math-style-p">y</span></span></span><span class="math-run math-style-p">=1</span></span>. Problem solved right? Not quite.</p>
+<p>Consider that we have a different situation where another data point is much further to the right.</p>
+<figure class="note-figure"><img src="../images/note-08/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="510" height="164" style="width: min(100%, 510px); aspect-ratio: 510 / 164;" /></figure>
+<p><br></p>
+<p>This time if we say if <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">≥0.5</span></span> then <span class="math-inline"><span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body"><span class="math-run math-style-p">y</span></span></span><span class="math-run math-style-p">=1</span></span>, we would be wrong, because clearly <span class="math-inline"><span class="math-run math-style-p">y=1</span></span> for values of <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">&lt;0.5</span></span> as well. What we actually needed is something like this:</p>
+<figure class="note-figure"><img src="../images/note-08/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="510" height="164" style="width: min(100%, 510px); aspect-ratio: 510 / 164;" /></figure>
+<p>This is a <strong><span class="highlight-cyan">threshold</span></strong>. Unfortunately, Gradient Descent cannot give us a line like this.</p>
+<p>Another issue is that the range of values of <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)</span> ranges from <span class="math-inline"><span class="math-run math-style-p">-∞</span></span> to <span class="math-inline"><span class="math-run math-style-p">+∞</span></span>, but we literally need just two values, <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">1</span></span>.</p>
+
+<h2 id="sigmoid-function" class="note-heading">Sigmoid Function <a href="#sigmoid-function" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Instead of using Gradient Descent, we will be using the following function:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=g</span>(<span class="math-run math-style-p">θ</span><sup><span class="math-run math-style-p">T</span></sup>x)</span></div>
+<p>where</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">g</span>(<span class="math-run math-style-p">θ</span><sup><span class="math-run math-style-p">T</span></sup>x)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">1+</span><span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">-</span>(<span class="math-run math-style-p">θ</span><sup><span class="math-run math-style-p">T</span></sup>x)</sup></span></span></span></div>
+<p>This is called the <strong><span class="highlight-cyan">Sigmoid Function</span></strong> or the <strong><span class="highlight-cyan">Logistic Function</span></strong>. Essentially, it gives us the <strong><span class="highlight-cyan">probability</span></strong> that the output will be <span class="math-inline"><span class="math-run math-style-p">1</span></span>. More formally, it gives us the probability that <span class="math-inline"><span class="math-run math-style-p">y=1</span></span> given <span class="math-inline"><span class="math-run math-style-p">x</span></span> parameterized by <span class="math-inline"><span class="math-run math-style-p">θ</span></span>, <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=P</span>(<span class="math-run math-style-p">y=1</span>∣<span class="math-run math-style-p">x;θ</span>)</span>. Thus, if <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=0.7</span></span>, there is a <span class="math-inline"><span class="math-run math-style-p">70%</span></span> probability that <span class="math-inline"><span class="math-run math-style-p">y=1</span></span>.</p>
+<p>This function is also sometimes broken down as <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=g</span>(<span class="math-run math-style-p">z</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">1+</span><span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">-z</span></sup></span></span></span>, where <span class="math-inline"><span class="math-run math-style-p">z=</span><span class="math-run math-style-p">θ</span><sup><span class="math-run math-style-p">T</span></sup>x</span>.</p>
+<p>The Sigmoid Function looks like this:</p>
+<figure class="note-figure"><img src="../images/note-08/image8.svg" alt="Graphic 4" loading="lazy" class="note-img" width="337" height="230" style="width: min(100%, 337px); aspect-ratio: 337 / 230;" /></figure>
+<p>Thus, the range of <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)</span> is also reduced to <span class="math-inline">[<span class="math-run math-style-p">0, 1</span>]</span>.</p>
+
+<h2 id="decision-boundary" class="note-heading">Decision Boundary <a href="#decision-boundary" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-08/image10.svg" alt="Picture 6" loading="lazy" class="note-img" width="201" height="197" style="width: min(100%, 201px); aspect-ratio: 201 / 197;" /></figure>
+<p>Consider that we have the above data, for which we form a hypothesis <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=g</span>(<span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub>)</span>. We will look into how to calculate the parameters for logistic regression later on, but for now, know that the correct values in this case are <span class="math-inline"><span class="math-run math-style-p">-3</span></span>, <span class="math-inline"><span class="math-run math-style-p">1</span></span> and <span class="math-inline"><span class="math-run math-style-p">1</span></span> respectively. Thus, if <span class="math-inline"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">≥3</span></span>, we will predict <span class="math-inline"><span class="math-run math-style-p">y=1</span></span>. This equation gives us the following line:</p>
+<figure class="note-figure"><img src="../images/note-08/image12.svg" alt="Picture 7" loading="lazy" class="note-img" width="201" height="197" style="width: min(100%, 201px); aspect-ratio: 201 / 197;" /></figure>
+<p>This line is called the <strong><span class="highlight-cyan">decision boundary</span></strong>. Note that this decision boundary is a property of the <strong><span class="highlight-cyan">hypothesis</span></strong>, not the data set. If we form a different, incorrect hypothesis, it will have a different decision boundary. Thus, the decision boundary for <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=g</span>(<span class="math-run math-style-p">θ</span><sup><span class="math-run math-style-p">T</span></sup>x)<span class="math-run math-style-p">=g(z)</span></span> is <span class="math-inline"><span class="math-run math-style-p">z</span></span>.</p>
+<p>We know that the hypothesis could use a <strong><span class="highlight-cyan">non-linear</span></strong> function as well. This means that the decision boundary can also be non-linear.</p>
+<figure class="note-figure"><img src="../images/note-08/image14.svg" alt="Picture 8" loading="lazy" class="note-img" width="243" height="246" style="width: min(100%, 243px); aspect-ratio: 243 / 246;" /></figure>
+<p>Suppose for the above data we have a hypothesis <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=g</span>(<span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">1</span></sub><sup><span class="math-run math-style-p">2</span></sup></span><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">4</span></sub><span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">2</span></sub><sup><span class="math-run math-style-p">2</span></sup></span>)</span>, for which we find that correct parameter values are <span class="math-inline"><span class="math-run math-style-p">-1</span></span>, <span class="math-inline"><span class="math-run math-style-p">0</span></span>, <span class="math-inline"><span class="math-run math-style-p">0</span></span>, <span class="math-inline"><span class="math-run math-style-p">1</span></span> and <span class="math-inline"><span class="math-run math-style-p">1</span></span> respectively. This gives us the decision boundary <span class="math-inline"><span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">1</span></sub><sup><span class="math-run math-style-p">2</span></sup></span><span class="math-run math-style-p">+</span><span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">2</span></sub><sup><span class="math-run math-style-p">2</span></sup></span><span class="math-run math-style-p">=1</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-08/image16.svg" alt="Picture 9" loading="lazy" class="note-img" width="257" height="260" style="width: min(100%, 257px); aspect-ratio: 257 / 260;" /></figure>
+<p>Using this, extremely complicated decision boundaries can be formed.</p>
+
+<h2 id="cost-function" class="note-heading">Cost Function <a href="#cost-function" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For linear regression, we saw that the <strong><span class="highlight-cyan">cost function</span></strong> could be written as:</p>
+<p><span class="math-inline"><span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span>)</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body"><span class="math-run math-style-p">y</span></span></span><sup>(<span class="math-run math-style-p">i</span>)</sup><span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<sup><span class="math-run math-style-p">2</span></sup></span></span></span></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<sup><span class="math-run math-style-p">2</span></sup></span></span></span></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span>(<span class="math-run math-style-p">θ</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup><span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<sup><span class="math-run math-style-p">2</span></sup></span></span></span></p>
+<p>For a single prediction, let’s suppose that the error is represented as</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Cost</span>(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">, y</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span>(<span class="math-run math-style-p">θ</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">x-y</span>)<sup><span class="math-run math-style-p">2</span></sup></span></div>
+<p>For <strong><span class="highlight-cyan">logistic regression</span></strong>, we simply change this error to this:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Cost</span>(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">, y</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span>(<span class="math-run math-style-p">g</span>(<span class="math-run math-style-p">θ</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">-y</span>)<sup><span class="math-run math-style-p">2</span></sup></span></div>
+<p>Unfortunately, this is not a <strong><span class="highlight-cyan">convex function</span></strong>. This will prevent gradient descent from working, so instead, we use this:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Cost</span>(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">, y</span>)<span class="math-run math-style-p">=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">-</span><span class="math-func"><span class="math-run math-style-p">log</span></span> (<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>))</span><span class="math-matrix-cell"><span class="math-run math-style-p">if y=1</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">-</span><span class="math-func"><span class="math-run math-style-p">log</span></span> (<span class="math-run math-style-p">1-</span><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>))</span><span class="math-matrix-cell"><span class="math-run math-style-p">ify=0</span></span></span></span></span></div>
+<p>Let’s take a look at why this works.</p>
+<p>For <span class="math-inline"><span class="math-run math-style-p">y=1</span></span>, we have the following graph for <span class="math-inline"><span class="math-run math-style-p">-</span><span class="math-func"><span class="math-run math-style-p">log</span></span> (<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>))</span>:</p>
+<figure class="note-figure"><img src="../images/note-08/image18.svg" alt="Picture 1" loading="lazy" class="note-img" width="204" height="220" style="width: min(100%, 204px); aspect-ratio: 204 / 220;" /></figure>
+<p>Thus, if <span class="math-inline"><span class="math-run math-style-p">y=1</span></span> and our prediction is <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=1</span></span>, we have a <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">0</span></span></span><strong><span class="highlight-cyan"> error</span></strong>. On the other hand, the closer we get to making a prediction of <span class="math-inline"><span class="math-run math-style-p">0</span></span>, the direct opposite of the true answer, the <strong><span class="highlight-cyan">higher our error</span></strong>.</p>
+<p>Here, it is important to note that the <strong><span class="highlight-cyan">actual prediction</span></strong> of our model will still be either <span class="math-inline"><span class="math-run math-style-p">0</span></span> or <span class="math-inline"><span class="math-run math-style-p">1</span></span>. Thus, if we get a value of <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=0.7</span></span>, we will say that our prediction is <span class="math-inline"><span class="math-run math-style-p">1</span></span> (which will be correct in this case). However, we will still have an <strong><span class="highlight-cyan">error</span></strong> of <span class="math-inline"><span class="math-run math-style-p">0.3</span></span>, which will contribute to helping us decide which parameters gives the least overall error.</p>
+<p>Similarly, for <span class="math-inline"><span class="math-run math-style-p">y=0</span></span>, we get the following graph for <span class="math-inline"><span class="math-run math-style-p">-</span><span class="math-func"><span class="math-run math-style-p">log</span></span> (<span class="math-run math-style-p">1-</span><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>))</span>:</p>
+<figure class="note-figure"><img src="../images/note-08/image20.svg" alt="Picture 2" loading="lazy" class="note-img" width="224" height="241" style="width: min(100%, 224px); aspect-ratio: 224 / 241;" /></figure>
+<p>This also works in a similar way. If <span class="math-inline"><span class="math-run math-style-p">y=0</span></span> and <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=0</span></span>, we get a <span class="math-inline"><span class="math-run math-style-p">0</span></span> error, while the closer we get to <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=1</span></span>, the higher our error.</p>
+<p>These two equations can be combined together cleverly into one line:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Cost</span>(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">, y</span>)<span class="math-run math-style-p">=-y</span><span class="math-func"><span class="math-run math-style-p">log</span></span> <span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">-</span>(<span class="math-run math-style-p">1-y</span>)<span class="math-func"><span class="math-run math-style-p">log</span></span> (<span class="math-run math-style-p">1-</span><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span>))</span></div>
+<p>Notice that for <span class="math-inline"><span class="math-run math-style-p">y=1</span></span> and <span class="math-inline"><span class="math-run math-style-p">y=0</span></span>, the respective parts of the equation ‘activate’, making this equation exactly the same as the two-part equation we originally saw.</p>
+<p>Thus, for logistic regression:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup><span class="math-func"><span class="math-run math-style-p">log</span></span> <span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span>(<span class="math-run math-style-p">1-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-func"><span class="math-run math-style-p">log</span></span> (<span class="math-run math-style-p">1-</span><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>))</span></span></span></div>
+<p>where <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">=g</span>(<span class="math-run math-style-p">θ</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">1+</span><span class="math-run math-style-p">e</span><sup><span class="math-run math-style-p">-</span><span class="math-run math-style-p">θ</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup></sup></span></span></span>.</p>
+
+<h2 id="gradient-descent" class="note-heading">Gradient Descent <a href="#gradient-descent" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Now we know that, for logistic regression,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup><span class="math-func"><span class="math-run math-style-p">log</span></span> <span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span>(<span class="math-run math-style-p">1-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-func"><span class="math-run math-style-p">log</span></span> (<span class="math-run math-style-p">1-</span><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>))</span></span></span></div>
+<p>We need to apply gradient descent on this <span class="math-inline"><span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span>)</span> to find the optimal parameter values.</p>
+<p>For linear regression, we found the parameters as follows:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">≔</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">α</span></span><span class="math-den"><span class="math-run math-style-p">2m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">θ</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup><span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">j</span></sub><sup>(<span class="math-run math-style-p">i</span>)</sup></span></span></span></span></div>
+<p>For logistic regression, we just need to make one change, since <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)</span> has changed.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">≔</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">α</span></span><span class="math-den"><span class="math-run math-style-p">2m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">g</span>(<span class="math-run math-style-p">θ</span><sup><span class="math-run math-style-p">T</span></sup><span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">j</span></sub><sup>(<span class="math-run math-style-p">i</span>)</sup></span></span></span></span></div>
+<p>In fact, if we write it in terms of <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)</span>, it will seem as though there is no change at all.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">≔</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">α</span></span><span class="math-den"><span class="math-run math-style-p">2m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">j</span></sub><sup>(<span class="math-run math-style-p">i</span>)</sup></span></span></span></span></div>
+
+<h2 id="advanced-optimization" class="note-heading">Advanced Optimization <a href="#advanced-optimization" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are other techniques we can use, such as Conjugate Gradient, BFGS, L-BFGS, etc., which are much faster than Gradient Descent and we often don’t even need to pick a value for <span class="math-inline"><span class="math-run math-style-p">α</span></span>, but they are also far more complicated. For such techniques, it is best to use library functions instead of trying to write them out ourselves.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-07-normal-equation.html" class="prev">&larr; 07. Normal Equation</a>
+  <a href="note-09-multiclass-classification.html" class="next">09. Multiclass Classification &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

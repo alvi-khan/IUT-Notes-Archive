@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05. Insertion Sort - CSE 4303 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4303</a><span>/</span><span class="current">05. Insertion Sort</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4303: Data Structures</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-asymptotic-complexity-and-big-o-notation.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Asymptotic Complexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-binary-search-trees-and-avl-trees.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Binary Search Tree</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-hashing.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Hash Tables</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-heaps-and-heapsort.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Heaps and Heapsort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-insertion-sort.html" class="nav-link active">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Insertion Sort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-introduction-to-algorithms.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Introduction to Algorithms</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-linked-list.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Linked List</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-priority-queue.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Priority Queue</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-queue.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Queue</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-segment-trees.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Segment Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-stacks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Stacks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-trie-prefix-tree.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Trie/Prefix Tree</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 05</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4303</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204303%20%28Data%20Structures%29/Notes/Insertion%20Sort.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Insertion Sort</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (2 sections)</summary>
+  <ul>
+    <li ><a href="#space-complexity">Space Complexity</a></li>
+<li ><a href="#proving-algorithm-correctness">Proving Algorithm Correctness</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>The insertion sort algorithm has a time complexity of <code>O(n<sup>2</sup>)</code>. Consider the following array.</p>
+<p><code class="word-mono-line" style="margin-left:0pt"><span class="word-tab-field" style="min-width:36pt">5<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">2<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">4<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">6<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">1<span class="word-tab-separator">&#9;</span></span>3</code></p>
+<p>The algorithm loops through the array and selects each index position as a key, and compares it to the values before it. This results in having a sorted array every time a new key is selected. The loop does not begin from the first index since the first index is already ‘sorted’. The first key is thus index 1. Inserting it into the correct position we have.</p>
+<p><code class="word-mono-line" style="margin-left:0pt"><span class="word-tab-field" style="min-width:36pt">2<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">5<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">4<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">6<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">1<span class="word-tab-separator">&#9;</span></span>3</code></p>
+<p>The second key is index 2. Thus,</p>
+<p><code class="word-mono-line" style="margin-left:0pt"><span class="word-tab-field" style="min-width:36pt">2<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">4<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">5<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">6<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">1<span class="word-tab-separator">&#9;</span></span>3</code></p>
+<p>Continuing in this pattern:</p>
+<p><code class="word-mono-line" style="margin-left:0pt"><span class="word-tab-field" style="min-width:36pt">2<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">4<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">5<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">6<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">1<span class="word-tab-separator">&#9;</span></span>3</code></p>
+<p><code class="word-mono-line" style="margin-left:0pt"><span class="word-tab-field" style="min-width:36pt">1<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">2<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">4<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">5<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">6<span class="word-tab-separator">&#9;</span></span>3</code></p>
+<p><code class="word-mono-line" style="margin-left:0pt"><span class="word-tab-field" style="min-width:36pt">1<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">2<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">3<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">4<span class="word-tab-separator">&#9;</span></span><span class="word-tab-field" style="min-width:36pt">5<span class="word-tab-separator">&#9;</span></span>6</code></p>
+<p>Although the insertion sort algorithm has a time complexity of <code>O(n<sup>2</sup>)</code>, in practice it is faster than most sorting algorithms. This is due to the fact that it maintains a sorted part in the array. When we insert a value into some position, we know for certain that everything before it is already sorted, so we do not need to go over that part. This reduces the number of operations required.</p>
+<p><br></p>
+<p>Here is the code for the algorithm:</p>
+<div class="code-container">
+  <div class="code-header"><span class="code-lang">C++ · Math annotations</span></div>
+  <pre><code class="math-annotated-code">void insertionSort(int arr[], int n)
+{
+    for (int i=1; i&lt;n; i++)                // <span class="math-inline"><span style="color:#808080;">n&#215;</span><span style="color:#808080;"><span style="color:#808080;">c</span><sub><span style="color:#808080;">1</span></sub></span></span>
+    {
+        int key = arr[i];                  // <span class="math-inline"><span style="color:#808080;">(<span style="color:#808080;">n-1</span>)</span><span style="color:#808080;">&#215;</span><span style="color:#808080;"><span style="color:#808080;">c</span><sub><span style="color:#808080;">2</span></sub></span></span>
+        int j = i;                         // <span class="math-inline"><span style="color:#808080;">(<span style="color:#808080;">n-1</span>)</span><span style="color:#808080;">&#215;</span><span style="color:#808080;"><span style="color:#808080;">c</span><sub><span style="color:#808080;">3</span></sub></span></span>
+        while (arr[j-1] &gt; key &amp;&amp; j &gt; 0)    // <span class="math-inline"><span style="color:#808080;">(<span style="color:#808080;"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span style="color:#808080;">1</span></span><span class="math-nary-upper"><span style="color:#808080;">n-1</span></span></span><span class="math-nary-body"><span style="color:#808080;"><span style="color:#808080;">t</span><sub><span style="color:#808080;">j</span></sub></span></span></span></span>)</span><span style="color:#808080;">&#215;</span><span style="color:#808080;"><span style="color:#808080;">c</span><sub><span style="color:#808080;">4</span></sub></span></span>
+        {
+            arr[j] = arr[j-1];             // <span class="math-inline"><span style="color:#808080;">(<span style="color:#808080;"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span style="color:#808080;">1</span></span><span class="math-nary-upper"><span style="color:#808080;">n-1</span></span></span><span class="math-nary-body"><span style="color:#808080;">(<span style="color:#808080;"><span style="color:#808080;">t</span><sub><span style="color:#808080;">j</span></sub></span><span style="color:#808080;">-1</span>)</span></span></span></span>)</span><span style="color:#808080;">&#215;</span><span style="color:#808080;"><span style="color:#808080;">c</span><sub><span style="color:#808080;">5</span></sub></span></span>
+            j--;                           // <span class="math-inline"><span style="color:#808080;">(<span style="color:#808080;"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span style="color:#808080;">1</span></span><span class="math-nary-upper"><span style="color:#808080;">n-1</span></span></span><span class="math-nary-body"><span style="color:#808080;">(<span style="color:#808080;"><span style="color:#808080;">t</span><sub><span style="color:#808080;">j</span></sub></span><span style="color:#808080;">-1</span>)</span></span></span></span>)</span><span style="color:#808080;">&#215;</span><span style="color:#808080;"><span style="color:#808080;">c</span><sub><span style="color:#808080;">6</span></sub></span></span>
+        }
+        arr[j] = key;                      // <span class="math-inline"><span style="color:#808080;">(<span style="color:#808080;">n-1</span>)</span><span style="color:#808080;">&#215;</span><span style="color:#808080;"><span style="color:#808080;">c</span><sub><span style="color:#808080;">7</span></sub></span></span>
+    }
+}</code></pre>
+</div><p>The number of times each line of code runs is given as comments on the right.</p>
+<p>The <code>for</code> loop has to run a total of <code>(n-1)</code> times and the check has to be done <code>n</code> times since, the extra check being the one that breaks the loop. The <code><span class="highlight-magenta">while</span></code> loop however, performs the check depending on the value of <code>j</code>, and the number of times the code inside runs depends on the array, so the exact value cannot be predicted. The <code><span class="highlight-magenta">while</span></code> loop thus performs its check an unknow number of times <code>t<sub>j</sub></code>, for each run of the <code><span class="highlight-magenta">for</span></code> loop, from <code>1</code> to <code>(n-1)</code>, while the code inside runs <code>(t<sub>j</sub>-1)</code> times.</p>
+<p>Thus, for the algorithm, the total time <code>T(n)</code> is</p>
+<div class="math-block"><span class="math-inline">T(n)=c<sub>1</sub>n+c<sub>2</sub>(n-1)+c<sub>3</sub>(n-1)+c<sub>4</sub>(<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">1</span><span class="math-nary-upper">n-1</span></span><span class="math-nary-body">t<sub>j</sub></span></span>)+c<sub>5</sub>(<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">1</span><span class="math-nary-upper">n-1</span></span><span class="math-nary-body">(t<sub>j</sub>-1)</span></span>)+c<sub>6</sub>(<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">1</span><span class="math-nary-upper">n-1</span></span><span class="math-nary-body">(t<sub>j</sub>-1)</span></span>)+c<sub>7</sub>(n-1)</span></div>
+<p>In the best-case scenario, the array is already sorted. The <code><span class="highlight-magenta">while</span></code> loop is checked <code>(n-1)</code> times, and is immediately found to be false every time (so each break of the loop takes constant time). The code inside the <code><span class="highlight-magenta">while</span></code> loop does not run. Thus,</p>
+<div class="math-block"><span class="math-inline">T(n)=c<sub>1</sub>n+c<sub>2</sub>(n-1)+c<sub>3</sub>(n-1)+c<sub>4</sub>(n-1)+c<sub>7</sub>(n-1)</span></div>
+<p>So, we have a time complexity of <code>O(n)</code>.</p>
+<p>In the worst-case scenario, the array is sorted in reverse. From <code>j<span class="highlight-magenta">=</span><span style="color:#AE81FF;">1</span></code> to <code>j<span class="highlight-magenta">=</span><span style="color:#FE9720;">n</span><span class="highlight-magenta">-</span><span style="color:#AE81FF;">1</span></code>, the <code><span class="highlight-magenta">while</span></code> loop must check its condition <code>j</code> times, and the code inside runs <code>(j-1)</code> times. Thus,</p>
+<div class="math-block"><span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">1</span><span class="math-nary-upper">n-1</span></span><span class="math-nary-body">t<sub>j</sub></span></span>=(1+2+3+…+(n-1))=<span class="math-frac"><span class="math-num">n(n-1)</span><span class="math-den">2</span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">1</span><span class="math-nary-upper">n-1</span></span><span class="math-nary-body">(t<sub>j</sub>-1)</span></span>=(1-1)+(2-1)+…+(n-2)=<span class="math-frac"><span class="math-num">(n-2)(n-1)</span><span class="math-den">2</span></span></span></div>
+<div class="math-block"><span class="math-inline">T(n)=c<sub>1</sub>n+c<sub>2</sub>(n-1)+c<sub>3</sub>(n-1)+c<sub>4</sub><span class="math-frac"><span class="math-num">n(n-1)</span><span class="math-den">2</span></span><span class="math-run math-style-p"> </span>+c<sub>5</sub><span class="math-frac"><span class="math-num">(n-2)(n-1)</span><span class="math-den">2</span></span>+c<sub>6</sub><span class="math-frac"><span class="math-num">(n-2)(n-1)</span><span class="math-den">2</span></span>+c<sub>7</sub>(n-1)</span></div>
+<p>So, we have a time complexity of <code>O(n<sup>2</sup>)</code>.</p>
+<p>A question could be raised about the <code>while</code> loop in the insertion sort algorithm. Since it only exists to search for a value, binary search could be used, which would reduce the time complexity to <code>O(log n)</code> for that part instead of <code>O(n)</code>. However, after finding the position the key needs to be inserted in, the array would need to be shifted, which would take linear time, so the overall effect on the algorithm is the same. On the other hand, if a linked list were used, insertion would take constant time, but binary search cannot be used on a linked list, since it is not an array. So, the search part would again take linear time here, which would again cause the overall algorithm to have the same time complexity.</p>
+<p><strong><br></strong></p>
+
+<h2 id="space-complexity" class="note-heading">Space Complexity <a href="#space-complexity" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Space complexity is a measure of the additional space needed other than the input data, to run the program.</p>
+<p>Take two functions, one which, for some reason, creates a copy of the input array, and another which loops through the input array, swapping values with the help of an extra variable. The space needed by the first function grows linearly with the input size, so it has a space complexity of <code>O(n)</code>. The second function however, will only need that one extra variable regardless of how large the input array is. It has a space complexity of <code>O(1)</code>.</p>
+<p>The insertion sort algorithm needs three new variables to run, the integers <code>i</code>, <code>j</code> and <code>key</code>. Regardless of the input size, it always needs just these three variables. So, although it has a time complexity of <code>O(n<sup>2</sup>)</code>, it has a space complexity of <code>O(1)</code>. There are other sorting algorithms, like merge sort, that have a better time complexity, but worse space complexity.</p>
+<p><strong><br></strong></p>
+
+<h2 id="proving-algorithm-correctness" class="note-heading">Proving Algorithm Correctness <a href="#proving-algorithm-correctness" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>One of the methods used to prove that an algorithm is correct for any given input is called the loop invariant method. It essentially says that the algorithm must have a property, called the loop invariant property, that satisfies the conditions of initialization, maintenance and termination. This means:</p>
+
+<ul class="note-list">
+  <li>The property exists before the loop is initialized
+  </li>
+  <li>The property is true before every iteration, and after every iteration
+  </li>
+  <li>The property is true at the end of the loop
+  </li>
+</ul>
+<p>For insertion sort, this property is that it always has a sorted part of the array. During initialization, the value of index <code>0</code> is ‘sorted’. At the beginning and end of each loop, the sorted part is still there. At the end of the loop we have a completely sorted array.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-04-heaps-and-heapsort.html" class="prev">&larr; 04. Heaps and Heapsort</a>
+  <a href="note-06-introduction-to-algorithms.html" class="next">06. Introduction to Algorithms &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

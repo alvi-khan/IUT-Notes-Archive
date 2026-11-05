@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12. JSP Expression Language - CSE 4635 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4635</a><span>/</span><span class="current">12. JSP Expression Language</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4635: Web Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-web-architecture.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Web Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-http.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">HTTP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-xml.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">XML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-document-type-definition.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Document Type Definition</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-servlets.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Servlets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-request-dispatchers.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Request Dispatchers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-session-management.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Session Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-servlet-filters.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Servlet Filters</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-jsp.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">JSP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-javabeans.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">JavaBeans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-architectural-patterns.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Architectural Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-jsp-expression-language.html" class="nav-link active">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">JSP Expression Language</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-jsp-standard-tag-libraries.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">JSP Standard Tag Libraries</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-javascript.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">JavaScript</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-dom-manipulation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">DOM Manipulation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-json.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">JSON</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-distributed-objects.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Distributed Objects</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-web-services.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Web Services</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-component-architecture.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Component Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-20-jakarta-ee.html" class="nav-link ">
+    <span class="nav-num">20.</span>
+    <span class="nav-text">Jakarta EE</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-21-design-patterns.html" class="nav-link ">
+    <span class="nav-num">21.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-22-enterprise-java-beans.html" class="nav-link ">
+    <span class="nav-num">22.</span>
+    <span class="nav-text">Enterprise Java Beans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-23-java-persistence-api.html" class="nav-link ">
+    <span class="nav-num">23.</span>
+    <span class="nav-text">Java Persistence API</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 12</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4635</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204635%20%28Web%20Architecture%29/Notes/12.%20JSP%20Expression%20Language.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">JSP Expression Language</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (2 sections)</summary>
+  <ul>
+    <li ><a href="#el-operators">EL Operators</a></li>
+<li ><a href="#el-identifiers">EL Identifiers</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p><strong><span class="highlight-cyan">Expression Language</span></strong> (EL) was introduced in JSP 2.0 with the purpose of simplifying the process of accessing data from bean objects and implicit objects. EL provides simple ways to access attribute and parameter values. Note that <strong><span class="highlight-cyan">JSP EL Expressions</span></strong> are not the same as JSP Expressions.</p>
+
+<ul class="note-list">
+  <li>JSP EL Expression:&nbsp;&nbsp;&nbsp;&nbsp;<code><span style="color:#F97583;">${</span><span style="color:#D1D5DA;">expression</span><span style="color:#F97583;">}</span></code>
+  </li>
+  <li>JSP Expression:&nbsp;&nbsp;&nbsp;&nbsp;<code><span style="color:#F97583;">&lt;%=</span><span style="color:#D1D5DA;">javaExpression</span><span style="color:#F97583;">%&gt;</span></code>
+  </li>
+</ul>
+<p>EL is yet another attempt to reduce the amount of overlap between Java and HTML code.</p>
+<p>Example:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">&lt;head&gt;
+    &lt;title&gt;Expression Language Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+${1 &lt; 2}
+${1 + 2 + 3}
+&lt;/body&gt;
+JSP</code></pre>
+</div>
+<figure class="note-figure"><img src="../images/note-12/image2.svg" alt="Picture 6" loading="lazy" class="note-img" width="58" height="44" style="width: min(100%, 58px); aspect-ratio: 58 / 44;" /></figure>
+<p><br></p>
+
+<h2 id="el-operators" class="note-heading">EL Operators <a href="#el-operators" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are five types of <strong><span class="highlight-cyan">operators</span></strong> we can use inside an EL expressions, arithmetic operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>), grouping operators (<code>()</code>), logical operators, (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>), relational operators (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>), the <code><span style="color:#F97583;">empty</span></code> keyword and conditional operators (<code>? :</code>).</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">${(6 * 5) + 5}  &lt;%-- = 35 --%&gt;
+${(x &gt;= min) &amp;&amp; (x &lt;= max)}
+${(empty name)} &lt;%-- returns true if name is &quot;&quot; or null --%&gt;
+JSP</code></pre>
+</div>
+
+<h2 id="el-identifiers" class="note-heading">EL Identifiers <a href="#el-identifiers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Identifiers</span></strong> are used to refer to objects. User-made objects fall into one of the JSP scopes and are called <strong><span class="highlight-cyan">scoped variables</span></strong>. However, there are <strong><span class="highlight-cyan">11 identifiers</span></strong> that we cannot use to name our own objects. These are the <strong><span class="highlight-cyan">implicit objects</span></strong> and they have fixed scopes.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Category</strong></p></th><th><p><strong>Implicit Object</strong></p></th><th><p><strong>Description</strong></p></th></tr></thead><tbody><tr><td><p>JSP</p></td><td><p><code><span style="color:#79B8FF;">pageContext</span></code></p></td><td><p>Used to access JSP implicit objects.</p></td></tr><tr><td rowspan="4"><p>Scopes</p></td><td><p><code><span style="color:#79B8FF;">pageScope</span></code></p></td><td><p>A Map object associating names and values of page scoped attributes.</p></td></tr><tr><td><p><code><span style="color:#79B8FF;">requestScope</span></code></p></td><td><p>A Map object associating names and values of request scoped attributes.</p></td></tr><tr><td><p><code><span style="color:#79B8FF;">sessionScope</span></code></p></td><td><p>A Map object associating names and values of session scoped attributes.</p></td></tr><tr><td><p><code><span style="color:#79B8FF;">applicationScope</span></code></p></td><td><p>A Map object associating names and values of application scoped attributes.</p></td></tr><tr><td rowspan="2"><p>Request Parameters</p></td><td><p><code><span style="color:#79B8FF;">p</span><span style="color:#79B8FF;">aram</span></code></p></td><td><p>Maps a request parameter name to a single String parameter value.</p></td></tr><tr><td><p><code><span style="color:#79B8FF;">paramValues</span></code></p></td><td><p>Maps a request parameter name to an array of values.</p></td></tr><tr><td rowspan="2"><p>Request Headers</p></td><td><p><code><span style="color:#79B8FF;">h</span><span style="color:#79B8FF;">eader</span></code></p></td><td><p>Maps a request header name to a single header value.</p></td></tr><tr><td><p><code><span style="color:#79B8FF;">headerValues</span></code></p></td><td><p>Maps a request header name to an array of values.</p></td></tr><tr><td><p>Cookies</p></td><td><p><code><span style="color:#79B8FF;">c</span><span style="color:#79B8FF;">ookie</span></code></p></td><td><p>A Map object storing the cookies accompanying the request by name.</p></td></tr><tr><td><p>Initialization Parameters</p></td><td><p><code><span style="color:#79B8FF;">initParam</span></code></p></td><td><p>A Map object storing the context initialization parameters of the web application by name.</p></td></tr></tbody></table></div><p>Note that the JSP implicit objects that we have studied earlier on are not the same as the JSP EL identifier implicit objects.</p>
+<p>Examples:</p>
+
+<ul class="note-list">
+  <li><code><span style="color:#F97583;">${</span><span style="color:#79B8FF;">pageContext</span><span style="color:#D1D5DA;">.</span><span style="color:#79B8FF;">response</span><span style="color:#F97583;">}</span></code> evaluates to the <code><span style="color:#FFAB70;">response</span><span style="color:#FFAB70;"> </span></code>JSP implicit object.
+  </li>
+  <li><code><span style="color:#F97583;">${</span><span style="color:#79B8FF;">param</span><span style="color:#D1D5DA;">.</span><span style="color:#79B8FF;">name</span><span style="color:#F97583;">}</span></code> is equivalent to <code><span style="color:#FFAB70;">request</span><span style="color:#D1D5DA;">.</span><span style="color:#B392F0;">getParameter</span><span style="color:#D1D5DA;">(</span><span style="color:#9ECBFF;">&quot;name&quot;</span><span style="color:#D1D5DA;">)</span></code>
+  </li>
+  <li><code><span style="color:#F97583;">${</span><span style="color:#79B8FF;">cookie</span><span style="color:#D1D5DA;">.</span><span style="color:#79B8FF;">name</span><span style="color:#D1D5DA;">.</span><span style="color:#79B8FF;">value</span><span style="color:#F97583;">}</span></code> is equivalent to
+  </li>
+</ul>
+<p><code><span style="color:#F97583;">if </span><span style="color:#D1D5DA;">(</span><span style="color:#79B8FF;">cookie</span><span style="color:#D1D5DA;">.</span><span style="color:#B392F0;">getName</span><span style="color:#D1D5DA;">().</span><span style="color:#B392F0;">equals</span><span style="color:#D1D5DA;">(</span><span style="color:#9ECBFF;">&quot;name&quot;</span><span style="color:#D1D5DA;">))    val </span><span style="color:#F97583;">= </span><span style="color:#79B8FF;">cookie</span><span style="color:#D1D5DA;">.</span><span style="color:#B392F0;">getValue</span><span style="color:#D1D5DA;">();</span></code></p>
+<p><br></p>
+<p>Using both Java Expressions and Java EL Expressions:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">&lt;%-- index.jps --%&gt;
+&lt;html&gt;
+&lt;body&gt;
+&lt;%
+    application.setAttribute(&quot;author&quot;, &quot;someone&quot;); &lt;%-- JSP Expression --%&gt;
+    application.setAttribute(&quot;site&quot;, &quot;www.example.com&quot;);
+%&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+JSP
+
+
+&lt;%-- display.jps --%&gt;
+&lt;html&gt;
+&lt;body&gt;
+Developer Name: ${applicationScope.author}  &lt;br&gt; &lt;%-- JSP EL Expression --%&gt;
+Website:        ${applicationScope.site}
+&lt;/body&gt;
+&lt;/html&gt;
+JSP</code></pre>
+</div>
+<p>Using JavaBeans:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">// employee.java
+
+import java.io.Serializable;
+
+public class Employee implements Serializable {
+    private int id;
+    public Employee() {
+    }
+    public int getId() {
+        return id;
+    }
+}
+JAVA
+
+
+&lt;%-- display.jps --%&gt;
+&lt;html&gt;
+&lt;body&gt;
+&lt;c:forEach items=&quot;${requestScope.employeeList}&quot; var=&quot;emp&quot;&gt;
+    &lt;c:out value=&quot;${emp.id}&quot; /&gt;
+&lt;/c:forEach&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+<p>The for loop is being implemented using <strong><span class="highlight-cyan">JSTL</span></strong>, which we will be studying next.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-11-architectural-patterns.html" class="prev">&larr; 11. Architectural Patterns</a>
+  <a href="note-13-jsp-standard-tag-libraries.html" class="next">13. JSP Standard Tag Libraries &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

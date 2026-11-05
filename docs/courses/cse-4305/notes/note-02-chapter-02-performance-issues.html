@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Chapter 2: Performance Issues - CSE 4305 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4305</a><span>/</span><span class="current">02. Chapter 2: Performance Issues</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4305: Computer Organization and Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 01</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-performance-issues.html" class="nav-link active">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Performance Issues</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-top-level-view-of-computer.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Top-Level View of Computer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-cache-memory.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Cache Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-internal-memory.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Internal Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-external-memory.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6: External Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-input-output.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7: Input/Output</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-operation-system-support.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 8: Operation System Support</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-09-number-systems.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 9: Number Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-10-computer-arithmetic.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 10: Computer Arithmetic</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-11-digital-logic.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Digital Logic</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-12-characteristics-and-functions-of-instruction-sets.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Instruction Sets – Characteristics and Functions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-chapter-13-addressing-modes-and-formats-of-instruction-sets.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Chapter 13: Instruction Sets – Addressing Modes and Formats</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-chapter-14-processor-structure-and-function.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Chapter 14: Processor Structure and Function</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-chapter-20-control-unit-operation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Chapter 20: Control Unit Operation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-introduction-to-computer-organization-and-architecture.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Introduction to Computer Organization and Architecture</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 02</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4305</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204305%20%28Computer%20Organization%20and%20Architecture%29/Notes/Chapter%2002%20-%20Performance%20Issues.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 2: Performance Issues</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (15 sections)</summary>
+  <ul>
+    <li ><a href="#1-designing-for-performance">2.1 Designing for Performance</a></li>
+<li style="padding-left: 1rem;"><a href="#microprocessor-speed">Microprocessor Speed</a></li>
+<li style="padding-left: 1rem;"><a href="#performance-balance">Performance Balance</a></li>
+<li style="padding-left: 1rem;"><a href="#improvements-in-chip-organization-and-architecture">Improvements in Chip Organization and Architecture</a></li>
+<li ><a href="#2-multicore-mic-and-gpgpus">2.2 Multicore, MIC and GPGPUs</a></li>
+<li ><a href="#3-ahmdahl-s-law-and-little-s-law">2.3 Ahmdahl’s Law and Little’s Law</a></li>
+<li style="padding-left: 1rem;"><a href="#ahmdahl-s-law">Ahmdahl’s Law</a></li>
+<li style="padding-left: 1rem;"><a href="#little-s-law">Little’s Law</a></li>
+<li ><a href="#4-basic-measures-of-computer-performance">2.4 Basic Measures of Computer Performance</a></li>
+<li style="padding-left: 1rem;"><a href="#clock-speed">Clock Speed</a></li>
+<li style="padding-left: 1rem;"><a href="#instruction-execution-rate">Instruction Execution Rate</a></li>
+<li ><a href="#5-calculating-the-mean">2.5 Calculating the Mean</a></li>
+<li ><a href="#6-benchmarks-and-spec">2.6 Benchmarks and SPEC</a></li>
+<li style="padding-left: 1rem;"><a href="#benchmark-principles">Benchmark Principles</a></li>
+<li style="padding-left: 1rem;"><a href="#spec-benchmarks">SPEC Benchmarks</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="1-designing-for-performance" class="note-heading">2.1 Designing for Performance <a href="#1-designing-for-performance" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Every year, computers get cheaper but have greater performance and capacity. Processors have become so cheap that they can simply be thrown away, while applications have reached astounding levels of complexity and power. The funny part is that the basic building blocks of today’s computers are the same as the ones of the IAS computer. The techniques for squeezing the maximum performance out of the materials used have just become increasingly sophisticated.</p>
+
+<h3 id="microprocessor-speed" class="note-heading">Microprocessor Speed <a href="#microprocessor-speed" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The evolution of processors continues to meet Moore’s law, which leads to chip makers releasing a new generation of chips every three years, with four times as many transistors. In memory chips, the capacity of DRAM quadruples every three years, while in microprocessors, new circuits with reduced separation distances improves performance four or five-fold every three years. This raw speed however, does not achieve its full potential without constantly being given work in the form of instructions. Anything that slows down the flow of incoming work will hinder the true capabilities of these chips. Processor designers must therefore come up with elaborate techniques to increase this flow. Such techniques include:</p>
+
+<ul class="note-list">
+  <li>Pipelining: Instructions are executed in multiple stages. This method allows the processor to work on multiple instructions at the same time, putting each instruction at a different stage, similar to how assembly line manufacturing works. For example, while one instruction is being executed, the processor is decoding the next instruction and fetching the one after that and so on.
+  </li>
+  <li>Branch Prediction: The processor looks ahead into the instruction code fetched from memory to predict which groups of instructions are likely to be executed next. If it is able to guess correctly, it can prefetch those instructions and buffer them so that there is no delay when their execution begins. More sophisticated examples may prefetch multiple branches instead of just one.
+  </li>
+  <li>Superscalar Execution: This is the ability to issue more than one instruction in every clock cycle, thus allowing multiple parallel pipelines.
+  </li>
+  <li>Data Flow Analysis: The processor analyses which instructions are dependent on each other’s results, thus creating an optimized schedule of instructions. Instructions are scheduled to be executed when ready instead of the original program order, which prevents unnecessary delay.
+  </li>
+  <li>Speculative Execution: Using branch prediction and data flow analysis, some processors execute instructions that are likely to be needed ahead of their actual appearance in the program execution, storing results in temporary locations.
+  </li>
+</ul>
+
+<h3 id="performance-balance" class="note-heading">Performance Balance <a href="#performance-balance" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>While processors have improved at astounding speeds, other important components have failed to keep up. This results in the need to look for performance balance, an adjustment to the organization and architecture of computers to compensate for the mismatch in capabilities of the various components.</p>
+<p>The problems created by such mismatches is particularly critical at the interface between the processor and main memory. Processors are extremely fast compared to the speed at which data can be transferred between the two components. This pathway is responsible for carrying a constant flow of data and instructions, so any bottlenecks here results in an idle processor. A few architectural changes that can be made to handle this problem are:</p>
+
+<ul class="note-list">
+  <li>Using a wider data bus, which increases the number of bits that can be retrieved at a time from memory
+  </li>
+  <li>Change DRAM interface to include cache, thus buffering more data
+  </li>
+  <li>Include complex and efficient cache structures between the processor and main memory to reduce the frequency of memory access
+  </li>
+  <li>Increase the bandwidth of the interconnect by using faster buses
+  </li>
+</ul>
+<p>Another major problem is the slow speed of I/O devices. Although modern I/O devices have intensive demands, processors are capable of handling those demands. The problem occurs in transmitting data between processors and I/O devices. Improvement strategies here include caching and buffering schemes, the use of faster and more elaborate interconnection structures and dedicated microprocessors for I/O devices.</p>
+<p>The main factor to consider is the balance between demands from different components. We must consider the facts that the rate at which performance is changing in various technological areas is wildly different from one element to the next and that new applications and new peripheral devices are constantly changing the nature of the demand on the system in terms of typical instruction profile and data access patterns.</p>
+<p><br></p>
+
+<h3 id="improvements-in-chip-organization-and-architecture" class="note-heading">Improvements in Chip Organization and Architecture <a href="#improvements-in-chip-organization-and-architecture" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The search for balance does not prevent the need to increase processor speeds. There are three approaches to this:</p>
+
+<ul class="note-list">
+  <li>Increasing hardware speed by packing gates that are smaller more tightly onto the processor chip. The decreased distance between gates decreases propagation times for signals, making the processor faster. Increasing the clock rate also helps since it means individual operations are executed more rapidly.
+  </li>
+  <li>Increasing size and speed of caches between the processor and main memory. Dedicating some space in the processor itself to use as cache (this is now 50%) can drop cache access times significantly.
+  </li>
+  <li>Making changes to the organization and architecture of processors to improve the effective speed of instruction execution.
+  </li>
+</ul>
+<p>Increasing clock speed and logic density leads to some problems too:</p>
+
+<ul class="note-list">
+  <li>Heat generated from power is difficult to dispose of due to the high density and speed of chips.
+  </li>
+  <li>The speed at which electrons flow through chips is restricted by the resistance and capacitance of the metal wires connecting them, called the RC product. As components get smaller, the wires get thinner and closer together, which increases the RC product which leads to increased delay, called the RC delay.
+  </li>
+  <li>Memory access speeds (latency) and transfer speeds (throughput) are slower than processor speeds.
+  </li>
+</ul>
+<p>The main strategies being used to increase performance right now are increasing cache capacity, since higher chip density means more cache memory can be put on the chip itself, and making instruction execution logic more complex, to allow parallel execution of instructions. Simply increasing clock rate is no longer an option, since power consumption is becoming too high. The image below shows this trend:</p>
+<figure class="note-figure"><img src="../images/note-02/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="431" height="260" style="width: min(100%, 431px); aspect-ratio: 431 / 260;" /></figure>
+<p>Instead, manufacturers are now relying on making use of the increasing number of transistors, as well as developing multicore chips.</p>
+<p><br></p>
+
+<h2 id="2-multicore-mic-and-gpgpus" class="note-heading">2.2 Multicore, MIC and GPGPUs <a href="#2-multicore-mic-and-gpgpus" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The concept of a multicore chip is to place multiple processors on the same chip, along with a shared cache. This provides the potential to increase performance without increasing clock rate. Larger caches are also used since power consumption of memory logic is much lower than that of processor logic. There are now levels of caches on the chip, with the first and perhaps second levels being dedicated to individual processors, and those above being shared. Manufacturers are now in the process of making a huge leap forward, to more than 50 cores per chip, which has been given the name many integrated core (MIC).</p>
+<p>The multicore and MIC strategies involve a collection of general-purpose processors on a single chip. Another design option is to add graphics processing units (GPUs) onto the same chip, using specialised cores to handle video processing and other tasks. The GPU is designed to perform parallel operations on graphics data. Since GPUs can perform parallel operations on multiple sets of data, they are being used on applications that require repetitive computations. This has blurred the line between a GPU and a CPU, which has given rise to the term General Purpose Computing on GPUs (GPGPUs).</p>
+<p><br></p>
+
+<h2 id="3-ahmdahl-s-law-and-little-s-law" class="note-heading">2.3 Ahmdahl’s Law and Little’s Law <a href="#3-ahmdahl-s-law-and-little-s-law" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We will now look at two laws that provide insight into the performance of parallel and multicore systems.</p>
+
+<h3 id="ahmdahl-s-law" class="note-heading">Ahmdahl’s Law <a href="#ahmdahl-s-law" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Advances in technology and changes in design are constantly being made to improve system performance. Use of parallel processors, memory cache hierarchy, speeding up memory access time and I/O transfer rate are all examples. However, it is important to note that speeding up one aspect of technology or design does not necessarily result in a corresponding improvement in overall performance. This limitation is captured through Ahmdahl’s Law.</p>
+<p>Ahmdahl’s Law deals with the potential speedup of a program when using multiple processors as opposed to a single processor. It takes a program that has a total execution time <span class="math-inline"><span class="math-run math-style-p">T</span></span>, a fraction <span class="math-inline"><span class="math-run math-style-p">f</span></span> that is inifinitely parallelizable and a fraction <span class="math-inline">(<span class="math-run math-style-p">1-f</span>)</span> that is sequential. Thus, if <span class="math-inline"><span class="math-run math-style-p">N</span></span> processors were used, the change in execution time would only come from the fraction that is capable of running in parallel.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Speedup=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">T</span>(<span class="math-run math-style-p">1-f</span>)<span class="math-run math-style-p">+Tf</span></span><span class="math-den"><span class="math-run math-style-p">T</span>(<span class="math-run math-style-p">1-f</span>)<span class="math-run math-style-p">+</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">Tf</span></span><span class="math-den"><span class="math-run math-style-p">N</span></span></span>)</span></span></span></div>
+<p>From this equation, we observe two things. First, when <span class="math-inline"><span class="math-run math-style-p">f</span></span> is small, the use of parallel processors has little effect. Second, as <span class="math-inline"><span class="math-run math-style-p">N</span></span> approaches infinity, we reach an upper bound of <span class="math-inline">(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">1-f</span></span></span>)</span>, meaning there are diminishing returns for using more processors.</p>
+<p>Thus, to properly exploit the power of parallel processing, the software that runs on machines with multiple cores must be adapted to a highly parallel execution environment.</p>
+<p>Ahmdahl’s Law can be generalized to evaluate any design or technical improvement to a computer system. For any enhancement to a feature,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Speedup=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">Performance after enhancement</span></span><span class="math-den"><span class="math-run math-style-p">Performance before enhancement</span></span></span></span></div>
+<p>For a feature that is used during a fraction <span class="math-inline"><span class="math-run math-style-p">f</span></span> of the execution time, and enhancement of that feature results in a speedup <span class="math-inline"><span class="math-run math-style-p">S</span><span class="math-run math-style-p">U</span><sub><span class="math-run math-style-p">f</span></sub></span> for that feature, the overall speedup of the system is</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Speedup=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den">(<span class="math-run math-style-p">1-f</span>)<span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">f</span></span><span class="math-den"><span class="math-run math-style-p">S</span><span class="math-run math-style-p">U</span><sub><span class="math-run math-style-p">f</span></sub></span></span></span></span></span></div>
+
+<h3 id="little-s-law" class="note-heading">Little’s Law <a href="#little-s-law" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can apply Little’s Law to any system that is statistically in a steady state and in which there is no leakage. Say we have a steady state system in which items arrive at an average rate of <span class="math-inline"><span class="math-run math-style-p">λ</span></span> items per unit time and stay in the system for an average of <span class="math-inline"><span class="math-run math-style-p">W</span></span> units of time. There is an average of <span class="math-inline"><span class="math-run math-style-p">L</span></span> units in the system at any one time, so</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">L=λW</span></span></div>
+<p>Using queuing theory terminology, Little’s Law applies to a queuing system. If there is a server providing some service to items, it will serve an item immediately if it is idle. If the server is not idle, incoming items will join a queue. There may be a single queue for one or more servers, or multiple queues, one for each server. This theory can be applied to a processor providing services to processes, a transmission line providing transmission services to packets of data or an I/O device providing read or write services to I/O requests.</p>
+
+<h2 id="4-basic-measures-of-computer-performance" class="note-heading">2.4 Basic Measures of Computer Performance <a href="#4-basic-measures-of-computer-performance" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>While evaluating processor hardware and setting new system requirements, performance is one key factor to consider, along with cost, size, security, reliability and power consumption. However, performance is difficult to compare among different processors, even those from the same family. Raw speed is far less important than how a processor actually performs when executing a given application, and that depends on a lot of other factors like the instruction set, implementation language, efficiency of the compiler and skill of programming the application. We need to take all of this into consideration when benchmarking processors.</p>
+<p>First, we will look at raw speed, specifically, the clock speed and instruction execution rate.</p>
+
+<h3 id="clock-speed" class="note-heading">Clock Speed <a href="#clock-speed" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Every operation performed by a processor is governed by a system clock. Typically, each operation begins with the pulse of the clock, which means the speed of the processor is dictated by the pulse frequency, measured in cycles per second, or hertz (Hz). The pulses are generated by a quartz crystal, which generates a constant sine wave while power is applied. This is converted into a digital voltage pulse stream, which in turn goes to the processor circuitry. The rate of pulses is called the clock rate or clock speed. Each pulse is called a clock cycle, or clock tick. The time between pulses is the clock time.</p>
+<p>The clock rate is not chosen arbitrarily. It must be appropriate for the physical layout of the processor. Actions in the processor require signals to be sent from on element to another, and when they are sent, it takes some time for things to settle down so that the logic level can accurately be determined. Depending on the physical layout, some signals may change more rapidly than others, so operations must be synchronized and paced to make sure the proper electrical signals are available for each operation.</p>
+<p>The execution of a single instruction has multiple steps, like fetching the instruction, decoding it, loading and storing data, etc. This means each instruction will take multiple clock cycles to complete. Additionally, if pipelining is being used, multiple instructions are executing simultaneously. Thus, a simple comparison of clock speeds will not give us enough information to compare processor performance.</p>
+
+<h3 id="instruction-execution-rate" class="note-heading">Instruction Execution Rate <a href="#instruction-execution-rate" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A processor is driven by a clock with a constant frequency <span class="math-inline"><span class="math-run math-style-p">f</span></span>, or a constant time cycle <span class="math-inline"><span class="math-run math-style-p">τ</span></span> where <span class="math-inline"><span class="math-run math-style-p">τ=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">f</span></span></span></span>. If a given program, or part of program has a total of <span class="math-inline"><span class="math-run math-style-p">I</span><sub><span class="math-run math-style-p">C</span></sub></span> instructions, and the <span class="math-inline"><span class="math-run math-style-p">i</span></span><sup>th</sup> instruction <span class="math-inline"><span class="math-run math-style-p">I</span><sub><span class="math-run math-style-p">i</span></sub></span>, requires <span class="math-inline"><span class="math-run math-style-p">CP</span><span class="math-run math-style-p">I</span><sub><span class="math-run math-style-p">i</span></sub></span> cycles to complete, then the average cycles per instruction, <span class="math-inline"><span class="math-run math-style-p">CPI</span></span>, is given by</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">CPI=</span><span class="math-frac"><span class="math-num"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">CP</span><span class="math-run math-style-p">I</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">I</span><sub><span class="math-run math-style-p">i</span></sub>)</span></span></span><span class="math-den"><span class="math-run math-style-p">I</span><sub><span class="math-run math-style-p">C</span></sub></span></span></span></div>
+<p>Thus, the time needed to execute the program can be given by</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">T=</span><span class="math-run math-style-p">I</span><sub><span class="math-run math-style-p">C</span></sub><span class="math-run math-style-p">&#215;CPI&#215;τ</span></span></div>
+<p>We can refine this formula by recognizing that each instruction execution actually has two parts, work done by the processor and a word being transferred to or from memory, and that the memory cycle time is different from the processor cycle time, and may be greater. If an instruction takes <span class="math-inline"><span class="math-run math-style-p">p</span></span> instruction cycles to be decoded and executed, <span class="math-inline"><span class="math-run math-style-p">m</span></span> memory references, and the ratio of memory cycle time to processor cycle time is <span class="math-inline"><span class="math-run math-style-p">k</span></span>, then</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">T=</span><span class="math-run math-style-p">I</span><sub><span class="math-run math-style-p">C</span></sub><span class="math-run math-style-p">&#215;</span>[<span class="math-run math-style-p">p+</span>(<span class="math-run math-style-p">m&#215;k</span>)]<span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">τ</span></span></div>
+<p>The five performance factors, <span class="math-inline"><span class="math-run math-style-p">I</span><sub><span class="math-run math-style-p">C</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">p</span></span>, <span class="math-inline"><span class="math-run math-style-p">m</span></span>, <span class="math-inline"><span class="math-run math-style-p">k</span></span> and <span class="math-inline"><span class="math-run math-style-p">τ</span></span>, are influenced by four system attributes, the design of the instruction set (instruction set architecture), compiler technology (how effectively the compiler produces an efficient machine language program from a high-level language program), processor implementation and cache and memory hierarchy.</p>
+<p>A common measure for performance of a processor is the rate at which instructions are executed. Since this number is very high, it is expressed in millions as millions of instructions per second (MIPS).</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">MIPS rate=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">I</span><sub><span class="math-run math-style-p">C</span></sub></span><span class="math-den"><span class="math-run math-style-p">T&#215;</span><span class="math-run math-style-p">10</span><sup><span class="math-run math-style-p">6</span></sup></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">f</span></span><span class="math-den"><span class="math-run math-style-p">CPI&#215;</span><span class="math-run math-style-p">10</span><sup><span class="math-run math-style-p">6</span></sup></span></span></span></div>
+<p>Another common performance measure deals with just floating-point instructions, and is expressed in millions of floating-point operations per second (MFLOPS).</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">MFLOPS rate=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">Number of executed floating-point operations in a program</span></span><span class="math-den"><span class="math-run math-style-p">Execution Time&#215;</span><span class="math-run math-style-p">10</span><sup><span class="math-run math-style-p">6</span></sup></span></span></span></div>
+<p><br></p>
+
+<h2 id="5-calculating-the-mean" class="note-heading">2.5 Calculating the Mean <a href="#5-calculating-the-mean" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A single number, like execution time or memory consumed, is often used to characterized performance and compare systems, albeit in a very simplified manner. The use of benchmarks to compare systems involves using mean values of data points related to execution. There are a few alternatives to finding this mean value, the three most common being the arithmetic mean, the geometric mean and the harmonic mean.</p>
+<p>The arithmetic mean (AM) is appropriate if the sum of all the measurements is a meaningful and interesting value, such as comparing execution time performance for several systems. We could take a program and run it several times with different inputs on a particular system, and find the arithmetic mean of all the runs. This would give us a good measure of the programs performance on that system, and a good number to use to compare between systems. The AM for a time-based variable such as execution time, has the property of being directly proportional to the total time, so if total time doubles, AM doubles.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">AM=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">+…+</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">n</span></sub></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub></span></span></span></div>
+<p>For some cases, the execution rate may be viewed as more useful. This could be the instruction execution rate or the program execution rate. Say we have a benchmark program with <span class="math-inline"><span class="math-run math-style-p">Z</span></span> operations, for which we measure the execution times for different systems. Thus, for the <span class="math-inline"><span class="math-run math-style-p">i</span></span><sup>th</sup> program, the execution rate <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">Z</span></span><span class="math-den"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">i</span></sub></span></span></span>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">AM=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">i</span></sub></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">Z</span></span><span class="math-den"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">i</span></sub></span></span></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">Z</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">i</span></sub></span></span></span></span></span></div>
+<p>The arithmetic mean execution rate is proportional to the sum of the inverse execution times. This is simply put, a weird thing to figure out. It would have been much nicer if the arithmetic mean had simple been inversely proportional to the sum of the execution times. The harmonic mean however, gives us exactly this:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">HM=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span></span><span class="math-den"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub></span></span><span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub></span></span><span class="math-run math-style-p">+…+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">n</span></sub></span></span></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span></span><span class="math-den"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub></span></span></span></span></span></span></span></div>
+<p>It is easier to get a feel of how AM and HM behave rather than how geometric mean (GM) behaves. Firstly, with respect to changes in values, GM gives equal importance to all values. A change in 10% in the largest value in a data set will have a considerable effect in AM, while the same change in the smallest value will seem to have no effect. GM on the other hand, will show the same change for both cases.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">GM=</span><sup><span class="math-run math-style-p">n</span></sup>&radic;(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">&#215;…&#215;</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">n</span></sub>)<span class="math-run math-style-p">=</span>(<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∏</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub></span></span>)<sup><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></sup><span class="math-run math-style-p">=</span><span class="math-run math-style-p">e</span><sup><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-func"><span class="math-run math-style-p">ln</span></span> (<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub>)</span></span></sup></span></div>
+<p>One observation with GM is that the GM of a ratio is equal to the ratio of the GMs, i.e.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">GM=</span>(<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∏</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i</span></sub></span><span class="math-den"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">i</span></sub></span></span></span></span>)<sup><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></sup><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num">(<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∏</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">Z</span><sub><span class="math-run math-style-p">i</span></sub></span></span>)<sup><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></sup></span><span class="math-den">(<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∏</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">i</span></sub></span></span>)<sup><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></sup></span></span></span></div>
+<p>There is one drawback to GM when used with execution times. There is a possibility that, as values increase, the GM may increase or decrease, as opposed to AM which is guaranteed to increase. This is non-intuitive.</p>
+<p>We also have something called a functional mean (FM). For a continuous monotonic function, the functional mean for <span class="math-inline"><span class="math-run math-style-p">n</span></span> positive real numbers is:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">FM=</span><span class="math-run math-style-p">f</span><sup><span class="math-run math-style-p">-1</span></sup>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub>)<span class="math-run math-style-p">+f</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub>)<span class="math-run math-style-p">+…+f</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">n</span></sub>)</span><span class="math-den"><span class="math-run math-style-p">n</span></span></span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">f</span><sup><span class="math-run math-style-p">-1</span></sup>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub>)</span></span>)</span></div>
+<p>For <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=x</span></span>, the FM is the AM. For <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-func"><span class="math-run math-style-p">ln</span></span> <span class="math-run math-style-p">x</span></span>, the FM is the GM and for <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">x</span></span></span></span>, the FM is the HM.</p>
+<p><strong><br></strong></p>
+
+<h2 id="6-benchmarks-and-spec" class="note-heading">2.6 Benchmarks and SPEC <a href="#6-benchmarks-and-spec" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="benchmark-principles" class="note-heading">Benchmark Principles <a href="#benchmark-principles" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Measures like MIPS or MFLOPS are inadequate to evaluate the performance of processors. There are differences in instruction sets (RISC vs CISC) and different types of programs. This has led to systems being tested on benchmark programs, so the same set of programs can be run on different machines and the execution times compared.  The characteristics of a benchmark program are:</p>
+
+<ul class="note-list">
+  <li>Written in high-level language, making it portable across different machines
+  </li>
+  <li>Representative of a particular domain, like systems, numerical or commercial
+  </li>
+  <li>Easily measurable
+  </li>
+  <li>Wide distribution of tasks
+  </li>
+</ul>
+
+<h3 id="spec-benchmarks" class="note-heading">SPEC Benchmarks <a href="#spec-benchmarks" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We now have standard benchmarks suites for industrial and academic and research communities, that use a collection of benchmark programs that attempt to provide a representation of a system in a particular field. The best-known collection of benchmark suites is from the Standard Performance Evaluation Corporation (SPEC), with the best one being the SPEC CPU2006, which concentrates on measuring performance for applications that spend most of their time with computation rather than I/O. The CPU2006 suite is based on actual applications rather than artificial or synthetic cases, which makes results much more reliable. It consists of 12 integer benchmarks and 17 floating point benchmarks, written in C, C++ and Fortran, and consisting of more than 3 million lines of code.</p>
+<p>SPEC documentation uses the following terms regularly:</p>
+
+<ul class="note-list">
+  <li>Benchmark: Simple, a program
+  </li>
+  <li>System Under Test
+  </li>
+  <li>Reference Machine: The system used by SPEC to establish a baseline performance for all benchmarks. The benchmark results on the system under test are compared to those of the reference machine.
+  </li>
+  <li>Base Metric: Strict guidelines that all compilers must follow during testing
+  </li>
+  <li>Peak Metric: These are used to optimize the system performance by changing compilation settings.
+  </li>
+  <li>Speed Metric: A measurement of the time it takes to execute a compiled benchmark. This gives us a way to compare the ability of a computer to complete single tasks.
+  </li>
+  <li>Rate Metric: Used to measure the rate of task accomplishment.
+  </li>
+</ul>
+<p>Calculations done during the assessment of a system is a three-step process. We will look at the 12 programs that are integer benchmarks here, though the process is the same for the 17 floating-point benchmarks.</p>
+
+<ul class="note-list">
+  <li>First, each program is compiler and run three times, to get the median value of the runtime. This is done to take into account the variations in execution time due to factors outside the program.
+  </li>
+  <li>Next, each of the 12 results is normalized by calculating the runtime ratio of the reference runtime to the system runtime. <span class="math-inline"><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">re</span><span class="math-run math-style-p">f</span><sub><span class="math-run math-style-p">i</span></sub></sub></span><span class="math-den"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">su</span><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">i</span></sub></sub></span></span></span>
+  </li>
+  <li>Finally, the geometric mean of the 12 runtime ratios is calculated. <span class="math-inline"><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">G</span></sub><span class="math-run math-style-p">=</span>(<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∏</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">12</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">r</span><sub><span class="math-run math-style-p">i</span></sub></span></span>)<sup><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">12</span></span></span></sup></span>
+  </li>
+</ul>
+<p>For systems with <span class="math-inline"><span class="math-run math-style-p">N</span></span> processors, during each run of a program, <span class="math-inline"><span class="math-run math-style-p">N</span></span> copies of the program are run simultaneously, and the rate metric is calculated as <span class="math-inline"><span class="math-run math-style-p">rat</span><span class="math-run math-style-p">e</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">=N&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">re</span><span class="math-run math-style-p">f</span><sub><span class="math-run math-style-p">i</span></sub></sub></span><span class="math-den"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">su</span><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">i</span></sub></sub></span></span></span></p>
+<p>Take this problem for example:</p>
+<div class="table-wrapper"><table class="note-table"><tbody><tr><th rowspan="2"><p><strong>Benchmark</strong></p></th><th colspan="3"><p><strong>Processor</strong></p></th></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-b">R</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-b">M</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-b">Z</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-b">E</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">417</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">244</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">134</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-b">F</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">83</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">70</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">70</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-b">H</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">66</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">153</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">135</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-b">I</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">39,449</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">35,527</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">66,000</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-b">K</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">772</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">368</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">369</span></span></div></td></tr></tbody></table></div><p>If we are asked to find the arithmetic mean for the speed metrics for the systems <span class="math-inline"><span class="math-run math-style-p">M</span></span> and <span class="math-inline"><span class="math-run math-style-p">Z</span></span>, normalized to system <span class="math-inline"><span class="math-run math-style-p">R</span></span>, then we would first need to calculate the speed metric for each system for each benchmark. For <span class="math-inline"><span class="math-run math-style-p">R</span></span>, these would just be <span class="math-inline"><span class="math-run math-style-p">1</span></span>. For <span class="math-inline"><span class="math-run math-style-p">M</span></span>, the first would be <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">417</span></span><span class="math-den"><span class="math-run math-style-p">244</span></span></span></span>, the second <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">83</span></span><span class="math-den"><span class="math-run math-style-p">70</span></span></span></span> and so on. For <span class="math-inline"><span class="math-run math-style-p">Z</span></span>, we would need to do the same. Then we would need to find the arithmetic mean of our results. Thus, for <span class="math-inline"><span class="math-run math-style-p">R</span></span>, the result is <span class="math-inline"><span class="math-run math-style-p">1</span></span>, for <span class="math-inline"><span class="math-run math-style-p">M</span></span> it is <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">417</span></span><span class="math-den"><span class="math-run math-style-p">244</span></span></span><span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">83</span></span><span class="math-den"><span class="math-run math-style-p">70</span></span></span><span class="math-run math-style-p">+…</span></span><span class="math-den"><span class="math-run math-style-p">5</span></span></span></span> and so on. All mathematical problems related to the equations given above are essential to this course.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-01-chapter-01.html" class="prev">&larr; 01. Chapter 01</a>
+  <a href="note-03-chapter-03-top-level-view-of-computer.html" class="next">03. Chapter 3: Top-Level View of Computer &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

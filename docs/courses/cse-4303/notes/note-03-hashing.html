@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Hash Tables - CSE 4303 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4303</a><span>/</span><span class="current">03. Hash Tables</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4303: Data Structures</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-asymptotic-complexity-and-big-o-notation.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Asymptotic Complexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-binary-search-trees-and-avl-trees.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Binary Search Tree</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-hashing.html" class="nav-link active">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Hash Tables</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-heaps-and-heapsort.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Heaps and Heapsort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-insertion-sort.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Insertion Sort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-introduction-to-algorithms.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Introduction to Algorithms</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-linked-list.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Linked List</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-priority-queue.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Priority Queue</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-queue.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Queue</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-segment-trees.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Segment Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-stacks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Stacks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-trie-prefix-tree.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Trie/Prefix Tree</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 03</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4303</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204303%20%28Data%20Structures%29/Notes/Hashing.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Hash Tables</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (9 sections)</summary>
+  <ul>
+    <li ><a href="#hash-tables-and-hash-functions">Hash Tables and Hash Functions</a></li>
+<li ><a href="#mapping-keys-and-avoiding-collisions">Mapping Keys and Avoiding Collisions</a></li>
+<li ><a href="#collision-resolution">Collision Resolution</a></li>
+<li style="padding-left: 1rem;"><a href="#open-hashing">Open Hashing</a></li>
+<li style="padding-left: 1rem;"><a href="#load-factor">Load Factor</a></li>
+<li style="padding-left: 1rem;"><a href="#open-addressing">Open Addressing</a></li>
+<li style="padding-left: 1rem;"><a href="#linear-probing">Linear Probing</a></li>
+<li style="padding-left: 1rem;"><a href="#quadratic-probing">Quadratic Probing</a></li>
+<li style="padding-left: 1rem;"><a href="#double-hashing">Double Hashing</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><strong><br></strong></p>
+<p>We normally store data that can be tabulated in some sort of table. This entire table in turn could be stored in a variable or a structure. In the technique of hashing, this table is called a hash table.</p>
+<p>Using the methods we have learnt so far, if we want to insert, delete or search for some item in the database, we would have to go through the list. Whatever process we use, the time complexity would be <code>O(n)</code> in the worst case, and <code>O(log n)</code> in the best case if using binary search. Hashing however, promises to perform any of the three operations in <code>O(1)</code>. Hashing is the technique used to implement a hash table.</p>
+<p>Hashing is used by compilers to store variables, by online spell checkers, by search engines to look for documents containing a given word and in many other places.</p>
+<p><strong><br></strong></p>
+
+<h2 id="hash-tables-and-hash-functions" class="note-heading">Hash Tables and Hash Functions <a href="#hash-tables-and-hash-functions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In a hash table, the records are stored as key, value pairs. The value may consist of more than one piece of data. Each value is accessed using the key, and not directly an index like we did for arrays. The key may be a string, an integer, or almost anything at all. This sort of data structure is already present in C++, where it is called a hash map, and in Python, where it is called a dictionary.</p>
+<p>The hash table has a fixed size, say <code>tableSize</code>. To keep things simple, we will assume that this is some fixed value. Dictionaries and hash maps also give hash tables a fixed value, but they are designed to dynamically allocate more space as more data is entered into the table. Each of the keys are mapped onto one of the indices within the range. A function is used to perform some calculations based on the key and decide which index a particular key should go to. Because all the functions related to hashing depend on this function to perform some calculations to figure out the exact index of the key, the time complexity of <code>O(1)</code> can be achieved. This function is called a hash function. For keys that are integers, we could have used the key itself as the index position of an array, but if the keys are very large numbers then we would need to use a very large array to store them, which is inefficient. The hash function allows us to find a much smaller index position for those large numbers.</p>
+<p>The way we design our hash function must be very efficient so as to make the process fast. If we end up creating a function that takes more time to calculate the index for a key than it would to manually search for it, out endeavour would be pointless.</p>
+<p>Note that hashing is not always a good method to use. When we frequently have to perform such functions as finding the maximum or minimum values within our data or printing the data in a sorted manner, hashing will give poor results. This is because the data in the hash table is not stored in any particular order, and thus cannot be looped over to easily retrieve the required information.</p>
+
+<h2 id="mapping-keys-and-avoiding-collisions" class="note-heading">Mapping Keys and Avoiding Collisions <a href="#mapping-keys-and-avoiding-collisions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A major problem we will face while designing our hash functions are collisions. This is when the function assigns a particular key to an index that is already occupied by another key. When this happens, an alternative position needs to be found for the new key. If this happens once or twice it is not a problem, but if it happens repeatedly, the extra calculations that will need to be done will become time consuming.</p>
+<p>There are a few techniques used to map keys efficiently so as to avoid collisions. For example, it is common to find the indices for keys that are integers as <code>index = key % tableSize</code>. This is called the ‘key mod N’ method. As such, if <code>tableSize</code> is 10 and we have three keys, 1001, 1005 and 1003, they will be mapped onto the indices 1, 5 and 3 respectively. This method cannot be used in the keys have some properties that would cause problems. For example, if we have numbers ending in 0, using the above method they would all be given the index 0, which would cause collisions.</p>
+<p>Common methods used to map integer keys include, but are not limited to:</p>
+
+<ul class="note-list">
+  <li>Key Mod N&nbsp;&nbsp;&nbsp;&nbsp;- <code>index <span class="highlight-magenta">=</span> key <span class="highlight-magenta">%</span> tableSize</code>
+  </li>
+  <li>Truncation&nbsp;&nbsp;&nbsp;&nbsp;- Select a few digits at specific positions from the number
+  </li>
+  <li>Folding&nbsp;&nbsp;&nbsp;&nbsp;- Divide key into parts and use sum of parts as index
+  </li>
+</ul>
+<p>- E.g. For <code><span style="color:#AE81FF;">123456789</span></code> <code>index <span class="highlight-magenta">=</span> <span class="highlight-magenta">(</span><span style="color:#AE81FF;">123</span> <span class="highlight-magenta">+</span> <span style="color:#AE81FF;">456</span> <span class="highlight-magenta">+</span> <span style="color:#AE81FF;">789</span><span class="highlight-magenta">)</span> <span class="highlight-magenta">%</span> <span style="color:#AE81FF;">1000</span> <span class="highlight-magenta">=</span> <span style="color:#AE81FF;">368</span></code></p>
+
+<ul class="note-list">
+  <li>Squaring&nbsp;&nbsp;&nbsp;&nbsp;- If normal truncation does not work, square the result
+  </li>
+</ul>
+<p>Mapping strings is a little more complicated, since they need to be converted to numerical values somehow. For example, we could use the sum of the ASCII values of each of the characters in the key as the index, but this would not be very efficient and would cause collisions frequently. For example, if we had two keys <code>abc</code> and <code>cab</code>, they would both give the same results and would be mapped onto the same index.</p>
+<p>Alternatively, we could use <code>index <span class="highlight-magenta">=</span> sum <span class="highlight-magenta">(</span>ASCII value <span class="highlight-magenta">*</span> pow<span class="highlight-magenta">(</span><span style="color:#AE81FF;">10</span>, position<span class="highlight-magenta">))</span></code> which would give us better results and far fewer collisions. The recommended method for strings is to use a table size that is a prime number, since that avoids collisions. More methods for mapping string keys will be discussed later.</p>
+<p>Hashing Function Example</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">hash</span>(<span class="math-run math-style-p">key</span>)<span class="math-run math-style-p">=</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=0</span></span><span class="math-nary-upper"><span class="math-run math-style-p">keySize-1</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">key</span>[<span class="math-run math-style-p">keySize-i-1</span>]<span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">37</span><sup><span class="math-run math-style-p">i</span></sup></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">hash</span>(<span class="math-run math-style-p">&#39;al</span><span class="math-run math-style-p">i</span><sup><span class="math-run math-style-p">&#39;</span></sup>)<span class="math-run math-style-p">=105&#215;</span><span class="math-run math-style-p">37</span><sup><span class="math-run math-style-p">0</span></sup><span class="math-run math-style-p">+108&#215;</span><span class="math-run math-style-p">37</span><sup><span class="math-run math-style-p">1</span></sup><span class="math-run math-style-p">+97&#215;</span><span class="math-run math-style-p">37</span><sup><span class="math-run math-style-p">2</span></sup></span></div>
+<p><strong><br></strong></p>
+
+<h2 id="collision-resolution" class="note-heading">Collision Resolution <a href="#collision-resolution" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are four methods to resolving collisions:</p>
+
+<ul class="note-list">
+  <li>Separate Chaining/Open Hashing
+  </li>
+  <li>Open Addressing/Closed Hashing
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Linear Probing
+    </li>
+    <li>Quadratic Probing
+    </li>
+    <li>Double Hashing
+    </li>
+  </ul>
+  </li>
+</ul>
+
+<h3 id="open-hashing" class="note-heading">Open Hashing <a href="#open-hashing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When using separate chaining, the hash table does not actually store the keys, but rather stores pointers to the keys. When collisions occur, the new keys are stored in the same index, using the pointers to chain together keys that are on the same index, similar to how a linked list works.</p>
+<p>For example, if the hashing function is <span class="math-inline"><span class="math-run math-style-p">hash</span>(<span class="math-run math-style-p">key</span>)<span class="math-run math-style-p">=key % 10</span></span> and three keys 0, 1 and 81 are given, the 0<sup>th</sup> index of the hash table points to the key 0, which in turn points to NULL and the 1<sup>st</sup> index of the hash table points to the key 1, which in turn points to NULL. When the key 81 is found and it is determined that it should also reside in the 1<sup>st</sup> index, the 1<sup>st</sup> index points to the key 81, which points to key 1, which points to NULL. 81 is now said to be the head of the 1<sup>st</sup> index.</p>
+<p>Separate chaining is a very simple method that maintains a time complexity of <code>O(1)</code> for insertions. It also has good space utilization, since the table essentially never fills up. However, if we want to search for or delete an element, it may take a long time, since we would need to sequentially go over every element at a particular index. The time complexity for searching and deletion is not guaranteed to be <code>O(1)</code>.</p>
+<p>Disadvantages of separate chaining include the need for extra space to store the pointers, and the fact that space is also wasted sometimes since there may be spots on the table that are never used at all.</p>
+
+<h3 id="load-factor" class="note-heading">Load Factor <a href="#load-factor" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>An important parameter to consider when deciding which collision resolution method to use is the load factor, <span class="math-inline"><span class="math-run math-style-p">λ</span></span>. The load factor is a measure of the number of elements per node on average, i.e. <span class="math-inline"><span class="math-run math-style-p">λ=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">N</span></span><span class="math-den"><span class="math-run math-style-p">tableSize</span></span></span></span>, where <span class="math-inline"><span class="math-run math-style-p">N</span></span> is the total number of elements in the table. It is good practice to keep the load factor close to 1. If there is too little storage, the load factor will be higher and there will be more frequent collisions.</p>
+<p>Considering this information, the separate chaining method begins to look bad. For one thing, the load factor for separate chaining can be much, much greater than 1, since we have no limits on the maximum number of elements that a table can store. For an unsuccessful search, we would need to go to a specific node, which would take constant time, but then we would need to search along the entire length of that node. Say the node length is <span class="math-inline"><span class="math-run math-style-p">ϕ</span></span>. Then the time complexity becomes <code>O(1 + </code><span class="math-inline"><span class="math-run math-style-p">ϕ</span></span><code>)</code>. Even for a successful search, if we assume that we have to go through about half the length of a node on average, the time complexity becomes <code>O(1 + </code><span class="math-inline"><span class="math-run math-style-p">ϕ</span></span><code>)</code>. In the worst case, the time complexity can even become <code>O(n)</code>, which makes the entire process pointless. As such, separate chaining is only ever used when the number of elements that needs to be added is unknown, or the frequency with which insertions or deletions will take place is unknown. The three closed hashing methods, which all limit the load factor to 0.5, are better choices.</p>
+
+<h3 id="open-addressing" class="note-heading">Open Addressing <a href="#open-addressing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Under the open addressing method, all the keys go directly into the table and there are no chains. The load factor must be kept below 0.5, and as such, the table size needs to be at least twice the size needed to store all the keys. Remember that using this method does not guarantee that collisions will not occur, but when collisions do occur, alternative cells are found for the new keys.</p>
+
+<h4 id="linear-probing" class="note-heading">Linear Probing <a href="#linear-probing" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The linear probing method suggests trying to use the spot given by the hash function, and if the spot is not empty, moving to the immediate next available spot.</p>
+<p>For example, say we have a table of size 10, and our hash function is <span class="math-inline"><span class="math-run math-style-p">hash</span>(<span class="math-run math-style-p">key</span>)<span class="math-run math-style-p">=key % 10</span></span>. If the first key is 89, it is given the 9<sup>th</sup> index. If the next key is 49, it is also given the 9<sup>th</sup> index. However, since this spot is occupied, 49 must be placed in the next available spot. Since the table size is 10, there is no 10<sup>th</sup> index, so 49 must circle back and use the 0<sup>th</sup> index. If that index were also occupied it would keep going through the indices until it found an empty spot.</p>
+<p>Our overall hash function becomes <span class="math-inline"><span class="math-run math-style-p">hash</span>(<span class="math-run math-style-p">key</span>)<span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">x+f</span>(<span class="math-run math-style-p">i</span>))<span class="math-run math-style-p"> % tableSize</span></span>. <span class="math-inline"><span class="math-run math-style-p">f</span></span> is the collision resolution strategy. In our particular case, we are resolving collisions by sequentially searching the array until an empty cell is found. Thus, <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">i</span>)<span class="math-run math-style-p">=i</span></span>, where <span class="math-inline"><span class="math-run math-style-p">i=0</span></span> initially. If we get another key, 59, <span class="math-inline"><span class="math-run math-style-p">i=0</span></span> initially so <span class="math-inline"><span class="math-run math-style-p">hash</span>(<span class="math-run math-style-p">59</span>)<span class="math-run math-style-p">=9</span></span>. This is occupied, so <span class="math-inline"><span class="math-run math-style-p">i=1</span></span>, and <span class="math-inline"><span class="math-run math-style-p">hash</span>(<span class="math-run math-style-p">59</span>)<span class="math-run math-style-p">=0</span></span>. This is also occupied so <span class="math-inline"><span class="math-run math-style-p">i=2</span></span> and <span class="math-inline"><span class="math-run math-style-p">hash</span>(<span class="math-run math-style-p">59</span>)<span class="math-run math-style-p">=1</span></span>. This is empty so 59 goes to the 1<sup>st</sup> index.</p>
+<p>The average number of cells examined during insertion is roughly <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den">(<span class="math-run math-style-p">1-λ</span>)<sup><span class="math-run math-style-p">2</span></sup></span></span></span><span class="math-den"><span class="math-run math-style-p">2</span></span></span></span>. The proof behind this formula is beyond the scope of this course. Both successful and unsuccessful searches cost the same number of cell examinations as an insertion does.</p>
+<p>The main problem with linear probing is that collisions cause clusters to form, since indices are occupied linearly by the new keys. This is called the primary clustering problem. Even if there is a huge amount of space available, if we have similar keys, they will all try to go to the same indices and will traverse linearly over occupied spaces. This problem is solved by the next method of closed hashing.</p>
+
+<h4 id="quadratic-probing" class="note-heading">Quadratic Probing <a href="#quadratic-probing" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Quadratic probing takes the exact same approach as linear probing, except that it changes the collision resolution strategy from <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">i</span>)<span class="math-run math-style-p">=i</span></span> to <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">i</span>)<span class="math-run math-style-p">=</span><span class="math-run math-style-p">i</span><sup><span class="math-run math-style-p">2</span></sup></span>. This reduces the primary clustering problem. However, we need to ensure that the load factor is kept below 0.5, since otherwise, there is a good chance that keys that cause collisions will be unable to find an alternative spot. <code>tableSize</code> should also be a prime number, since it has been found that the problem will become more severe if it is not.</p>
+<p>To keep the load factor below 0.5 as new keys are added, the table is dynamically expanded as <span class="math-inline"><span class="math-run math-style-p">λ</span></span> approaches 0.5. This is called re-hashing. The new table size must also be a prime number.</p>
+<p>Copying the current table into a new table might take linear time, but it is also possible to do this in constant time. This is done by inserting keys into the current table as well as into the new table as <span class="math-inline"><span class="math-run math-style-p">λ</span></span> begins to approach 0.5, in preparation for re-hashing. The details of how this is done is an advanced topic. The only problem with this is that it uses a large amount of memory.</p>
+<p>Quadratic probing has its own problems as well. Elements that are initially given the same index will still probe to the same alternative cells due to how the collision resolution strategy is set up. This results in another type of clustering called the secondary clustering problem, which results in the same problem we faced with linear probing for similar keys.</p>
+
+<h4 id="double-hashing" class="note-heading">Double Hashing <a href="#double-hashing" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Under double hashing, the collision resolution strategy is itself another hashing function. Thus, <span class="math-inline"><span class="math-run math-style-p">hash</span>(<span class="math-run math-style-p">key</span>)<span class="math-run math-style-p">=has</span><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">1</span></sub>(<span class="math-run math-style-p">key</span>)<span class="math-run math-style-p">+f(i)</span></span> where <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">i</span>)<span class="math-run math-style-p">=i&#215;has</span><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">2</span></sub>(<span class="math-run math-style-p">key</span>)</span>.</p>
+<p>The only rule that we must follow for the second hashing function is that it can never be 0 for any of the keys. For example, if <span class="math-inline"><span class="math-run math-style-p">has</span><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">2</span></sub>(<span class="math-run math-style-p">key</span>)<span class="math-run math-style-p">=key % 9</span></span> and we are looking for an alternative position for the key 99, <span class="math-inline"><span class="math-run math-style-p">has</span><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">2</span></sub>(<span class="math-run math-style-p">99</span>)<span class="math-run math-style-p">=0</span></span>. As such, regardless of how high <span class="math-inline"><span class="math-run math-style-p">i</span></span> goes, we will always get the same index position, essentially entering an infinite loop.</p>
+<p>A good function to use as the collision resolution strategy under double hashing is <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">i</span>)<span class="math-run math-style-p">=i&#215;</span>(<span class="math-run math-style-p">R-</span>(<span class="math-run math-style-p">x % R</span>))</span>, where <span class="math-inline"><span class="math-run math-style-p">R</span></span> is a prime constant. This gives the best results. If we are looking for an alternative position for the key 59, and we have decided that <span class="math-inline"><span class="math-run math-style-p">R=7</span></span>, then <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">i</span>)<span class="math-run math-style-p">=1&#215;</span>(<span class="math-run math-style-p">7-</span>(<span class="math-run math-style-p">59 % 7</span>))<span class="math-run math-style-p">=4</span></span>. As such, <span class="math-inline"><span class="math-run math-style-p">hash</span>(<span class="math-run math-style-p">59</span>)<span class="math-run math-style-p">=</span>(<span class="math-run math-style-p">59+4</span>)<span class="math-run math-style-p"> % 10=3</span></span>.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-02-binary-search-trees-and-avl-trees.html" class="prev">&larr; 02. Binary Search Tree</a>
+  <a href="note-04-heaps-and-heapsort.html" class="next">04. Heaps and Heapsort &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

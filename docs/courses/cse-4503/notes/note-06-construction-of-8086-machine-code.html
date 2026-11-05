@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Construction of 8086 Machine Code - CSE 4503 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4503</a><span>/</span><span class="current">06. Construction of 8086 Machine Code</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4503: Microprocessor and Assembly Language</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-microprocessors-and-assembly-language.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Microprocessors and Assembly Language</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-overview-of-microcomputer-structure-and-operation.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Overview of Microcomputer Structure and Operation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-8085-microprocessor-internal-architectures.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">8085 Microprocessor Internal Architectures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-8086-microprocessor-internal-architecture.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">8086/8088 Microprocessor Internal Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-8086-memory-addressing-modes.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">8086 Memory Addressing Modes</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-construction-of-8086-machine-code.html" class="nav-link active">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Construction of 8086 Machine Code</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-8086-hardware-specifications.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">8086 Hardware Specifications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-8086-interrupts.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">8086 Interrupts</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-8086-system-connections-and-bus-timing.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">8086 System Connections and Bus Timing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-80286-microprocessor.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">80286 Microprocessor</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-80386-microprocessor.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">80386 Microprocessor</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-pentium-microprocessor.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Pentium Microprocessor</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-x86-processor-memory-management.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">x86 Processor Memory Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-math-co-processors-and-multi-core-processors.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Math Co-Processor and Multi-Core Processor</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 06</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4503</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204503%20%28Microprocessor%20and%20Assembly%20Language%29/Notes/06.%20Construction%20of%208086%20Machine%20Code.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Construction of 8086 Machine Code</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (5 sections)</summary>
+  <ul>
+    <li ><a href="#instruction-templates">Instruction Templates</a></li>
+<li style="padding-left: 1rem;"><a href="#in-instruction-template">IN Instruction Template</a></li>
+<li style="padding-left: 1rem;"><a href="#mov-instruction-template">MOV Instruction Template</a></li>
+<li style="padding-left: 1rem;"><a href="#reg-field-values">REG Field Values</a></li>
+<li style="padding-left: 1rem;"><a href="#mod-and-r-m-fields">MOD and R/M Fields</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>When we pass <strong><span class="highlight-cyan">assembly language</span></strong> through an <strong><span class="highlight-cyan">assembler</span></strong>, we get a series of binary bits as an output, called the <strong><span class="highlight-cyan">machine code</span></strong>. To make presentation easier for us, we will be writing any machine code in <strong><span class="highlight-cyan">hexadecimal</span></strong> format, but in reality, it is stored as binary bits.</p>
+<p>The Intel 8086 has 117 instructions in its instruction set. Each of these instructions is associated with a <strong><span class="highlight-cyan">binary code</span></strong> (op-code). Most of the time, it is the <strong><span class="highlight-cyan">assembler’s</span></strong> job to convert the instructions into the binary code. The assembler uses some logic, instruction templates and coding formats to do this. For particular instructions, it also needs address modes and register/memory bit patterns. We will be looking into all of this.</p>
+<p><br></p>
+
+<h2 id="instruction-templates" class="note-heading">Instruction Templates <a href="#instruction-templates" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="in-instruction-template" class="note-heading"><code>IN</code> Instruction Template <a href="#in-instruction-template" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">IN AL, 05h
+ASSEMBLY</code></pre>
+</div>
+<figure class="note-figure"><img src="../images/note-06/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="336" height="276" style="width: min(100%, 336px); aspect-ratio: 336 / 276;" /></figure>
+<p>There are <strong><span class="highlight-cyan">two bytes</span></strong> in the template. The most significant byte, byte 1, will be stored in the <strong><span class="highlight-cyan">lower</span></strong> memory location and the least significant byte, byte 2, will be stored in the <strong><span class="highlight-cyan">higher</span></strong> memory location.</p>
+<p>The <strong><span class="highlight-cyan">binary op-code</span></strong> for the <code>IN</code> instruction is stored in the <strong><span class="highlight-cyan">first 7 bits</span></strong>. The 8<sup>th</sup> bit stores the <code><strong><span class="highlight-cyan">W</span></strong></code> value. This is <span class="math-inline">0</span> if the <code>IN</code> instruction is meant to take in <strong><span class="highlight-cyan">one byte</span></strong> of data. It is <span class="math-inline">1</span> if the <code>IN</code> instruction is meant to take <strong><span class="highlight-cyan">one word</span></strong> or <span class="math-inline">16</span> bits of input. For the instruction above, it is set to <span class="math-inline">0</span>, since the input goes to <code>AL</code>. If the input went to <code>AX</code>, then this would be set to <span class="math-inline">1</span>. These <span class="math-inline">8</span> bits make up the <strong><span class="highlight-cyan">first byte</span></strong>.</p>
+<p>The <strong><span class="highlight-cyan">second byte</span></strong> contains the <strong><span class="highlight-cyan">port address</span></strong>.</p>
+<p>Thus, the machine code is <code>11100100 00000101</code>. The two bytes are stored in the addresses <code><span style="color:#AE81FF;">00205h</span></code> and <code><span style="color:#AE81FF;">00206h</span></code> respectively.</p>
+
+<h3 id="mov-instruction-template" class="note-heading"><code>MOV</code> Instruction Template <a href="#mov-instruction-template" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The template for the <code><strong><span class="highlight-cyan">MOV</span></strong></code> instruction has <strong><span class="highlight-cyan">four bytes</span></strong>. The first two bytes are <strong><span class="highlight-cyan">mandatory</span></strong>, while the last two are <strong><span class="highlight-cyan">optional</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-06/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="564" height="194" style="width: min(100%, 560px); aspect-ratio: 564 / 194;" /></figure>
+<p>The first <strong><span class="highlight-cyan">six bits</span></strong> have the <strong><span class="highlight-cyan">opcode</span></strong>, <code>100010</code>. Next, we have the <strong><span class="highlight-cyan">direction</span></strong> bit, <code>D</code>. This is set to <code>0</code> if we are moving data <strong><span class="highlight-cyan">from</span></strong> a register and set to <code>1</code> if we are moving data <strong><span class="highlight-cyan">to</span></strong> a register. Finally, we have the <code><strong><span class="highlight-cyan">W</span></strong></code> bit, which works in the same way that it did in the <code>IN</code> instruction. These 8 bits make up the <strong><span class="highlight-cyan">first byte</span></strong>.</p>
+<p>Next, we have <strong><span class="highlight-cyan">two bits</span></strong> to identify the <strong><span class="highlight-cyan">addressing mode</span></strong>. The seven addressing modes we saw can be divided into <strong><span class="highlight-cyan">four categories</span></strong>. We will be looking into those soon. Then <strong><span class="highlight-cyan">three bits</span></strong> are used to identify one of the eight <strong><span class="highlight-cyan">registers</span></strong> to or from which we are moving data. The next <strong><span class="highlight-cyan">three bits</span></strong> are for the <strong><span class="highlight-cyan">R/M value</span></strong>. These 8 bits make up the <strong><span class="highlight-cyan">second byte</span></strong>.</p>
+<p><strong><span class="highlight-cyan">Bytes three and four</span></strong> are used if we have <strong><span class="highlight-cyan">displacement</span></strong>.</p>
+<p><code><br></code></p>
+
+<h4 id="reg-field-values" class="note-heading"><code>REG</code> Field Values <a href="#reg-field-values" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The <code>REG</code> field has a different value depending on which <strong><span class="highlight-cyan">register</span></strong> we want to use as well as whether we are performing a <strong><span class="highlight-cyan">byte</span></strong> or a <strong><span class="highlight-cyan">word</span></strong> operation.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>REG</code></p></th><th><p><code>W</code> <span class="math-inline">=0</span></p></th><th><p><code>W</code> <span class="math-inline">=1</span></p></th></tr></thead><tbody><tr><td><p><code>000</code></p></td><td><p><code>AL</code></p></td><td><p><code>AX</code></p></td></tr><tr><td><p><code>001</code></p></td><td><p><code>CL</code></p></td><td><p><code>CX</code></p></td></tr><tr><td><p><code>010</code></p></td><td><p><code>DL</code></p></td><td><p><code>DX</code></p></td></tr><tr><td><p><code>011</code></p></td><td><p><code>BL</code></p></td><td><p><code>BX</code></p></td></tr><tr><td><p><code>100</code></p></td><td><p><code>AH</code></p></td><td><p><code>SP</code></p></td></tr><tr><td><p><code>101</code></p></td><td><p><code>CH</code></p></td><td><p><code>BP</code></p></td></tr><tr><td><p><code>110</code></p></td><td><p><code>DH</code></p></td><td><p><code>SI</code></p></td></tr><tr><td><p><code>111</code></p></td><td><p><code>BH</code></p></td><td><p><code>DI</code></p></td></tr></tbody></table></div>
+<h4 id="mod-and-r-m-fields" class="note-heading"><code>MOD</code> and <code>R/M</code> Fields <a href="#mod-and-r-m-fields" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Using the <code>MOV</code> instruction, we can transfer data:</p>
+
+<ol class="note-list" style="list-style-type: none;">
+  <li><span class="word-number">i)</span> From <strong><span class="highlight-cyan">register-to-register</span></strong>
+  </li>
+  <li><span class="word-number">ii)</span> From <strong><span class="highlight-cyan">register-to-memory</span></strong>
+  </li>
+  <li><span class="word-number">iii)</span> From <strong><span class="highlight-cyan">memory-to-register</span></strong>
+  </li>
+</ol>
+<p>We already provide the address for one <strong><span class="highlight-cyan">register</span></strong> in the instruction itself and specify whether we are moving data <strong><span class="highlight-cyan">from</span></strong> it or <strong><span class="highlight-cyan">to</span></strong> it. The other source or destination is specified using the <code>MOD</code> and <code>R/M</code> fields.</p>
+<div class="table-wrapper"><table class="note-table"><tbody><tr><th rowspan="2"><p><code>RM \ MOD</code></p></th><th rowspan="2"><p><code>00</code></p></th><th rowspan="2"><p><code>01</code></p></th><th rowspan="2"><p><code>10</code></p></th><th colspan="2"><p><code>11</code></p></th></tr><tr><td><p><code>W</code> <span class="math-inline">=0</span></p></td><td><p><code>W</code> <span class="math-inline">=1</span></p></td></tr><tr><td><p><code>000</code></p></td><td><p><code>[BX] + [SI]</code></p></td><td><p><code>[BX] + [SI] + d8</code></p></td><td><p><code>[BX] + [SI] + d16</code></p></td><td><p><code>AL</code></p></td><td><p><code>AX</code></p></td></tr><tr><td><p><code>001</code></p></td><td><p><code>[BX] + [DI]</code></p></td><td><p><code>[BX] + [DI] + d8</code></p></td><td><p><code>[BX] + [DI] + d16</code></p></td><td><p><code>CL</code></p></td><td><p><code>CX</code></p></td></tr><tr><td><p><code>010</code></p></td><td><p><code>[BP] + [SI]</code></p></td><td><p><code>[BP] + [SI] + d8</code></p></td><td><p><code>[BP] + [SI] + d16</code></p></td><td><p><code>DL</code></p></td><td><p><code>DX</code></p></td></tr><tr><td><p><code>011</code></p></td><td><p><code>[BP] + [DI]</code></p></td><td><p><code>[BP] + [DI] + d8</code></p></td><td><p><code>[BP] + [DI] + d16</code></p></td><td><p><code>BL</code></p></td><td><p><code>BX</code></p></td></tr><tr><td><p><code>100</code></p></td><td><p><code>[SI]</code></p></td><td><p><code>[SI] + d8</code></p></td><td><p><code>[SI] + d16</code></p></td><td><p><code>AH</code></p></td><td><p><code>SP</code></p></td></tr><tr><td><p><code>101</code></p></td><td><p><code>[DI]</code></p></td><td><p><code>[DI] + d8</code></p></td><td><p><code>[DI] + d16</code></p></td><td><p><code>CH</code></p></td><td><p><code>BP</code></p></td></tr><tr><td><p><code>110</code></p></td><td><p><code>d16<br></code>(direct address)</p></td><td><p><code>[BP] + d8</code></p></td><td><p><code>[BP] + d16</code></p></td><td><p><code>DH</code></p></td><td><p><code>SI</code></p></td></tr><tr><td><p><code>111</code></p></td><td><p><code>[BX]</code></p></td><td><p><code>[BX] + d8</code></p></td><td><p><code>[BX] + d16</code></p></td><td><p><code>BH</code></p></td><td><p><code>DI</code></p></td></tr></tbody></table></div><p>For <strong><span class="highlight-cyan">register-to-register</span></strong>, we always use a <code>MOD</code> value of <code>11</code>. Notice that the pattern there is the same as that for the <code>REG</code> field.</p>
+<p>A <code>MOD</code> value of <code>00</code> is for <strong><span class="highlight-cyan">base plus index</span></strong> values for memory addresses.</p>
+<p>A <code>MOD</code> value of <code>01</code> is for <strong><span class="highlight-cyan">base plus index plus relative</span></strong> values for memory addresses. Here, the relative addresses are <strong><span class="highlight-cyan">8 bits</span></strong>.</p>
+<p>A <code>MOD</code> value of <code>10</code> is for <strong><span class="highlight-cyan">base plus index plus relative</span></strong> values for memory addresses as well. Here, the relative addresses are <strong><span class="highlight-cyan">16 bits</span></strong>.</p>
+<p><br></p>
+<p>Example 1</p>
+<p>Consider the following instruction:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">MOV BL, AL
+ASSEMBLY</code></pre>
+</div>
+<p>We will be building up the machine code for this step by step, following the template.</p>
+<p>First, we have the <strong><span class="highlight-cyan">opcode</span></strong>, <code>100010</code>.</p>
+<p>We are moving data <strong><span class="highlight-cyan">from</span></strong> the <code>AL</code> register. We will be providing the address for <code>AL</code> in the <code>REG</code> section. Thus, <code>D</code> is set to <code>0</code>. The opposite could have been done as well and we would need to adjust the value of the <code>REG</code> section accordingly. However, note that an assembler would not take a <strong><span class="highlight-cyan">memory location</span></strong> or an <strong><span class="highlight-cyan">indirect address</span></strong> as a reference point. If there is one register, it will take that one. If there are two, as there is here, either can be taken.</p>
+<p>The <code>AL</code> and <code>BL</code> registers are both <strong><span class="highlight-cyan">8-bit</span></strong> registers. Thus, <code>W</code> is set to <code>0</code>.</p>
+<p>The <code>REG</code> value is set to <code>000</code>, the code for <code><strong><span class="highlight-cyan">AL</span></strong></code>.</p>
+<p>The <code>MOD</code> value is set to <code>11</code> and the <code>R/M</code> value is set to <code>011</code>. This combination is used to identify <code><strong><span class="highlight-cyan">BL</span></strong></code>.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>100010</code></p></th><th><p><code>0</code></p></th><th><p><code>0</code></p></th><th><p><code>11</code></p></th><th><p><code>000</code></p></th><th><p><code>011</code></p></th></tr></thead><tbody><tr><td><p>Op-code</p></td><td><p><code>D</code></p></td><td><p><code>W</code></p></td><td><p><code>MOD</code></p></td><td><p><code>REG</code></p></td><td><p><code>R/M</code></p></td></tr></tbody></table></div><p><br></p>
+<p>Example 2</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">MOV CL, [BX]
+ASSEMBLY</code></pre>
+</div>
+<p>Again, the <strong><span class="highlight-cyan">op code</span></strong> is <code>100010</code>.</p>
+<p>As mentioned before, the assembler will not consider an indirect address as the reference point. Thus, we are moving data <strong><span class="highlight-cyan">to</span></strong> <code>CL</code>, meaning <code>D</code> is set to <code>1</code>.</p>
+<p>We are moving <strong><span class="highlight-cyan">1 byte</span></strong>, so <code>W</code> is set to <code>0</code>.</p>
+<p>The <code>REG</code> value is <code>001</code> for <code>CL</code>.</p>
+<p>The <code>MOD</code> value is set to <code>00</code>, since we are moving data from a <strong><span class="highlight-cyan">memory location</span></strong> with <strong><span class="highlight-cyan">no displacement</span></strong>. The <code>R/M</code> value for just <code>[BX]</code> is <code>111</code>.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>100010</code></p></th><th><p><code>1</code></p></th><th><p><code>0</code></p></th><th><p><code>00</code></p></th><th><p><code>001</code></p></th><th><p><code>111</code></p></th></tr></thead><tbody><tr><td><p>Op-code</p></td><td><p><code>D</code></p></td><td><p><code>W</code></p></td><td><p><code>MOD</code></p></td><td><p><code>REG</code></p></td><td><p><code>R/M</code></p></td></tr></tbody></table></div><p><br></p>
+<p>Example 3</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">MOV 43h [SI], DH
+ASSEMBLY</code></pre>
+</div>
+<p>The instruction above can also be written as</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">MOV [SI] + 43h, DH
+ASSEMBLY</code></pre>
+</div>
+<p>This should be easier to understand.</p>
+<p>Sine we only have one <strong><span class="highlight-cyan">direct register</span></strong> reference, we need to move data <strong><span class="highlight-cyan">from</span></strong> <code>DH</code>. The <code>D</code> value will thus be <code>0</code>. The <code>REG</code> value will be <code>110</code> and the <code>W</code> value will be <code>0</code> as well.</p>
+<p>The destination address is stored in <code>SI</code> and we have an <strong><span class="highlight-cyan">8-bit displacement</span></strong>. Thus, the <code>MOD</code> value is <code>01</code> and the <code>R/M</code> value is <code>100</code>.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>100010</code></p></th><th><p><code>0</code></p></th><th><p><code>0</code></p></th><th><p><code>01</code></p></th><th><p><code>110</code></p></th><th><p><code>100</code></p></th></tr></thead><tbody><tr><td><p>Op-code</p></td><td><p><code>D</code></p></td><td><p><code>W</code></p></td><td><p><code>MOD</code></p></td><td><p><code>REG</code></p></td><td><p><code>R/M</code></p></td></tr></tbody></table></div><p>We have mentioned that we have a <strong><span class="highlight-cyan">displacement</span></strong>, but we did not say what the displacement is yet. Thus, we store the displacement in the <strong><span class="highlight-cyan">third byte</span></strong>.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>100010</code></p></th><th><p><code>0</code></p></th><th><p><code>0</code></p></th><th><p><code>01</code></p></th><th><p><code>110</code></p></th><th><p><code>100</code></p></th><th><p><code>01000011</code></p></th></tr></thead><tbody><tr><td><p>Op-code</p></td><td><p><code>D</code></p></td><td><p><code>W</code></p></td><td><p><code>MOD</code></p></td><td><p><code>REG</code></p></td><td><p><code>R/M</code></p></td><td><p>Displacement</p></td></tr></tbody></table></div><p><br></p>
+<p>Example 4</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">MOV CX, [437Ah]
+ASSEMBLY</code></pre>
+</div>
+<p>We will be moving data <strong><span class="highlight-cyan">to</span></strong> CX, so <code>D</code> is set to <code>1</code>, <code>W</code> is set to <code>1</code> and <code>REG</code> is set to <code>001</code>.</p>
+<p>The other address is a <strong><span class="highlight-cyan">direct address</span></strong>, so <code>MOD</code> is set to <code>00</code> and <code>R/M</code> is set to <code>110</code>.</p>
+<p>The direct address is of 16 bits. The <strong><span class="highlight-cyan">lower 8 bits</span></strong>, <code><span style="color:#AE81FF;">7Ah</span></code>, are stored in the <strong><span class="highlight-cyan">third byte</span></strong>. The <strong><span class="highlight-cyan">higher 8 bits</span></strong>, <code><span style="color:#AE81FF;">43h</span></code>, are stored in the <strong><span class="highlight-cyan">fourth byte</span></strong>. This is <strong><span class="highlight-cyan">Little Endian</span></strong>. This order is important, since the data is being stored in this order in consecutive memory locations.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>100010</code></p></th><th><p><code>1</code></p></th><th><p><code>1</code></p></th><th><p><code>00</code></p></th><th><p><code>001</code></p></th><th><p><code>110</code></p></th><th><p><code>01111010</code></p></th><th><p><code>01000011</code></p></th></tr></thead><tbody><tr><td><p>Op-code</p></td><td><p><code>D</code></p></td><td><p><code>W</code></p></td><td><p><code>MOD</code></p></td><td><p><code>REG</code></p></td><td><p><code>R/M</code></p></td><td><p>Direct Address<br>Lower Byte</p></td><td><p>Direct Address<br>Higher Byte</p></td></tr></tbody></table></div><p>Of course, the provided address is an <strong><span class="highlight-cyan">offset</span></strong>. The <strong><span class="highlight-cyan">segment number</span></strong> needs to be retrieved from the <code>DS</code> register to obtain the complete address.</p>
+<p><br></p>
+<p>Example 5</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">MOV AX, 0010h
+ASSEMBLY</code></pre>
+</div>
+<p>In the above code, we are moving a <strong><span class="highlight-cyan">direct value</span></strong> into the <code><span style="color:#EEFFFF;">AX</span></code> register.</p>
+<p>When we are moving an <strong><span class="highlight-cyan">immediate value</span></strong>, the template is different:</p>
+<p>We now have a <strong><span class="highlight-cyan">prefix</span></strong>, which is <code>1011</code>. After this, we have the <code>W</code> value, which is <code>1</code> in this case, since <code>AX</code> is a 16-bit register. Next, we have the <code>REG</code> value, <code>000</code>. This makes up the <strong><span class="highlight-cyan">first byte</span></strong>.</p>
+<p>The <strong><span class="highlight-cyan">second </span></strong>and <strong><span class="highlight-cyan">third bytes</span></strong> consists of the actual value, <code>0000 0000</code> and <code>0001 0000</code> in binary. The low part comes first and the high part comes second. If the value was 8 bits, i.e. <code>W</code> is <code>0</code>, then we would not need the third byte.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>1011</code></p></th><th><p><code>1</code></p></th><th><p><code>000</code></p></th><th><p><code>0001 0000</code></p></th><th><p><code>0000 0000</code></p></th></tr></thead><tbody><tr><td><p>Prefix</p></td><td><p><code>W</code></p></td><td><p><code>REG</code></p></td><td><p>Data</p></td><td><p>Data</p></td></tr></tbody></table></div><p><br></p>
+<p>Example 6</p>
+<p>We have previous seen code to copy some data from a register to an indirect address.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">MOV [BX], DL
+ASSEMBLY</code></pre>
+</div>
+<p>We know that the address stored in the <code>BX</code> register is an <strong><span class="highlight-cyan">offset</span></strong> number. We also need the <strong><span class="highlight-cyan">segment</span></strong> number, which we can obtain from the <code><strong><span class="highlight-cyan">DS</span></strong></code> register.</p>
+<p>However, it is also possible to use a different segment register, a process called <strong><span class="highlight-cyan">overriding</span></strong>. For example, we can choose to use the <code>CS</code> register, which indicates that we are moving the data into the code segment instead of the data segment. Since this is not the default behaviour, we need to specify it explicitly.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">MOV CS:[BX], DL
+ASSEMBLY</code></pre>
+</div>
+<p>For the regular operation (without the override), we would have the following machine code:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>100010</code></p></th><th><p><code>0</code></p></th><th><p><code>0</code></p></th><th><p><code>00</code></p></th><th><p><code>010</code></p></th><th><p><code>111</code></p></th></tr></thead><tbody><tr><td><p>Op-code</p></td><td><p><code>D</code></p></td><td><p><code>W</code></p></td><td><p><code>MOD</code></p></td><td><p><code>REG</code></p></td><td><p><code>R/M</code></p></td></tr></tbody></table></div><p>We are moving data from <code>DL</code>, so <code>D</code> is <code>0</code>. Since the source (<code>DL</code>) is 8-bits, <code>W</code> is <code>0</code>. Since we are using <code><span class="highlight-magenta">[</span>BX<span class="highlight-magenta">]</span></code>, the <code>MOD</code> value is <code>00</code> and the <code>R/M</code> value is <code>111</code>. Since the reference register is <code>DL</code>, the <code>REG</code> value is <code>010</code>.</p>
+<p>However, since we are performing an override, there will be an additional prefix, <strong><span class="highlight-cyan">before</span></strong> the op-code. This prefix has the format <code>001xx110</code>. Here, the <code>xx</code> value will depend on the <strong><span class="highlight-cyan">overriding register</span></strong>.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Register</p></th><th><p>Value</p></th></tr></thead><tbody><tr><td><p><code>ES</code></p></td><td><p><code>00</code></p></td></tr><tr><td><p><code>CS</code></p></td><td><p><code>01</code></p></td></tr><tr><td><p><code>SS</code></p></td><td><p><code>10</code></p></td></tr><tr><td><p><code>DS</code></p></td><td><p><code>11</code></p></td></tr></tbody></table></div><p>Thus, for the example shown above, the final code will be:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>001<strong><span class="highlight-cyan">01</span></strong>110</code></p></th><th><p><code>100010</code></p></th><th><p><code>0</code></p></th><th><p><code>0</code></p></th><th><p><code>00</code></p></th><th><p><code>010</code></p></th><th><p><code>111</code></p></th></tr></thead><tbody><tr><td><p>Prefix</p></td><td><p>Op-code</p></td><td><p><code>D</code></p></td><td><p><code>W</code></p></td><td><p><code>MOD</code></p></td><td><p><code>REG</code></p></td><td><p><code>R/M</code></p></td></tr></tbody></table></div><p>Thus, the prefix takes the first byte, the op-code, <code>D</code> value and <code>W</code> value take the second byte and the <code>MOD</code> value, the <code>REG</code> value and the <code>R/M</code> value take up the third byte.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-05-8086-memory-addressing-modes.html" class="prev">&larr; 05. 8086 Memory Addressing Modes</a>
+  <a href="note-07-8086-hardware-specifications.html" class="next">07. 8086 Hardware Specifications &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

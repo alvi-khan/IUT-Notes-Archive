@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08. Turing Machines - CSE 4703 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4703</a><span>/</span><span class="current">08. Turing Machines</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4703: Theory of Computing</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-finite-state-machines.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Finite State Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-non-deterministic-finite-state-machines.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Non-Deterministic Finite State Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-regular-expressions.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Regular Expressions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-pumping-lemma.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Pumping Lemma</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-context-free-grammar.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Context Free Grammar</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-pushdown-automata.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Pushdown Automata</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-turing-machines.html" class="nav-link active">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Turing Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-decidability.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Decidability</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 08</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4703</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204703%20%28Theory%20of%20Computing%29/Notes/08.%20Turing%20Machines.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Turing Machines</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (7 sections)</summary>
+  <ul>
+    <li ><a href="#the-church-turing-thesis">The Church-Turing Thesis</a></li>
+<li ><a href="#add-stop-symbol-to-left-end-of-tape">Add Stop Symbol to Left End of Tape</a></li>
+<li ><a href="#algorithms">Algorithms</a></li>
+<li ><a href="#marking-symbols">Marking Symbols</a></li>
+<li ><a href="#non-deterministic-turing-machines">Non-Deterministic Turing Machines</a></li>
+<li ><a href="#algorithms-1">Algorithms</a></li>
+<li ><a href="#enumerators">Enumerators</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>So far, we have studied Finite State Machines (FSMs), which work with regular languages, and Pushdown Automata (PDA), which work with context-free languages. The next type of machines we will study are <strong><span style="color:#79B8FF;">Turing Machines</span></strong> (TMs). These machines work with three types of languages on top of the previous two, decidable or recursive languages, Turing-recognizable or recursively-enumerable languages and not Turing-recognizable languages. All of these languages can be visualized using a <strong><span style="color:#79B8FF;">language onion</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-08/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="358" height="372" style="width: min(100%, 358px); aspect-ratio: 358 / 372;" /></figure>
+<p>In an FSM, we just had an input string which we could parse. In a PDA, we additionally had a stack which behaved as memory. In TMs, all of this is replaced with a <strong><span style="color:#79B8FF;">tape</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-08/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="345" height="61" style="width: min(100%, 345px); aspect-ratio: 345 / 61;" /></figure><p>\</p>
+<p>The tape is <strong><span style="color:#79B8FF;">infinitely long</span></strong>, and at the end of the input string, the remaining cells are filled with a special <strong><span style="color:#79B8FF;">blank symbol</span></strong>, <span class="math-inline">⊔</span>. The current position being read is marked with a <strong><span style="color:#79B8FF;">pointer</span></strong> called the <strong><span style="color:#79B8FF;">tape head</span></strong>. The tape head can move left and right, read from a cell and write to a cell.</p>
+<p>To make the transitions, we still use a <strong><span style="color:#79B8FF;">Deterministic Finite State Machine</span></strong>, which is also sometimes referred to as the control or the program. At every transition, we move the tape head either left or right, indicated using <span class="math-inline">L</span> or <span class="math-inline">R</span>, read a symbol, suppose <span class="math-inline">a</span>, and write a symbol, suppose <span class="math-inline">b</span>.</p>
+<figure class="note-figure"><img src="../images/note-08/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="290" height="78" style="width: min(100%, 290px); aspect-ratio: 290 / 78;" /></figure>
+<p>If we do not want to change the current input, we can just write the same value that we read.</p>
+<figure class="note-figure"><img src="../images/note-08/image4.png" alt="Picture 4" loading="lazy" class="note-img" width="247" height="75" style="width: min(100%, 247px); aspect-ratio: 247 / 75;" /></figure>
+<p>The alphabet for a TM is typically along the lines of <span class="math-inline"><span class="math-run math-style-p">Σ</span>={0,1,a,b,x,#,$,…}</span>. Additionally, we have the special blank symbol, represented using <span class="math-inline">⊔</span>, which cannot be a part of <span class="math-inline"><span class="math-run math-style-p">Σ</span></span>, i.e., <span class="math-inline">⊔∉<span class="math-run math-style-p">Σ</span></span>. Along with this, we also have the <strong><span style="color:#79B8FF;">tape alphabet</span></strong>, <span class="math-inline"><span class="math-run math-style-p">Γ</span></span>. This is the set of alphabets that are used in the tape and is a superset of <span class="math-inline"><span class="math-run math-style-p">Σ</span></span>, i.e., <span class="math-inline"><span class="math-run math-style-p">Σ</span>∈<span class="math-run math-style-p">Γ</span></span>. We can actually write any symbol we want onto the tape, even if it is not part of the input. This will become useful when we look at some of the problems we can solve using TMs.</p>
+<p>Like all FSMs, the FSMs used with TMs start at an initial state and transition through various states before reaching a final state. The final state in this case can be either an <strong><span style="color:#79B8FF;">Accept</span></strong> state or a <strong><span style="color:#79B8FF;">Reject</span></strong> state.</p>
+<p>The computation of a TM can go three ways:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The program <strong><span style="color:#79B8FF;">halts and accepts</span></strong>, meaning the machine has entered the Accept state.
+  </li>
+  <li>The program <strong><span style="color:#79B8FF;">halts and rejects</span></strong>, meaning the machine has entered the Reject state.
+  </li>
+  <li>The program <strong><span style="color:#79B8FF;">loops</span></strong>, meaning the machine fails to halt.
+  </li>
+</ol>
+<p>For <strong><span style="color:#79B8FF;">decidable languages</span></strong>, TMs will always halt and either reject or accept the input. For <strong><span style="color:#79B8FF;">Turing recognizable languages</span></strong>, the TMs will halt and accept correct inputs and for incorrect inputs, will either halt and reject or loop. For non-Turing recognizable languages, the TMs will be unable to even reliable recognize correct inputs.</p>
+<p>A few examples should make the working mechanism clearer. Suppose we have a language <span class="math-inline">L=01<sup>*</sup>0</span>. The TM for this language is shown below:</p>
+<figure class="note-figure"><img src="../images/note-08/image5.png" alt="Picture 5" loading="lazy" class="note-img" width="422" height="204" style="width: min(100%, 422px); aspect-ratio: 422 / 204;" /></figure>
+<p>For this machine, <span class="math-inline"><span class="math-run math-style-p">Γ</span>={0,1,X,Y,⊔}</span>.</p>
+<p>To understand what is happening, consider the updates made to the tape for the input 0110.</p>
+<figure class="note-figure"><img src="../images/note-08/image6.png" alt="Picture 13" loading="lazy" class="note-img" width="308" height="67" style="width: min(100%, 308px); aspect-ratio: 308 / 67;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image7.png" alt="Picture 12" loading="lazy" class="note-img" width="310" height="70" style="width: min(100%, 310px); aspect-ratio: 310 / 70;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image8.png" alt="Picture 11" loading="lazy" class="note-img" width="311" height="67" style="width: min(100%, 311px); aspect-ratio: 311 / 67;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image9.png" alt="Picture 9" loading="lazy" class="note-img" width="317" height="66" style="width: min(100%, 317px); aspect-ratio: 317 / 66;" /></figure>
+<figure class="note-figure"><img src="../images/note-08/image10.png" alt="Picture 10" loading="lazy" class="note-img" width="320" height="67" style="width: min(100%, 320px); aspect-ratio: 320 / 67;" /></figure>
+<p>In the above TM, we have explicitly shown the reject state, but this can actually be omitted and will not be shown in the rest of the examples.</p>
+<p>The need to replace <span class="math-inline">0</span>s with <span class="math-inline">X</span>s and <span class="math-inline">1</span>s with <span class="math-inline">Y</span>s is not very clear in this example, since it is a simple one. A more complicated example should make the need for it clear.</p>
+<div class="math-block"><span class="math-inline">L=0<sup>N</sup>1<sup>N</sup></span></div>
+<p>We can actually model this language as an algorithm first, instead of directly making an FSM.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">Repeat until no more &#39;0&#39;s
+    Change &#39;0&#39; to &#39;X&#39;
+    Move right to first &#39;1&#39;
+        If none
+            REJECT
+    Change &#39;1&#39; into &#39;Y&#39;
+    Move left to leftmost &#39;0&#39;
+Make sure no more &#39;1&#39;s remain</code></pre>
+</div>
+<p>The fact that we could model an algorithm for this language indicates a critical part of TMs. So far, we have only dealt with languages and checking if provided strings are a part of the language. Using TMs however, we should be thinking of strings as <strong><span style="color:#79B8FF;">problems</span></strong>. When we are checking if a string is part of a language, we are actually trying to determine if a given situation is solvable or not. We will get back to exactly what this means later on.</p>
+<p>The FSM for the above algorithm is shown below:</p>
+<figure class="note-figure"><img src="../images/note-08/image11.png" alt="Picture 15" loading="lazy" class="note-img" width="418" height="307" style="width: min(100%, 418px); aspect-ratio: 418 / 307;" /></figure>
+<p>For the string <span class="math-inline">00001111</span>,</p>
+<figure class="note-figure"><img src="../images/note-08/image12.png" alt="Picture 16" loading="lazy" class="note-img" width="383" height="259" style="width: min(100%, 383px); aspect-ratio: 383 / 259;" /></figure>
+<p>This is why the <span class="math-inline">X</span> and <span class="math-inline">Y</span> are important. When going backwards, we are using them as markers to determine if we are in the correct position yet.</p>
+<p>A <strong><span style="color:#79B8FF;">computation history</span></strong>, such as the one shown above, is a sequence of <strong><span style="color:#79B8FF;">configurations</span></strong> containing only legal transitions. Each configuration is a string that gives the current state, location of the tape head and the entire contents of the tape. It is shown like this:</p>
+<figure class="note-figure"><img src="../images/note-08/image13.png" alt="Picture 6" loading="lazy" class="note-img" width="226" height="80" style="width: min(100%, 226px); aspect-ratio: 226 / 80;" /></figure>
+<p>Given all of this information, we can formally define a TM as <span class="math-inline">{Q,<span class="math-run math-style-p">Σ</span>,<span class="math-run math-style-p">Γ</span>,δ,q,q<sub>Accept</sub>,q<sub>Reject</sub>}</span>. Here, <span class="math-inline">δ=Q&#215;<span class="math-run math-style-p">Γ</span>→Q&#215;<span class="math-run math-style-p">Γ</span>&#215;{L,R}</span>.</p>
+<p><br></p>
+<p>Turing machines are used to:</p>
+
+<ul class="note-list">
+  <li>‘Decide’ a language
+  </li>
+  <li>‘Recognize’ a language
+  </li>
+  <li>Compute a function
+  </li>
+</ul>
+<p>A <strong><span style="color:#79B8FF;">computable function</span></strong>, also called a decidable function, is one which is defined for all inputs. This is opposed to a <strong><span style="color:#79B8FF;">partially-computable</span><span style="color:#79B8FF;"> function</span></strong>, a.k.a. a semi-decidable function, which is undefined for some inputs.</p>
+
+<h2 id="the-church-turing-thesis" class="note-heading">The Church-Turing Thesis <a href="#the-church-turing-thesis" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For a long time, scientists had difficulties defining what exactly ‘computable’ meant. Two prominent theories arose to answer this. The first was by Alonzo Church, who proposed <strong><span style="color:#79B8FF;">lambda calculus</span></strong>. The second was by Alan Turing, who proposed <strong><span style="color:#79B8FF;">Turing Machines</span></strong>. Essentially, he suggested that if a problem is <strong><span style="color:#79B8FF;">algorithmically computable</span></strong>, it is computable by a Turing Machine. In addition, lambda calculus and Turing Machines are also equivalent with regard to what they can compute.</p>
+<p>There are several variants to TMs:</p>
+
+<ul class="note-list">
+  <li>Use multiple tapes instead of a single one
+  </li>
+  <li>Make the tape infinite on both ends
+  </li>
+  <li>Use a small set of alphabets or a large one
+  </li>
+  <li>Keep the head at the same place and use markers
+  </li>
+  <li>Use non-determinism
+  </li>
+</ul>
+
+<h2 id="add-stop-symbol-to-left-end-of-tape" class="note-heading">Add Stop Symbol to Left End of Tape <a href="#add-stop-symbol-to-left-end-of-tape" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>If we want to place a special symbol, suppose $, to the left end of the tape to indicate the starting position, we need to shift the input by 1 cell. We can do this using a TM.</p>
+<figure class="note-figure"><img src="../images/note-08/image14.png" alt="Picture 8" loading="lazy" class="note-img" width="400" height="228" style="width: min(100%, 400px); aspect-ratio: 400 / 228;" /></figure>
+
+<h2 id="algorithms" class="note-heading">Algorithms <a href="#algorithms" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Turing machines are actually fairly low level. Just like we start with machine code and slowly progress to higher level representations like assembly code, C code and finally algorithms, we start with Turing machines, with a complete specification, and slowly progress to an outline of an algorithm, which might still mention a tape head or such, and finally a high-level specification of an algorithm, which makes no references to a TM at all.</p>
+<p><br></p>
+<p>Example</p>
+<p>Suppose we want to build a TM for <span class="math-inline">L=0<sup>N</sup>1<sup>N</sup>0<sup>N</sup></span>. This is not a CFL, so being able to build this will also prove that CFLs are a proper subset of decidable languages.</p>
+<p>We have already seen a TM that can turn <span class="math-inline">0<sup>N</sup>1<sup>N</sup></span> into <span class="math-inline">X<sup>N</sup>Y<sup>N</sup></span>. We can use this as a subroutine.</p>
+<p>Step 1: Convert <span class="math-inline">0<sup>N</sup>1<sup>N</sup>0<sup>N</sup></span> into <span class="math-inline">X<sup>N</sup>Y<sup>N</sup>0<sup>N</sup></span>.</p>
+<p>Step 2: Convert <span class="math-inline">X<sup>N</sup>Y<sup>N</sup>0<sup>N</sup></span> into <span class="math-inline">X<sup>N</sup>A<sup>N</sup>B<sup>N</sup></span>.</p>
+<p>Step 3: Take the two TMs that were used to complete the two steps above and stick them together.</p>
+<p>Example</p>
+<p>Compare if two strings, separated by a #, are the same, i.e., <span class="math-inline">L={w#w | w∈{a,b,c}<sup>*</sup>}</span>.</p>
+<p>Solution: Turn each symbol into X after it has been examined.</p>
+<figure class="note-figure"><img src="../images/note-08/image15.png" alt="Picture 14" loading="lazy" class="note-img" width="273" height="225" style="width: min(100%, 273px); aspect-ratio: 273 / 225;" /></figure>
+<p>Example</p>
+<p>Repeat the same problem as above, but this time without destroying the original string.</p>
+<p>Solution: Use a separate symbol to replace each symbol in the original string, so that it can be restored.</p>
+<figure class="note-figure"><img src="../images/note-08/image16.png" alt="Picture 17" loading="lazy" class="note-img" width="303" height="95" style="width: min(100%, 303px); aspect-ratio: 303 / 95;" /></figure>
+
+<h2 id="marking-symbols" class="note-heading">Marking Symbols <a href="#marking-symbols" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Another technique that is frequently used is to mark symbols with a dot.</p>
+<figure class="note-figure"><img src="../images/note-08/image17.png" alt="Picture 18" loading="lazy" class="note-img" width="375" height="41" style="width: min(100%, 375px); aspect-ratio: 375 / 41;" /></figure>
+<p>We could also use multiple markers.</p>
+<figure class="note-figure"><img src="../images/note-08/image18.png" alt="Picture 19" loading="lazy" class="note-img" width="370" height="106" style="width: min(100%, 370px); aspect-ratio: 370 / 106;" /></figure>
+<p>This could be used to form a ‘multi-tape’ without actually having multiple tapes.</p>
+<p>From the above statement, we come to a <strong><span style="color:#79B8FF;">theorem</span></strong>:</p>
+<p>‘Every multi-tape Turing machine has an equivalent single-tape Turing machine.’</p>
+<p>Suppose we have a multi-tape Turing machine with three tapes.</p>
+<figure class="note-figure"><img src="../images/note-08/image19.png" alt="Picture 20" loading="lazy" class="note-img" width="420" height="175" style="width: min(100%, 420px); aspect-ratio: 420 / 175;" /></figure>
+<p>For the single-tape equivalent, we need separate markers for each of the tape-head positions (in addition to the actual tape head arrow).</p>
+<figure class="note-figure"><img src="../images/note-08/image20.png" alt="Picture 7" loading="lazy" class="note-img" width="374" height="66" style="width: min(100%, 374px); aspect-ratio: 374 / 66;" /></figure>
+<p>First, we scan the tape once to determine which symbols are under each of the marked positions. Once this is determined, we make a transition. This involves another scan which is used to update the values at the marked positions and also move the marks.</p>
+<p>If, during the transition, we find that a section of the tape has ended (as marked by the # symbol), but other sections have not, we have to add <span class="math-inline">⊔</span> symbols to the end of that section of the tape so that we can continue working. Since we are adding more symbols, we need to shift the rest of the contents of the tape to the right.</p>
+
+<h2 id="non-deterministic-turing-machines" class="note-heading">Non-Deterministic Turing Machines <a href="#non-deterministic-turing-machines" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In non-deterministic machines, we have multiple potential transitions for each input. The transition function is given by <span class="math-inline">δ:Q&#215;<span class="math-run math-style-p">Γ</span><span class="math-run math-style-i" data-math-script="script">→&#119979;</span>(Q&#215;<span class="math-run math-style-p">Γ</span>&#215;{L,R})</span>.</p>
+<figure class="note-figure"><img src="../images/note-08/image21.png" alt="Picture 21" loading="lazy" class="note-img" width="229" height="233" style="width: min(100%, 229px); aspect-ratio: 229 / 233;" /></figure>
+<p>This translates to multiple possible successor configurations, creating a tree of configurations.</p>
+<figure class="note-figure"><img src="../images/note-08/image22.png" alt="Picture 22" loading="lazy" class="note-img" width="424" height="285" style="width: min(100%, 424px); aspect-ratio: 424 / 285;" /></figure>
+<p>While some of the branches in this tree will halt, others will not. We need to find the Accept states without falling into a loop.</p>
+<p>There are three possible outcomes to a non-deterministic computation tree. If there is any branch in the tree that ends in an Accept state, then the non-deterministic TM will go to that state. If all the branches end in Reject states, then the non-deterministic TM will reject the input. Only if no Accept state is reached and there is some other branch that never halts will the non-deterministic TM loop.</p>
+<p>Theorem: Every non-deterministic TM has an equivalent deterministic TM.</p>
+<p>To prove this theorem, we have to use proof by construction. Given a non-deterministic TM, we need to construct an equivalent deterministic TM. To this, we need to search the tree looking for an Accept state. We use BFS to do this due to the potential of ending up in an infinitely long branch, which makes DFS useless. This is easiest if we use a multi-tape implementation.</p>
+<p>We use three tapes for this implementation:</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Input Tape</span></strong> – This is the initial input and is never modified, only read.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Simulation Tape</span></strong> – We use this as if it were the tape of a deterministic TM.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Address Tape</span></strong> – This tape tells us which choice to make at every transition, thus controlling the search.
+  </li>
+</ul>
+<p><br></p>
+<p>The algorithm for this is as follows:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">INITIALLY:  Tape 1 contains the input
+            Tape 2 and 3 are empty
+
+Repeat
+    Copy Tape 1 into Tape 2
+    Run the simulation
+        Use Tape 2 as &quot;The Tape&quot;
+        When choices occur (i.e., when non-deterministic branch points are
+&#9;encountered), consult Tape 3
+        Tape 3 contains a &quot;Path&quot;. Each number tells which choice to make
+        Run the simulation all the way down the branch, as far as the
+&#9;address/path goes (or the computation dies out)
+    Try the next branch
+        Increment the address on Tape 3
+If ACCEPT is ever encountered
+    HALT and ACCEPT
+If all branches REJECT or die out
+    HALT and REJECT</code></pre>
+</div>
+
+<h2 id="algorithms-1" class="note-heading">Algorithms <a href="#algorithms-1" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Any problem can be solved using a Turing machine. The problem is thus a <strong><span style="color:#79B8FF;">language</span></strong> and a single instance of the problem is a <strong><span style="color:#79B8FF;">string</span></strong>, i.e., we encode the problem into a string.</p>
+<p>For example, consider the problem of figuring out whether or not a graph is connected. We can encode this as follows:</p>
+<div class="math-block"><span class="math-inline">A={〈G〉| G is a connected graph}</span></div>
+<p>If <span class="math-inline">G</span> is connected, then the TM will accept the string. Otherwise, it will reject it. This is a decidable language so the TM will never loop.</p>
+<figure class="note-figure"><img src="../images/note-08/image23.png" alt="Picture 23" loading="lazy" class="note-img" width="181" height="83" style="width: min(100%, 181px); aspect-ratio: 181 / 83;" /></figure>
+<p>One possible way to represent this problem is to use <span class="math-inline">〈G〉=(1,2,3,4)((1,2),(2,3),(1,3),(1,4))</span>, with the first group representing the nodes and the second group representing the list of edges. Here, <span class="math-inline"><span class="math-run math-style-p">Σ</span>={(,),, (comma),1,2,3,4}</span>. The tape contains the string <span class="math-inline">〈G〉</span> character by character as we see above.</p>
+<p>In reality though, we are unlikely to make this Turing machine from scratch. This is because a TM is actually a very low-level specification, comparable to using machine code as opposed to a programming language. Above <strong><span style="color:#79B8FF;">TM specification</span></strong>, we could have the <strong><span style="color:#79B8FF;">implementation level</span></strong>, which consists of representing the contents of the tape, the motion of the head, etc. We, however, will be using a <strong><span style="color:#79B8FF;">high-level representation</span></strong>, algorithms, which consists of just using <strong><span style="color:#79B8FF;">pseudocode</span></strong>.</p>
+<p>The algorithm for detecting a connected graph will be as follows:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">Select a node and mark it
+Repeat until no more nodes can be marked
+    For each node N
+        If N is unmarked AND there is an edge from N to an already marked node
+            Then mark node N
+    END
+For each node N
+    If N is unmarked
+        Then REJECT
+END
+ACCEPT</code></pre>
+</div>
+<p>Compared to the above, the <strong><span style="color:#79B8FF;">implementation-level</span></strong> would look like this:</p>
+
+<ul class="note-list">
+  <li>Check that input describes a valid graph
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Check node list
+    <ul class="note-list" style="list-style-type: square;">
+      <li>Scan “C”, followed by digit
+      </li>
+      <li>Check that all nodes are different, i.e., no repeats
+      </li>
+    </ul>
+    </li>
+    <li>Check edge list
+    </li>
+    <li>etc.
+    </li>
+  </ul>
+  </li>
+  <li>Make first node
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Place a dot under the first node in the node list
+    </li>
+  </ul>
+  </li>
+  <li>Scan the node list to find a node that is not marked
+  </li>
+  <li>etc.
+  </li>
+</ul>
+
+<h2 id="enumerators" class="note-heading">Enumerators <a href="#enumerators" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>An <strong><span style="color:#79B8FF;">enumerator</span></strong> is just like a TM in that it also has an <strong><span style="color:#79B8FF;">infinite tape</span></strong> and an <strong><span style="color:#79B8FF;">FSM</span></strong> as a control. However, it also has a <strong><span style="color:#79B8FF;">printer</span></strong>. The tape is initially empty. The printer prints out strings from a language one by one and the FSM processes it. The language could be <strong><span style="color:#79B8FF;">infinite</span></strong>, print the strings in <strong><span style="color:#79B8FF;">any order</span></strong> and even <strong><span style="color:#79B8FF;">repeat strings</span></strong>.</p>
+<p>Since the printer could print strings in any order, we could end up with longer strings at the start. This is problematic, since those strings will take too long to process. Instead, we can use <strong><span style="color:#79B8FF;">non-determinism</span></strong> to process all of the strings simultaneously. First, we list out all of the strings, <span class="math-inline"><span class="math-run math-style-p">Σ</span><sup>*</sup>={S<sub>1</sub>,S<sub>2</sub>,…}</span>, e.g, <span class="math-inline"><span class="math-run math-style-p">Σ</span><sup>*</sup>={0,1,00,01,10,11,…}</span>. Suppose we have a string <span class="math-inline">S<sub>4</sub></span> which will cause an infinite loop but we have another string <span class="math-inline">S<sub>7</sub></span> which will be accepted. To make sure <span class="math-inline">S<sub>7</sub></span> is not prevented from being accepted by <span class="math-inline">S<sub>4</sub></span>, we process each string a little bit in turn, i.e. the order becomes <span class="math-inline">S<sub>1</sub></span> (partial), <span class="math-inline">S<sub>2</sub></span> (partial), <span class="math-inline">…</span>, <span class="math-inline">S<sub>n</sub></span> (partial), <span class="math-inline">S<sub>1</sub></span> (partial) and so on. The algorithm for this is shown below:</p>
+<div class="code-container">
+  <div class="code-header"><span class="code-lang">PSEUDOCODE · Math annotations</span></div>
+  <pre><code class="math-annotated-code">For i = 1, 2, 3, ... (infinite loop)
+    For j = 1 to i
+        Simulate M, the Turing Machine
+            Use <span class="math-inline"><span style="color:#D1D5DA;"><span style="color:#D1D5DA;">s</span><sub><span style="color:#D1D5DA;">j</span></sub></span></span> as input
+            Run simulation for i steps
+        If M accepts <span class="math-inline"><span style="color:#D1D5DA;"><span style="color:#D1D5DA;">s</span><sub><span style="color:#D1D5DA;">j</span></sub></span></span> within i steps
+            Then print <span class="math-inline"><span style="color:#D1D5DA;"><span style="color:#D1D5DA;">s</span><sub><span style="color:#D1D5DA;">j</span></sub></span></span>
+    END
+END</code></pre>
+</div><p>A visualization of the algorithm would look like this:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th><th><p>1</p></th><th><p>2</p></th><th><p>3</p></th><th><p>4</p></th><th><p>5</p></th><th><p>6</p></th><th><p>…</p></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline">S<sub>1</sub></span></div></td><td></td><td></td><td><p>A</p></td><td><p>A</p></td><td><p>A</p></td><td><p>A</p></td><td><p>…</p></td></tr><tr><td><div class="math-block"><span class="math-inline">S<sub>2</sub></span></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline">S<sub>3</sub></span></div></td><td></td><td></td><td></td><td><p>A</p></td><td><p>A</p></td><td><p>A</p></td><td><p>…</p></td></tr><tr><td><div class="math-block"><span class="math-inline">S<sub>4</sub></span></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline">S<sub>5</sub></span></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><div class="math-block"><span class="math-inline">S<sub>6</sub></span></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div><p>Thus, <span class="math-inline">S<sub>1</sub></span> is accepted after <span class="math-inline">3</span> iterations, while <span class="math-inline">S<sub>3</sub></span> is accepted after <span class="math-inline">4</span> iterations. Notice that the iterations after this do not exclude the accepted strings. They are still processed and remail in the accepted state. Once we have reached the end of the input to some string (and accepted it), we have an infinite number of blanks, so we can continue doing this.</p>
+<p>Theorem: A language is Turing-recognizable if and only if some enumerator enumerates it.</p>
+<p>Proof:</p>
+<p>Given an enumerator <span class="math-inline">E</span>, we can construct a Turing-Machine <span class="math-inline">M</span> as follows:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">On input W,
+   Run E
+   Compare each output string to W
+   If we find a match, accept it.</code></pre>
+</div>
+<p>Given a TM <span class="math-inline">M</span>, we can construct an enumerator <span class="math-inline">E</span> as follows:</p>
+<div class="code-container">
+  <div class="code-header"><span class="code-lang">PSEUDOCODE · Math annotations</span></div>
+  <pre><code class="math-annotated-code">Construct E using M as a subroutine.
+Run M on all possible strings in <span class="math-inline"><span style="color:#D1D5DA;"><span style="color:#D1D5DA;"><span class="math-run math-style-p">Σ</span></span><sup><span style="color:#D1D5DA;">*</span></sup></span></span>.
+If M ever accepts a string, print it out.</code></pre>
+</div><p>In the above process, we might run into the problem of having <span class="math-inline">M</span> loop forever with some string. The solution to this is to run the strings in parallel.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-07-pushdown-automata.html" class="prev">&larr; 07. Pushdown Automata</a>
+  <a href="note-09-decidability.html" class="next">09. Decidability &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

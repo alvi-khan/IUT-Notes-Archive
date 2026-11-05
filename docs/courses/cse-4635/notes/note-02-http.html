@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. HTTP - CSE 4635 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4635</a><span>/</span><span class="current">02. HTTP</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4635: Web Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-web-architecture.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Web Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-http.html" class="nav-link active">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">HTTP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-xml.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">XML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-document-type-definition.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Document Type Definition</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-servlets.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Servlets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-request-dispatchers.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Request Dispatchers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-session-management.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Session Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-servlet-filters.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Servlet Filters</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-jsp.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">JSP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-javabeans.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">JavaBeans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-architectural-patterns.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Architectural Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-jsp-expression-language.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">JSP Expression Language</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-jsp-standard-tag-libraries.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">JSP Standard Tag Libraries</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-javascript.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">JavaScript</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-dom-manipulation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">DOM Manipulation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-json.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">JSON</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-distributed-objects.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Distributed Objects</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-web-services.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Web Services</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-component-architecture.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Component Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-20-jakarta-ee.html" class="nav-link ">
+    <span class="nav-num">20.</span>
+    <span class="nav-text">Jakarta EE</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-21-design-patterns.html" class="nav-link ">
+    <span class="nav-num">21.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-22-enterprise-java-beans.html" class="nav-link ">
+    <span class="nav-num">22.</span>
+    <span class="nav-text">Enterprise Java Beans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-23-java-persistence-api.html" class="nav-link ">
+    <span class="nav-num">23.</span>
+    <span class="nav-text">Java Persistence API</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 02</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4635</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204635%20%28Web%20Architecture%29/Notes/02.%20HTTP.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">HTTP</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (7 sections)</summary>
+  <ul>
+    <li ><a href="#urls">URLs</a></li>
+<li ><a href="#connection-establishment">Connection Establishment</a></li>
+<li ><a href="#http-requests">HTTP Requests</a></li>
+<li ><a href="#http-response">HTTP Response</a></li>
+<li ><a href="#https-and-s-http">HTTPS and S-HTTP</a></li>
+<li ><a href="#statelessness-of-http">Statelessness of HTTP</a></li>
+<li style="padding-left: 1rem;"><a href="#session-identifier">Session Identifier</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p><strong><span class="highlight-cyan">Hyper Text Transfer Protocol</span></strong> (HTTP) is a protocol which allows the fetching of resources of any type. It is the foundation of data exchange on the web. It is a <strong><span class="highlight-cyan">client-server protocol</span></strong>, meaning the client, i.e. the Web Browser, initiates requests. A complete document is reconstructed from the different sub-documents fetched, such as text, layout descriptions, images, video, etc.</p>
+<p>HTTP specifies:</p>
+
+<ul class="note-list">
+  <li>How a client and server establish a connection
+  </li>
+  <li>How the client requests data from the server
+  </li>
+  <li>How the server responds to that request
+  </li>
+  <li>How the connection is closed
+  </li>
+</ul>
+<p>Before establishing an HTTP connection, the client and server must establish a <strong><span class="highlight-cyan">TCP connection</span></strong>. The HTTP connection itself is always initiated by the client, creating a master-slave relationship.</p>
+<p>HTTP is a <strong><span class="highlight-cyan">stateless protocol</span></strong>, meaning each request is independent, but it is also <strong><span class="highlight-cyan">sessionful</span></strong>, meaning consecutive requests from the same client will be recognized to be coming from the same client. The details of this will be discussed later.</p>
+<p><br></p>
+
+<h2 id="urls" class="note-heading">URLs <a href="#urls" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span class="highlight-cyan">Uniform Resource Locator</span></strong> (URL) is used to locate a specific resource on the internet. It is used when a web client makes a request to a server for the resource.</p>
+<figure class="note-figure"><img src="../images/note-02/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="539" height="71" style="width: min(100%, 539px); aspect-ratio: 539 / 71;" /></figure>
+<p>scheme://host:post/path?query1=value1&amp;query2=value2</p>
+<p>A URL has several parts:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Scheme</span></strong> – This identifies the protocol to be used to access the resource, HTTP, HTTPS, FTP, etc.
+  </li>
+  <li><strong><span class="highlight-cyan">Host</span></strong> – This is a unique name which can be used instead of the IP address to identify the server.
+  </li>
+  <li><strong><span class="highlight-cyan">Port</span></strong> – Host names can sometimes be followed by a port number. HTTP for example, works on port number 80 by default. If the default port number for the protocol is being used, it can be omitted. More information about port numbers can be found <a href="https://www.ibm.com/docs/en/cics-ts/5.1?topic=concepts-port-numbers#dfhtl2d" target="_blank" rel="noopener" class="doc-link">here</a>.
+  </li>
+  <li><strong><span class="highlight-cyan">Path</span></strong> – This is the local path to the resource on the server.
+  </li>
+  <li><strong><span class="highlight-cyan">Query String</span></strong> – This section provides several key-value pairs, separated by ampersands. It begins with a question mark. The key-value pairs are used to send some extra information to the server from the client.
+  </li>
+</ul>
+<p>More information about the components of a URL can be found <a href="https://www.ibm.com/docs/en/cics-ts/5.1?topic=concepts-components-url" target="_blank" rel="noopener" class="doc-link">here</a>.</p>
+
+<h2 id="connection-establishment" class="note-heading">Connection Establishment <a href="#connection-establishment" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The steps of connection establishment in HTTP are simple:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The user issues a URL from the browser.
+  </li>
+  <li>The browser sends a request message.
+  </li>
+  <li>The server maps the URL to a file.
+  </li>
+  <li>The server returns a response message.
+  </li>
+</ol>
+<p>The request and response messages are of particular interest.</p>
+
+<h2 id="http-requests" class="note-heading">HTTP Requests <a href="#http-requests" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-02/image4.svg" alt="Picture 3" loading="lazy" class="note-img" width="602" height="144" style="width: min(100%, 560px); aspect-ratio: 602 / 144;" /></figure>
+<p>An <strong><span class="highlight-cyan">HTTP Request</span></strong> consists of:</p>
+
+<ul class="note-list">
+  <li>A request method
+  </li>
+  <li>A request URL
+  </li>
+  <li>Header fields, which contain metadata
+  </li>
+  <li>Body, which contains data, such as user-entered data or uploaded files that are to be sent to the server
+  </li>
+</ul>
+<p><br></p>
+<p>In the diagram above, the <strong><span class="highlight-cyan">request line</span></strong> contains the request method, the relative path to the resource on the server and the HTTP version being used. The request line along with the <strong><span class="highlight-cyan">request headers</span></strong> form the <strong><span class="highlight-cyan">request message header</span></strong>. Then there is a blank line, followed by the <strong><span class="highlight-cyan">request message body</span></strong>.</p>
+<p>The <strong><span class="highlight-cyan">request method</span></strong> is also very important. It can be of several types:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">GET</span></strong> – This is used to retrieve data from the server, perhaps using specified query parameters.
+  </li>
+  <li><strong><span class="highlight-cyan">HEAD</span></strong> – This returns just the headers for the requested URL.
+  </li>
+  <li><strong><span class="highlight-cyan">POST</span></strong> – This is used to send data of unlimited length to the server.
+  </li>
+  <li><strong><span class="highlight-cyan">PUT</span><span class="highlight-cyan"> </span></strong>– This  is used to store a resource on the server.
+  </li>
+  <li><strong><span class="highlight-cyan">DELETE</span></strong> – This is used to remove a resource from the server.
+  </li>
+  <li><strong><span class="highlight-cyan">OPTIONS</span></strong> – This returns the HTTP methods supported by the server.
+  </li>
+  <li><strong><span class="highlight-cyan">TRACE</span></strong> – This returns the header fields sent with the request.
+  </li>
+</ul>
+<p>The above methods are supported in <strong><span class="highlight-cyan">HTTP 1.1</span></strong>. HTTP 1.0 only supports the GET, HEAD and POST methods.</p>
+<p>Most user interactions fall under <strong><span class="highlight-cyan">CRUD</span></strong>, which stands for <strong><span class="highlight-cyan">Create, Read, Update, Delete</span></strong>. The POST method is used to create, the GET method is used to read, the PUT method is used to both create and update while the DELETE method is used to delete.</p>
+<p>The GET and the POST methods in particular are quite similar. The GET method can also send some data to the server in the form of queries in the URL. The difference is that the GET method uses the URL to send the information, which lacks privacy and is also limited to 256 characters, while the POST method uses the request body, which provides privacy and also has no limit.</p>
+
+<h2 id="http-response" class="note-heading">HTTP Response <a href="#http-response" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-02/image6.svg" alt="Picture 4" loading="lazy" class="note-img" width="602" height="143" style="width: min(100%, 560px); aspect-ratio: 602 / 143;" /></figure>
+<p>An <strong><span class="highlight-cyan">HTTP Response</span></strong> contains:</p>
+
+<ul class="note-list">
+  <li>A result code
+  </li>
+  <li>Header fields
+  </li>
+  <li>A body, which contains the requested resource, or explanatory text in case of an error
+  </li>
+</ul>
+<p>Both the result code and the header fields must come before the body.</p>
+<p>In the diagram above, the <strong><span class="highlight-cyan">status line</span></strong> contains the HTTP version, the response status code and the status code description.</p>
+<p>Commonly used result codes include:</p>
+
+<ul class="note-list">
+  <li>100 – Continue
+  </li>
+  <li>200 – OK
+  </li>
+  <li>404 – Resource not found
+  </li>
+  <li>401 – Request requires HTTP authentication
+  </li>
+  <li>500 – Error inside HTTP server
+  </li>
+  <li>503 – Server overload
+  </li>
+</ul>
+
+<h2 id="https-and-s-http" class="note-heading">HTTPS and S-HTTP <a href="#https-and-s-http" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">HTTPS</span></strong> is exactly the same as HTTP, except that the <strong><span class="highlight-cyan">default port</span></strong> is 443 and there is an additional encryption layer between the HTTP and the TCP layers. This encryption is provided using <strong><span class="highlight-cyan">Transport Layer Security</span></strong> (TLS), formerly called the <strong><span class="highlight-cyan">Secure Sockets Layer</span></strong> (SSL).</p>
+<p><strong><span class="highlight-cyan">S-HTTP</span></strong> (Secure HTTP) is exactly the same as HTTPS. The only reason we ended up using HTTPS everywhere is because when these two protocols were defined, Microsoft and Netscape, the creator of HTTPS, supported HTTPS instead.</p>
+
+<h2 id="statelessness-of-http" class="note-heading">Statelessness of HTTP <a href="#statelessness-of-http" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>As discussed before, HTTP is a <strong><span class="highlight-cyan">stateless</span></strong> protocol. This means when a client makes a request to a server, the server is not able to identify exactly which client made the request. Because of this, if multiple separate requests are made from the same client, all the requests are <strong><span class="highlight-cyan">independent</span></strong>.</p>
+<p>The benefit to this is that no information regarding the state needs to be stored. For example, if HTTP was stateful, it would need to send all the information about the current state when making a request. This is avoided. However, this also poses a problem. Since no state information is stored, we are also unable to store any information about the <strong><span class="highlight-cyan">user session</span></strong>.</p>
+<p>Consider that we are on a Facebook page and we like one post and then try to like another one. If HTTP is truly stateless, we should be forced to login again. This is because which specific user is logged in to the current device is part of the user session information. However, this does not happen in reality. This suggests that the user session information is being stored somehow.</p>
+
+<h3 id="session-identifier" class="note-heading">Session Identifier <a href="#session-identifier" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Whenever the client makes a request to the server, the server first checks the request headers for a <strong><span class="highlight-cyan">session identifier</span></strong>. If the request is the <strong><span class="highlight-cyan">initial request</span></strong>, there is no session ID in the header. This allows the server to figure out that this is the start of a new session. This will happen if the user logs in.</p>
+<p>When the initial request without the session ID is made, the sever generates a <strong><span class="highlight-cyan">unique session ID</span></strong> and sends this ID with the response. For all <strong><span class="highlight-cyan">future requests</span></strong> (until the user logs out that is), the client puts this session ID in the request header.</p>
+<p>The user’s <strong><span class="highlight-cyan">session information</span></strong> is stored in the <strong><span class="highlight-cyan">server’s database</span></strong>. The server checks that the provided session ID is <strong><span class="highlight-cyan">valid</span></strong>, and uses it to retrieve the user’s session information. Based on this, it sends back a response containing an HTTP page.</p>
+<p>If the session ID is <strong><span class="highlight-cyan">invalid</span></strong>, the user is <strong><span class="highlight-cyan">forcefully logged out</span></strong> on the client end.</p>
+<p>On the client side, the session ID is stored in <strong><span class="highlight-cyan">cookies</span></strong>. Note that only the ID is stored, not the user’s session information itself.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-01-introduction-to-web-architecture.html" class="prev">&larr; 01. Introduction to Web Architecture</a>
+  <a href="note-03-xml.html" class="next">03. XML &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

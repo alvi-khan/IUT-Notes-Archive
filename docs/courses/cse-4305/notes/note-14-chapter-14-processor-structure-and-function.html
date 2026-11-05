@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14. Chapter 14: Processor Structure and Function - CSE 4305 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4305</a><span>/</span><span class="current">14. Chapter 14: Processor Structure and Function</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4305: Computer Organization and Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 01</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-performance-issues.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Performance Issues</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-top-level-view-of-computer.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Top-Level View of Computer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-cache-memory.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Cache Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-internal-memory.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Internal Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-external-memory.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6: External Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-input-output.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7: Input/Output</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-operation-system-support.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 8: Operation System Support</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-09-number-systems.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 9: Number Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-10-computer-arithmetic.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 10: Computer Arithmetic</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-11-digital-logic.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Digital Logic</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-12-characteristics-and-functions-of-instruction-sets.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Instruction Sets – Characteristics and Functions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-chapter-13-addressing-modes-and-formats-of-instruction-sets.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Chapter 13: Instruction Sets – Addressing Modes and Formats</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-chapter-14-processor-structure-and-function.html" class="nav-link active">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Chapter 14: Processor Structure and Function</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-chapter-20-control-unit-operation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Chapter 20: Control Unit Operation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-introduction-to-computer-organization-and-architecture.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Introduction to Computer Organization and Architecture</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 14</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4305</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204305%20%28Computer%20Organization%20and%20Architecture%29/Notes/Chapter%2014%20-%20Processor%20Structure%20and%20Function.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 14: Processor Structure and Function</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (21 sections)</summary>
+  <ul>
+    <li ><a href="#1-processor-organization">14.1 Processor Organization</a></li>
+<li ><a href="#2-register-organization">14.2 Register Organization</a></li>
+<li style="padding-left: 1rem;"><a href="#user-visible-registers">User-Visible Registers</a></li>
+<li style="padding-left: 1rem;"><a href="#control-and-status-registers">Control and Status Registers</a></li>
+<li style="padding-left: 1rem;"><a href="#example-microprocessor-register-organization">Example Microprocessor Register Organization</a></li>
+<li ><a href="#3-instruction-cycle">14.3 Instruction Cycle</a></li>
+<li style="padding-left: 1rem;"><a href="#the-indirect-cycle">The Indirect Cycle</a></li>
+<li style="padding-left: 1rem;"><a href="#data-flow">Data Flow</a></li>
+<li ><a href="#4-instruction-pipelining">14.4 Instruction Pipelining</a></li>
+<li style="padding-left: 1rem;"><a href="#pipelining-strategy">Pipelining Strategy</a></li>
+<li style="padding-left: 1rem;"><a href="#pipelining-performance">Pipelining Performance</a></li>
+<li style="padding-left: 1rem;"><a href="#pipeline-hazards">Pipeline Hazards</a></li>
+<li style="padding-left: 1rem;"><a href="#resource-hazards">Resource Hazards</a></li>
+<li style="padding-left: 1rem;"><a href="#data-hazards">Data Hazards</a></li>
+<li style="padding-left: 1rem;"><a href="#control-hazards">Control Hazards</a></li>
+<li style="padding-left: 1rem;"><a href="#dealing-with-branches">Dealing with Branches</a></li>
+<li style="padding-left: 1rem;"><a href="#multiple-streams">Multiple Streams</a></li>
+<li style="padding-left: 1rem;"><a href="#pre-fetch-branch-target">Pre-Fetch Branch Target</a></li>
+<li style="padding-left: 1rem;"><a href="#loop-buffer">Loop Buffer</a></li>
+<li style="padding-left: 1rem;"><a href="#branch-prediction">Branch Prediction</a></li>
+<li style="padding-left: 1rem;"><a href="#intel-80486-pipelining">Intel 80486 Pipelining</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="1-processor-organization" class="note-heading">14.1 Processor Organization <a href="#1-processor-organization" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The processor has a few things to do:</p>
+
+<ul class="note-list">
+  <li><strong>Fetch Instructions</strong>: Read instruction from memory (register, cache or main memory)
+  </li>
+  <li><strong>Interpret Instruction</strong>: Decode the instruction to determine what action must be taken
+  </li>
+  <li><strong>Fetch Data</strong>: The instruction may require data to be read from memory or an I/O module
+  </li>
+  <li><strong>Process Data</strong>: The instruction may require arithmetic or logical operations on some data
+  </li>
+  <li><strong>Write Data</strong>: The results of the executed instruction may need to be written to memory or to an I/O module
+  </li>
+</ul>
+<p>To do these things, it should be clear that the processor will need to store some data temporarily. It must remember the location of the last instruction so that it can find the next instruction. It must store instructions and data temporarily while and instruction is being executed. Basically, the processor needs its own memory.</p>
+<figure class="note-figure"><img src="../images/note-14/image2.svg" alt="Picture 9" loading="lazy" class="note-img" width="254" height="223" style="width: min(100%, 254px); aspect-ratio: 254 / 223;" /></figure>
+<p>The figure above is a simplified view of a processor, connecting it to the rest of the system via the system bus. The major components of the processor are the ALU and the CU. The ALU performs computation and processing of data and the CU controls movement of instructions and data into and out of the processor and also controls the ALU. A minimal internal memory, consisting of a set of storage locations, is also shown. These are called registers.</p>
+<figure class="note-figure"><img src="../images/note-14/image4.svg" alt="Picture 10" loading="lazy" class="note-img" width="368" height="295" style="width: min(100%, 368px); aspect-ratio: 368 / 295;" /></figure>
+<p>The figure above is a more detailed view of the processor. The data transfer and logic control paths are shown. The internal CPU bus transfer data between the various registers and the ALU, because the ALU actually only operates on data in the internal processor memory. Typical basic elements of the ALU are also shown. Note the similarities between the internal structure of the processor and the internal structure of the computer as a whole. Both have a small collection of components connected by data paths.</p>
+
+<h2 id="2-register-organization" class="note-heading">14.2 Register Organization <a href="#2-register-organization" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We know that a computer system has a memory hierarchy. At higher levels, memory is faster, smaller and more expensive. Within the processor, there is a set of registers that are above the main memory and cache in this hierarchy. These registers have two roles:</p>
+
+<ul class="note-list">
+  <li><strong>User-Visible Registers</strong>: These allow the machine or assembly language programmer to minimize main memory references by optimizing use of registers.
+  </li>
+  <li><strong>Control and Status Registers</strong>: These are used by the control unit to control the operation of the processer and by privileged, operating system programs to control the execution of programs.
+  </li>
+</ul>
+<p>Registers are not cleanly separated into just these two categories. For example, on some machines, the program counter is user visible, while on most it is not. For now, however, we will look at just these categories.</p>
+
+<h3 id="user-visible-registers" class="note-heading">User-Visible Registers <a href="#user-visible-registers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A user-visible register is one that can be referenced by means of the machine language that the processor executes. We can put these registers into the following categories:</p>
+
+<ul class="note-list">
+  <li>General-Purpose
+  </li>
+  <li>Data
+  </li>
+  <li>Address
+  </li>
+  <li>Condition Codes
+  </li>
+</ul>
+<p>General purpose registers can be assigned to many different functions by the programmer. Sometimes their use in the instruction set is orthogonal to the operation, meaning any general-purpose register can contain the operand for any op-code. This provides true general-purpose usage. Often though, there are limitations. For example, there may be dedicated registers for floating-point and stack operations.</p>
+<p>In some cases, general purpose registers can be used for addressing functions (e.g. register indirect, displacement). In other cases, there is a partial or clean separation between data registers and address registers.</p>
+<p>Data registers may be used only to hold data and cannot be used in calculations for an operand address.</p>
+<p>Address registers may themselves be somewhat general-purpose, or they may be devoted to a particular addressing mode. For example:</p>
+
+<ul class="note-list">
+  <li><strong>Segment Pointers</strong>: In a machine with segmented addressing, a segment register holds the address of the base of the segment. There may be multiple registers, such as one for the OS and one for the current process.
+  </li>
+  <li><strong>Index Registers</strong>: These are used for indexed addressing and may be auto-indexed.
+  </li>
+  <li><strong>Stack Pointer</strong>: If there is user-visible stack addressing, then there is typically a dedicated register that points to the top of the stack. This allows implicit address, i.e. <code>push</code>, <code>pop</code> and other stack instructions need not contain an explicit stack operand.
+  </li>
+</ul>
+<p>There are many design issues here, an important one being whether to use completely general-purpose registers or to specialize their use.  With specialized registers, the register an operand specifier refers to is generally implicit in the op-code. The operand need only specify one out of a set of specialized registers instead of one out of all of them, which saves bits. On the other hand, the specialization limits the programmer’s flexibility.</p>
+<p>Another design issue is the number of registers of each type to be provided. Again, this affects instruction set design since more registers need more operand specifier bits. As discussed, somewhere between 8 to 32 registers should be optimal. Fewer registers cause more memory references, while more does not noticeably reduce the number of memory references. However, there is a new approach that finds advantage in using hundreds of registers. This is seen in some RISC systems and is discussed in the next chapter.</p>
+<p>Finally, there is the issue of register length. Registers that hold addresses must be long enough to hold the longest address. Data registers need to be able to hold values of most data types. Some machines allow two contiguous registers to be used as one to hold double-length values.</p>
+<p>The final category of registers, and the one least visible to users, holds condition codes or flags. These are bits set by the processor hardware as a result of operations. For example, an arithmetic operation may give a positive, negative, zero or overflow result. In addition to the result itself, a condition code is also stored in a register or memory. This code may be tested later on as part of a conditional branch operation.</p>
+<p>Condition code bits are collected into one or more registers. Usually, they form part of a control register. Generally, machine instructions allow these bits to be read by implicit reference, but the programmer cannot alter them.</p>
+<p>Many processors do not use condition codes at all, instead allowing conditional branch instructions to make a comparison on the fly and act on the results without storing a condition code. The table below shows the major advantages and disadvantages of condition codes.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>Advantages</p></th><th><p>Disadvantages</p></th></tr></thead><tbody><tr><td><p>1. Because condition codes are set by normal arithmetic and data movement instructions, they should reduce the number of COMPARE and TEST instructions needed.</p></td><td><p>1. Condition codes add complexity, both to the hardware and software. Condition code bits are often modified in different ways by different instructions, making life more difficult for both the micro programmer and compiler writer.</p></td></tr><tr><td><p>2. Conditional instructions, such as BRANCH, are simplified relative to composite instructions, such as TEST and BRANCH.</p></td><td><p>2. Condition codes are irregular; they are typically not part of the main data path, so they require extra hardware connections.</p></td></tr><tr><td><p>3. Condition codes facilitate multiway branches. For example, a TEST instruction can be followed by two branches, one on less than or equal to zero and one on greater than zero.</p></td><td><p>3. Often, condition code machines must add special non-condition-code instructions for special situations anyway, such as bit checking, loop control and atomic semaphore operations.</p></td></tr><tr><td><p>4. Condition codes can be saved on the stack during subroutine calls, along with other register information.</p></td><td><p>4. In a pipelined implementation, condition codes require special synchronization to avoid conflicts.</p></td></tr></tbody></table></div><p>In some machines, a subroutine call will result in all the user-visible registers being saved so that they can be restored on return. The processor performs the saving and restoring as part of the execution of <code>CALL</code> and <code>RETURN</code> instructions. This allows each subroutine to use the user-visible registers independently. Other machines put the responsibility on the programmer, so they need to include instructions to do this in the program.</p>
+
+<h3 id="control-and-status-registers" class="note-heading">Control and Status Registers <a href="#control-and-status-registers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Many processor registers are used to control the operation of the processor. Most of these are not usually visible to the user. Some may be visible to machine instructions executed in a control or operating system mode.</p>
+<p>Different machines have different register organizations and terminology. A reasonably complete list of register types is given below. Four registers are essential to instruction execution:</p>
+
+<ul class="note-list">
+  <li><strong>Program Counter (PC)</strong>: This contains the address of an instruction to be fetched.
+  </li>
+  <li><strong>Instruction Register (IR)</strong>: This contains the instruction most recently fetched.
+  </li>
+  <li><strong>Memory Address Register (MAR)</strong>: This contains the address of a location in memory.
+  </li>
+  <li><strong>Memory Buffer Register (MBR)</strong>: This contains a word of data to be written to memory or the word most recently read from memory.
+  </li>
+</ul>
+<p>Not all processors have internal registers designated as MAR and MBR, but some buffering mechanism must be involved to stage the bits that must be transferred to the system bus and to temporarily store bits that are read from the data bus.</p>
+<p>Typically, the processor updates the PC after each instruction fetch so that it always points to the next instruction to be executed. A branch or skip instruction also modifies the contents of the PC. The fetched instruction is loaded into an IR, where the op-code and operand specifiers are analysed. Data is exchanged with memory using the MAR and MBR. In a bus-organized system, the MAR connects directly to the address bus and the MBR connects directly to the data bus. User-visible registers in turn exchange data with the MBR.</p>
+<p>These four registers allow movement of data between the processor and memory. Inside the processor, data must be given to the ALU for processing. The ALU could have direct access to the MBR and user-visible registers, or there could be more buffering registers at the boundary to the ALU. Any buffer registers would serve as input and output registers for the ALU, exchanging data with the MBR and user-visible registers.</p>
+<p>Many processor designs include a register or set of registers, often called the program status word (PSW). This contains status information. The PSW usually contains condition codes and other status information. Common fields or flags are:</p>
+
+<ul class="note-list">
+  <li><strong>Sign</strong>: Contains the sign bit of the result of the last arithmetic operation
+  </li>
+  <li><strong>Zero</strong>: Set when the result is <span class="math-inline"><span class="math-run math-style-p">0</span></span>
+  </li>
+  <li><strong>Carry</strong>: Set if an operation caused a carry into or borrow out of a higher-order bit; used for multi-word arithmetic operations
+  </li>
+  <li><strong>Equal</strong>: Set if a local compare result is equality
+  </li>
+  <li><strong>Overflow</strong>: Set to indicate arithmetic overflow
+  </li>
+  <li><strong>Interrupt Enable/Disable</strong>: Use to enable or disable interrupts
+  </li>
+  <li><strong>Supervisor</strong>: Indicates that the processor is executing in supervisor mode, as opposed to user mode; certain privileged instructions can only be executed and certain areas of memory access in supervisor mode
+  </li>
+</ul>
+<p>Many other registers related to status and control bits may be found in a particular processor design. There may be a pointer to a block of memory containing additional status information (e.g. process control blocks). In machines using vectored interrupts, an interrupt vector register could exist. If a stack is used to implement certain functions (e.g. a subroutine call), then a system stack pointer is needed. A page table pointer is needed for a virtual memory system. Finally, registers may be used in the control of I/O operations.</p>
+<p>Several factors must be considered when designing the control and status register organization. One key issue is OS support. Certain types of control information are of specific use to the OS. If the processor designer has a functional understanding of the OS to be used, then the register organization can, to some extent, be tailored to the OS.</p>
+<p>Another major design issue is the allocation of control information between registers and memory. It is common to dedicate the first (lowest) few hundred or thousand words of memory for control purposes. The designer must decide how much control information should be in registers and how much should be in memory. The usual trade-off of cost against speed will arise here.</p>
+<p><br></p>
+
+<h3 id="example-microprocessor-register-organization" class="note-heading">Example Microprocessor Register Organization <a href="#example-microprocessor-register-organization" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Now we will look at two register organizations for two different microprocessors. Purely internal registers, like the MAR, are not shown.</p>
+<figure class="note-figure"><img src="../images/note-14/image6.svg" alt="Picture 12" loading="lazy" class="note-img" width="175" height="332" style="width: min(100%, 175px); aspect-ratio: 175 / 332;" /></figure>
+<p>In this organization, the 32-bit registers are partitioned into 8 data registers and 9 address registers. The 8 data registers are primarily for data manipulation and also used in addressing as index registers. The width of the registers allows 8-, 16- and 32-bit data operations, depending on the op-code. The address registers contain 32-bit addresses with no segmentation. Two of these registers are also used as stack pointers, one for users and one for the OS, depending on the current execution mode. Both registers are numbered <code>7</code> since only one can be used at a time. There is also a 32-bit program counter and a 16-bit status register.</p>
+<p>The team that designed this wanted a very regular instruction set with no special-purpose registers. A concern for code efficiency lead to the division of the registers into two functional components, saving one bit on each register specifier. This is a reasonable compromise between complete generality and code compaction.</p>
+<figure class="note-figure"><img src="../images/note-14/image8.svg" alt="Picture 13" loading="lazy" class="note-img" width="87" height="298" style="width: min(100%, 87px); aspect-ratio: 87 / 298;" /></figure>
+<p>This register takes a different approach. Every register is special purpose, although some are also usable as general-purpose. There are 4 16-bit data registers that are addressable on a byte or 16-bit basis, and 4 16-bit pointer and index registers. The data registers can be used as general-purpose in some instructions, while in others, the registers are used implicitly. For example, a multiply instruction always uses the accumulator. The 4 pointer registers are also used implicitly in a number of operations, each containing a segment offset. There are also 4 16-bit segment registers, three of which are used in a dedicated, implicit fashion to point to the segment of the current instruction (useful for branch instructions), a segment containing data and a segment containing a stack respectively. These dedicated and implicit uses provide a compact encoding at the cost of reduced flexibility. There is also an instruction pointer and a set of 1-bit status and control flags.</p>
+<p>The point of this comparison is to show that there is no universally accepted philosophy concerning the best way to organize processor registers. As with overall instruction set design and so many other processor design issues, it is still a matter of judgement and taste.</p>
+<figure class="note-figure"><img src="../images/note-14/image10.svg" alt="Picture 19" loading="lazy" class="note-img" width="184" height="203" style="width: min(100%, 184px); aspect-ratio: 184 / 203;" /></figure>
+<p>A second instructive point about register organization is show above. This figure shows the user-visible register organization for a 32-bit microprocessor. It uses 32-bit registers. However, this processor was designed as an extension to an earlier processor. As such, it retains the original register organization embedded in the new organization, so as to provide upward compatibility for programs written on the earlier machine. Given this design constraint, the architects had limited flexibility.</p>
+<p><br></p>
+
+<h2 id="3-instruction-cycle" class="note-heading">14.3 Instruction Cycle <a href="#3-instruction-cycle" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>An instruction cycle has the following stages:</p>
+
+<ul class="note-list">
+  <li><strong>Fetch</strong>: Read the next instruction from memory into the processor
+  </li>
+  <li><strong>Execute</strong>: Interpret the op-code and perform the indicated operation
+  </li>
+  <li><strong>Interrupt</strong>: If interrupts are enabled and an interrupt has occurred, save the current process state and service the interrupt
+  </li>
+</ul>
+<p>There is one more stage that we have not yet introduced, the indirect cycle.</p>
+
+<h3 id="the-indirect-cycle" class="note-heading">The Indirect Cycle <a href="#the-indirect-cycle" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We have seen that the execution of an instruction may involve one or more operands, each of which requires a memory access. If indirect addressing is used, additional memory access is also required. We can think of the fetching of indirect addresses as one more instruction stage. This results in the diagram below:</p>
+<figure class="note-figure"><img src="../images/note-14/image12.svg" alt="Picture 14" loading="lazy" class="note-img" width="274" height="190" style="width: min(100%, 274px); aspect-ratio: 274 / 190;" /></figure>
+<p>The main activity is alternating between instruction fetches and executions. When an instruction is fetched, we check if indirect addressing is used. If so, the required operands are fetched using indirect addressing. After execution, an interrupt may be processed before the next instruction fetch.</p>
+<p>The overall instruction cycle looks like this:</p>
+<figure class="note-figure"><img src="../images/note-14/image14.svg" alt="Picture 15" loading="lazy" class="note-img" width="392" height="363" style="width: min(100%, 392px); aspect-ratio: 392 / 363;" /></figure>
+<p>Once an instruction is fetched, its operand specifiers are identified. Each input operand in memory is fetched, which may require indirect addressing. Register-based operands do not need to be fetched. Once the op-code is executed, a similar process may be needed to store the results in main memory.</p>
+
+<h3 id="data-flow" class="note-heading">Data Flow <a href="#data-flow" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The exact sequence of events during an instruction cycle depends on the design of the processor. We can however, indicate in general terms what has to happen.</p>
+<figure class="note-figure"><img src="../images/note-14/image16.svg" alt="Picture 16" loading="lazy" class="note-img" width="239" height="193" style="width: min(100%, 239px); aspect-ratio: 239 / 193;" /></figure>
+<p>During the fetch cycle, an instruction is read from memory. The diagram above shows the flow of data during this cycle. The PC has the address of the next instruction, and this address is moved to the MAR, which places it on the address bus. The CU requests a memory read, and the result is placed on the data bus and copied to the MBR. This is then moved to the IR. The PC is incremented by 1, in preparation for the next instruction.</p>
+<figure class="note-figure"><img src="../images/note-14/image18.svg" alt="Picture 17" loading="lazy" class="note-img" width="250" height="159" style="width: min(100%, 250px); aspect-ratio: 250 / 159;" /></figure>
+<p>Once the fetch cycle is over, the CU checks the contents of the IR to see if it has an operand specifier that uses indirect addressing. If it does, an indirect cycle is performed. The data flow for this cycle is shown above. The rightmost <code>N</code> bits of the MBR, which contain the address reference, are transferred to the MAR. Then the CU requests a memory read, to get the desired address of the operand into the MBR.</p>
+<p>The execute cycle has many forms, depending on which machine instruction is in the IR. This cycle may involve transferring data among registers, read or write from memory or I/O and/or the invocation of the ALU.</p>
+<figure class="note-figure"><img src="../images/note-14/image20.svg" alt="Picture 18" loading="lazy" class="note-img" width="256" height="163" style="width: min(100%, 256px); aspect-ratio: 256 / 163;" /></figure>
+<p>The data flow for the interrupt cycle is shown above. The current contents of the PC are saved so the processor can resume normal activity after the interrupt. This is done by moving the contents of the PC to the MBR, from where it is written to memory. The special memory location used for this is loaded into the MAR from the CU. It may for example, be a stack pointer. Next, the PC is loaded with the address of the interrupt routine. Thus, the next instruction cycle begins by fetching the required instruction.</p>
+<p><br></p>
+
+<h2 id="4-instruction-pipelining" class="note-heading">14.4 Instruction Pipelining <a href="#4-instruction-pipelining" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Improvements in technology gives us advantages we can use to achieve greater performance. Simple things like faster circuitry help, but organizational enhancements to the processor can improve performance much more. We have seen some advantages of this, such as multiple registers instead of a single accumulator, and the use of cache memory. Another common organizational approach is called instruction pipelining.</p>
+
+<h3 id="pipelining-strategy" class="note-heading">Pipelining Strategy <a href="#pipelining-strategy" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Instruction pipelining is like an assembly line in a manufacturing plant. Products go through various stages, so we can put the production process into an assembly line and work on different products at different stages of production at the same time. This is referred to as pipelining since new input is accepted at one end first, and then the inputs appear as outputs one by one on the other end.</p>
+<p>Remember that an instruction has several stages, which provides a good opportunity for pipelining. Before getting into the complicated details, consider a simple approach where an instruction is divided into two parts, fetching and execution. Fetching an instruction requires memory access, but execution does not. As such, when one instruction is in the execution stage, we could have another instruction in the fetching stage, i.e. we could actually fetch the instruction during this time.</p>
+<figure class="note-figure"><img src="../images/note-14/image22.svg" alt="Picture 1" loading="lazy" class="note-img" width="398" height="49" style="width: min(100%, 398px); aspect-ratio: 398 / 49;" /></figure>
+<p>This pipeline has two stages. The first stage fetches an instruction and buffers it. When the second stage is free, the buffered instruction is passed to it. When the second stage is executing this instruction, the first stage takes advantage of the unused memory cycles to fetch another instruction and buffer it. This is called instruction pre-fetch or fetch overlap. Note that this approach requires more registers. In fact, pipelining in general requires more registers to store data in between stages.</p>
+<p>Obviously, this process will speed up instruction execution as a whole. If the fetch and execute cycles were of equal duration, the instruction cycle time would be halved. However, this is unlikely to happen. To understand why, consider the more detailed view of the process given below.</p>
+<figure class="note-figure"><img src="../images/note-14/image24.svg" alt="Picture 2" loading="lazy" class="note-img" width="340" height="112" style="width: min(100%, 340px); aspect-ratio: 340 / 112;" /></figure>
+<p>Generally, the execution time will be longer than the fetch time, since it involves reading and storing operands as well as some operations. This means the fetch stage will have to wait to empty its buffer.</p>
+<p>A second point is that a conditional branch would make the address of the next instruction unknown, which means the execute stage would need to inform the fetch stage about the address before it can fetch it. This can result in the execute stage having to wait for the fetch stage to get the next instruction.</p>
+<p>The second shortcoming can be somewhat reduced. The fetch stage could simply get the next instruction after a conditional branch anyways. If the branch is not taken, then the next instruction will be needed which is good, but if the branch is taken then the fetched instruction would need to be discarded and the required one brought in.</p>
+<p>Although there are some drawbacks, the overall effect of pipelining is still an improvement to execution speed. To achieve an even greater speed, there have to be more stages. Consider the following breakdown:</p>
+
+<ul class="note-list">
+  <li><strong>Fetch Instruction (FI)</strong>: Read the next expected instruction into a buffer.
+  </li>
+  <li><strong>Decode Instruction (DI)</strong>: Determine the opcode and the operand specifiers.
+  </li>
+  <li><strong>Calculate Operands (CO)</strong>: Calculate the effective address of each source operand. This may involve displacement, register indirect, indirect, or other forms of address calculation.
+  </li>
+  <li><strong>Fetch Operands (FO)</strong>: Fetch each operand from memory. Operands in registers do not need to be fetched.
+  </li>
+  <li><strong>Execute Instruction (EI)</strong>: Perform the indicated operation and store the result, if any, in the specified destination operand location.
+  </li>
+  <li><strong>Write Operand (WO)</strong>: Store the result in memory.
+  </li>
+</ul>
+<p>Under this breakdown, the stages are more likely to be equal. Let us assume that they are equal and look at the six-stage pipeline depiction below. We have managed to reduce 9 instructions taking a total of 54 time units to just 14 time units.</p>
+<figure class="note-figure"><img src="../images/note-14/image26.svg" alt="Picture 3" loading="lazy" class="note-img" width="466" height="311" style="width: min(100%, 466px); aspect-ratio: 466 / 311;" /></figure>
+<p>We do however, need to make several notes here. For one, the diagram assumes that every instruction has to go through all the stages, which is not true. Say we have a load instruction that does not need the WO stage. To simplify the hardware though, the timing is set up under this assumption.</p>
+<p>We also assumed that all the stages can be performed parallelly and specifically that there would be no memory conflicts. The FI, FO and WO stages in particular require memory access, and we are assuming that these accesses can occur simultaneously. Most memory systems would not allow this. There could still be values in the cache or unneeded FO or WO stages though. This results in the pipeline not being significantly slowed down.</p>
+<p>We will also most likely not have all the stages be of equal duration, and some waiting could be involved, as discussed earlier.</p>
+<p>Having conditional branches could invalidate several instruction fetches, as could an interrupt. Consider the figure below.</p>
+<figure class="note-figure"><img src="../images/note-14/image28.svg" alt="Picture 4" loading="lazy" class="note-img" width="433" height="279" style="width: min(100%, 433px); aspect-ratio: 433 / 279;" /></figure>
+<p>The third instruction, which had a conditional branch to the fifteenth instruction, forced the pipeline to discard the stages it had already gone over for the instructions after the third one. The pipeline did not know before the third instruction had completed executing that it would need to make this change, so it kept putting the next few instructions through the normal process and only stopped when it got to know about the branch. Then it had to fetch the fifteenth instruction. This clearly resulted in a huge loss of time.</p>
+<p>The process for branching is shown in the diagram below:</p>
+<figure class="note-figure"><img src="../images/note-14/image30.svg" alt="Picture 5" loading="lazy" class="note-img" width="341" height="493" style="width: min(100%, 341px); aspect-ratio: 341 / 493;" /></figure>
+<p>There are more problems that did not arise in our first simplistic version of pipelining. The CO stage might depend on the contents of a register that could be altered by a previous instruction that is still in the pipeline, for example. Other such register and memory conflicts could also occur. The system needs to include logic that accounts for such conflicts.</p>
+<p>It might be useful to see the depiction of the pipelining timing diagram vertically. Notice how on the left-hand diagram with no branching, the pipeline is full at time 6, with 6 different instructions at various stages and remains full until time 9 (since we assume instruction 19 is the last one). On the right-hand diagram, the pipeline is only full at times 6 and 7. At time 7, the third instruction causes the pipeline to be flushed, this results in only instructions 13 and 115 being present in the pipeline at time 8.</p>
+<figure class="note-figure"><img src="../images/note-14/image32.svg" alt="Picture 6" loading="lazy" class="note-img" width="377" height="335" style="width: min(100%, 377px); aspect-ratio: 377 / 335;" /></figure>
+<p>It may now seem that the more stages in a pipeline there are, the faster the execution rate. However, this is countered by two points.</p>
+<p>Firstly, at each stage there is some overhead in moving data from buffer to buffer and performing various preparation and delivery functions. This overhead can significantly lengthen the execution time of a single function, especially when sequential instructions are dependent on each other.</p>
+<p>Secondly, the amount of control logic required to handle memory and register dependencies and to optimize their use of the pipeline increases enormously with the number of stages. This can lead to the logic controlling the gating between stages becoming more complex than the stages themselves.</p>
+<p>Overall, pipelining is a powerful technique for enhancing performance, but it needs to be designed carefully to reach optimum results with reasonable complexity.</p>
+
+<h3 id="pipelining-performance" class="note-heading">Pipelining Performance <a href="#pipelining-performance" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The cycle time, <span class="math-inline"><span class="math-run math-style-p">τ</span><span class="math-run math-style-p">, of an instruction pipeline is the time needed to move a set of instructions one stage through the pipeline. In the figures we have seen, essentially, τ</span></span> is one unit of time.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">τ=</span><span class="math-func"><span class="math-run math-style-p">max</span></span> [<span class="math-run math-style-p">τ</span><sub><span class="math-run math-style-p">i</span></sub>]<span class="math-run math-style-p">+d=</span><span class="math-run math-style-p">τ</span><sub><span class="math-run math-style-p">m</span></sub><span class="math-run math-style-p">+d</span><span class="math-run math-style-p">1≤i≤k</span></span></div>
+<p>where <span class="math-inline"><span class="math-run math-style-p">τ</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p"> is the time delay for the ith stage, </span><span class="math-run math-style-p">τ</span><sub><span class="math-run math-style-p">m</span></sub><span class="math-run math-style-p"> is the maximum stage delay, i.e. the delay for the stage that has the largest delay, k is the total number of stages and d is the time delay of a latch, the time needed to advance signals and data from one stage to the next. </span><span class="math-run math-style-p">In general, the time delay d</span><span class="math-run math-style-p"> is the same as a clock pulse and </span><span class="math-run math-style-p">τ</span><sub><span class="math-run math-style-p">m</span></sub><span class="math-run math-style-p">≫d</span></span>.</p>
+<p>Say we have <span class="math-inline"><span class="math-run math-style-p">n instructions, with no branches. Let </span><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">k, n</span></sub><span class="math-run math-style-p"> be the total time needed for a pipeline with k stages to execute n</span></span> instructions.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">k, n</span></sub><span class="math-run math-style-p">=</span>[<span class="math-run math-style-p">k+</span>(<span class="math-run math-style-p">n-1</span>)]<span class="math-run math-style-p">τ</span></span></div>
+<p>A total of <span class="math-inline"><span class="math-run math-style-p">k cycles are needed to finish executing the first instruction, and the other n-1 instructions need n-1 cycles to complete. In reality, the maximum value of τ</span></span> is only valid when all the stages are full, but we are ignoring that in this equation. The equation can easily be verified using one of the timing diagrams we saw in the last section.</p>
+<p>Say we have a processor with no pipelining, but the same functions, which has an instruction cycle time of <span class="math-inline"><span class="math-run math-style-p">kτ</span></span>. The speedup factor for using an instruction pipeline compared to not using it is</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">k</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">1, n</span></sub></span><span class="math-den"><span class="math-run math-style-p">T</span><sub><span class="math-run math-style-p">k, n</span></sub></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">nkτ</span></span><span class="math-den">[<span class="math-run math-style-p">k+</span>(<span class="math-run math-style-p">n-1</span>)]<span class="math-run math-style-p">τ</span></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">nk</span></span><span class="math-den"><span class="math-run math-style-p">k+</span>(<span class="math-run math-style-p">n-1</span>)</span></span></span></div>
+<p>The graph below plots the speedup factor as a function of the number of instructions executed, without branches. As <span class="math-inline"><span class="math-run math-style-p">n approaches infinity, we get a k</span></span>-fold speedup.</p>
+<figure class="note-figure"><img src="../images/note-14/image34.svg" alt="Picture 7" loading="lazy" class="note-img" width="429" height="201" style="width: min(100%, 429px); aspect-ratio: 429 / 201;" /></figure>
+<p>The graph shown next is the speedup factor as a function of the number of stages in the instruction pipeline. The speedup factor approaches the number of instructions without branches that can be fed into the pipeline, which seems to indicate that more stages would be beneficial (since we could add more instructions). However, practically, we know that the gains are not worth the cost encountered by increases in cost, between stages and the fact that we will face branches and have to flush the entire pipeline at some point.</p>
+<figure class="note-figure"><img src="../images/note-14/image36.svg" alt="Picture 40" loading="lazy" class="note-img" width="403" height="214" style="width: min(100%, 403px); aspect-ratio: 403 / 214;" /></figure>
+
+<h3 id="pipeline-hazards" class="note-heading">Pipeline Hazards <a href="#pipeline-hazards" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We will now examine the problems with pipeline performance in a more systematic way. A pipeline hazard occurs when some part of the pipeline must stop because conditions do not allow it to continue execution. A pipeline stall like this is also called a pipeline bubble. Hazards are of three types: resource, data and control.</p>
+
+<h4 id="resource-hazards" class="note-heading">Resource Hazards <a href="#resource-hazards" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>A resource hazard, also called a structural hazard, is when two or more instructions in the pipeline need the same resource. This causes instructions to be executed in serial for that portion instead of parallelly.</p>
+<p>Consider this simple example in an ideal state.</p>
+<figure class="note-figure"><img src="../images/note-14/image38.svg" alt="Picture 8" loading="lazy" class="note-img" width="285" height="140" style="width: min(100%, 285px); aspect-ratio: 285 / 140;" /></figure>
+<p>Now consider that main memory has a single port and all instruction fetches and data reads and writes must be performed one at a time (ignore the cache). Thus, an operand read or write cannot be performed in parallel with an instruction fetch.</p>
+<figure class="note-figure"><img src="../images/note-14/image40.svg" alt="Picture 41" loading="lazy" class="note-img" width="301" height="148" style="width: min(100%, 301px); aspect-ratio: 301 / 148;" /></figure>
+<p>Notice how the fetch instruction for the 13<sup>th</sup> instruction had to wait one clock cycle while the FO stage of the 11<sup>th</sup> instruction was active. Note that we are assuming all other operands were present in registers (which is why there are no other conflicts like this).</p>
+<p>Another resource conflict is when multiple instructions are ready for the execution stage, but there is only one ALU. We could solve these conflicts by having more ports into main memory and multiple ALU units.</p>
+
+<h4 id="data-hazards" class="note-heading">Data Hazards <a href="#data-hazards" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Data hazards occur when there is a conflict in the access of an operand location. Essentially, two instructions in a program must use the same memory location’s value. If the two instructions are sequentially executed, there is no problem. However, if they are put in a pipeline, there is the chance that the first instruction changed the value of the memory location after the second instruction had already loaded the data from it but had not processed it yet. This would give us different results than a strictly sequential execution.</p>
+<p><br></p>
+<p>Consider these two instructions:</p>
+<p><code>ADD EAX, EBX /* EAX = EAX + EBX</code></p>
+<p><code>SUB ECX, EAX /* ECX = ECX – EAX</code></p>
+<p>The first instruction adds the contents of two registers and puts the result in the first register. The second instruction subtracts this result from a third register and stores it in the third register.</p>
+<p>In a pipeline, the instructions would look like this:</p>
+<figure class="note-figure"><img src="../images/note-14/image42.svg" alt="Picture 42" loading="lazy" class="note-img" width="327" height="129" style="width: min(100%, 327px); aspect-ratio: 327 / 129;" /></figure>
+<p>Notice how the second instruction had to stop after the second stage, just before it was going to fetch the operands. It had to wait for the first instruction, which was dealing the operands, to finish executing before it could fetch that operand. In the absence of special hardware and algorithms designed to avoid these situations, data hazards results in inefficiencies like this.</p>
+<p>There are three types of data hazards:</p>
+
+<ul class="note-list">
+  <li><strong>Read After Write (RAW), or True Dependency</strong>: There are two instructions, one that modifies a register and another after that that reads the data. The hazard occurs if the read is done before the write has occurred.
+  </li>
+  <li><strong>Write After Read (WAR), or Anti-Dependency</strong>: One instruction reads from a register and another after that writes to it. The hazard occurs if the write occurs before the read has been performed.
+  </li>
+  <li><strong>Write After Write (WAW), or Output Dependency</strong>: Two instructions, both of whom write to the same location, but the writes take place in the wrong order.
+  </li>
+</ul>
+<p>The example we saw was a RAW hazard.</p>
+
+<h4 id="control-hazards" class="note-heading">Control Hazards <a href="#control-hazards" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Control hazard, or branch hazards, occur when the pipeline makes a mistake on a branch prediction, which results in the instruction brought it having to be discarded. The next section discusses this and how to deal with it.</p>
+
+<h3 id="dealing-with-branches" class="note-heading">Dealing with Branches <a href="#dealing-with-branches" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Assuring a steady flow of instructions to the initial stages of the pipeline is a major problem faced during designing the pipeline. We know that branch instructions are particularly difficult to deal with, since it is impossible to tell if a branch is taken or not until the instruction is actually executed.</p>
+<p>A few approaches to dealing with conditional branches are:</p>
+
+<ul class="note-list">
+  <li>Multiple Streams
+  </li>
+  <li>Pre-Fetch Branch Target
+  </li>
+  <li>Loop Buffer
+  </li>
+  <li>Branch Prediction
+  </li>
+  <li>Delayed Branch
+  </li>
+</ul>
+<p><br></p>
+
+<h4 id="multiple-streams" class="note-heading">Multiple Streams <a href="#multiple-streams" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>A simple pipeline suffers a penalty for a branch instruction because it must choose one of the two instructions to pre-fetch and might pre-fetch the wrong one. A brute-force approach is to pre-fetch both instructions, making use of two streams. There are two problems with this:</p>
+
+<ul class="note-list">
+  <li>With multiple pipelines, there are delays for access to the registers and to memory.
+  </li>
+  <li>More branch instructions might enter the pipeline before the first one is resolved, which in turn would need additional streams.
+  </li>
+</ul>
+<p>Despite the drawbacks, this strategy can still improve performance and there are machines that use this strategy.</p>
+
+<h4 id="pre-fetch-branch-target" class="note-heading">Pre-Fetch Branch Target <a href="#pre-fetch-branch-target" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>When a conditional branch is recognized, the target of the branch is pre-fetched along with the instruction following the branch, which would have been pre-fetched anyways.</p>
+
+<h4 id="loop-buffer" class="note-heading">Loop Buffer <a href="#loop-buffer" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>A loop buffer is a small, very-high-speed memory maintained by the instruction fetch stage of the pipeline. It contains the <span class="math-inline"><span class="math-run math-style-p">n</span></span> most recently fetched instructions in sequence. If a branch is to be taken, the loop buffer is checked for the branch target and fetched if it is available.</p>
+<p>The loop buffer has three benefits:</p>
+
+<ul class="note-list">
+  <li>Some instructions that are sequentially ahead of the current instruction are available, which reduces instruction fetch time since memory access is not needed.
+  </li>
+  <li>If a branch occurs to a target just a few locations ahead, the target will be available in the loop. This is a common occurrence for if-then and if-then-else sequences.
+  </li>
+  <li>This strategy is particularly useful for loops. If the loop buffer is large enough to contain all the instructions in a loop, then they need only be fetched from memory for the first iteration. For subsequent iterations, all the required instructions will be in the buffer already.
+  </li>
+</ul>
+<p>The loop buffer is similar in principle to a cache dedicated to instructions. The differences are that it only retains instructions in sequence and it is much smaller and hence cheaper.</p>
+<figure class="note-figure"><img src="../images/note-14/image44.svg" alt="Picture 43" loading="lazy" class="note-img" width="266" height="149" style="width: min(100%, 266px); aspect-ratio: 266 / 149;" /></figure>
+<p>In the above diagram, the loop buffer is of 256 bytes and uses the least significant 8 bits to index the buffer. The remaining bits are checked for the branch target.</p>
+<p><br></p>
+
+<h4 id="branch-prediction" class="note-heading">Branch Prediction <a href="#branch-prediction" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>We can use a few techniques to predict whether a branch will be taken.</p>
+
+<ul class="note-list">
+  <li>Predict Never Taken
+  </li>
+  <li>Predict Always Taken
+  </li>
+  <li>Predict by Op-Code
+  </li>
+  <li>Taken/Not Taken Switch
+  </li>
+  <li>Branch History Table
+  </li>
+</ul>
+<p>The first three approaches are static and do not depend on the execution history up to the time of the conditional branch instructions. The last two are dynamic and do depend on the execution history.</p>
+<p>The first two approaches are the simplest. They always assume either that the branch will not be taken and fetch the instructions in sequence, or that the branch will be taken and fetch the branch target.</p>
+<p>The Predict Never Taken method is the most popular among all five methods. Studies show that branches are taken more than 50% of the time, so the Predict Always Taken method should be the best, given the cost of pre-fetching either path is the same. However, in a paged machine, pre-fetching the branch target is more likely to cause a page fault than pre-fetching the next instruction in sequence, so we need to take this performance penalty into account. An avoidance mechanism could be used to avoid the penalty.</p>
+<p>The final static approach makes the decision based on the op-code of the branch instruction. For certain op-codes, the processor assumes the branch is taken, while for others, it assumes the branch is not taken. This strategy is reported to have a success rate greater than 75%.</p>
+<p>Dynamic branch strategies try to improve the accuracy of prediction by recording the history of conditional branch instructions in a program. For example, one or more bits can be associated with each conditional branch instruction that reflect the recent history of the instruction. These bits are referred to as a Taken/Not Taken Switch and direct the processor to make a decision the next time the instruction is encountered.</p>
+<p>Typically, these history bits are not associated with the instruction in main memory but kept in a temporary high-speed storage. One possibility is to associate these bits with any conditional branch instruction in cache. When the instruction is replaced in cache, its history is lost. Another possibility is to keep a small table for the recently executed branch instructions with one or more history bits in each entry. The processor could access the table associatively, like a cache, or by using the low-order bits of the branch instruction’s address.</p>
+<p>With a single bit, we can only record if the last execution of the instruction took the branch or not. With a single bit, we face a shortcoming for a conditional branch that is almost always taken, such as a loop instruction. With just one bit, we will get an error in prediction twice.  Once when entering the loop, and once when exiting.</p>
+<p>With two bits, we can record the result of the last two executions of the instruction, or we could record a state in some other fashion. The figure below shows a typical approach.</p>
+<figure class="note-figure"><img src="../images/note-14/image46.svg" alt="Picture 44" loading="lazy" class="note-img" width="296" height="418" style="width: min(100%, 296px); aspect-ratio: 296 / 418;" /></figure>
+<p>Starting at the top-left, only if we encounter two consecutive instances where the branch is not taken do we shift to the right side of the diagram and vice versa. We can describe the same thing using a state diagram.</p>
+<figure class="note-figure"><img src="../images/note-14/image48.svg" alt="Picture 45" loading="lazy" class="note-img" width="354" height="238" style="width: min(100%, 354px); aspect-ratio: 354 / 238;" /></figure>
+<p>Using history bits like this has one drawback. If the decision is taken to take a branch, the target cannot be fetched until the target address, which is an operand in the conditional branch instruction, is decoded. If the instruction fetch could be made as soon as the branch decision was taken, the process would be more efficient. We can do exactly this, by saving more information, using a branch target buffer, or branch history table.</p>
+<p>The branch history table is a small cache memory associated with the instruction fetch stage. Each entry in the table has three elements, the address of the branch instruction, its history bits, and information about the target instruction. In most implementations, the third field is the address of the target instruction. Alternatively, it could contain the actual target instruction. The obvious trade-off is smaller table versus greater instruction fetch time.</p>
+<figure class="note-figure"><img src="../images/note-14/image50.svg" alt="Picture 46" loading="lazy" class="note-img" width="402" height="526" style="width: min(100%, 402px); aspect-ratio: 402 / 526;" /></figure>
+<p>The figure above compares the Branch History Table strategy with the Predict Never Taken strategy. With the latter method, the next sequential address is always fetched. If a branch is taken, the processor detects this and instructs that the next instruction be fetched from the target address, and the pipeline be flushed. The branch history table on the other hand, is treated like a cache. Each pre-fetch first searches the table. If it cannot find a match, the next sequential address is fetched. If a match is found, a prediction is made based on the state of the instruction. Either the next sequential address or the branch target address is used.</p>
+<p>When a branch instruction is executed, the execute stage signals the branch history table with the result, so the state of the instruction can be updated. If the prediction was incorrect, the correct address can be used for the next fetch. When a conditional branch instruction is found that is not in the table, it is added and one of the existing entries is discarded using one of the cache replacement algorithms discussed in Chapter 4.</p>
+<p>A refinement of the branch history table is two-level or correlation-based branch history. This approach assumes that, whereas in loop-closing branches, the past history is a good predictor of future behaviour, with complex control-flow structures, the direction of a branch is related to the direction of related branches. An if-then-else or a case structure is a good example. The global branch history, which has the history of the most recent branches, is used along with the current branch’s history.</p>
+<p>Delayed Branch causes the instructions to be rearranged so that the branch instructions occur later than actually desired. This means one or more instructions after the branch instruction that are not related to it are executed first, so as to avoid stalling the pipeline while the branch is being examined.</p>
+
+<h3 id="intel-80486-pipelining" class="note-heading">Intel 80486 Pipelining <a href="#intel-80486-pipelining" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We shall now look at a real-life example of pipelining. The 80486 uses a five-stage pipeline:</p>
+
+<ul class="note-list">
+  <li><strong>Fetch</strong>: Instructions are fetched from the cache or external memory and placed in one of the two 16-byte pre-fetch buffers. Since instructions vary in length, the status of the pre-fetch is different from other stages. On average, 5 instructions are fetched for every 16-byte load.
+  </li>
+  <li><strong>Decode Stage 1</strong>: All op-code and addressing-mode information is decoded. The required information and the instruction length information is stored in the instruction, using at most the first 3 bytes. Thus, only 3 bytes are passed to the D1 stage from the pre-fetch buffers. The D1 decoder then tells the D2 stage to capture the rest of the instruction.
+  </li>
+  <li><strong>Decode Stage 2</strong>: The D2 stage gets displace and immediate data from the instruction. It expands each op-code into control signals for the ALU and controls the computation of more complex addressing modes.
+  </li>
+  <li><strong>Execute</strong>: This stage includes ALU operations, cache access and register updates.
+  </li>
+  <li><strong>Write Back</strong>: This stage, if needed, updates registers and status flags modified by the execute stage. If the current instruction updates memory, the computer value is sent to the cache and to the bus-interface write buffers simultaneously.
+  </li>
+</ul>
+<p>Using two decode stages, the pipeline can maintain a throughput of nearly one instruction per clock cycle. Complex instructions and conditional branches slow down this rate.</p>
+<p><br></p>
+<figure class="note-figure"><img src="../images/note-14/image52.svg" alt="Picture 47" loading="lazy" class="note-img" width="304" height="65" style="width: min(100%, 304px); aspect-ratio: 304 / 65;" /></figure>
+<p>In the figure above, we see the performance for instructions with no memory access.</p>
+<figure class="note-figure"><img src="../images/note-14/image54.svg" alt="Picture 48" loading="lazy" class="note-img" width="318" height="56" style="width: min(100%, 318px); aspect-ratio: 318 / 56;" /></figure>
+<p>In this figure, a value is loaded from memory into a register and that register is then used as a base register in the next instruction. This causes a delay, as seen by the D2 stage of the second instruction having to wait for the execute stage of the first instruction to finish, since the D2 stage needs access to the register. A bypass signal allows the D2 stage of the second instruction to have access to the register while the WB stage of the first instruction is still using it, thus saving one clock cycle.</p>
+<figure class="note-figure"><img src="../images/note-14/image56.svg" alt="Picture 49" loading="lazy" class="note-img" width="329" height="71" style="width: min(100%, 329px); aspect-ratio: 329 / 71;" /></figure>
+<p>In this figure, we see what happens with a branch instruction. The compare instruction updates condition codes in the WB stage, and bypass paths make this available to the EX stage of the second instruction at the same time. In parallel, the processor runs a speculative fetch cycle to the target of the jump in the EX stage of the second instruction. A false branch condition causes this pre-fetch to be discarded and the next sequential instruction, which is already fetched and decoded, to be executed.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-13-chapter-13-addressing-modes-and-formats-of-instruction-sets.html" class="prev">&larr; 13. Chapter 13: Instruction Sets – Addressing Modes and Formats</a>
+  <a href="note-15-chapter-20-control-unit-operation.html" class="next">15. Chapter 20: Control Unit Operation &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

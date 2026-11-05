@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10. Chapter 10: Computer Arithmetic - CSE 4305 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4305</a><span>/</span><span class="current">10. Chapter 10: Computer Arithmetic</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4305: Computer Organization and Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 01</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-performance-issues.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Performance Issues</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-top-level-view-of-computer.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Top-Level View of Computer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-cache-memory.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Cache Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-internal-memory.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Internal Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-external-memory.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6: External Memory</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-input-output.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7: Input/Output</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-operation-system-support.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 8: Operation System Support</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-09-number-systems.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 9: Number Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-10-computer-arithmetic.html" class="nav-link active">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 10: Computer Arithmetic</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-11-digital-logic.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Digital Logic</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-12-characteristics-and-functions-of-instruction-sets.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Instruction Sets – Characteristics and Functions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-chapter-13-addressing-modes-and-formats-of-instruction-sets.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Chapter 13: Instruction Sets – Addressing Modes and Formats</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-chapter-14-processor-structure-and-function.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Chapter 14: Processor Structure and Function</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-chapter-20-control-unit-operation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Chapter 20: Control Unit Operation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-introduction-to-computer-organization-and-architecture.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Introduction to Computer Organization and Architecture</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 10</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4305</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204305%20%28Computer%20Organization%20and%20Architecture%29/Notes/Chapter%2010%20-%20Computer%20Arithmetic.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 10: Computer Arithmetic</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (15 sections)</summary>
+  <ul>
+    <li ><a href="#1-the-arithmetic-and-logic-unit">10.1 The Arithmetic and Logic Unit</a></li>
+<li ><a href="#2-integer-representation">10.2 Integer Representation</a></li>
+<li style="padding-left: 1rem;"><a href="#sign-magnitude-representation">Sign-Magnitude Representation</a></li>
+<li style="padding-left: 1rem;"><a href="#twos-complement-representation">Twos Complement Representation</a></li>
+<li style="padding-left: 1rem;"><a href="#range-extension">Range Extension</a></li>
+<li ><a href="#3-integer-arithmetic">10.3 Integer Arithmetic</a></li>
+<li style="padding-left: 1rem;"><a href="#negation">Negation</a></li>
+<li style="padding-left: 1rem;"><a href="#addition-and-subtraction">Addition and Subtraction</a></li>
+<li style="padding-left: 1rem;"><a href="#multiplication">Multiplication</a></li>
+<li style="padding-left: 1rem;"><a href="#division">Division</a></li>
+<li ><a href="#4-floating-point-representation">10.4 Floating-Point Representation</a></li>
+<li ><a href="#5-floating-point-arithmetic">10.5 Floating-Point Arithmetic</a></li>
+<li style="padding-left: 1rem;"><a href="#addition-and-subtraction-1">Addition and Subtraction</a></li>
+<li style="padding-left: 1rem;"><a href="#multiplication-and-division">Multiplication and Division</a></li>
+<li style="padding-left: 1rem;"><a href="#precision-considerations">Precision Considerations</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="1-the-arithmetic-and-logic-unit" class="note-heading">10.1 The Arithmetic and Logic Unit <a href="#1-the-arithmetic-and-logic-unit" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The ALU is the part of the computer that performs arithmetic and logical operations on data. All electronic components in the computer are based on the use of simple digital logic devices that can store binary digits and perform simple Boolean logic operations. The figure below shows how the ALU is interconnected with the rest of the processor.</p>
+<figure class="note-figure"><img src="../images/note-10/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="316" height="139" style="width: min(100%, 316px); aspect-ratio: 316 / 139;" /></figure>
+<p>Operands for arithmetic and logic operations are presented to the ALU in registers and the results are stored in registers, both connected by single paths. The ALU may also set flags as the results of an operation, such as an overflow flag when the results of a computation exceed the length of the register into which it is to be stored. The flag values are also stored in registers within the processor. The processor provides signals that control the operation of the ALU and the movement of data into and out of the ALU.</p>
+<p><br></p>
+
+<h2 id="2-integer-representation" class="note-heading">10.2 Integer Representation <a href="#2-integer-representation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In binary number systems we can use digits, the minus sign and the radix point to represent numbers. These last two things are not available in computer storage and processing, so we need to turn to alternative methods. The representation of integers in the computer system is sometimes referred to as fixed-point representation, since the radix point is fixed.</p>
+
+<h3 id="sign-magnitude-representation" class="note-heading">Sign-Magnitude Representation <a href="#sign-magnitude-representation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In sign-magnitude representation, the most significant bit is considered to represent the sign of the number. If it is <span class="math-inline"><span class="math-run math-style-p">0</span></span>, the number is positive. If it is <span class="math-inline"><span class="math-run math-style-p">1</span></span>, the number is negative.</p>
+<p>Drawbacks to this system include the need to consider both the sign and the magnitudes of numbers and the existence of two <span class="math-inline"><span class="math-run math-style-p">0</span></span>s, a positive one and a negative one, making it more difficult to test for <span class="math-inline"><span class="math-run math-style-p">0</span></span>, an operation that is very frequently used.</p>
+
+<h3 id="twos-complement-representation" class="note-heading">Twos Complement Representation <a href="#twos-complement-representation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In twos complement, the most significant bit is still used to represent sign, but the treatment for the other bits is different. We take the number, flip the bits for the binary representation of that number and add a binary 1 to it. Thus, if we need to represent <span class="math-inline"><span class="math-run math-style-p">-2</span></span>, we take the binary representation of <span class="math-inline"><span class="math-run math-style-p">2</span></span>, which is <span class="math-inline"><span class="math-run math-style-p">0010</span></span>, flip each of its bits making it <span class="math-inline"><span class="math-run math-style-p">1101</span></span>, and add <span class="math-inline"><span class="math-run math-style-p">0001</span></span> to it meaning <span class="math-inline"><span class="math-run math-style-p">-2</span></span> is represented as <span class="math-inline"><span class="math-run math-style-p">1110</span></span>.</p>
+<p>Although this method may seem awkward, it is actually the easiest method to perform arithmetic calculations from the computer’s point of view, which we will see in the next section.</p>
+
+<h3 id="range-extension" class="note-heading">Range Extension <a href="#range-extension" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If we want to represent the same number using a large number of bits, we can simply add in more <span class="math-inline"><span class="math-run math-style-p">0</span></span>s. If we are using sign magnitude, the method is as simple as moving the sign bit to the new left-most position.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1010</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p"> </span>(<span class="math-run math-style-p">-</span><span class="math-run math-style-p">2</span><sub><span class="math-run math-style-p">10</span></sub>)<span class="math-run math-style-p">→</span><span class="math-run math-style-p">10000010</span><sub><span class="math-run math-style-p">2</span></sub></span></div>
+<p>However, this method does not work with twos complement. Instead, we must use the sign bit, whether it be <span class="math-inline"><span class="math-run math-style-p">0</span></span> or <span class="math-inline"><span class="math-run math-style-p">1</span></span>, to fill in the new spots, still keeping the actual sign bit on the left-most bit.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1010</span><sub><span class="math-run math-style-p">2</span></sub>(<span class="math-run math-style-p">-</span><span class="math-run math-style-p">6</span><sub><span class="math-run math-style-p">10</span></sub>)<span class="math-run math-style-p">→</span><span class="math-run math-style-p">11111010</span><sub><span class="math-run math-style-p">2</span></sub></span></div>
+<p><br></p>
+
+<h2 id="3-integer-arithmetic" class="note-heading">10.3 Integer Arithmetic <a href="#3-integer-arithmetic" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="negation" class="note-heading">Negation <a href="#negation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are two problems with the process of negating a number using twos complement. The first is if you try to negate <span class="math-inline"><span class="math-run math-style-p">0</span></span>, there is an overflow. This is not much a problem since we can simply ignore the overflow and the result is still valid. The second problem is a bit more concerning. If we try to use numbers that take up the sign bit as part of their magnitudes, we will get confusing results. For example, the number <span class="math-inline"><span class="math-run math-style-p">1000</span><sub><span class="math-run math-style-p">2</span></sub></span>, which is meant to represent <span class="math-inline"><span class="math-run math-style-p">8</span></span>, would still be <span class="math-inline"><span class="math-run math-style-p">1000</span><sub><span class="math-run math-style-p">2</span></sub></span> after negation. As a result of this problem, under the twos complement system, the range of numbers we use is from <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">-1</span></span> to <span class="math-inline"><span class="math-run math-style-p">-</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">n</span></sup></span>, where <span class="math-inline"><span class="math-run math-style-p">n</span></span> is the number of bits.</p>
+
+<h3 id="addition-and-subtraction" class="note-heading">Addition and Subtraction <a href="#addition-and-subtraction" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Addition on twos complement numbers are carried out as though it were normal binary numbers. Sometimes a carry may occur, which is ignored. An overflow occurs and causes an incorrect result if and only if two positive or two negative bits are being added and the sign bit changes. In this case, the ALU must indicate that an overflow has occurred and the result should not be used.</p>
+<p><code> 1001 = -7</code></p>
+<p><code><u>+0101 = </u><u>+</u><u>5</u></code></p>
+<p><code> 1110 = -2</code>&nbsp;&nbsp;&nbsp;&nbsp;(positive and negative numbers; no carry; no overflow)</p>
+<p><code> 1100 = -4</code></p>
+<p><code><u>+0100 = </u><u>+</u><u>4</u></code></p>
+<p><code>10000 =  0</code>&nbsp;&nbsp;&nbsp;&nbsp;(positive and negative numbers; carry; no overflow)</p>
+<p><span class="math-inline"><span class="math-run math-style-p"> </span></span><code> 0011 = +3</code></p>
+<p><code><u>+0100 = +4</u></code></p>
+<p><code> 0111 = +7</code>&nbsp;&nbsp;&nbsp;&nbsp;(positive numbers; no carry; no overflow)</p>
+<p><code> 1100 = -4</code></p>
+<p><code><u>+1111 = -1</u></code></p>
+<p><code>11011 = -5</code>&nbsp;&nbsp;&nbsp;&nbsp;(negative numbers; carry; no overflow)</p>
+<p><code> 0101 = +5</code></p>
+<p><code><u>+0100 = +4</u></code></p>
+<p><code> 1001 =&nbsp;&nbsp;&nbsp;&nbsp;</code>(positive numbers; no carry; overflow)</p>
+<p><code> 1001 = -7</code></p>
+<p><code><u>+1010 = -6</u></code></p>
+<p><code>10011 =&nbsp;&nbsp;&nbsp;&nbsp;</code>(negative numbers; carry; overflow)</p>
+<p>When subtracting one number from another, you take the twos complement of the number being subtracted and add it to the number being subtracted from. The same overflow rule still applies for the addition part.</p>
+<p><code> 0010 = +2</code></p>
+<p><code><s>-0111 = +7</s></code></p>
+<p><code><u>+1001 = -7</u></code></p>
+<p><code> 1011 = -5&nbsp;&nbsp;&nbsp;&nbsp;</code>(positive and negative number; no carry; no overflow)</p>
+<p><code> 0101 = +5</code></p>
+<p><code><s>-0010 = +2</s></code></p>
+<p><code><u>+1110 = -2</u></code></p>
+<p><code>10011 = +3&nbsp;&nbsp;&nbsp;&nbsp;</code>(positive and negative number; carry; no overflow)</p>
+<p><code> 1011 = -5</code></p>
+<p><code><s>-0010 = +2</s></code></p>
+<p><code><u>+1110 = -2</u></code></p>
+<p><code>11001 = -7&nbsp;&nbsp;&nbsp;&nbsp;</code>(negative numbers; carry; no overflow)</p>
+<p><code> 0101 = +5</code></p>
+<p><code><s>-1110 = -2</s></code></p>
+<p><code><u>+1110 = +2</u></code></p>
+<p><code> 0111 = +7&nbsp;&nbsp;&nbsp;&nbsp;</code>(positive numbers; no carry; no overflow)</p>
+<p><code> 0111 = +7</code></p>
+<p><code><s>-1001 = -7</s></code></p>
+<p><code><u>+0111 = +7</u></code></p>
+<p><code> 1110 =&nbsp;&nbsp;&nbsp;&nbsp;</code>(positive numbers; no carry; overflow)</p>
+<p><code> 1010 = -6</code></p>
+<p><code><s>-0100 = +4</s></code></p>
+<p><code><u>+1100 = -4</u></code></p>
+<p><code>10110 =&nbsp;&nbsp;&nbsp;&nbsp;</code>(negative numbers; carry; overflow)</p>
+<figure class="note-figure"><img src="../images/note-10/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="271" height="322" style="width: min(100%, 271px); aspect-ratio: 271 / 322;" /></figure>
+<p>The figure above should make addition and subtraction in twos complement even easier for humans. Starting at any number, we can add <span class="math-inline"><span class="math-run math-style-p">k</span></span> by moving <span class="math-inline"><span class="math-run math-style-p">k</span></span> positions clockwise and subtract <span class="math-inline"><span class="math-run math-style-p">k</span></span> by moving <span class="math-inline"><span class="math-run math-style-p">k</span></span> positions counter-clockwise. If we go beyond  <span class="math-inline"><span class="math-run math-style-p">+7</span></span> when adding or <span class="math-inline"><span class="math-run math-style-p">-8</span></span> when subtracting, an overflow has occurred. Similar figures can be made for <span class="math-inline"><span class="math-run math-style-p">n</span></span> bit numbers.</p>
+<figure class="note-figure"><img src="../images/note-10/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="329" height="301" style="width: min(100%, 329px); aspect-ratio: 329 / 301;" /></figure>
+<p>The figure above shows the data paths and hardware elements needed for addition and subtraction. The main element is the binary adder, which takes two numbers and produces a sum and an overflow indicator. It treats the numbers as though they were unsigned integers. They are taken from two registers and the result may be stored in one of the registers or a new one. The overflow indicator is stored in a 1-bit overflow flag. For subtraction, the number being subtracted is passed through a twos complementor before being passed to the adder. Note that the control signals needed to tell the setup if addition or subtraction should be done is not shown here.</p>
+<p><br></p>
+
+<h3 id="multiplication" class="note-heading">Multiplication <a href="#multiplication" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>First let us consider the multiplication of unsigned binary integers. The process of multiplication involves generating partial products for each digit in the multiplier and then summing them up.</p>
+<p><code>    1011</code></p>
+<p><code><u>   x1101</u></code></p>
+<p><code>    1011</code></p>
+<p><code>   0000</code></p>
+<p><code>  1011</code></p>
+<p><code><u> 1011  _</u></code></p>
+<p><code>10001111</code></p>
+<p>The partial products are easy to find. During the summation, each successive partial product is shifted one position to the left relative to the preceding partial product. The multiplication of two <span class="math-inline"><span class="math-run math-style-p">n</span></span>-bit binary integers results in a product of up to <span class="math-inline"><span class="math-run math-style-p">2n</span></span> bits in length.</p>
+<p>With computers, we make a few improvements to the process. We can perform a running addition on the partial products rather than waiting until the end, which means less storage and fewer registers are needed. We can also reduce some time during generation of partial products, since a <span class="math-inline"><span class="math-run math-style-p">1</span></span> would require an add and a shift operation but a <span class="math-inline"><span class="math-run math-style-p">0</span></span> would only require a shift operation.</p>
+<figure class="note-figure"><img src="../images/note-10/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="340" height="198" style="width: min(100%, 340px); aspect-ratio: 340 / 198;" /></figure>
+<p>The multiplier and multiplicand are loaded into two registers, while a third register holds the results. There is another <span class="math-inline"><span class="math-run math-style-p">1</span></span>-bit register used to hold a potential carry bit resulting from addition. Control logic reads the multiplied one at a time. If it reads a <span class="math-inline"><span class="math-run math-style-p">1</span></span>, then the multiplicand is added to the result with any overflow bit also being stored. Then, the overflow, result and multiplicand are all shifted <span class="math-inline"><span class="math-run math-style-p">1</span></span>-bit to the right so that <span class="math-inline"><span class="math-run math-style-p">C</span></span> goes into <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">n-1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">A</span><sub><span class="math-run math-style-p">0</span></sub></span> goes into <span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">n-1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">0</span></sub></span> is lost. For a <span class="math-inline"><span class="math-run math-style-p">0</span></span>-bit, no addition is performed, only the shift. This process is repeated for each bit in the multiplier. The resulting <span class="math-inline"><span class="math-run math-style-p">2n</span></span>-bit product is stored in the <span class="math-inline"><span class="math-run math-style-p">A</span></span> and <span class="math-inline"><span class="math-run math-style-p">Q</span></span> registers.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><code>C</code></p></th><th><p><code>A</code></p></th><th><p><code>Q</code></p></th><th><p><code>M</code></p></th><th></th><th></th></tr></thead><tbody><tr><td><p><code>0</code></p></td><td><p><code>0000</code></p></td><td><p><code>1101</code></p></td><td><p><code>1011</code></p></td><td colspan="2"><p>Initial Values</p></td></tr><tr><td><p><code>0</code></p></td><td><p><code>1011</code></p></td><td><p><code>1101</code></p></td><td><p><code>1011</code></p></td><td><p>Add</p></td><td rowspan="2"><p>First Cycle</p></td></tr><tr><td><p><code>0</code></p></td><td><p><code>0101</code></p></td><td><p><code>1110</code></p></td><td><p><code>1011</code></p></td><td><p>Shift</p></td></tr><tr><td><p><code>0</code></p></td><td><p><code>0010</code></p></td><td><p><code>1111</code></p></td><td><p><code>1011</code></p></td><td><p>Shift</p></td><td><p>Second Cycle</p></td></tr><tr><td><p><code>0</code></p></td><td><p><code>1101</code></p></td><td><p><code>1111</code></p></td><td><p><code>1011</code></p></td><td><p>Add</p></td><td rowspan="2"><p>Third Cycle</p></td></tr><tr><td><p><code>0</code></p></td><td><p><code>0110</code></p></td><td><p><code>1111</code></p></td><td><p><code>1011</code></p></td><td><p>Shift</p></td></tr><tr><td><p><code>1</code></p></td><td><p><code>0001</code></p></td><td><p><code>1111</code></p></td><td><p><code>1011</code></p></td><td><p>Add</p></td><td rowspan="2"><p>Fourth Cycle</p></td></tr><tr><td><p><code>0</code></p></td><td><p><code>1000</code></p></td><td><p><code>1111</code></p></td><td><p><code>1011</code></p></td><td><p>Shift</p></td></tr></tbody></table></div><p>A simple method like this will, unfortunately, not work with twos complement. Consider the multiplication below. It is incorrect.</p>
+<p><code class="word-mono-line" style="margin-left:0pt"><span class="word-tab-field" style="min-width:72pt">    1001<span class="word-tab-separator">&#9;</span></span>(-7)</code></p>
+<p><code><u>   </u></code><span class="math-inline"><u><span class="math-run math-style-p">&#215;</span></u></span><code><u>0011</u>&nbsp;&nbsp;&nbsp;&nbsp;(+3)</code></p>
+<p><code>00001001</code></p>
+<p><code>00010010</code></p>
+<p><code>00000000</code></p>
+<p><code><u>00000000</u></code></p>
+<p><code class="word-mono-line" style="margin-left:0pt"><span class="word-tab-field" style="min-width:72pt">00011011<span class="word-tab-separator">&#9;</span></span>(+27)</code></p>
+<p>If either the multiplicand or multiplier or both are negative, multiplication like this does not work. This is because the sign bits do not line up since the actual multiplication is still treating the numbers as though they were unsigned. If we take the sign bit into account while generating the partial products, the calculations will be correct.</p>
+<p><code class="word-mono-line" style="margin-left:0pt"><span class="word-tab-field" style="min-width:72pt">    1001<span class="word-tab-separator">&#9;</span></span>(-7)</code></p>
+<p><code><u>   </u></code><span class="math-inline"><u><span class="math-run math-style-p">&#215;</span></u></span><code><u>0011</u>&nbsp;&nbsp;&nbsp;&nbsp;(+3)</code></p>
+<p><code>11111001</code></p>
+<p><code>11110010</code></p>
+<p><code>00000000</code></p>
+<p><code><u>00000000</u></code></p>
+<p><code class="word-mono-line" style="margin-left:0pt"><span class="word-tab-field" style="min-width:72pt">11101011<span class="word-tab-separator">&#9;</span></span>(-21)</code></p>
+<p>In multiplications where the multiplier is negative instead, the most significant bit carries a sign value and a magnitude. Thus, it needs to be twos complemented.</p>
+<p><code class="word-mono-line" style="margin-left:0pt"><span class="word-tab-field" style="min-width:72pt">    0111<span class="word-tab-separator">&#9;</span></span>(+7)</code></p>
+<p><code><u>   </u></code><span class="math-inline"><u><span class="math-run math-style-p">&#215;</span></u></span><code><u>1101</u>&nbsp;&nbsp;&nbsp;&nbsp;(-3)</code></p>
+<p><code>00000111</code></p>
+<p><code>00000000</code></p>
+<p><code>00011100</code></p>
+<p><code><u>11001000</u>&nbsp;&nbsp;&nbsp;&nbsp;</code>(This value has been complemented.)</p>
+<p><code class="word-mono-line" style="margin-left:0pt"><span class="word-tab-field" style="min-width:72pt">11101011<span class="word-tab-separator">&#9;</span></span>(-21)</code></p>
+<p><code class="word-mono-line" style="margin-left:0pt"><span class="word-tab-field" style="min-width:72pt">    1001<span class="word-tab-separator">&#9;</span></span>(-7)</code></p>
+<p><code><u>   </u></code><span class="math-inline"><u><span class="math-run math-style-p">&#215;</span></u></span><code><u>1101</u>&nbsp;&nbsp;&nbsp;&nbsp;(-3)</code></p>
+<p><code>11111001</code></p>
+<p><code>00000000</code></p>
+<p><code>11100100</code></p>
+<p><code><u>00111000</u>&nbsp;&nbsp;&nbsp;&nbsp;</code>(This value has been complemented.)</p>
+<p><code class="word-mono-line" style="margin-left:0pt"><span class="word-tab-field" style="min-width:72pt">00010101<span class="word-tab-separator">&#9;</span></span>(+21)</code></p>
+<p>Note: Parts of this section have been skipped over.</p>
+<p>Translation: বই পড়ে কিছু বুঝি নাই।</p>
+
+<h3 id="division" class="note-heading">Division <a href="#division" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can perform binary division like this:</p>
+<p><code>     <u>0010</u></code></p>
+<p><code>0011|0110</code></p>
+<p><code>     <u>0</u></code></p>
+<p><code>     01</code></p>
+<p><code>     <u> 0</u></code></p>
+<p><code>     011</code></p>
+<p><code>     <u>011</u></code></p>
+<p><code>       00</code></p>
+<p><code>     <u>   0</u></code></p>
+<p><code>        x</code></p>
+<p>If either of the number is negative, we need to take the twos complement of the quotient. If both the numbers are negative, the quotient we find is the answer.</p>
+<p>If the dividend is negative, we need to take the twos complement of any remaineder as well.</p>
+<p>Note: Parts of this section have been skipped over.</p>
+<p>Translation: বই পড়ে কিছু বুঝি নাই।</p>
+<p><br></p>
+
+<h2 id="4-floating-point-representation" class="note-heading">10.4 Floating-Point Representation <a href="#4-floating-point-representation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>With fixed-point notation, it is possible to represent a range of positive and negative integers cantered on or near <span class="math-inline"><span class="math-run math-style-p">0</span></span>. By assuming a fixed binary or radix point, this format allows the representation of numbers with a fractional component as well. The problem is that very large numbers or very small fractions cannot be represented, and the fractional part of the quotient in a division of two large numbers could be lost.</p>
+<p>For decimal numbers, such problems are avoided by using scientific notation. The same approach can be taken with binary numbers in the format <span class="math-inline"><span class="math-run math-style-p">&#177;S&#215;</span><span class="math-run math-style-p">B</span><sup><span class="math-run math-style-p">&#177;E</span></sup></span>. Here, <span class="math-inline"><span class="math-run math-style-p">S</span></span> is the significant portion, <span class="math-inline"><span class="math-run math-style-p">B</span></span> is the base and <span class="math-inline"><span class="math-run math-style-p">E</span></span> is the exponent. Thus, the speed of light would be <span class="math-inline"><span class="math-run math-style-p">3&#215;</span><span class="math-run math-style-p">10</span><sup><span class="math-run math-style-p">8</span></sup></span>. Computers store floating point numbers like this as well, with the base being <span class="math-inline"><span class="math-run math-style-p">2</span></span>.</p>
+<p><code>0 10010011 10100010000000000000000</code></p>
+<p>In the above number, the first bit is the sign bit. If it is <span class="math-inline"><span class="math-run math-style-p">0</span></span>, the number is positive and if it is <span class="math-inline"><span class="math-run math-style-p">1</span></span> the number is negative. The next 8 bits are the exponent. These can be read just like a normal binary number, so in this case the number is <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">7</span></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">4</span></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">1</span></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">0</span></sup><span class="math-run math-style-p">=128+16+2+1=147</span></span>. This value is actually in biased representation. We actually subtract <span class="math-inline"><span class="math-run math-style-p">127</span></span> from this to get the actual exponent. This means we can store both very large floating-point numbers and very small ones. Here, the actual exponent value is <span class="math-inline"><span class="math-run math-style-p">20</span></span>. The last 23 bits represent the actual significand number. From left to right, we are dealing with negative powers of base <span class="math-inline"><span class="math-run math-style-p">2</span></span>. Thus, here, the value is <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">-1</span></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">-3</span></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">-7</span></sup><span class="math-run math-style-p">=0.6328125</span></span>. However, the way this system works is, we need to add <span class="math-inline"><span class="math-run math-style-p">1</span></span> to this value so the actual value is <span class="math-inline"><span class="math-run math-style-p">1.6328125</span></span>. This is called normalizing the number. Thus, our final floating-point number is <span class="math-inline"><span class="math-run math-style-p">1.6328125&#215;</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">20</span></sup></span>.</p>
+<p>Using floating-point representation, we can use numbers from <span class="math-inline"><span class="math-run math-style-p">-</span>(<span class="math-run math-style-p">2-</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">-23</span></sup>)<span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">128</span></sup></span> to <span class="math-inline"><span class="math-run math-style-p">-</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">-127</span></sup></span> and from <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">-127</span></sup></span> to <span class="math-inline">(<span class="math-run math-style-p">2-</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">-23</span></sup>)<span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">128</span></sup></span>. In either the negative or positive side, anything larger is called an overflow and anything small is called an underflow.</p>
+<p>There is a trade-off between range and precision here. If we increase the number of bits devoted to the exponent, we can increase the range. However, in doing so, we will have fewer bits for the significand, which will reduce the precision.</p>
+<p>An exponent of <span class="math-inline"><span class="math-run math-style-p">0</span></span> and a fraction of <span class="math-inline"><span class="math-run math-style-p">0</span></span> represents a <span class="math-inline"><span class="math-run math-style-p">0</span></span>. An exponent of all <span class="math-inline"><span class="math-run math-style-p">1</span></span>s and a fraction of <span class="math-inline"><span class="math-run math-style-p">0</span></span> represents infinity.</p>
+<p><br></p>
+
+<h2 id="5-floating-point-arithmetic" class="note-heading">10.5 Floating-Point Arithmetic <a href="#5-floating-point-arithmetic" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>For addition and subtraction, it is necessary to ensure that both operands have the same exponent value. This may require shifting the radix point on one of the operands to achieve alignment.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X=</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">S</span></sub><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">B</span><sup><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">E</span></sub></sup></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Y=</span><span class="math-run math-style-p">Y</span><sub><span class="math-run math-style-p">S</span></sub><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">B</span><sup><span class="math-run math-style-p">Y</span><sub><span class="math-run math-style-p">E</span></sub></sup></span></div>
+<p><span class="math-inline"><span class="math-run math-style-p">X+Y=</span>(<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">S</span></sub><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">B</span><sup><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">E</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">Y</span><sub><span class="math-run math-style-p">E</span></sub></sup><span class="math-run math-style-p">+</span><span class="math-run math-style-p">Y</span><sub><span class="math-run math-style-p">S</span></sub>)<span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">B</span><sup><span class="math-run math-style-p">Y</span><sub><span class="math-run math-style-p">E</span></sub></sup></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(assuming <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">E</span></sub><span class="math-run math-style-p">≤</span><span class="math-run math-style-p">Y</span><sub><span class="math-run math-style-p">E</span></sub></span>)</p>
+<p><span class="math-inline"><span class="math-run math-style-p">X-Y=</span>(<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">S</span></sub><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">B</span><sup><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">E</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">Y</span><sub><span class="math-run math-style-p">E</span></sub></sup><span class="math-run math-style-p">-</span><span class="math-run math-style-p">Y</span><sub><span class="math-run math-style-p">S</span></sub>)<span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">B</span><sup><span class="math-run math-style-p">Y</span><sub><span class="math-run math-style-p">E</span></sub></sup></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(assuming <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">E</span></sub><span class="math-run math-style-p">≤</span><span class="math-run math-style-p">Y</span><sub><span class="math-run math-style-p">E</span></sub></span>)</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X&#215;Y=</span>(<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">S</span></sub><span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">Y</span><sub><span class="math-run math-style-p">X</span></sub>)<span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">B</span><sup><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">E</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">Y</span><sub><span class="math-run math-style-p">E</span></sub></sup></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">X</span></span><span class="math-den"><span class="math-run math-style-p">Y</span></span></span><span class="math-run math-style-p">=</span>(<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">S</span></sub></span><span class="math-den"><span class="math-run math-style-p">Y</span><sub><span class="math-run math-style-p">S</span></sub></span></span>)<span class="math-run math-style-p">&#215;</span><span class="math-run math-style-p">B</span><sup><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">E</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">Y</span><sub><span class="math-run math-style-p">E</span></sub></sup></span></div>
+<p>We may face a few conditions:</p>
+
+<ul class="note-list">
+  <li>Exponent overflow where a positive exponent exceeds the maximum possible exponent value. Some systems may report this as infinity.
+  </li>
+  <li>Exponent underflow where a negative exponent exceeds the minimum possible exponent value. Some systems may report this as <span class="math-inline"><span class="math-run math-style-p">0</span></span>.
+  </li>
+  <li>Significand underflow where digits flow off the right end off the significand when trying to align them. This will require some form of rounding.
+  </li>
+  <li>Significant overflow where the most significant bit may be lost. This can be fixed by realignment.
+  </li>
+</ul>
+
+<h3 id="addition-and-subtraction-1" class="note-heading">Addition and Subtraction <a href="#addition-and-subtraction-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The four basic phases for addition and subtraction are:</p>
+
+<ul class="note-list">
+  <li>Check for <span class="math-inline"><span class="math-run math-style-p">0</span></span>s
+  </li>
+  <li>Align the significands
+  </li>
+  <li>Add or subtract the significands
+  </li>
+  <li>Normalize the result
+  </li>
+</ul>
+<p>The two operands must be transferred to registers that will be used by the ALU. If the floating-point format includes an implicit significand bit (the <span class="math-inline"><span class="math-run math-style-p">1</span></span> that needs to be added) it must be made explicit.</p>
+<p>In the first phase, if it is a subtraction, we flip the sign of the subtrahend. Next, if either operand is 0, the other is reported to be the answer.</p>
+<p>In the second phase, we manipulate the numbers so that the two exponents are equal. Alignment is achieved by shifting either the smaller number to the right or the larger number to the left. Since either operation may result in the loss of digits, the smaller number is shifted so that any digits lost are of small significance. If this process results in a <span class="math-inline"><span class="math-run math-style-p">0</span></span> value for the significand, the other number is reported as the result. Thus, if two numbers have significantly different exponents, the less number is lost.</p>
+<p>In the third phase, the significands are added together, taking into account their signs. There is a possibility the result will be <span class="math-inline"><span class="math-run math-style-p">0</span></span> here, or that there will be a significand overflow by <span class="math-inline"><span class="math-run math-style-p">1</span></span> digit. If there is an overflow, the significand is shifted to the right and the exponent is incremented. An exponent overflow could occur here which would be reported and the operation halted.</p>
+<p>In the last phase, the significand digits are shifted left until the most significant digit is non-zero. Each shift causes a decrement of the exponent. We could have an exponent underflow here. The result is rounded off and reported.</p>
+
+<h3 id="multiplication-and-division" class="note-heading">Multiplication and Division <a href="#multiplication-and-division" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In multiplication, if either operand is <span class="math-inline"><span class="math-run math-style-p">0</span></span>, the result is reported as <span class="math-inline"><span class="math-run math-style-p">0</span></span>. In the other case, the exponents are added. Since the exponents are in biased form, the result would have double the bias so the bias value must be subtracted. If there is an exponent overflow or underflow, this is reported and the algorithm ends. If the exponent is in the correct range, the significands are multiplied. This is the same as for integer multiplication. The result will be double in length and the extra bits are lost during rounding. The result needs to be normalized as well, which could again cause an exponent underflow.</p>
+<p>In division, if the divisor is <span class="math-inline"><span class="math-run math-style-p">0</span></span> an error is reported, or the result is set to infinity. If the dividend is <span class="math-inline"><span class="math-run math-style-p">0</span></span>, the result is reported to be <span class="math-inline"><span class="math-run math-style-p">0</span></span>. Otherwise, the divisor exponent is subtracted from the dividend exponent. This causes the bias to be lost so it must be added back in. Exponent overflow or underflow is also checked for. Next, the significands are divided followed by normalization and rounding.</p>
+
+<h3 id="precision-considerations" class="note-heading">Precision Considerations <a href="#precision-considerations" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When loading the exponent and significand into the ALU registers, the register almost always has enough space. It also has guard bits used to pad out the right end of the significant with <span class="math-inline"><span class="math-run math-style-p">0</span></span>s. This is to ensure least significant bits are not lost during alignment.</p>
+<p>The rounding policy also affects precision. The result of any operation on significands is usually stored in longer registers. When the result is put back into the floating-point format, extra bits must be eliminated in a way so as to produce a result closest to the exact result. There are four approaches to this:</p>
+
+<ul class="note-list">
+  <li>Round to nearest representable number
+  </li>
+  <li>Round up towards positive infinity
+  </li>
+  <li>Round down towards negative infinity
+  </li>
+  <li>Round towards <span class="math-inline"><span class="math-run math-style-p">0</span></span>, simply ignoring extra bits
+  </li>
+</ul>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-09-chapter-09-number-systems.html" class="prev">&larr; 09. Chapter 9: Number Systems</a>
+  <a href="note-11-chapter-11-digital-logic.html" class="next">11. Chapter 11: Digital Logic &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

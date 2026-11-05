@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13. Serial and Network Interfaces - CSE 4619 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4619</a><span>/</span><span class="current">13. Serial and Network Interfaces</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4619: Peripherals and Interfacing</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-peripherals-interfacing-and-embedded-systems.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Peripherals, Interfacing and Embedded Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-basic-io-system-design.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Basic I/O System Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-microcontrollers.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Microcontrollers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-analogue-to-digital-and-digital-to-analogue-converters-and-circuits.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Analogue to Digital and Digital to Analogue Converters and Circuits</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-interfacing-data-transfer-models.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Interfacing Data Transfer Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-programmable-peripheral-interface.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Programmable Peripheral Interface</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-revolutions-towards-embedded-systems.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Revolutions towards Embedded Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-controlled-area-network-bus.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Controlled Area Network Bus</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-i2c-bus.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">I2C Bus</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-programmable-interrupt-controller.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Programmable Interrupt Controller</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-programmable-dma-controller.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Programmable DMA Controller</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-lorawan.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">LoRaWAN</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-serial-and-network-interfaces.html" class="nav-link active">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Serial and Network Interfaces</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 13</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4619</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204619%20%28Peripherals%20and%20Interfacing%29/Notes/13.%20Serial%20and%20Network%20Interfaces.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Serial and Network Interfaces</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (19 sections)</summary>
+  <ul>
+    <li ><a href="#uart-usart-ic">UART/USART IC</a></li>
+<li style="padding-left: 1rem;"><a href="#8251-uart-usart-ic">8251 UART/USART IC</a></li>
+<li ><a href="#universal-serial-bus">Universal Serial Bus</a></li>
+<li style="padding-left: 1rem;"><a href="#variants">Variants</a></li>
+<li style="padding-left: 1rem;"><a href="#components">Components</a></li>
+<li ><a href="#firewire">FireWire</a></li>
+<li style="padding-left: 1rem;"><a href="#variants-1">Variants</a></li>
+<li ><a href="#digital-visual-interface">Digital Visual Interface</a></li>
+<li ><a href="#high-definition-multimedia-interface">High-Definition Multimedia Interface</a></li>
+<li ><a href="#isochronous-connections">Isochronous Connections</a></li>
+<li ><a href="#scsi-and-iscsi">SCSI and iSCSI</a></li>
+<li ><a href="#infiniband-and-fibre-channel">InfiniBand and Fibre Channel</a></li>
+<li ><a href="#wireless-communication">Wireless Communication</a></li>
+<li style="padding-left: 1rem;"><a href="#infra-red">Infra-Red</a></li>
+<li style="padding-left: 1rem;"><a href="#radio-frequency">Radio Frequency</a></li>
+<li style="padding-left: 1rem;"><a href="#infra-red-data-selection">Infra-Red Data Selection</a></li>
+<li style="padding-left: 1rem;"><a href="#bluetooth">Bluetooth</a></li>
+<li style="padding-left: 1rem;"><a href="#ieee-802">IEEE 802.11</a></li>
+<li style="padding-left: 1rem;"><a href="#ieee-802-15">IEEE 802.15.4</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>In networking, we learnt about the <strong><span class="highlight-cyan">physical layer</span></strong>. At that layer, devices were physically connected together via some mechanism which we did not go into the details of. The connections were actually made using some specific peripheral devices. These peripheral devices were connected via <strong><span class="highlight-cyan">interfaces</span></strong>.</p>
+<p>There are mainly two types of standards for peripheral interfaces:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">EIA-232F</span></strong> – This is where we connect the VGA cable. It is also called an RS-232 Serial Interface or a COM port.
+  </li>
+  <li><strong><span class="highlight-cyan">Universal Serial Bus</span></strong> (USB)
+  </li>
+</ul>
+<p>Other than these, we also have <strong><span class="highlight-cyan">FireWire</span></strong>, a low cost device for digital signals, <strong><span class="highlight-cyan">SCSI</span></strong> and <strong><span class="highlight-cyan">iSCSI</span></strong>, which are mainly used for permanent storage and CDs and DVDs, and <strong><span class="highlight-cyan">InfiniBand</span></strong> and <strong><span class="highlight-cyan">Fibre Channel</span></strong>, which are for high speed connections.</p>
+
+<h2 id="uart-usart-ic" class="note-heading">UART/USART IC <a href="#uart-usart-ic" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Writing a program that is compatible with different serial communication protocols is difficult and also an inefficient use of the microprocessor. This is where the <strong><span class="highlight-cyan">Universal Asynchronous Receiver/Transmitter</span></strong> (UART) and <strong><span class="highlight-cyan">Universal Synchronous/Asynchronous Receiver/Transmitter</span></strong> (USART) chips come in. These are <strong><span class="highlight-cyan">programmable chips</span></strong> that receiver data from the microprocessor <strong><span class="highlight-cyan">parallelly</span></strong> and then transmit the data to I/O devices <strong><span class="highlight-cyan">serially</span></strong>.</p>
+
+<h3 id="8251-uart-usart-ic" class="note-heading">8251 UART/USART IC <a href="#8251-uart-usart-ic" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">8251A</span></strong> interface chip is packed in a 28-pin DIP. Its functions are integrated into standard PC interface chips.</p>
+<figure class="note-figure"><img src="../images/note-13/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="467" height="171" style="width: min(100%, 467px); aspect-ratio: 467 / 171;" /></figure>
+<figure class="note-figure"><img src="../images/note-13/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="465" height="310" style="width: min(100%, 465px); aspect-ratio: 465 / 310;" /></figure>
+<figure class="note-figure"><img src="../images/note-13/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="528" height="318" style="width: min(100%, 528px); aspect-ratio: 528 / 318;" /></figure>
+
+<h2 id="universal-serial-bus" class="note-heading">Universal Serial Bus <a href="#universal-serial-bus" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>USB is a newer and more powerful standard than EIA-232F. It can be used to connect a wide range of peripheral devices to PCs, including printers, scanners, keyboards, mice, etc. USB supports <strong><span class="highlight-cyan">hot swapping</span></strong>, meaning it can be plugged and unplugged while the PC is on, and is <strong><span class="highlight-cyan">plug and play</span></strong>, meaning no drivers need to be installed. The required drivers are actually available in the PC already, installed along with the OS. With USB, we can have up to 128 devices daisy chained together in a hub.</p>
+
+<h3 id="variants" class="note-heading">Variants <a href="#variants" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are different variants of USB. USB 1 had transfer speeds of up to 12 Mbps. USB 2 increased this to 480 Mbps and USB 3 is the latest version, with speeds up to 5 Gbps.</p>
+<p>There are 4 types of connectors used by USB, USB A, USB B, Mini-A and Mini-B.</p>
+<figure class="note-figure"><img src="../images/note-13/image4.png" alt="Picture 4" loading="lazy" class="note-img" width="463" height="329" style="width: min(100%, 463px); aspect-ratio: 463 / 329;" /></figure>
+<p>We also have a new type, USB C, which is not shown in the diagram since it is the latest connector type.</p>
+
+<h3 id="components" class="note-heading">Components <a href="#components" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>USB has a mechanical and an electrical component.</p>
+<p>The <strong><span class="highlight-cyan">electrical component</span></strong> defines a VBUS and a GND wire to carry a 5 volt signal, and also two D+ and D- wires to carry data and signaling information.</p>
+<p>The <strong><span class="highlight-cyan">mechanical component</span></strong> precisely defines the size of the four connectors and uses four wires.</p>
+<figure class="note-figure"><img src="../images/note-13/image5.png" alt="Picture 5" loading="lazy" class="note-img" width="495" height="159" style="width: min(100%, 495px); aspect-ratio: 495 / 159;" /></figure>
+
+<h2 id="firewire" class="note-heading">FireWire <a href="#firewire" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">FireWire</span></strong> is a cheap digital interface which provides real-time connections for PCs. It allows us to send data to and from high-bandwidth digital devices, like digital camcorders, at speeds faster than USB 1 (up to 400 Mbps). Like USB, it also supports <strong><span class="highlight-cyan">hot swapping</span></strong> and up to 63 FireWire devices can be connected at the same time. It can also provide a modest power supply to the devices.</p>
+<p>Originally developed by Apple for their MACs, FireWire got picked up by Sony and used in camcorders and PCs. Some HDTVs also used it for years and it was also in the audio side of home theatres.</p>
+<p>Firewire supports asynchronous connections as well as isochronous connections, which we will be looking into soon.</p>
+
+<h3 id="variants-1" class="note-heading">Variants <a href="#variants-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Like USB, there are several variants of FireWire. FireWire 400 has transfer speeds up to 400 Mbps, FireWire 800 has transfer speeds up to 800 Mbps and IEEE 1394b has transfer speeds up to 3.2 Gbps.</p>
+
+<h2 id="digital-visual-interface" class="note-heading">Digital Visual Interface <a href="#digital-visual-interface" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Digital Visual Interface</span></strong> (DVI) was created to connect computers to digital LCD monitors and projectors. It had a strong <strong><span class="highlight-cyan">copy protection</span></strong> system called <strong><span class="highlight-cyan">High-Bandwidth Digital Content Protection</span></strong> (HDCP), which made it a favorite in the HDTV industry.</p>
+
+<h2 id="high-definition-multimedia-interface" class="note-heading">High-Definition Multimedia Interface <a href="#high-definition-multimedia-interface" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">High-Definition Multimedia Interface</span></strong> (HDMI) is the latest and best digital video and audio connection. It is used by a variety of devices including HDTVs, DVD players, Blu-Ray disc players, cable and satellite set-top boxes, Media Centre Edition PCs and gaming consoles.</p>
+
+<h2 id="isochronous-connections" class="note-heading">Isochronous Connections <a href="#isochronous-connections" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Apart from synchronous and asynchronous connections, <strong><span class="highlight-cyan">isochronous connections</span></strong> are a third type defined at the data-link layer specifically for <strong><span class="highlight-cyan">real-time applications</span></strong>. Data must be delivered at just the right speed, not too fast and not too slow, thus providing data in a regular period of time. Typically, this requires resources on both ends. Both USB and FireWire support isochronous connections.</p>
+
+<h2 id="scsi-and-iscsi" class="note-heading">SCSI and iSCSI <a href="#scsi-and-iscsi" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Small Computer System Interface</span></strong> (SCSI) is a technique for interfacing a computer to high-speed devices such as hard disk drives, tape drives, CDs and DVDs. It was designed to support devices of a more permanent nature. SCSI is a system interface and requires an SCSI adapter.</p>
+<p><strong><span class="highlight-cyan">Internet SCSI</span></strong> (iSCSI) is the same as SCSI, except that it is meant to interface disk storage to a computer via the internet.</p>
+
+<h2 id="infiniband-and-fibre-channel" class="note-heading">InfiniBand and Fibre Channel <a href="#infiniband-and-fibre-channel" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">InfiniBand</span></strong> and <strong><span class="highlight-cyan">Fibre Channel</span></strong> are both interfacing techniques for very high speed connections.</p>
+<p><strong><span class="highlight-cyan">InfiniBand</span></strong> is a serial connection or bus that carries multiple channels of data simultaneously. This allows it to reach speeds of 2.5 Gbps and support thousands of devices via copper wire and fibre-optic cables. Essentially, this creates a network of high-speed links and switches.</p>
+<p><strong><span class="highlight-cyan">Fibre Channel</span></strong> is also a high-speed network that connects a computer to multiple input and output devices. It can support up to 126 devices and has data transfer rates of up to 1 billion bits per second.</p>
+
+<h2 id="wireless-communication" class="note-heading">Wireless Communication <a href="#wireless-communication" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="infra-red" class="note-heading">Infra-Red <a href="#infra-red" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Infra-red</span></strong> is cheap and works in line-of-sight distance. This works with a diode emitting the infra-red signal as a light and an infra-red transistor detecting the signal.</p>
+
+<h3 id="radio-frequency" class="note-heading">Radio Frequency <a href="#radio-frequency" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Radio Frequency</span></strong> does not have the constraint of having to be in line of sight and can also work over longer distances. It supports <strong><span class="highlight-cyan">frequency hopping</span></strong>, which involves constantly changing the transmission frequency.</p>
+
+<h3 id="infra-red-data-selection" class="note-heading">Infra-Red Data Selection <a href="#infra-red-data-selection" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Infra-Red Data Selection</span></strong> (IrDA) is an international organization. The protocol is design to support transmission between two devices over a <strong><span class="highlight-cyan">short range</span></strong>, point-to-point infra-red. It has speeds of 9.6 Kbps to 4 Mbps, and is used in notebooks, printers, PDAs, cell phones, etc.</p>
+
+<h3 id="bluetooth" class="note-heading">Bluetooth <a href="#bluetooth" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Bluetooth</span></strong> transmits weak signals on a 2.4 to 2.48 GHz or 5GHz frequency, which is part of the ISM band. It is meant for communication over short distances, up to 10 meters, with transfer speeds of up to 1Mbps.</p>
+
+<h3 id="ieee-802" class="note-heading">IEEE 802.11 <a href="#ieee-802" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">IEEE 802.11</span></strong> is the proposed standard for WLAN. It supports both Ad-Hoc and Infrastructure networks and works in the physical and MAC layers. It can reach speeds of 1 Mbps, 2 Mbps, 11 Mbps, 54 Mbps and 600Mbps in different variants and uses the 2.4 GHz to 2.4835 GHz frequency band, which is part of the unlicensed band.</p>
+
+<h3 id="ieee-802-15" class="note-heading">IEEE 802.15.4 <a href="#ieee-802-15" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">IEEE 802.15.4</span></strong> is the proposed standard for WPAN. It also works in the physical and MAC layers and has a data rate of 250 Kbps. It works in the 2.4 GHz to 2.4835 GHz frequency band.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-12-lorawan.html" class="prev">&larr; 12. LoRaWAN</a>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>20. Refactoring Code Smells - CSE 4851 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4851</a><span>/</span><span class="current">20. Refactoring Code Smells</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4851: Design Pattern</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-object-oriented-concepts.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Object Oriented Concepts</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-introduction-to-design-patterns-strategy-pattern.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Introduction to Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-introduction-to-design-patterns-template-pattern.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Introduction to Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-factory-pattern.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Factory Pattern</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-adapter-pattern.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Adapter Pattern</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-decorator-pattern.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Decorator Pattern</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-prototype-pattern.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Prototype Pattern</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-singleton-pattern.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Singleton Pattern</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-observer-pattern.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Observer Pattern</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-mediator-pattern.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Mediator Pattern</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-builder-pattern.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Builder Pattern</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-command-pattern.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Command Pattern</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-composite-pattern.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Composite Pattern</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-memento-pattern.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Memento Pattern</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-proxy-pattern.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Proxy Pattern</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-bridge-pattern.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Bridge Pattern</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-fa-ade-pattern.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Fa&#231;ade Pattern</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-flyweight-pattern.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Flyweight Pattern</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-20-refactoring-code-smells.html" class="nav-link active">
+    <span class="nav-num">20.</span>
+    <span class="nav-text">Refactoring Code Smells</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-21-visitor-pattern.html" class="nav-link ">
+    <span class="nav-num">21.</span>
+    <span class="nav-text">Visitor Pattern</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 20</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4851</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2008/CSE%204851%20%28Design%20Pattern%29/Notes/20.%20Refactoring%20Code%20Smells.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Refactoring Code Smells</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (50 sections)</summary>
+  <ul>
+    <li ><a href="#refactoring">Refactoring</a></li>
+<li style="padding-left: 1rem;"><a href="#benefits-of-refactoring">Benefits of Refactoring</a></li>
+<li style="padding-left: 1rem;"><a href="#readability">Readability</a></li>
+<li style="padding-left: 1rem;"><a href="#refactoring-use-cases">Refactoring Use Cases</a></li>
+<li style="padding-left: 1rem;"><a href="#the-two-hats">The Two Hats</a></li>
+<li style="padding-left: 1rem;"><a href="#how-to-refactor">How to Refactor</a></li>
+<li style="padding-left: 1rem;"><a href="#refactoring-advice">Refactoring Advice</a></li>
+<li ><a href="#code-smells">Code Smells</a></li>
+<li ><a href="#inappropriate-naming">Inappropriate Naming</a></li>
+<li ><a href="#comments">Comments</a></li>
+<li style="padding-left: 1rem;"><a href="#rename-method">Rename Method</a></li>
+<li style="padding-left: 1rem;"><a href="#extract-method">Extract Method</a></li>
+<li style="padding-left: 1rem;"><a href="#introduce-assertions">Introduce Assertions</a></li>
+<li ><a href="#long-method">Long Method</a></li>
+<li style="padding-left: 1rem;"><a href="#extract-method-1">Extract Method</a></li>
+<li style="padding-left: 1rem;"><a href="#replace-temp-with-query">Replace Temp with Query</a></li>
+<li style="padding-left: 1rem;"><a href="#introduce-parameter-object">Introduce Parameter Object</a></li>
+<li style="padding-left: 1rem;"><a href="#preserve-whole-object">Preserve Whole Object</a></li>
+<li style="padding-left: 1rem;"><a href="#replace-method-with-method-object">Replace Method with Method Object</a></li>
+<li style="padding-left: 1rem;"><a href="#decompose-conditional">Decompose Conditional</a></li>
+<li ><a href="#long-parameter-list">Long Parameter List</a></li>
+<li style="padding-left: 1rem;"><a href="#introduce-parameter-object-1">Introduce Parameter Object</a></li>
+<li style="padding-left: 1rem;"><a href="#replace-parameter-with-method">Replace Parameter with Method</a></li>
+<li style="padding-left: 1rem;"><a href="#preserve-whole-object-1">Preserve Whole Object</a></li>
+<li ><a href="#feature-envy">Feature Envy</a></li>
+<li ><a href="#dead-code">Dead Code</a></li>
+<li ><a href="#duplicated-code">Duplicated Code</a></li>
+<li style="padding-left: 1rem;"><a href="#pull-up-field">Pull Up Field</a></li>
+<li style="padding-left: 1rem;"><a href="#form-template-method">Form Template Method</a></li>
+<li style="padding-left: 1rem;"><a href="#substitute-algorithm">Substitute Algorithm</a></li>
+<li ><a href="#speculative-generality">Speculative Generality</a></li>
+<li style="padding-left: 1rem;"><a href="#collapse-hierarchy">Collapse Hierarchy</a></li>
+<li style="padding-left: 1rem;"><a href="#inline-class">Inline Class</a></li>
+<li style="padding-left: 1rem;"><a href="#remove-parameter">Remove Parameter</a></li>
+<li ><a href="#lazy-class">Lazy Class</a></li>
+<li ><a href="#refused-bequest">Refused Bequest</a></li>
+<li ><a href="#black-sheep">Black Sheep</a></li>
+<li ><a href="#primitive-obsession">Primitive Obsession</a></li>
+<li style="padding-left: 1rem;"><a href="#replace-array-with-object">Replace Array with Object</a></li>
+<li ><a href="#oddball-solution">Oddball Solution</a></li>
+<li ><a href="#large-class">Large Class</a></li>
+<li style="padding-left: 1rem;"><a href="#extract-class">Extract Class</a></li>
+<li style="padding-left: 1rem;"><a href="#replace-type-code-with-class">Replace Type Code with Class</a></li>
+<li style="padding-left: 1rem;"><a href="#replace-type-code-with-subclasses">Replace Type Code with Subclasses</a></li>
+<li style="padding-left: 1rem;"><a href="#replace-type-code-with-state-strategy">Replace Type Code with State/Strategy</a></li>
+<li style="padding-left: 1rem;"><a href="#extract-narrow-interface">Extract Narrow Interface</a></li>
+<li ><a href="#switch-statement">Switch Statement</a></li>
+<li style="padding-left: 1rem;"><a href="#replace-type-code-with-polymorphism">Replace Type Code with Polymorphism</a></li>
+<li style="padding-left: 1rem;"><a href="#replace-parameter-with-method-1">Replace Parameter with Method</a></li>
+<li style="padding-left: 1rem;"><a href="#introduce-null-object">Introduce Null Object</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="refactoring" class="note-heading">Refactoring <a href="#refactoring" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Refactoring</span></strong> is a series of small steps, each of which changes the program’s internal structure without changing its external behaviour.</p>
+<p>To verify that there are no changes to the external behaviour, we can take several steps:</p>
+
+<ul class="note-list">
+  <li>Testing
+  </li>
+  <li>Using the right tool (IDE)
+  </li>
+  <li>Formal code analysis using the chosen tool
+  </li>
+  <li>Being very, very careful
+  </li>
+</ul>
+<p>The following are some cases where refactoring is valid or invalid:</p>
+
+<ul class="note-list">
+  <li><span style="color:#F97583;">✘</span> Refactor the code to support logging (changed behaviour)
+  </li>
+  <li><span style="color:#F97583;">✘</span> Refactor the code so that it authenticates against LDAP (changed behaviour)
+  </li>
+  <li><span style="color:#00B050;">✔</span> Refactor the code to remove duplication
+  </li>
+  <li><span style="color:#00B050;">✔</span> Refactor the code to reduce class size
+  </li>
+  <li><span style="color:#F97583;">✘</span> Refactor the code to support caching (changed behaviour)
+  </li>
+</ul>
+
+<h3 id="benefits-of-refactoring" class="note-heading">Benefits of Refactoring <a href="#benefits-of-refactoring" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Some of the benefits of refactoring our code include:</p>
+
+<ul class="note-list">
+  <li>Helps us deliver more business value faster
+  </li>
+  <li>Improves the design of our software
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Easier to maintain and understand
+    </li>
+    <li>Easier to facilitate change
+    </li>
+    <li>More flexibility
+    </li>
+    <li>Increased re-usability
+    </li>
+  </ul>
+  </li>
+  <li>Minimizes technical debt
+  </li>
+  <li>Keep development at speed
+  </li>
+  <li>To make the software easier to understand
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Write for people, not the compiler
+    </li>
+    <li>Understand unfamiliar code
+    </li>
+  </ul>
+  </li>
+  <li>To help find bugs
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>refactor while debugging to clarify the code
+    </li>
+  </ul>
+  </li>
+  <li>To &quot;Fix broken windows&quot;
+  </li>
+</ul>
+
+<h3 id="readability" class="note-heading">Readability <a href="#readability" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>As an example of improved readability due to refactoring, consider the two code blocks below. One of them has better readability as a result of refactoring.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">if (date.before(Summer_Start) || date.after(Summer_End)) {
+    charge = quantity * winterRate + winterServiceCharge;
+} else {
+    charge = quantity * summerRate;
+}
+JAVA
+
+if (IsSummer(date)) {
+    charge = SummerCharge(quantity);
+} else {
+    charge = WinterCharge(quantity);
+}</code></pre>
+</div>
+
+<h3 id="refactoring-use-cases" class="note-heading">Refactoring Use Cases <a href="#refactoring-use-cases" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We should refactor our code in three cases:</p>
+
+<ul class="note-list">
+  <li>Before adding <strong><span style="color:#79B8FF;">new functionality</span></strong>:
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Refactor the existing code until you understand it
+    </li>
+    <li>Refactor the design to make it simple to add the new functionality
+    </li>
+  </ul>
+  </li>
+  <li>To <strong><span style="color:#79B8FF;">find bugs</span></strong>:
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>Refactor the code so that you understand it
+    </li>
+  </ul>
+  </li>
+  <li>For <strong><span style="color:#79B8FF;">code reviews</span></strong>:
+  <ul class="note-list" style="list-style-type: circle;">
+    <li>There is an immediate effect on code reviews
+    </li>
+    <li>Refactoring allows for higher-level suggestions
+    </li>
+  </ul>
+  </li>
+</ul>
+
+<h3 id="the-two-hats" class="note-heading">The Two Hats <a href="#the-two-hats" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are essentially two separate hats when programming.</p>
+<p>The first hat is for <strong><span style="color:#79B8FF;">adding new functionality</span></strong>. When wearing this hat, we add new capabilities, write tests and make sure the tests are working.</p>
+<p>The second had is for <strong><span style="color:#79B8FF;">refactoring</span></strong>. While wearing this hat, we do not add new functionality and we do not add new tests (but we might change some tests). All we do is restructure the code to remove redundancy.</p>
+
+<h3 id="how-to-refactor" class="note-heading">How to Refactor <a href="#how-to-refactor" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>To refactor our code, we have to look for <strong><span style="color:#79B8FF;">code smells</span></strong>. These are things that are not quite right or will cause us pain if we do not fix them soon.</p>
+
+<h3 id="refactoring-advice" class="note-heading">Refactoring Advice <a href="#refactoring-advice" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are two important pieces of advice to follow when refactoring code:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Take baby steps.
+  </li>
+  <li>The Hippocratic Oath – First, do no harm.
+  </li>
+</ol>
+
+<h2 id="code-smells" class="note-heading">Code Smells <a href="#code-smells" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Code Smells</span></strong> identify frequently occurring <strong><span style="color:#79B8FF;">design problems</span></strong> in a way that is more specific and targeted than general design guidelines. A code smell is a design that duplicates, complicates, bloats or tightly couples code.</p>
+<p>Common code smells include:</p>
+
+<ul class="note-list">
+  <li>Inappropriate Naming
+  </li>
+  <li>Comments
+  </li>
+  <li>Dead Code
+  </li>
+  <li>Duplicated code
+  </li>
+  <li>Primitive Obsession
+  </li>
+  <li>Large Class
+  </li>
+  <li>Lazy Class
+  </li>
+  <li>Alternative Class with Different Interface
+  </li>
+  <li>Long Method
+  </li>
+  <li>Long Parameter List
+  </li>
+  <li>Switch Statements
+  </li>
+  <li>Speculative Generality
+  </li>
+  <li>Oddball Solution
+  </li>
+  <li>Feature Envy
+  </li>
+  <li>Refused Bequest
+  </li>
+  <li>Black Sheep
+  </li>
+  <li>Train Wreck
+  </li>
+</ul>
+
+<h2 id="inappropriate-naming" class="note-heading">Inappropriate Naming <a href="#inappropriate-naming" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Names given to <strong><span style="color:#79B8FF;">variables</span></strong> and <strong><span style="color:#79B8FF;">methods</span></strong> should be clear and meaningful.</p>
+<p>A variable name should say exactly what it is.</p>
+
+<ul class="note-list">
+  <li>Bad: <code><span style="color:#F97583;">private </span><span style="color:#B392F0;">String </span><span style="color:#79B8FF;">s</span></code>
+  </li>
+  <li>Good: <code><span style="color:#F97583;">private </span><span style="color:#B392F0;">String </span><span style="color:#79B8FF;">s</span><span style="color:#79B8FF;">alary</span></code>
+  </li>
+</ul>
+<p>A method name should describe what the method does.</p>
+
+<ul class="note-list">
+  <li>Bad: <code><span style="color:#F97583;">public double </span><span style="color:#B392F0;">calc</span><span style="color:#D1D5DA;">(</span><span style="color:#F97583;">double </span><span style="color:#FFAB70;">s</span><span style="color:#D1D5DA;">)</span></code>
+  </li>
+  <li>Good: <code><span style="color:#F97583;">public double </span><span style="color:#B392F0;">calc</span><span style="color:#B392F0;">ulateFederalTaxes</span><span style="color:#D1D5DA;">(</span><span style="color:#F97583;">double </span><span style="color:#FFAB70;">s</span><span style="color:#FFAB70;">alary</span><span style="color:#D1D5DA;">)</span></code>
+  </li>
+</ul>
+
+<h2 id="comments" class="note-heading">Comments <a href="#comments" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Comments</span></strong> are a failure to express an idea using code. We should try to &nbsp;&nbsp;&nbsp;&nbsp;make our code self-documenting and intention-revealing, so that the comment is unnecessary.</p>
+<p>Consider the following block of code:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public class MyList
+{
+    int INITIAL_CAPACITY = 10;
+    boolean m_readOnly;
+    int m_size = 0;
+    int m_capacity;
+    String[] m_elements;
+
+    public MyList() {
+        m_elements = new String[INITIAL_CAPACITY];
+        m_capacity = INITIAL_CAPACITY;
+    }
+
+    int GetCapacity() {
+        return m_capacity;
+    }
+
+    void AddToList(String element) {
+        if (!m_readOnly) {
+            int newSize = m_size + 1;
+            if (newSize &gt; GetCapacity()) {
+                // grow the array
+                m_capacity += INITIAL_CAPACITY;
+                String[] elements2 = new String[m_capacity];
+                for (int i = 0; i &lt; m_size; i++)
+                    elements2[i] = m_elements[i];
+                m_elements = elements2;
+            }
+            m_elements[m_size++] = element;
+        }
+    }
+}</code></pre>
+</div>
+<p>This can be refactored to the following:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">void AddToList(String element) {
+    if (m_readOnly)    return;
+    if (ShouldGrow())  Grow();
+    StoreElement(element);
+}
+
+private void Grow() {
+    m_capacity += INITIAL_CAPACITY;
+    String[] elements2 = new String[m_capacity];
+    for (int i = 0; i &lt; m_size; i++)    elements2[i] = m_elements[i];
+    m_elements = elements2;
+}
+
+private void StoreElement(String element) {
+    m_elements[m_size++] = element;
+}
+
+private boolean ShouldGrow() {
+    return (m_size + 1) &gt; GetCapacity();
+}</code></pre>
+</div>
+<p>There are three mechanisms that can help us to refactor the comments code smell:</p>
+
+<ul class="note-list">
+  <li>Extract Method
+  </li>
+  <li>Rename Method
+  </li>
+  <li>Introduce Assertion
+  </li>
+</ul>
+
+<h3 id="rename-method" class="note-heading">Rename Method <a href="#rename-method" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span style="color:#79B8FF;">Rename method</span></strong> simply follows the spirit of fixing inappropriate naming. Method names should be renamed to be descriptive of their functionality.</p>
+
+<h3 id="extract-method" class="note-heading">Extract Method <a href="#extract-method" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span style="color:#79B8FF;">Extract Method</span></strong> involves shifting a part of one method into another method to make the original method less overwhelming. The existence of the new method also gives us the opportunity to use the name of the new method to convey what is happening inside that block instead of using a comment.</p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">void PrintOwning(double amount){
+    PrintBanner();
+
+    // print details
+    System.out.println(&quot;name: &quot;+ name);
+    System.out.println(&quot;amount: &quot;+ amount);
+}</code></pre>
+</div>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">void PrintOwning(double amount){
+    PrintBanner();
+    PrintDetails(amount);
+}
+
+void PrintDetails(double amount){
+    System.out.println(&quot;name: &quot;+ name);
+    System.out.println(&quot;amount: &quot;+ amount);
+}</code></pre>
+</div>
+
+<h3 id="introduce-assertions" class="note-heading">Introduce Assertions <a href="#introduce-assertions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If we require specific conditions to be met, using comments to note these is a poor solution. Instead, we can use an assertion. This conveys the same message but also allows us to provide an explicit check for the conditions.</p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">double getExpenseLimit() {
+    // should have either expense limit or a primary project
+    return (_expenseLimit != NULL_EXPENSE) ? _expenseLimit :  _primaryProject.GetMemberExpenseLimit();
+}</code></pre>
+</div>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">double getExpenseLimit() {
+    assert _expenseLimit != NULL_EXPENSE || _primaryProject != null :  &quot;Both Expense Limit and Primary Project must not be null&quot;;
+    return (_expenseLimit != NULL_EXPENSE) ? _expenseLimit :  _primaryProject.GetMemberExpenseLimit();
+}</code></pre>
+</div>
+
+<h2 id="long-method" class="note-heading">Long Method <a href="#long-method" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">long method</span></strong> is one which is difficult to quickly comprehend. Since you have no clue what is actually happening in the method, you end up duplicating the code in other places. We should make methods short and easy to understand.</p>
+
+<h3 id="extract-method-1" class="note-heading">Extract Method <a href="#extract-method-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The same <strong><span style="color:#79B8FF;">extract method</span></strong> process can used to solve the long method issue. Just extract parts of the code into separate methods so that it doesn’t become overwhelming or distract you from what the main purpose of the method is.</p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">private String toStringHelper(StringBuffer result) {
+    result.append(&quot;&lt;&quot;);
+    result.append(name);
+    result.append(attributes.toString());
+    result.append(&quot;&gt;&quot;);
+    if (!value.equals(&quot;&quot;))
+        result.append(value);
+    Iterator it = children().iterator();
+    while (it.hasNext()) {
+        TagNode node = (TagNode)it.next();
+        node.toStringHelper(result);
+    }
+    result.append(&quot;&lt;/&quot;);
+    result.append(name);
+    result.append(&quot;&gt;&quot;);
+    return result.toString();
+}</code></pre>
+</div>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">private String toStringHelper(StringBuffer result) {
+    writeOpenTagTo(result);
+    writeValueTo(result);
+    writeChildrenTo(result);
+    writeEndTagTo(result);
+    return result.toString();
+}</code></pre>
+</div>
+
+<h3 id="replace-temp-with-query" class="note-heading">Replace Temp with Query <a href="#replace-temp-with-query" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Instead of creating a temporary variable that holds some calculated value, we can use a query to retrieve the value from another method. This hides the details of how the value is calculated, this reducing the amount of information presented to us at once.</p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">double basePrice = _quanity * _itemPrice;
+if(basePrice &gt; 1000)    return basePrice * 0.95;
+else                    return basePrice * 0.98;</code></pre>
+</div>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">if(getBasePrice() &gt; 1000)   return getBasePrice() * 0.95;
+else                        return getBasePrice() * 0.98;</code></pre>
+</div>
+
+<h3 id="introduce-parameter-object" class="note-heading">Introduce Parameter Object <a href="#introduce-parameter-object" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Instead of having multiple parameters being passed to a method, it may be cleaner to combine the parameters into a single object and pass that instead.</p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public class Customer {
+    public void amountInvoicedIn(Date start, Date end);
+}</code></pre>
+</div>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public class Customer {
+    public void amountInvoicedIn(DateRange dateRange);
+}</code></pre>
+</div>
+
+<h3 id="preserve-whole-object" class="note-heading">Preserve Whole Object <a href="#preserve-whole-object" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We may face situations where we are inadvertently taking values from one object, storing them in temporary variables only to then go pass those variables as parameters to another method. Watch out for these and consider passing the object directly instead.</p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">int low = daysTempRange().getLow();
+int high = daysTempRange().getHigh();
+withinPlan = plan.withinRange(low, high);</code></pre>
+</div>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">withinPlan = plan.withinRange(daysTempRange());</code></pre>
+</div>
+
+<h3 id="replace-method-with-method-object" class="note-heading">Replace Method with Method Object <a href="#replace-method-with-method-object" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Particularly complicated methods may benefit from being shifted to a separate class dedicated to handling the complicacy.</p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">double price() {
+    double primaryBasePrice;
+    double secondaryBasePrice;
+    double tertiaryBasePrice;
+    // long computation;
+    // ...
+}</code></pre>
+</div>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">double price() {
+    return priceCalculator.compute(this);
+}</code></pre>
+</div>
+
+<h3 id="decompose-conditional" class="note-heading">Decompose Conditional <a href="#decompose-conditional" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Conditional Statements (if-then-else statements) can become overly complicated if we directly use all of the possible conditions they depend on. Instead, we should extract the condition checking to dedicated methods.</p>
+<p><br></p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">if (date.before (SUMMER_START) || date.after(SUMMER_END))
+    charge = quantity * _winterRate + _winterServiceCharge;
+else charge = quantity * _summerRate;</code></pre>
+</div>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">if (notSummer(date))
+    charge = winterCharge(quantity);
+else charge = summerCharge (quantity);</code></pre>
+</div>
+
+<h2 id="long-parameter-list" class="note-heading">Long Parameter List <a href="#long-parameter-list" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Having a large number of parameters in a single method makes the method awkward to work with.</p>
+<p>Example:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">private void createUserInGroup() {
+    GroupManager groupManager = new GroupManager();
+    Group group = groupManager.create(
+            TEST_GROUP,
+            false,
+            GroupProfile.UNLIMITED_LICENSES,
+            &quot;&quot;,
+            GroupProfile.ONE_YEAR,
+            null
+    );
+
+
+    user = userManager.create(
+            USER_NAME,
+            group,
+            USER_NAME,
+            &quot;jack&quot;,
+            USER_NAME,
+            LANGUAGE,
+            false,
+            false,
+            new Date(),
+            &quot;blah&quot;,
+            new Date()
+    );
+}</code></pre>
+</div>
+
+<h3 id="introduce-parameter-object-1" class="note-heading">Introduce Parameter Object <a href="#introduce-parameter-object-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Instead of having multiple parameters being passed to a method, it may be cleaner to combine the parameters into a single object and pass that instead.</p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">AmoutInvoicedIn(Date start, Date end);
+AmoutRecivedIn(Date start, Date end);
+AmoutOverdueIn(Date start, Date end);</code></pre>
+</div>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">AmoutInvoicedIn(DateRange range);
+AmoutRecivedIn(DateRange range);
+AmoutOverdueIn(DateRange range);</code></pre>
+</div>
+
+<h3 id="replace-parameter-with-method" class="note-heading">Replace Parameter with Method <a href="#replace-parameter-with-method" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Similar to replacing temporary variables with queries, we can replace parameters with methods that retrieve the value for the parameter.</p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">int discountLevel;
+if (_quantity &gt; 100)
+    discountLevel = 2;
+else
+    discountLevel = 1;
+double finalPrice = discountedPrice (basePrice, discountLevel);</code></pre>
+</div>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">int discountLevel = getDiscountLevel();
+double finalPrice = discountedPrice (basePrice, discountLevel);</code></pre>
+</div>
+
+<h3 id="preserve-whole-object-1" class="note-heading">Preserve Whole Object <a href="#preserve-whole-object-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>This is the same as before.</p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">int low = daysTempRange().getLow();
+int high = daysTempRange().getHigh();
+withinPlan = plan.withinRange(low, high);</code></pre>
+</div>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">withinPlan = plan.withinRange(daysTempRange());</code></pre>
+</div>
+
+<h2 id="feature-envy" class="note-heading">Feature Envy <a href="#feature-envy" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Data and behavior that acts on the data belong together. When a method makes too many calls to other classes to get the data from other classes, it is called <strong><span style="color:#79B8FF;">feature envy</span></strong>.</p>
+<p>Example:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public class CapitalStrategy{
+    double capital(Loan loan)
+    {
+        if (loan.getExpiry() == NO_DATE &amp;&amp; loan.getMaturity() != NO_DATE)
+            return loan.getCommitmentAmount() * loan.duration() * loan.riskFactor();
+
+        if (loan.getExpiry() != NO_DATE &amp;&amp; loan.getMaturity() == NO_DATE)
+        {
+            if (loan.getUnusedPercentage() != 1.0)
+                return loan.getCommitmentAmount() * loan.getUnusedPercentage() * loan.duration() * loan.riskFactor();
+            else
+                return (loan.outstandingRiskAmount() * loan.duration() * loan.riskFactor()) +
+                        (loan.unusedRiskAmount() * loan.duration() * loan.unusedRiskFactor());
+        }
+        return 0.0;
+    }
+}</code></pre>
+</div>
+<p>There are three ways to resolve this: Move Field, Move Method and Extract Method.</p>
+<p>Move Field and Move Methods involves simply moving a field (a variable) or a method to the envious class. We can do this if it is determined that the field or method is better attributed to the envious class.</p>
+<p>Extract Method works the same as before. For example, we can simply place all of the computation occurring above into a new method in the <code><span style="color:#B392F0;">Loan</span></code> class.</p>
+
+<h2 id="dead-code" class="note-heading">Dead Code <a href="#dead-code" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Over time, a codebase will start to accumulate dead code. This is code that isn’t being used anywhere in the system. Most likely, it was used at one point but changes made elsewhere resulted in it not being used anymore. Dead code in the codebase increases its complexity unnecessarily and should be removed.</p>
+
+<h2 id="duplicated-code" class="note-heading">Duplicated Code <a href="#duplicated-code" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Code duplication is the most common code smell and can be of many forms. There could be obvious code duplication, which is literally copying and pasting code, but also more subtle duplications such as those caused by parallel inheritance hierarchies or similar algorithms.</p>
+<p><br></p>
+<p>There are several levels of duplication:</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Literal Duplication</span></strong> – The same code is used in multiple places, such as a for loop.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Semantic Duplication</span></strong> – The same code, but written differently. For example, pushing elements to a stack one by one vs using a for loop to push the elements to a stack.
+  </li>
+</ul>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">stack.push(1);
+stack.push(3);
+stack.push(5);
+stack.push(10);
+stack.push(15);</code></pre>
+</div>
+<p>VS</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">for(int i : asList(1, 3, 5, 10, 15))    stack.push(i);</code></pre>
+</div>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Data Duplication</span></strong> – The same data is declared in multiple places, such as different classes.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Conceptual Duplication</span></strong> – Different methods are used to achieve the same outcome, such as using two different sorting algorithms in two places.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Logical Steps Duplication</span></strong> – The same set of steps is repeated in different places, such as the same validation sets occurring repeatedly at different points in our code.
+  </li>
+</ul>
+<p>Remedies for code duplication include using <strong><span style="color:#79B8FF;">extract method</span></strong> (discussed previously), <strong><span style="color:#79B8FF;">pull up field</span></strong>, <strong><span style="color:#79B8FF;">form template method</span></strong> and <strong><span style="color:#79B8FF;">substitute algorithm</span></strong>.</p>
+
+<h3 id="pull-up-field" class="note-heading">Pull Up Field <a href="#pull-up-field" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Common data can be ‘pulled up’ to a common ancestor to reduce duplication.</p>
+<figure class="note-figure"><img src="../images/note-20/image2.svg" alt="Picture 2" loading="lazy" class="note-img" width="598" height="119" style="width: min(100%, 560px); aspect-ratio: 598 / 119;" /></figure>
+
+<h3 id="form-template-method" class="note-heading">Form Template Method <a href="#form-template-method" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A similar method in two classes can be places in a common ancestor. If there are any differences in the data being used inside the method or if there are variations in the steps, we can make those parts variable. In the example below, the bill calculation mechanism is the same for two classes, but the base value and the tax value is calculated differently. As such, we can have two abstract methods in the parent class to retrieve these values and make the bill calculation method common to both classes.</p>
+<p><br></p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public abstract class Site {
+    double _units, _rate, tax_rate;
+}
+
+public class ResidentialSite extends Site {
+    public double getBillableAmount() {
+        double base = _units * _rate;
+        double tax = base * tax_rate;
+        return base + tax;
+    }
+}
+
+public class LifelineSite extends Site {
+    public double getBillableAmount() {
+        double base = _units * _rate * 0.5;
+        double tax = base * tax_rate * 0.2;
+        return base + tax;
+    }
+}</code></pre>
+</div>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public abstract class Site {
+    double _units, _rate, tax_rate;
+    public abstract double getBaseAmount();
+    public abstract double getTaxAmount();
+    public double getBillableAmount() {
+        return getBaseAmount() + getTaxAmount();
+    }
+}
+
+public class ResidentialSite extends Site {
+    public double getBaseAmount() {
+        return _units * _rate;
+    }
+
+    public double getTaxAmount() {
+        return getBaseAmount() * tax_rate;
+    }
+}
+
+public class LifelineSite extends Site {
+    public double getBaseAmount() {
+        return _units * _rate * 0.5;
+    }
+
+    public double getTaxAmount() {
+        return getBaseAmount() * tax_rate * 0.2;
+    }
+}</code></pre>
+</div>
+
+<h3 id="substitute-algorithm" class="note-heading">Substitute Algorithm <a href="#substitute-algorithm" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Repetitive steps can often be substituted with iterations. In the example below, instead of using a separate if block for each person, we can write a for loop that checks against a list of people.</p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public String foundPerson(String[] people) {
+    for (int i = 0; i &lt; people.length; i++) {
+        if (people[i].equals(&quot;Don&quot;))    return &quot;Don&quot;;
+        if (people[i].equals(&quot;John&quot;))   return &quot;John&quot;;
+        if (people[i].equals(&quot;Kent&quot;))    return &quot;Kent&quot;;
+    }
+    return &quot;&quot;;
+}</code></pre>
+</div>
+<p><br></p>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public String foundPerson(String[] people) {
+    List candidates = Arrays.asList(&quot;Don&quot;, &quot;John&quot;, &quot;Kent&quot;);
+    for (String person : people)
+        if (candidates.contains(person))
+            return person;
+    return &quot;&quot;;
+}</code></pre>
+</div>
+
+<h2 id="speculative-generality" class="note-heading">Speculative Generality <a href="#speculative-generality" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Speculative Generality</span></strong> is the abstraction of code under the assumption that the abstraction will be required in the future.</p>
+
+<h3 id="collapse-hierarchy" class="note-heading">Collapse Hierarchy <a href="#collapse-hierarchy" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Remove unnecessary hierarchies, such as ones which only have a single child.</p>
+<figure class="note-figure"><img src="../images/note-20/image4.svg" alt="Picture 6" loading="lazy" class="note-img" width="405" height="122" style="width: min(100%, 405px); aspect-ratio: 405 / 122;" /></figure>
+
+<h3 id="inline-class" class="note-heading">Inline Class <a href="#inline-class" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If data or methods have been separated out into a different class, check that this separation is actually necessary. If the base class is simple enough, it may not be necessary at all.</p>
+<figure class="note-figure"><img src="../images/note-20/image6.svg" alt="Picture 7" loading="lazy" class="note-img" width="458" height="252" style="width: min(100%, 458px); aspect-ratio: 458 / 252;" /></figure>
+
+<h3 id="remove-parameter" class="note-heading">Remove Parameter <a href="#remove-parameter" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Remove unused parameters.</p>
+<figure class="note-figure"><img src="../images/note-20/image8.svg" alt="Picture 10" loading="lazy" class="note-img" width="440" height="77" style="width: min(100%, 440px); aspect-ratio: 440 / 77;" /></figure>
+
+<h2 id="lazy-class" class="note-heading">Lazy Class <a href="#lazy-class" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span style="color:#79B8FF;">lazy class</span></strong> is a class that is doing so little that the existence of a separate class just to do this amount of work cannot be justified.</p>
+<p>Example:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public class Letter {
+    private final String content;
+
+    public Letter(String content) {
+        this.content = content;
+    }
+
+    public String getContent() {
+        return content;
+    }
+}</code></pre>
+</div>
+<p>The issue can be resolved using <strong><span style="color:#79B8FF;">inline class</span></strong> and <strong><span style="color:#79B8FF;">collapse hierarchy</span></strong>, both of which have been previously discussed.</p>
+
+<h2 id="refused-bequest" class="note-heading">Refused Bequest <a href="#refused-bequest" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Sometimes, subclasses inherit code that does not make sense for them. As a workaround, the implementations for the code are changed to ‘do nothing’. This suggests that the unwanted code has been placed too high up in the hierarchy and should instead be placed lower down, perhaps in one of the siblings of this subclass.</p>
+<p>This issue can be resolved using <strong><span style="color:#79B8FF;">push down field</span></strong> and <strong><span style="color:#79B8FF;">push down method</span></strong>. Neither of these requires further discussion since they literally mean pushing down a field or a method to a child class.</p>
+
+<h2 id="black-sheep" class="note-heading">Black Sheep <a href="#black-sheep" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Sometimes, a class or method just does not fit into the family. A subclass may be too different from its siblings or a method might be too different from the other methods in the class. In these cases, we should consider moving the subclass or method elsewhere.</p>
+<p>Example:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public class StringUtil {
+    public static String pascalCase(String string) {
+        return string.substring(0, 1).toUpperCase() + string.substring(1);
+    }
+
+    public static String camelCase(String string) {
+        return string.substring(0, 1).toLowerCase() + string.substring(1);
+    }
+
+    public static String numberAndNoun(int number, String noun) {
+        return number + &quot; &quot; + noun + (number != 1 ? &quot;s&quot; : &quot;&quot;);
+    }
+
+    public static String extractCommandNameFrom(Map parameterMap) {
+        return ((String[]) parameterMap.get(&quot;command&quot;))[0];
+    }
+}</code></pre>
+</div>
+
+<h2 id="primitive-obsession" class="note-heading">Primitive Obsession <a href="#primitive-obsession" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span style="color:#79B8FF;">Primitive obsession</span></strong> is when we use primitives (strings, integers, etc.) for high-level operations instead of using classes.</p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">if (string.indexOf(&quot;substring&quot;) != -1)</code></pre>
+</div>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">if (string.contains(&quot;substring&quot;))</code></pre>
+</div>
+<p>Remedies for this code smell include <strong><span style="color:#79B8FF;">extract class</span></strong>, <strong><span style="color:#79B8FF;">replace data value with object</span></strong>, <strong><span style="color:#79B8FF;">replace type code with class</span></strong>, <strong><span style="color:#79B8FF;">introduce parameter object</span></strong> and <strong><span style="color:#79B8FF;">replace array with object</span></strong>, only the last of which is being discussed further here.</p>
+
+<h3 id="replace-array-with-object" class="note-heading">Replace Array with Object <a href="#replace-array-with-object" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Different related properties should be stored in an object. However, this is sometimes achieved by storing them as an array.</p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">String[] row = new String[2];
+row[0] = &quot;Liverpool&quot;;
+row[1] = &quot;15&quot;;</code></pre>
+</div>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">Performance row = new Performance(&quot;Liverpool&quot;, &quot;15&quot;);</code></pre>
+</div>
+
+<h2 id="oddball-solution" class="note-heading">Oddball Solution <a href="#oddball-solution" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>An <strong><span style="color:#79B8FF;">oddball solution</span></strong> is when a problem is solved in one way everywhere in the codebase but in a different way in one or two places. The different solution usually indicates subtly duplicated code.</p>
+<p>The remedy to this smell is to use <strong><span style="color:#79B8FF;">substitute algorithm</span></strong>.</p>
+
+<h2 id="large-class" class="note-heading">Large Class <a href="#large-class" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A large class is one which does too much. The presence of too many instance variables is usually indicative of the class doing too much.</p>
+
+<h3 id="extract-class" class="note-heading">Extract Class <a href="#extract-class" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If part of the class can be identified to have its own separate responsibilities, it should be extracted to its own class.</p>
+<figure class="note-figure"><img src="../images/note-20/image10.svg" alt="Picture 15" loading="lazy" class="note-img" width="529" height="286" style="width: min(100%, 529px); aspect-ratio: 529 / 286;" /></figure>
+
+<h3 id="replace-type-code-with-class" class="note-heading">Replace Type Code with Class <a href="#replace-type-code-with-class" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If there are multiple variables representing different ‘types’ of the same thing, we should place the types in their own class.</p>
+<figure class="note-figure"><img src="../images/note-20/image12.svg" alt="Picture 16" loading="lazy" class="note-img" width="433" height="231" style="width: min(100%, 433px); aspect-ratio: 433 / 231;" /></figure>
+
+<h3 id="replace-type-code-with-subclasses" class="note-heading">Replace Type Code with Subclasses <a href="#replace-type-code-with-subclasses" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Depending on the situation, it may make sense to replace type code with subclasses instead of extracting them to a separate class.</p>
+<figure class="note-figure"><img src="../images/note-20/image14.svg" alt="Picture 17" loading="lazy" class="note-img" width="477" height="130" style="width: min(100%, 477px); aspect-ratio: 477 / 130;" /></figure>
+
+<h3 id="replace-type-code-with-state-strategy" class="note-heading">Replace Type Code with State/Strategy <a href="#replace-type-code-with-state-strategy" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We could also replace type code by using a state variable for the different types. This is somewhat similar to replacing the type code with a class.</p>
+<figure class="note-figure"><img src="../images/note-20/image16.svg" alt="Picture 18" loading="lazy" class="note-img" width="530" height="124" style="width: min(100%, 530px); aspect-ratio: 530 / 124;" /></figure>
+
+<h3 id="extract-narrow-interface" class="note-heading">Extract Narrow Interface <a href="#extract-narrow-interface" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Extracting methods of the class to an interface can help if we need to identify which parts of the code are usable by clients.</p>
+<figure class="note-figure"><img src="../images/note-20/image18.svg" alt="Picture 19" loading="lazy" class="note-img" width="390" height="270" style="width: min(100%, 390px); aspect-ratio: 390 / 270;" /></figure>
+
+<h2 id="switch-statement" class="note-heading">Switch Statement <a href="#switch-statement" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>This smell exists when a switch statement or a group of if-else statements is duplicated across the codebase or excessively used. This indicates that proper object-oriented principles have not been followed.</p>
+<p>Example:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">switch(strategy) {
+    case 1:
+        if (!(name == null))
+            this.name.put(&quot;Name&quot;, name);
+            break;
+    case 2:
+        if (!(address == null))
+            this.address.put(&quot;Address&quot;, address);
+            break;
+    case 3:
+        if (!(city == null))
+            this.city.put(&quot;City&quot;, city);
+            break;
+    case 4:
+        if (!(age == 0))
+            this.age.put(&quot;Age&quot;, new Integer(age));
+            break;
+    case 5:
+        if (!(sal == 0))
+            this.income.put(&quot;Income&quot;, new Double(sal));
+            break;
+    case 6:
+        if (!(spending == 0))
+            this.totalPurchase.put(&quot;TotalPurchase&quot;, new Double(spending));
+            break;
+}</code></pre>
+</div>
+<p>Remedies to this issue include <strong><span style="color:#79B8FF;">replace type code with polymorphism</span></strong>, <strong><span style="color:#79B8FF;">replace type code with state/strategy</span></strong>, <strong><span style="color:#79B8FF;">replace parameter with explicit methods</span></strong> and <strong><span style="color:#79B8FF;">introduce null object</span></strong>.</p>
+
+<h3 id="replace-type-code-with-polymorphism" class="note-heading">Replace Type Code with Polymorphism <a href="#replace-type-code-with-polymorphism" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The different types represented by the different cases of the switch statement could be turned into their own hierarchy which will allow us to retrieve the required results using a parameter indicated the class to be used.</p>
+<figure class="note-figure"><img src="../images/note-20/image20.svg" alt="Picture 1" loading="lazy" class="note-img" width="543" height="184" style="width: min(100%, 543px); aspect-ratio: 543 / 184;" /></figure>
+
+<h3 id="replace-parameter-with-method-1" class="note-heading">Replace Parameter with Method <a href="#replace-parameter-with-method-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The use of a switch statement may also indicate that the method is handling the work of multiple methods. In this case, we should split the work into their own methods and use the one required.</p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">void setValue(String name, int value) {
+    if (name.equals(&quot;height&quot;))  this.height = value;
+    else if (name.equals(&quot;width&quot;))  this.width = value;
+}</code></pre>
+</div>
+<p><br></p>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">void setHeight(int h) {
+    this.height = h;
+}
+
+void setWidth(int w) {
+    this.width = w;
+}</code></pre>
+</div>
+
+<h3 id="introduce-null-object" class="note-heading">Introduce Null Object <a href="#introduce-null-object" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A switch case could also be used to handle the case where the value of an object is null. To make our code cleaner, we could actually have an explicit object that is a <strong><span style="color:#79B8FF;">null object</span></strong>.</p>
+<p>Original:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">// in client class
+Customer customer = site.getCustomer();
+BillingPlan plan;
+if (customer == null)   plan = BillingPlan.basic();
+else plan = customer.getPlan();</code></pre>
+</div>
+<p><br></p>
+<p>Refactored:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">// in client class
+Customer customer = site.getCustomer();
+BillingPlan plan = customer.getPlan();
+
+// in NullCustomer
+public BillingPlan getPlan() {
+    return BillingPlan.basic();
+}</code></pre>
+</div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-19-flyweight-pattern.html" class="prev">&larr; 19. Flyweight Pattern</a>
+  <a href="note-21-visitor-pattern.html" class="next">21. Visitor Pattern &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

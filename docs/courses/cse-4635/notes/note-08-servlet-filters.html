@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08. Servlet Filters - CSE 4635 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4635</a><span>/</span><span class="current">08. Servlet Filters</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4635: Web Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-web-architecture.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Web Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-http.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">HTTP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-xml.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">XML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-document-type-definition.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Document Type Definition</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-servlets.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Servlets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-request-dispatchers.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Request Dispatchers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-session-management.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Session Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-servlet-filters.html" class="nav-link active">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Servlet Filters</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-jsp.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">JSP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-javabeans.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">JavaBeans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-architectural-patterns.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Architectural Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-jsp-expression-language.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">JSP Expression Language</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-jsp-standard-tag-libraries.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">JSP Standard Tag Libraries</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-javascript.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">JavaScript</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-dom-manipulation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">DOM Manipulation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-json.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">JSON</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-distributed-objects.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Distributed Objects</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-web-services.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Web Services</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-component-architecture.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Component Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-20-jakarta-ee.html" class="nav-link ">
+    <span class="nav-num">20.</span>
+    <span class="nav-text">Jakarta EE</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-21-design-patterns.html" class="nav-link ">
+    <span class="nav-num">21.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-22-enterprise-java-beans.html" class="nav-link ">
+    <span class="nav-num">22.</span>
+    <span class="nav-text">Enterprise Java Beans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-23-java-persistence-api.html" class="nav-link ">
+    <span class="nav-num">23.</span>
+    <span class="nav-text">Java Persistence API</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 08</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4635</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204635%20%28Web%20Architecture%29/Notes/08.%20Servlet%20Filters.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Servlet Filters</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (6 sections)</summary>
+  <ul>
+    <li ><a href="#configuration">Configuration</a></li>
+<li ><a href="#api">API</a></li>
+<li style="padding-left: 1rem;"><a href="#filter">Filter</a></li>
+<li style="padding-left: 1rem;"><a href="#filterconfig">FilterConfig</a></li>
+<li style="padding-left: 1rem;"><a href="#filterchain">FilterChain</a></li>
+<li ><a href="#use-cases">Use Cases</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>We previously mentioned a problem where a user could directly access some resource by changing the URL in their browser, thus <strong><span class="highlight-cyan">bypassing the verification process</span></strong> of servlets. To deal with this problem, the proposed solution was to generate the HTML code using a <code><span style="color:#B392F0;">PrintWriter</span></code> object directly in the servlet. However, this quickly becomes a troublesome process as our resources will not always be so easy to generate like this.</p>
+<p>A better solution would be to <strong><span class="highlight-cyan">intercept all new requests</span></strong> and verify the user before giving them access to resources or servlets. This is achieved by using <strong><span class="highlight-cyan">servlet filters</span></strong>. Servlet filters have other use cases as well, such as to log the IP addresses of incoming requests, input validation, etc. However, filters are not used for input validation nowadays because it can be handled easily on the client-end using JavaScript.</p>
+<p>Servlet filters can be used for <strong><span class="highlight-cyan">pre-processing</span></strong> when we receive requests as well as <strong><span class="highlight-cyan">post-processing</span></strong> before sending a response. However, we will only be looking into pre-processing.</p>
+<p><br></p>
+
+<h2 id="configuration" class="note-heading">Configuration <a href="#configuration" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We can configure servlet filters using the <code>web.xml</code> file or using <strong><span class="highlight-cyan">annotations</span></strong>, just like servlets.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">XML</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-markup">&lt;web-app&gt;
+    &lt;servlet&gt;
+        &lt;servlet-name&gt;FilteredServlet&lt;/servlet-name&gt;
+        &lt;servlet-class&gt;FilteredServlet&lt;/servlet-class&gt;
+    &lt;/servlet&gt;
+    &lt;servlet&gt;
+        &lt;servlet-name&gt;FilteredServlet2&lt;/servlet-name&gt;
+        &lt;servlet-class&gt;FilteredServlet2&lt;/servlet-class&gt;
+    &lt;/servlet&gt;
+    &lt;servlet-mapping&gt;
+        &lt;servlet-name&gt;FilteredServlet&lt;/servlet-name&gt;
+        &lt;url-pattern&gt;/FilteredServlet&lt;/url-pattern&gt;
+    &lt;/servlet-mapping&gt;
+    &lt;servlet-mapping&gt;
+        &lt;servlet-name&gt;FilteredServlet2&lt;/servlet-name&gt;
+        &lt;url-pattern&gt;/FilteredServlet2&lt;/url-pattern&gt;
+    &lt;/servlet-mapping&gt;
+    &lt;filter&gt;
+        &lt;filter-name&gt;BasicFilter&lt;/filter-name&gt;
+        &lt;filter-class&gt;BasicFilter&lt;/filter-class&gt;
+    &lt;/filter&gt;
+    &lt;filter-mapping&gt;
+        &lt;filter-name&gt;BasicFilter&lt;/filter-name&gt;
+        &lt;servlet-name&gt;FilteredServlet&lt;/servlet-name&gt;
+    &lt;/filter-mapping&gt;
+    &lt;filter-mapping&gt;
+        &lt;filter-name&gt;BasicFilter&lt;/filter-name&gt;
+        &lt;servlet-name&gt;FilteredServlet2&lt;/servlet-name&gt;
+    &lt;/filter-mapping&gt;
+    &lt;filter-mapping&gt;
+        &lt;filter-name&gt;BasicFilter&lt;/filter-name&gt;
+        &lt;url&gt;/*&lt;/url&gt;
+    &lt;/filter-mapping&gt;
+&lt;/web-app&gt;</code></pre>
+</div>
+<p>Just like servlets, we declare a <code><span style="color:#85E89D;">filter</span></code> element where we declare its name along with the name of the class which will contain the code for the filter. Next, we have the <code><span style="color:#85E89D;">filter-mapping</span></code> element, which maps the filter to the servlet or resource that will use it. Notice that we can have multiple mappings for a single filter, since the filter can work with multiple resources.</p>
+<p>Consider the diagram below:</p>
+<figure class="note-figure"><img src="../images/note-08/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="602" height="186" style="width: min(100%, 560px); aspect-ratio: 602 / 186;" /></figure>
+<p>When the servlet container receives a new request from some client, the request may go through a series of filters in a specified order. This series of filters is defined by a <code><em><span style="color:#B392F0;">FilterChain</span></em></code> object, which we will look into in more depth later. The <strong><span class="highlight-cyan">order</span></strong> in which the filters are applied is defined by the order in which the filters are declared in the <code>web.xml</code> file. <strong><span class="highlight-cyan">Which filters</span></strong> are applied to each servlet or resource is defined by the mappings.</p>
+<p>However, note that the filters for a servlet are only applied when a <strong><span class="highlight-cyan">client</span></strong> makes a request. They are not applied if another servlet forwards the request. In that situation, if we want to use a filter, we must <a href="https://stackoverflow.com/questions/31065687/servlet-filter-forwarded-request-from-a-servlet-will-go-to-servlet-filter-or-n" target="_blank" rel="noopener" class="doc-link">apply it manually</a>.</p>
+
+<h2 id="api" class="note-heading">API <a href="#api" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We will mainly be using three interfaces when working with servlet filters, <code><em><span style="color:#B392F0;">Filter</span></em></code>, <code><em><span style="color:#B392F0;">FilterConfig</span></em></code> and <code><em><span style="color:#B392F0;">FilterChain</span></em></code>.</p>
+
+<h3 id="filter" class="note-heading">Filter <a href="#filter" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><code><em><span style="color:#B392F0;">Filter</span></em></code> objects have three methods, <code><span style="color:#B392F0;">init</span><span style="color:#D1D5DA;">()</span></code>, <code><span style="color:#B392F0;">doFilter</span><span style="color:#D1D5DA;">()</span></code> and <code><span style="color:#B392F0;">destroy</span><span style="color:#D1D5DA;">()</span></code>.</p>
+<p>The <code><span style="color:#B392F0;">init</span><span style="color:#D1D5DA;">()</span></code> method basically initializes the <code><em><span style="color:#B392F0;">Filter</span></em></code> object. It takes a single parameter, a <code><em><span style="color:#B392F0;">FilterConfig</span></em></code> object. This contains the <strong><span class="highlight-cyan">initialization parameters</span></strong> for the <code><em><span style="color:#B392F0;">Filter</span></em></code> object.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public void init(FilterConfig config) throws ServletException {
+    devName = config.getInitParameter(&quot;devName&quot;);
+    devPhone = config.getInitParameter(&quot;devPhone&quot;);
+}</code></pre>
+</div>
+<p>The initialization parameters can be defined in the <code>web.xml</code> file when declaring the filter.</p>
+<p><br></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">XML</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-markup">&lt;filter&gt;
+    &lt;filter-name&gt;BasicFilter&lt;/filter-name&gt;
+    &lt;filter-class&gt;BasicFilter&lt;/filter-class&gt;
+    &lt;init-param&gt;
+        &lt;param-name&gt;devName&lt;/param-name&gt;
+        &lt;param-value&gt;John Doe&lt;/param-value&gt;
+    &lt;/init-param&gt;
+    &lt;init-param&gt;
+        &lt;param-name&gt;devPhone&lt;/param-name&gt;
+        &lt;param-value&gt;0123456789&lt;/param-value&gt;
+    &lt;/init-param&gt;
+&lt;/filter&gt;</code></pre>
+</div>
+<p>The <code><span style="color:#B392F0;">doFilter</span><span style="color:#D1D5DA;">()</span></code> method is called every time a client makes a request for some resource to which the filter is applied. This is where the actual <strong><span class="highlight-cyan">filtering</span></strong> happens.</p>
+<p>The <code><span style="color:#B392F0;">destroy</span><span style="color:#D1D5DA;">()</span></code> method is called at the end of the <code><em><span style="color:#B392F0;">Filter</span></em></code> object’s lifecycle.</p>
+
+<h3 id="filterconfig" class="note-heading">FilterConfig <a href="#filterconfig" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We already discussed the use of <code><em><span style="color:#B392F0;">FilterConfig</span></em></code> objects above. These objects have several methods, such as <code><span style="color:#B392F0;">getFilterName</span><span style="color:#D1D5DA;">()</span></code>, <code><span style="color:#B392F0;">getServletContext</span><span style="color:#D1D5DA;">()</span></code>, <code><span style="color:#B392F0;">getInitParameterNames</span><span style="color:#D1D5DA;">()</span></code> and <code><span style="color:#B392F0;">getInitParameter</span><span style="color:#D1D5DA;">(</span><span style="color:#9ECBFF;">&quot;someParameter&quot;</span><span style="color:#D1D5DA;">)</span></code>.</p>
+<p><br></p>
+
+<h3 id="filterchain" class="note-heading">FilterChain <a href="#filterchain" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <code><em><span style="color:#B392F0;">FilterChain</span></em></code> object contains the <strong><span class="highlight-cyan">chain of filters</span></strong> which must be applied before the client gets the actual requested resource. It has a single method, <code><span style="color:#B392F0;">doFilter</span><span style="color:#D1D5DA;">()</span></code>, which invokes the next filter in the chain or the resource as required.</p>
+<p>Note that this is different from the <code><span style="color:#B392F0;">doFilter</span><span style="color:#D1D5DA;">()</span></code> method of a <code><em><span style="color:#B392F0;">Filter</span></em></code> object. A <code><em><span style="color:#B392F0;">Filter</span></em></code> object uses the <code><span style="color:#B392F0;">doFilter</span><span style="color:#D1D5DA;">()</span></code> method of the <code><em><span style="color:#B392F0;">FilterChain</span></em></code> object that is passed to it as a parameter in its own <code><span style="color:#B392F0;">doFilter</span><span style="color:#D1D5DA;">()</span></code> method to invoke the next filter. Failure to call the <code><span style="color:#B392F0;">doFilter</span><span style="color:#D1D5DA;">()</span></code> method of the <code><em><span style="color:#B392F0;">FilterChain</span></em></code> object will cause the program to stop.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws ServletException, IOException {
+    // logging client&#39;s IP address
+    ServletContext servletContext = request.getServletContext();
+    servletContext.log(request.getRemoteHost());
+    chain.doFilter(request, response);
+}</code></pre>
+</div>
+<p>Also note that the <code><span style="color:#B392F0;">doFilter</span><span style="color:#D1D5DA;">()</span></code> method of a <code><em><span style="color:#B392F0;">Filter</span></em></code> object uses <code><em><span style="color:#B392F0;">ServletRequest</span></em></code> and <code><em><span style="color:#B392F0;">ServletResponse</span></em></code> objects as parameters, which need to be <strong><span class="highlight-cyan">typecast</span></strong> to <code><em><span style="color:#B392F0;">HttpServletRequest</span></em></code> and <code><em><span style="color:#B392F0;">HttpServletResponse</span></em></code> objects respectively before invoke the <code><span style="color:#B392F0;">doFilter</span><span style="color:#D1D5DA;">()</span></code> method of the <code><em><span style="color:#B392F0;">FilterChain</span></em></code> object.</p>
+<p><br></p>
+
+<h2 id="use-cases" class="note-heading">Use Cases <a href="#use-cases" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Filters allow us to encapsulate recurring tasks in reusable units. They allow us to change the format of a response from a servlet or JSP page, since clients are increasingly demanding formats other than HTML, such as WML. Filters can perform a variety of functions, including by not limited to:</p>
+
+<ul class="note-list">
+  <li>Authentication
+  </li>
+  <li>Logging and Auditing
+  </li>
+  <li>Image Conversion
+  </li>
+  <li>Data Compression
+  </li>
+  <li>Encryption
+  </li>
+  <li>Tokenization
+  </li>
+  <li>Triggering Resource
+  </li>
+</ul>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-07-session-management.html" class="prev">&larr; 07. Session Management</a>
+  <a href="note-09-jsp.html" class="next">09. JSP &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

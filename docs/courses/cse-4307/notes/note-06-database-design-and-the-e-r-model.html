@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Chapter 7: Database Design and the E-R Model - CSE 4307 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4307</a><span>/</span><span class="current">06. Chapter 7: Database Design and the E-R Model</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4307: Database Management Systems</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-database-management-systems.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-introduction-to-the-relational-model.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Introduction to the Relational Model</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-introduction-to-sql.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Introduction to SQL</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-intermediate-sql.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Intermediate SQL</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-advanced-sql.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Advanced SQL</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-database-design-and-the-e-r-model.html" class="nav-link active">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 7: Database Design and the E-R Model</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-relational-database-design.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 8: Relational Database Design</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 06</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4307</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204307%20%28Database%20Management%20Systems%29/Notes/06.%20Database%20Design%20and%20the%20E-R%20Model.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 7: Database Design and the E-R Model</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (17 sections)</summary>
+  <ul>
+    <li ><a href="#1-overview-of-the-design-process">7.1 Overview of The Design Process</a></li>
+<li ><a href="#2-entity-relationship-model">7.2 Entity Relationship Model</a></li>
+<li ><a href="#3-constraints">7.3 Constraints</a></li>
+<li style="padding-left: 1rem;"><a href="#mapping-cardinalities">Mapping Cardinalities</a></li>
+<li ><a href="#5-entity-relationship-diagrams">7.5 Entity-Relationship Diagrams</a></li>
+<li style="padding-left: 1rem;"><a href="#complex-attributes">Complex Attributes</a></li>
+<li style="padding-left: 1rem;"><a href="#redundant-attributes">Redundant Attributes</a></li>
+<li style="padding-left: 1rem;"><a href="#weak-and-strong-entity-sets">Weak and Strong Entity Sets</a></li>
+<li style="padding-left: 1rem;"><a href="#total-and-partial-participation">Total and Partial Participation</a></li>
+<li style="padding-left: 1rem;"><a href="#minimum-and-maximum-values">Minimum and Maximum Values</a></li>
+<li style="padding-left: 1rem;"><a href="#strong-and-weak-entity-sets">Strong and Weak Entity Sets</a></li>
+<li ><a href="#7-entity-relationship-design-issues">7.7 Entity-Relationship Design Issues</a></li>
+<li style="padding-left: 1rem;"><a href="#entity-sets-versus-attributes">Entity Sets Versus Attributes</a></li>
+<li ><a href="#8-extended-e-r-features">7.8 Extended E-R Features</a></li>
+<li style="padding-left: 1rem;"><a href="#generalization-specialization-and-aggregation">Generalization, Specialization and Aggregation</a></li>
+<li style="padding-left: 1rem;"><a href="#aggregation">Aggregation</a></li>
+<li style="padding-left: 1rem;"><a href="#representation-of-generalization">Representation of Generalization</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p><br></p>
+
+<h2 id="1-overview-of-the-design-process" class="note-heading">7.1 Overview of The Design Process <a href="#1-overview-of-the-design-process" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>To design a database, we must first consider the data needs of the prospective users. Then we can &nbsp;&nbsp;&nbsp;&nbsp;choose a data model, and by applying the concepts of the model, create a schema of the database. A fully developed model would also include the operations that would be performed on the data.</p>
+<p><br></p>
+
+<h2 id="2-entity-relationship-model" class="note-heading">7.2 Entity Relationship Model <a href="#2-entity-relationship-model" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>This model designs the database as relationships between entities, which are individual objects, easily distinguishable from each other. An example of an entity could be a specific person, or a specific company. A set of entities would thus contain entities of the same type that share the same properties (attributes).</p>
+<p>A relationship is the association between entities, such as a teacher having the relationship of advisor with a student. A relationship set is the set of relations between any number of entities, but this is usually limited to 2 entities. This number is called the degree of the relationship. An attribute could be associated with a relationship. For example, the advisor relationship could have the start date of the relationship tagged onto it.</p>
+<p><br></p>
+
+<h2 id="3-constraints" class="note-heading">7.3 Constraints <a href="#3-constraints" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="mapping-cardinalities" class="note-heading">Mapping Cardinalities <a href="#mapping-cardinalities" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can create relationships between two entities in different sets in a few ways. Each of these is known as a cardinality. We could have a 1:1 cardinality, where a single entity from one set has a relationship with a single entity from another set, 1:many cardinality, where a single entity from one set has a relationship with a multiple entities from another set or many:many cardinality, where multiple entities from one set have relationships with multiple entities from another set.</p>
+<p>First, consider a 1:many cardinality. This is the most common type, and is done with a simple foreign key. Consider a single entity in the <code>department</code> table, say <code>CSE</code>. This entity could be the foreign key for multiple members of the <code>student</code> table, through the use of a foreign key.</p>
+<p>For a many:1 relationship, like between phone numbers and customers (a customer can have many phone numbers), we would need one table that holds customer details, with a primary key like <code>customerID</code>, another table that uses <code>customerID</code> as a foreign key and holds multiple phone numbers per customer. We needed to create another table since we would be unable to hold multiple values for phone numbers in the same table as the customer details. Since the second table uses <code>customerID</code> as a foreign key, the same ID can be repeated multiple times. If we set the phone number itself as the primary key in the second table, we would be able to ensure that no two customers were related to the same phone number.</p>
+<p>Next, consider a many:many relationship. This expands upon the idea of using an extra table, but adds to it. Say we have an entity set <code>class</code> and another entity set <code>teacher</code>. Each class has multiple teachers, and each teacher teaches multiple classes. Thus, we could create a new table, called the junction table, that takes both <code>classId</code> and <code>teacherID</code> as foreign keys. In this way, in that new table, we would be able to have multiple <code>techerID</code>s related to the same <code>classID</code> and vice versa. To ensure no single class-teacher relation is repeated, we would need to create a composite primary key using the two foreign keys.</p>
+<p>Finally, consider a 1:1 relationship, like between NID and Passport Numbers. A single NID can have only one passport number associated with it. Thus, we would have to use a foreign key for the passport number with the added constraint that it has to be unique.</p>
+<p><br></p>
+
+<h2 id="5-entity-relationship-diagrams" class="note-heading">7.5 Entity-Relationship Diagrams <a href="#5-entity-relationship-diagrams" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="complex-attributes" class="note-heading">Complex Attributes <a href="#complex-attributes" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Attributes can be divided into many categories. There are simple attributes, which are the normal ones, and composite attributes, which contain parts, such as an address which can contain parts within it. The parts are called component attributes. There are single-values attributes and multi-values attributes, with the latter being for things like phone numbers, which can have multiple values. There are also derived attributes, which contain data calculated from other data. Age is an example of a derived attribute, since it can be calculated from a given date of birth.</p>
+
+<h3 id="redundant-attributes" class="note-heading">Redundant Attributes <a href="#redundant-attributes" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Some attributes may appear multiple times over different tables. For example, we could have the department name present along with information about different students. However, since the department name is already part of another table containing department information, we should use it as a foreign key here. If we do not do so, it is considered a redundant attribute, since it is being repeated.</p>
+
+<h3 id="weak-and-strong-entity-sets" class="note-heading">Weak and Strong Entity Sets <a href="#weak-and-strong-entity-sets" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are some entity sets in which it is not possible to have a primary key. Such an entity set is linked to another entity set that does have a primary key, and is identified through that entity set. The entity set that has a primary key is called a strong entity set, while the one without a primary key is called a weak entity set.</p>
+<p>The entity with the primary key is also called the identifying entity for the weak entity. The identification is done with the help of the primary key of the identifying entity, along with some attribute of the weak entity. This attribute is called the discriminator.</p>
+<p>ERDs describe the relationships between entities. Entities are shown with rectangles with attributes listed inside them. The primary key is underlined. Relationships are shown using diamonds. Inside an entity, a multivalued attribute is written as <code>{ phone_number }</code> and a derived attribute is written as <code>age<span style="color:#F42069;">()</span></code>.</p>
+<figure class="note-figure"><img src="../images/note-06/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="418" height="86" style="width: min(100%, 418px); aspect-ratio: 418 / 86;" /></figure>
+<p>Sometimes, relationships themselves can have attributes. For example, the above relationship could have an attribute that defines the date at which advising began. This attribute is not a property of the student or the instructor. It is a part of the relationship itself. These are show with a dotted line, like this:</p>
+<figure class="note-figure"><img src="../images/note-06/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="389" height="114" style="width: min(100%, 389px); aspect-ratio: 389 / 114;" /></figure>
+<p>Roles: - Figure out what these are and let me know please.</p>
+<p>Cardinality is shown with arrows from the relationship to the entity. A single line means a many relationship, and a line with an arrow at the top means a one relationship. For example, this diagram means that there is one instructor advising every student, but there are many students being advised by a single instructor.</p>
+<figure class="note-figure"><img src="../images/note-06/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="304" height="76" style="width: min(100%, 304px); aspect-ratio: 304 / 76;" /></figure>
+
+<h3 id="total-and-partial-participation" class="note-heading">Total and Partial Participation <a href="#total-and-partial-participation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Total participation refers to the fact that each and every member of an entity set is taking part in a relationship, as opposed to partial participation, in which every member is not. Single lines like we have seen above indicate partial participation. Total participation is shown using double lines like this:</p>
+<figure class="note-figure"><img src="../images/note-06/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="333" height="83" style="width: min(100%, 333px); aspect-ratio: 333 / 83;" /></figure>
+
+<h3 id="minimum-and-maximum-values" class="note-heading">Minimum and Maximum Values <a href="#minimum-and-maximum-values" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Minimum and maximum values are shown in the format <span class="math-inline">a<span class="math-run math-style-p">…</span>b</span> like this:</p>
+<figure class="note-figure"><img src="../images/note-06/image10.svg" alt="Picture 5" loading="lazy" class="note-img" width="398" height="78" style="width: min(100%, 398px); aspect-ratio: 398 / 78;" /></figure>
+
+<h3 id="strong-and-weak-entity-sets" class="note-heading">Strong and Weak Entity Sets <a href="#strong-and-weak-entity-sets" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Weak entity sets are shown using a double rectangle. The discriminator is underlined with a dotted line. The relationship between a weak entity set and its identifying entity set is shown with a double diamond.</p>
+<figure class="note-figure"><img src="../images/note-06/image12.svg" alt="Picture 6" loading="lazy" class="note-img" width="436" height="91" style="width: min(100%, 436px); aspect-ratio: 436 / 91;" /></figure>
+<p><br></p>
+
+<h2 id="7-entity-relationship-design-issues" class="note-heading">7.7 Entity-Relationship Design Issues <a href="#7-entity-relationship-design-issues" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="entity-sets-versus-attributes" class="note-heading">Entity Sets Versus Attributes <a href="#entity-sets-versus-attributes" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Say we have an <code>instructor</code> entity set with an attribute <code>phone_number</code>. It can easily be argued that <code>phone_number</code> should be modelled as an entity set itself and linked using a foreign key. If we do this, then <code>phone_number</code> would have its own attributes such as whether it is a home phone, a work phone or a mobile phone and the phone number. The key difference in these two approaches is if <code>phone_number</code> is used as an attribute, then we cannot have more information associated with it. If we want to have more information associated with <code>phone_number</code>, such as its location, we should model it as a separate entity set. The latter approach is more general than the prior. In contrast, there are attributes that should not be modelled as entity sets, such as <code>name</code> or <code>blood_group</code>. Modelling these attributes as entity sets would make little to no sense.</p>
+<p><br></p>
+
+<h2 id="8-extended-e-r-features" class="note-heading">7.8 Extended E-R Features <a href="#8-extended-e-r-features" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="generalization-specialization-and-aggregation" class="note-heading">Generalization, Specialization and Aggregation <a href="#generalization-specialization-and-aggregation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>It is possible to derive entity sets from other entity sets. For example, we could have a <code>people</code> entity and an <code>employee</code> entity. The <code>employee</code> entity is said to be a more specialized form while the <code>people</code> entity is said to be a more generalized form. This means we could have information in the <code>people</code> entity, such as <code>name</code>, <code>phone</code> etc. that also apply to the <code>employee</code> entity, but is not necessarily a part of that entity. The <code>employee</code> entity has additional attributes. This is similar to inheritance from the C++ language. Generalization is shown with empty headed arrows like this:</p>
+<figure class="note-figure"><img src="../images/note-06/image14.svg" alt="Picture 7" loading="lazy" class="note-img" width="193" height="152" style="width: min(100%, 193px); aspect-ratio: 193 / 152;" /></figure>
+<p>We could also have another type of generalization called disjoint generalization. Here, the more specialized forms have no members in common. This is shown like this:</p>
+<figure class="note-figure"><img src="../images/note-06/image16.svg" alt="Picture 8" loading="lazy" class="note-img" width="223" height="145" style="width: min(100%, 223px); aspect-ratio: 223 / 145;" /></figure>
+<p><br></p>
+<p>Constraints on Generalization:</p>
+
+<ul class="note-list">
+  <li><strong>Condition Defined</strong> – For lower level entity sets, membership is evaluated based on the value of some particular attribute. For example, from the <code>people</code> entity set, if <code>age</code> is over 60, entities go to the <code>senior</code> entity set.
+  </li>
+  <li><strong>User Defined</strong> – The user creates some operation that divides entities based on some decision. The entities are assigned to entity sets on a case-by-case basis.
+  </li>
+  <li><strong>Disjoint</strong> – There are no common members among lower level entity sets.
+  </li>
+  <li><strong>Overlapping</strong> – There are common members among lower level entity sets.
+  </li>
+  <li><strong>Total Specialization</strong> – All members from the higher level go into some entity set in the lower level.
+  </li>
+  <li><strong>Partial Specialization</strong> – Not all members from the higher level are present in the lower level.
+  </li>
+</ul>
+
+<h3 id="aggregation" class="note-heading">Aggregation <a href="#aggregation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Aggregation is a property similar to generalization. We take a group of entity and relationship sets, and we create a relationship between this entire group and another entity set.</p>
+<figure class="note-figure"><img src="../images/note-06/image18.svg" alt="Picture 9" loading="lazy" class="note-img" width="294" height="233" style="width: min(100%, 294px); aspect-ratio: 294 / 233;" /></figure>
+
+<h3 id="representation-of-generalization" class="note-heading">Representation of Generalization <a href="#representation-of-generalization" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Entity sets can be made following two methods. First, we could have the common attributes of lower level entity sets in one common higher-level entity set and just link to that. For example, the <code>people</code> entity could contain attributes like <code>name</code>, <code>phone_num</code> etc. while lower level, specialized entities have specific attributes only like <code>employee_id&#173;</code>. The second method is to have all attributes present in every lower level entity. This method can only be used if the entities are disjoint and follow total specialization. In this case, the higher-level entity is not created at all.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-05-advanced-sql.html" class="prev">&larr; 05. Chapter 5: Advanced SQL</a>
+  <a href="note-07-relational-database-design.html" class="next">07. Chapter 8: Relational Database Design &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

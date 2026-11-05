@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12. Design Patterns - CSE 4513 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4513</a><span>/</span><span class="current">12. Design Patterns</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4513: Software Engineering and Object-Oriented Design</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-software-engineering.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Software Engineering</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-software-development-life-cycle.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Software Development Life Cycle</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-software-size-estimation.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Software Size Estimation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-sdlc-models.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">SDLC Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-scrum.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Scrum</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-requirement-analysis-and-specification.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Requirement Analysis and Specifications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-user-interface-design.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">User Interface Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-software-design.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Software Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-solid.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">SOLID</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-component-principles.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Component Principles</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-object-oriented-design-with-uml.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Object-Oriented Design with UML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-design-patterns.html" class="nav-link active">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-clean-coding.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Clean Coding</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-debugging-and-unit-testing.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Debugging and Unit Testing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-version-control-system.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Version Control System</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-sofware-testing.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Software Testing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-open-source-compliance.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Open-Source Compliance</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-software-release-management.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Software Release Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-software-maintenance.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Software Maintenance</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 12</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4513</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204513%20%28Software%20Engineering%20and%20Object-Oriented%20Design%29/Notes/12.%20Design%20Patterns.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Design Patterns</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (6 sections)</summary>
+  <ul>
+    <li ><a href="#strategy-pattern">Strategy Pattern</a></li>
+<li ><a href="#observer-pattern">Observer Pattern</a></li>
+<li ><a href="#decorator-pattern">Decorator Pattern</a></li>
+<li style="padding-left: 1rem;"><a href="#general-architecture">General Architecture</a></li>
+<li style="padding-left: 1rem;"><a href="#advantages">Advantages</a></li>
+<li style="padding-left: 1rem;"><a href="#difference-between-decorator-and-strategy-patterns">Difference Between Decorator and Strategy Patterns</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>The main take away from this section is going to be that someone has already solved our problems. Essentially, whatever problem it is that we are trying to solve, we do not have to figure out the method in which to solve it. The method already exists for whatever problem we are having. We simply need to implement the solution according to our needs.</p>
+<p>A <strong><span class="highlight-cyan">design pattern</span></strong> is a general solution to a common problem in a context. For each pattern we will be seeing, we will first describe a <strong><span class="highlight-cyan">problem</span></strong> which occurs <strong><span class="highlight-cyan">repeatedly</span></strong> and commonly and then describe the <strong><span class="highlight-cyan">core</span></strong> of the problem.</p>
+<p>In software development, design patterns have two main uses:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Using design patterns creates a <strong><span class="highlight-cyan">common platform</span></strong> for developers. If a design pattern is used, other developers who know the design pattern will easily understand the code.
+  </li>
+  <li>It is <strong><span class="highlight-cyan">best practice</span></strong> to use design patterns since they have evolved over a long time and thus provide the best possible solutions to certain problems. Knowing these patterns can allow an inexperienced developer to learn good software design quickly and easily.
+  </li>
+</ol>
+<p>A design pattern will have four components:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The <strong><span class="highlight-cyan">name</span></strong> of the pattern.
+  </li>
+  <li>The <strong><span class="highlight-cyan">purpose</span></strong> of the pattern, i.e. what problem it solves.
+  </li>
+  <li><strong><span class="highlight-cyan">How</span></strong> to solve the problem.
+  </li>
+  <li>The <strong><span class="highlight-cyan">constraints</span></strong> that have been considered in the solution.
+  </li>
+</ol>
+<p>There are about <strong><span class="highlight-cyan">26 patterns</span></strong> that have been discovered so far. These can be divided into <strong><span class="highlight-cyan">three categories</span></strong>:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Creational</span></strong>: These patterns deal with class instantiation, either creating classes or objects.
+  </li>
+  <li><strong><span class="highlight-cyan">Structural</span></strong>: These patterns deal with a class’s structure and composition. The main goal for these patterns is to increase the functionality of the classes without changing much of the composition.
+  </li>
+  <li><strong><span class="highlight-cyan">Behavioural</span></strong>: These patterns deal with how a class communicates with other classes.
+  </li>
+</ol>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Creational</strong></p></th><th><p><strong>Structural</strong></p></th><th><p><strong>Behavioural</strong></p></th></tr></thead><tbody><tr><td><p>Factory Method</p></td><td><p>Adapter</p></td><td><p>Template</p></td></tr><tr><td><p>Abstract Factory</p></td><td><p>Bridge</p></td><td><p>Strategy</p></td></tr><tr><td><p>Builder</p></td><td><p>Composite</p></td><td><p>Command</p></td></tr><tr><td><p>Singleton</p></td><td><p>Decorator</p></td><td><p>State</p></td></tr><tr><td><p>Multiton</p></td><td><p>Fa&#231;ade</p></td><td><p>Visitor</p></td></tr><tr><td><p>Object Pool</p></td><td><p>Flyweight</p></td><td><p>Chain of Responsibility</p></td></tr><tr><td><p>Prototype</p></td><td><p>Front Controller</p></td><td><p>Interpreter</p></td></tr><tr><td></td><td><p>Proxy</p></td><td><p>Observer</p></td></tr><tr><td></td><td></td><td><p>Iterator</p></td></tr><tr><td></td><td></td><td><p>Mediator</p></td></tr><tr><td></td><td></td><td><p>Memento</p></td></tr></tbody></table></div><p>We should be careful when using design patterns to ensure we are not using them too often. The simplest solution is always the best, so design patterns should only be used when the need arises.</p>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="strategy-pattern" class="note-heading">Strategy Pattern <a href="#strategy-pattern" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><a href="https://www.youtube.com/watch?v=v9ejT8FO-7I" target="_blank" rel="noopener" class="doc-link">YouTube link</a></p>
+<p>The <strong><span class="highlight-cyan">Strategy Pattern</span></strong> is the simplest pattern. It is about using <strong><span class="highlight-cyan">composition</span></strong> rather than <strong><span class="highlight-cyan">inheritance</span></strong>. We need to understand that inheritance is not intended to be used for <strong><span class="highlight-cyan">code reuse</span></strong>.</p>
+<p>The strategy pattern defines a <strong><span class="highlight-cyan">family of algorithms</span></strong>, <strong><span class="highlight-cyan">encapsulates</span></strong> each one and makes them <strong><span class="highlight-cyan">interchangeable</span></strong>. This allows the algorithms to vary independently from the clients that use it.</p>
+<figure class="note-figure"><img src="../images/note-12/image2.svg" alt="Picture 6" loading="lazy" class="note-img" width="472" height="186" style="width: min(100%, 472px); aspect-ratio: 472 / 186;" /></figure>
+<p>Consider we have the situation shown above. The <code>quack<span class="highlight-magenta">()</span></code> method is the same for both subcategories of ducks, but the <code>display<span class="highlight-magenta">()</span></code> method is different, which is why it has been overridden in each of the child classes.</p>
+<p>Now we need to add another method for all of the classes, the <code>fly<span class="highlight-magenta">()</span></code> method. To do this, we can simply add it to the super class and not touch the sub classes.</p>
+<figure class="note-figure"><img src="../images/note-12/image4.svg" alt="Picture 7" loading="lazy" class="note-img" width="472" height="186" style="width: min(100%, 472px); aspect-ratio: 472 / 186;" /></figure>
+<p>Now say we need to add another class, <code>rubberDuck</code>, which is a fake duck and cannot fly or quack. One way we could handle this situation is if we <strong><span class="highlight-cyan">override</span></strong> the <code>fly<span class="highlight-magenta">()</span></code> method in the <code>rubberDuck</code> class and make it do nothing.</p>
+<figure class="note-figure"><img src="../images/note-12/image6.svg" alt="Picture 8" loading="lazy" class="note-img" width="472" height="291" style="width: min(100%, 472px); aspect-ratio: 472 / 291;" /></figure>
+<p>Now say we are having to add two more classes of ducks both of which have the same <code>fly<span class="highlight-magenta">()</span></code> method, but that method is still different from the base class’s one.</p>
+<figure class="note-figure"><img src="../images/note-12/image8.svg" alt="Picture 9" loading="lazy" class="note-img" width="472" height="382" style="width: min(100%, 472px); aspect-ratio: 472 / 382;" /></figure>
+<p>The use of the <code>fly<span class="highlight-magenta">()</span></code> method in the original base class is becoming pointless. We are having to implement the method for each new class anyways.</p>
+<p>Notice that the first sentence from this section is applicable here. We are trying to use <strong><span class="highlight-cyan">inheritance</span></strong> to perform <strong><span class="highlight-cyan">code reuse</span></strong>, but that is not the purpose of inheritance, which is why things are getting messy. We just considered one method here, but if we add more methods that are varying from class to class, things will become impossible to keep track of. For example, the <code>display<span class="highlight-magenta">()</span></code> method could also have multiple different implementations.</p>
+<p>Instead of doing things this way, we will essentially be using a <strong><span class="highlight-cyan">plug-and-play</span></strong> approach. We will have all the different variations of methods available to us and for each new class, we will simply use those methods. In this way, if a particular method needs to be changed, the different classes that use the method do not need to worry about it.</p>
+<p>In order to do this, we add mandatory interfaces to the base class. We then create classes that implement those interfaces and have specific implementations of the methods.</p>
+<figure class="note-figure"><img src="../images/note-12/image10.svg" alt="Picture 11" loading="lazy" class="note-img" width="472" height="264" style="width: min(100%, 472px); aspect-ratio: 472 / 264;" /></figure>
+<p>If we do this, we no longer need all those different classes for different types of ducks. Instead, we can have <strong><span class="highlight-cyan">objects</span></strong> of the <code>IFly</code> and <code>IDisplay</code> interfaces in the implementation of the <code>Duck</code> class. Using the <strong><span class="highlight-cyan">constructor</span></strong> of the <code>Duck</code> class, we can then assign a particular child of each of those interfaces when creating the object.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">Duck
+{
+   IFly flyBehaviour;
+   IDisplay displayBehaviour;
+   public Duck (IFly flyBehaviour, IDisplay displayBehaviour)
+   {
+      this.flyBehaviour = flyBehaviour;
+      this.displayBehaviour = displayBehaviour;
+   }
+   public void fly() { flyBehaviour.fly(); }
+   public void display() { displayBehaviour.display(); }
+}
+
+Duck(flyOne, displayTwo);</code></pre>
+</div>
+<p>We have made the <code>Duck</code> <strong><span class="highlight-cyan">independent</span></strong> from the <strong><span class="highlight-cyan">algorithms</span></strong> it is using. We could use any algorithm we want without having to modify the <code>Duck</code> class.</p>
+<p>A general diagram for the strategy pattern is shown below:</p>
+<figure class="note-figure"><img src="../images/note-12/image12.svg" alt="Picture 13" loading="lazy" class="note-img" width="586" height="182" style="width: min(100%, 560px); aspect-ratio: 586 / 182;" /></figure>
+<p><br></p>
+
+<h2 id="observer-pattern" class="note-heading">Observer Pattern <a href="#observer-pattern" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Consider that we have a complex object that can change its data over time. Whenever this data changes, we need to update other parts of our program.</p>
+<p>The solution is to make the object observable by observers. Instead of making the observers repeatedly query the object to check for changes, the object will notify the observers when a change takes place.</p>
+<p>An <strong><span class="highlight-cyan">observer</span></strong> is an object that watches the state of another object and takes action when the state changes.</p>
+<p>An <strong><span class="highlight-cyan">observable object</span></strong> is one which notifies its observers whenever it has changed.</p>
+<p>The observer pattern allows us to use extensive, event-based behaviour for data modelling and graphics.</p>
+<p>The observer pattern has several parts:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Subject</span></strong> – This is the observable object. It has a list of observers and interfaces for attaching and detaching observers.
+  </li>
+  <li><strong><span class="highlight-cyan">Observer</span></strong> – This is an updating interface for objects that gets notified about changes in a subject.
+  </li>
+  <li><strong><span class="highlight-cyan">Concrete Subject</span></strong> – This stores the states of interest that are to be observed. It sends a notification when a state change occurs.
+  </li>
+  <li><strong><span class="highlight-cyan">Concrete Observer</span></strong> – This is something that implements the observer.
+  </li>
+</ul>
+<p>Formally, the observer pattern defines a <strong><span class="highlight-cyan">one-to-many</span></strong> dependency between objects so that when one object changes, all its dependencies are notified and updated automatically.</p>
+<figure class="note-figure"><img src="../images/note-12/image14.svg" alt="Picture 16" loading="lazy" class="note-img" width="321" height="315" style="width: min(100%, 321px); aspect-ratio: 321 / 315;" /></figure>
+<p>The diagram above should make the setup clear.</p>
+<p>The <code>IObservable</code> interface is the <strong><span class="highlight-cyan">subject</span></strong>. It has methods to add and remove <strong><span class="highlight-cyan">observers</span></strong> to a list. Because observers can be <strong><span class="highlight-cyan">multiple types</span></strong> of objects, we use the <code>IObserver</code> <strong><span class="highlight-cyan">interface</span></strong> instead, which the observers must implement.</p>
+<p>The <strong><span class="highlight-cyan">actual object</span></strong> that has the states, <code>concreteObservable</code>, implements the <code>IObservable</code> interface for similar reasons, because each observer might connect to <strong><span class="highlight-cyan">multiple objects</span></strong>.</p>
+<p>Whenever some <strong><span class="highlight-cyan">change</span></strong> takes place in <code>concreteObservable</code>, it calls the <code>notify<span class="highlight-magenta">()</span></code> method. This method in turn calls the <code>update<span class="highlight-magenta">()</span></code> method for each of the <strong><span class="highlight-cyan">attached observers</span></strong>. That method now retrieves the state from the <code>concreteObservable</code> object using the <code>getState<span class="highlight-magenta">()</span></code> method.</p>
+
+<h2 id="decorator-pattern" class="note-heading">Decorator Pattern <a href="#decorator-pattern" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Decorators</span></strong> allow us to use <strong><span class="highlight-cyan">wrapper code</span></strong> that extends the functionality of the core code. This is just wrapping objects around other objects so that we are defining new objects that have the capabilities of existing objects, thereby extended the functionality. This means the wrapper object and the main object have the same superclass.</p>
+<figure class="note-figure"><img src="../images/note-12/image16.svg" alt="Picture 10" loading="lazy" class="note-img" width="457" height="247" style="width: min(100%, 457px); aspect-ratio: 457 / 247;" /></figure>
+<p>Consider the example above. We have a base class, <code>Pizza</code>, which in turn has some subclasses, each with its own cost. Thus, the <code>getCost<span class="highlight-magenta">()</span></code> method is overridden.</p>
+<p>Now say we want to have the ability to choose any toppings on any pizza. One option would be to create subclasses for all the toppings.</p>
+<figure class="note-figure"><img src="../images/note-12/image18.svg" alt="Picture 11" loading="lazy" class="note-img" width="395" height="435" style="width: min(100%, 395px); aspect-ratio: 395 / 435;" /></figure>
+<p>This is clearly an absurd solution.</p>
+<p>Another option is to add Boolean values for the toppings directly to the <code>Pizza</code> class.</p>
+<figure class="note-figure"><img src="../images/note-12/image20.svg" alt="Picture 12" loading="lazy" class="note-img" width="455" height="319" style="width: min(100%, 455px); aspect-ratio: 455 / 319;" /></figure>
+<p>This seems to work for now, but has multiple problems:</p>
+
+<ul class="note-list">
+  <li>If we add more variables, such as crust types or sizes, even this will become too difficult to manage.
+  </li>
+  <li>Any new toppings or changes to topping prices will force us to change code within the superclass, which violates OCP.
+  </li>
+  <li>The subclasses inherit all the toppings, even though some toppings may not be appropriate, which violates ISP.
+  </li>
+</ul>
+<p>The <strong><span class="highlight-cyan">decorator pattern</span></strong> attaches additional responsibilities to an object <strong><span class="highlight-cyan">dynamically</span></strong>. Decorators provide flexible alternatives to subclassing for extending functionality.</p>
+<p>The important thing to remember is that a decorator <strong><span class="highlight-cyan">is a</span></strong> base object and it also <strong><span class="highlight-cyan">has a</span></strong> base object. Basically, say we have a <code>Pizza</code> object to start with. This object is an abstract object, so the concrete implementation could be one of the basic pizza types.</p>
+<p>We also have a <strong><span class="highlight-cyan">decorator</span></strong>, which will have a <code>Pizza</code> object inside of it. Say the decorator is <code>Capsicum</code>.</p>
+<figure class="note-figure"><img src="../images/note-12/image22.svg" alt="Picture 8" loading="lazy" class="note-img" width="209" height="140" style="width: min(100%, 209px); aspect-ratio: 209 / 140;" /></figure>
+<p>Thus, when we call the <code>getCost<span class="highlight-magenta">()</span></code> method of the <code>Capsicum</code> object, it actually asks the <code>Pizza</code> object for its cost and then adds its own cost to it. This is possible because <code>Capsicum</code> <strong><span class="highlight-cyan">has a</span></strong> <code>Pizza</code>.</p>
+<p>Now say we also want another decorator, <code>Cheese</code>. This decorator will actually wrap the <strong><span class="highlight-cyan">previous decorator</span></strong> instead of the base class directly. This is possible because again, <code>Capsicum</code> <strong><span class="highlight-cyan">is a</span></strong> <code>Pizza</code>. The <code>Cheese</code> object actually has no clue that the thing it is wrapping is not actually a <code>Pizza</code> object, which allows us to use <strong><span class="highlight-cyan">multiple decorators</span></strong> to wrap an object.</p>
+<figure class="note-figure"><img src="../images/note-12/image24.svg" alt="Picture 9" loading="lazy" class="note-img" width="275" height="147" style="width: min(100%, 275px); aspect-ratio: 275 / 147;" /></figure>
+<p>Now we will initially call the <code>getCost<span class="highlight-magenta">()</span></code> method of <code>Cheese</code>, which will call the <code>getCost<span class="highlight-magenta">()</span></code> method of <code>Capsicum</code> which will call the <code>getCost<span class="highlight-magenta">()</span></code> method of <code>Pizza</code>. Notice that <strong><span class="highlight-cyan">recursion</span></strong> becomes involved here.</p>
+
+<h3 id="general-architecture" class="note-heading">General Architecture <a href="#general-architecture" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-12/image26.svg" alt="Picture 13" loading="lazy" class="note-img" width="422" height="236" style="width: min(100%, 422px); aspect-ratio: 422 / 236;" /></figure>
+<p><br></p>
+<p>From the diagram above, we can see that we have an <strong><span class="highlight-cyan">abstract</span></strong> <code>Component</code> class, from which both <code>Concrete Component</code> classes and <code>Decorator</code> classes inherit. However, the <code>Decorator</code> classes themselves are abstract and <code>Concrete Decorator</code> classes inherit from them.</p>
+<p>The <code>Component</code> thus serves as the <strong><span class="highlight-cyan">common interface</span></strong> for both wrappers and wrapped objects.</p>
+<p>The <code>Concrete Components</code> are the objects being wrapped. They define the basic behaviour that will be altered by decorators. They are the objects we will dynamically decorate.</p>
+<p>The <code>Decorator</code> class has a field which references the wrapped object, the object from the <code>Concrete Component</code> class. Thus, we can add decorators at <strong><span class="highlight-cyan">runtime</span></strong>, we can literally just set the value of this field to a different object, be it one of the original components or a decorator pretending to be a component.</p>
+
+<h3 id="advantages" class="note-heading">Advantages <a href="#advantages" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li>The decorator pattern makes it possible to <strong><span class="highlight-cyan">extend the functionality</span></strong> of a certain object <strong><span class="highlight-cyan">at runtime</span></strong>.
+  </li>
+  <li>The decorator pattern is an <strong><span class="highlight-cyan">alternative</span></strong> <strong><span class="highlight-cyan">to subclassing</span></strong>. Subclassing adds behaviour at compile time and forces <strong><span class="highlight-cyan">all objects</span></strong> to inherit that behaviour, regardless of whether they use it. Decorating allows new behaviour to be added at runtime for <strong><span class="highlight-cyan">individual objects</span></strong>.
+  </li>
+</ul>
+
+<h3 id="difference-between-decorator-and-strategy-patterns" class="note-heading">Difference Between Decorator and Strategy Patterns <a href="#difference-between-decorator-and-strategy-patterns" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In the <strong><span class="highlight-cyan">strategy pattern</span></strong>, we essentially create an object using different parts. For example, if we have different sorting algorithms available, we can make a decision at runtime based on our data to pick one of them.</p>
+<p>In the <strong><span class="highlight-cyan">decorator pattern</span></strong>, we take an existing object and add extra features to it. We do not change the existing object, as we do in the strategy pattern.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-11-object-oriented-design-with-uml.html" class="prev">&larr; 11. Object-Oriented Design with UML</a>
+  <a href="note-13-clean-coding.html" class="next">13. Clean Coding &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

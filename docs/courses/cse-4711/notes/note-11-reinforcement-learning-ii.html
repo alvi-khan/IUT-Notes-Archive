@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11. Reinforcement Learning II - CSE 4711 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4711</a><span>/</span><span class="current">11. Reinforcement Learning II</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4711: Artificial Intelligence</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-uninformed-search.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Uninformed Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-informed-search.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Informed Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-constraint-satisfaction-problems-i.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Constraint Satisfaction Problems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-constraint-satisfaction-problems-ii.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Constraint Satisfaction Problems II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-adversarial-search.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Adversarial Search</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-uncertainty-and-utilities.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Uncertainty and Utilities</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-markov-decision-processes-i.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Markov Decision Processes I</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-markov-decision-processes-ii.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Markov Decision Processes II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-reinforcement-learning-i.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Reinforcement Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-reinforcement-learning-ii.html" class="nav-link active">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Reinforcement Learning II</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-probability.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Probability</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 11</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4711</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204711%20%28Artificial%20Intelligence%29/Notes/11.%20Reinforcement%20Learning%20II.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Reinforcement Learning II</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (8 sections)</summary>
+  <ul>
+    <li ><a href="#greedy">ε-Greedy</a></li>
+<li ><a href="#exploration-functions">Exploration Functions</a></li>
+<li style="padding-left: 1rem;"><a href="#regret">Regret</a></li>
+<li ><a href="#approximate-q-learning">Approximate Q-Learning</a></li>
+<li ><a href="#feature-based-representations">Feature-Based Representations</a></li>
+<li ><a href="#approximate-q-learning-1">Approximate Q-Learning</a></li>
+<li ><a href="#least-squares">Least Squares</a></li>
+<li ><a href="#policy-search">Policy Search</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>To ensure that our agent learns the optimal actions, we need to ensure that it is exploring its options enough. We also need to make sure it knows when to stop exploring an option. There are several ways to go about this, the simplest of which is called <span class="math-inline">ε</span>-Greedy.</p>
+
+<h2 id="greedy" class="note-heading"><span class="math-inline"><span class="math-run math-style-bi">ε</span></span>-Greedy <a href="#greedy" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Under the <span class="math-inline"><span style="color:#79B8FF;"><span class="math-run math-style-bi">ε</span></span></span><strong><span style="color:#79B8FF;">-Greedy</span></strong> algorithm, at every transition, we make a random move with a small probability, <span class="math-inline">ε</span>, and follow the policy with a large probability, <span class="math-inline">(1-ε)</span>. The problem with this algorithm is that, once the agent is done learning, it keeps thrashing around.</p>
+<p>To avoid the issue of thrashing, we can either lower the value of <span class="math-inline">ε</span> over time, or we can use an <strong><span style="color:#79B8FF;">exploration function</span></strong>.</p>
+
+<h2 id="exploration-functions" class="note-heading">Exploration Functions <a href="#exploration-functions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>An <strong><span style="color:#79B8FF;">exploration function</span></strong> allows us to automatically decay the probability of exploring an action based on how much we have learnt about the action. To do this, we have to keep track of not only the utility of a state and action pair, but also a count of the number of times we have explored that pair. This is then plugged into the exploration function.</p>
+<div class="math-block"><span class="math-inline">f(u,n)=u+<span class="math-frac"><span class="math-num">k</span><span class="math-den">n</span></span></span></div>
+<p>Here, <span class="math-inline">k</span> is a hyperparameter. Notice that as the value of <span class="math-inline">n</span> increases, the value of <span class="math-inline">f</span> will decrease.</p>
+<p>The original equation for Q-value updates was as follows:</p>
+<div class="math-block"><span class="math-inline">Q(s,a)=(1-α)⋅Q(s,a)+α(R(s,a,s<sup>&#39;</sup>)+γ<span class="math-run math-style-p">⋅</span><span class="math-func"><span class="math-limit math-limLow"><span class="math-limit-body"><span class="math-run math-style-p">max</span></span><span class="math-limit-script"><span class="math-run math-style-p">a</span><sup><span class="math-run math-style-p">&#39;</span></sup></span></span></span> Q(s<sup>&#39;</sup>,a<sup>&#39;</sup>))</span></div>
+<p>This is now changed to:</p>
+<div class="math-block"><span class="math-inline">Q(s,a)=(1-α)⋅Q(s,a)+α(R(s,a,s<sup>&#39;</sup>)+γ⋅<span class="math-func"><span class="math-limit math-limLow"><span class="math-limit-body"><span class="math-run math-style-p">max</span></span><span class="math-limit-script">a<sup>&#39;</sup></span></span></span> f(Q(s<sup>&#39;</sup>,a<sup>&#39;</sup>),N(s<sup>&#39;</sup>,a<sup>&#39;</sup>)))</span></div>
+<p>Thus, actions that have not been thoroughly explored are given a bonus. The bonus also propagates back to states that allow us to reach a state in which we have unexplored actions.</p>
+
+<h3 id="regret" class="note-heading">Regret <a href="#regret" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The use of an exploration function ties in with the concept of <strong><span style="color:#79B8FF;">regret</span></strong>. Regret is a measure of the amount of mistakes we make. Minimizing this is not just about learning to be optimal, it is about learning to be optimal in an optimal manner. If we compare random exploration with an exploration function for example, using an exploration function has a lower regret.</p>
+<p><strong><br></strong></p>
+
+<h2 id="approximate-q-learning" class="note-heading">Approximate Q-Learning <a href="#approximate-q-learning" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Basic Q-Learning keeps a table of all the Q-values. In real-life situations, this is not possible. There are too many states to visit during the training process and too many values to hold in memory. Instead, we want to <strong><span style="color:#79B8FF;">generalize</span></strong>. We want to learn about a small number of training states from experience and then generalize that experience to new but similar situations. This is a fundamental idea behind machine learning. A model cannot be shown every picture of a cat, but we want it to learn from a few pictures and then be able to classify new but similar pictures of cats.</p>
+<p>Consider the three examples below:</p>
+<figure class="note-figure"><img src="../images/note-11/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="578" height="157" style="width: min(100%, 560px); aspect-ratio: 578 / 157;" /></figure>
+<p>In na&#239;ve Q-Learning, all three of these states would be different and would require exploration individually. If we can generalize the approach, our agent would only need to explore the first situation to be able to learn that the other two are also bad.</p>
+<p><br></p>
+
+<h2 id="feature-based-representations" class="note-heading">Feature-Based Representations <a href="#feature-based-representations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>One approach to generalize na&#239;ve Q-Learning is to use <strong><span style="color:#79B8FF;">Feature-Based Representations</span></strong>. Every state is described using a vector of features. For Pacman, this could be the distance to the closest ghost, the distance to the closest food pellet, etc. The vector of features for a specific state is provided by a <strong><span style="color:#79B8FF;">function</span></strong>. We can also describe Q-states in this manner, i.e., the function will return the vector of features that result from taking an action <span class="math-inline">a</span> when at the state <span class="math-inline">s</span>.</p>
+<p>Using this feature representation, the Q-function can be written as:</p>
+<div class="math-block"><span class="math-inline"><span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body">Q</span></span>(s,a)=w<sub>1</sub>f<sub>1</sub>(s,a)+w<sub>2</sub>f<sub>2</sub>(s,a)+…+w<sub>n</sub>f<sub>n</sub>(s,a)</span></div>
+<p>Here, we are taking every feature and multiplying each with a <strong><span style="color:#79B8FF;">weight</span></strong> that represents how important that feature is. These weights are what the model needs to learn.</p>
+<p>The benefit to this representation is that we just need to store <span class="math-inline">n</span> weight values for the <span class="math-inline">n</span> features instead of having to store every state. The disadvantage is in choosing which features to use. If we choose too few, the model will not have enough information to make correct decisions, a situation called <strong><span style="color:#79B8FF;">underfitting</span></strong>. If we choose too many, the model will start paying attention to features that are not relevant, a situation called <strong><span style="color:#79B8FF;">overfitting</span></strong>.</p>
+<p><br></p>
+
+<h2 id="approximate-q-learning-1" class="note-heading">Approximate Q-Learning <a href="#approximate-q-learning-1" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Initially, the weight values are random. As we start exploring, instead of updating the Q-values, we update the weights.</p>
+<div class="math-block"><span class="math-inline">w<sub>i</sub>=w<sub>i</sub>+α[difference]f<sub>i</sub>(s,a)</span></div>
+<p>Here, <span class="math-inline">difference</span> is the difference between the new value we got and the old value.</p>
+<div class="math-block"><span class="math-inline">difference=[r+γ⋅<span class="math-func"><span class="math-limit math-limLow"><span class="math-limit-body"><span class="math-run math-style-p">max</span></span><span class="math-limit-script">a<sup>&#39;</sup></span></span></span> Q(s<sup>&#39;</sup>,a<sup>&#39;</sup>)]-<span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body">Q</span></span>(s,a)</span></div>
+<p>If the difference is positive, that means the score should be higher, so the weight is increased. If the difference is negative, it means the opposite, so the weight is decreased.</p>
+<p>Note that this process is being executed for all the states, which means the weights depend on all of them. The states are thus comparable to samples of data.</p>
+<p>The example below should make this process much clearer.</p>
+<figure class="note-figure"><img src="../images/note-11/image3.png" alt="Picture 6" loading="lazy" class="note-img" width="479" height="247" style="width: min(100%, 479px); aspect-ratio: 479 / 247;" /></figure>
+
+<h2 id="least-squares" class="note-heading">Least Squares <a href="#least-squares" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The key idea behind feature-based representation is the same as that of linear regression. We have a line represented by the weights, and we want to adjust the weights so that the line best fits the results we are getting for the different states.</p>
+<figure class="note-figure"><img src="../images/note-11/image4.png" alt="Picture 2" loading="lazy" class="note-img" width="229" height="250" style="width: min(100%, 229px); aspect-ratio: 229 / 250;" /></figure>
+<p>For a specific set of weights, we will get some error value.</p>
+<figure class="note-figure"><img src="../images/note-11/image5.png" alt="Picture 3" loading="lazy" class="note-img" width="382" height="225" style="width: min(100%, 382px); aspect-ratio: 382 / 225;" /></figure>
+<p>Our task is to minimize the error.</p>
+<div class="math-block"><span class="math-inline">error(w)=<span class="math-frac"><span class="math-num">1</span><span class="math-den">2</span></span>(y-<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">k</span></span><span class="math-nary-body">(w<sub>k</sub>f<sub>k</sub>(x))</span></span>)<sup>2</sup></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num">δ error(w)</span><span class="math-den">δ w<sub>m</sub></span></span>=-(y-<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">k</span></span><span class="math-nary-body">w<sub>k</sub>f<sub>k</sub>(x)</span></span>)f<sub>m</sub>(x)</span></div>
+<div class="math-block"><span class="math-inline">w<sub>m</sub>←w<sub>m</sub>+α(y-<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower">k</span></span><span class="math-nary-body">(w<sub>k</sub>f<sub>k</sub>(x))</span></span>)f<sub>m</sub>(x)</span></div>
+<p>Note: The above equations only consider a single point, <span class="math-inline">x</span>.</p>
+<p>In the above equations, we are multiplying the error by <span class="math-inline"><span class="math-frac"><span class="math-num">1</span><span class="math-den">n</span></span></span> simply to make the following differentiation easier. The multiplication has no effect on the overall outcome.</p>
+<p>The final equation shown above is exact what is happening in the approximate q-update.</p>
+<div class="math-block"><span class="math-inline">w<sub>m</sub>←w<sub>m</sub>+α[r+γ<span class="math-func"><span class="math-limit math-limLow"><span class="math-limit-body"><span class="math-run math-style-p">max</span></span><span class="math-limit-script"><span class="math-run math-style-p">a</span></span></span></span> Q(s<sup>&#39;</sup>,a<sup>&#39;</sup>)-Q(s,a)]f<sub>m</sub>(s,a)</span></div>
+
+<h2 id="policy-search" class="note-heading">Policy Search <a href="#policy-search" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The feature-based representation has one big flaw though. It is trying to make sure the Q-values are correct. What we actually need is for the policy to be correct. Those two things won’t necessarily give the same outcome.</p>
+<p>The workaround is to use something called <strong><span style="color:#79B8FF;">policy search</span></strong>. This involves starting with an initial linear value function or Q-function and adjusting the weights a little to see if the resulting policy is better than before.</p>
+<p>Policy search in turn has several issues:</p>
+
+<ul class="note-list">
+  <li>How do we tell if a policy is better?
+  </li>
+  <li>We need to run many sample episodes for each policy
+  </li>
+  <li>For a large number of features, policy search becomes impractical
+  </li>
+</ul>
+<p>Methods that are better than policy search try to avoid these issues by using lookahead structures, sampling wisely, changing multiple parameters, etc.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-10-reinforcement-learning-i.html" class="prev">&larr; 10. Reinforcement Learning</a>
+  <a href="note-12-probability.html" class="next">12. Probability &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

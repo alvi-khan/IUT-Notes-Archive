@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. Chapter 01: Basic Simulation Modelling - CSE 4549 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4549</a><span>/</span><span class="current">01. Chapter 01: Basic Simulation Modelling</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4549: Simulation and Modelling</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-basic-simulation-modeling.html" class="nav-link active">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 01: Basic Simulation Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-single-server-queuing-system.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Single Server Queuing System</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-inventory-system-analysis.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Inventory System Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-analytical-modelling.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Analytical Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multiple-server-queueing-systems.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multiple Server Queuing Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-random-number-generation.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 07: Random Number Generation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-generating-random-variates.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 08: Generating Random Variates</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-input-data-modelling.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Input Data Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-output-data-analysis.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Output Data Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-modelling-complex-systems.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 02: Modelling Complex Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-variance-reduction-techniques.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Variance-Reduction Techniques</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-experimental-design-and-optimization.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Experimental Design and Optimization</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 01</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4549</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204549%20%28Simulation%20and%20Modelling%29/Notes/01.%20Basic%20Simulation%20Modeling.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 01: Basic Simulation Modelling</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (24 sections)</summary>
+  <ul>
+    <li ><a href="#performance-evaluation">Performance Evaluation</a></li>
+<li style="padding-left: 1rem;"><a href="#actual-system">Actual System</a></li>
+<li style="padding-left: 1rem;"><a href="#physical-and-mathematical-models">Physical and Mathematical Models</a></li>
+<li style="padding-left: 1rem;"><a href="#analytical-solutions-and-simulations">Analytical Solutions and Simulations</a></li>
+<li ><a href="#using-simulations">Using Simulations</a></li>
+<li style="padding-left: 1rem;"><a href="#appropriateness-of-simulations">Appropriateness of Simulations</a></li>
+<li style="padding-left: 1rem;"><a href="#advantages-and-disadvantages-of-simulations">Advantages and Disadvantages of Simulations</a></li>
+<li style="padding-left: 1rem;"><a href="#areas-of-simulation-applications">Areas of Simulation Applications</a></li>
+<li ><a href="#systems">Systems</a></li>
+<li style="padding-left: 1rem;"><a href="#input-output-modelling">Input-Output Modelling</a></li>
+<li style="padding-left: 1rem;"><a href="#static-and-dynamic-systems">Static and Dynamic Systems</a></li>
+<li style="padding-left: 1rem;"><a href="#states">States</a></li>
+<li style="padding-left: 1rem;"><a href="#state-space-modelling">State Space Modelling</a></li>
+<li style="padding-left: 1rem;"><a href="#input-output-modelling-vs-state-space-modelling">Input-Output Modelling vs State Space Modelling</a></li>
+<li style="padding-left: 1rem;"><a href="#time-varying-and-time-invariant-systems">Time-Varying and Time-Invariant Systems</a></li>
+<li style="padding-left: 1rem;"><a href="#continuous-and-discrete-state-systems">Continuous and Discrete-State Systems</a></li>
+<li style="padding-left: 1rem;"><a href="#deterministic-and-stochastic-systems">Deterministic and Stochastic Systems</a></li>
+<li style="padding-left: 1rem;"><a href="#discrete-time-systems">Discrete-Time Systems</a></li>
+<li ><a href="#discrete-event-systems">Discrete-Event Systems</a></li>
+<li style="padding-left: 1rem;"><a href="#time-driven-and-event-driven-systems">Time-Driven and Event-Driven Systems</a></li>
+<li style="padding-left: 1rem;"><a href="#properties-of-discrete-event-systems">Properties of Discrete Event Systems</a></li>
+<li ><a href="#models">Models</a></li>
+<li style="padding-left: 1rem;"><a href="#state-space-models">State-Space Models</a></li>
+<li ><a href="#simulation-development-life-cycle">Simulation Development Life Cycle</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>A simulation is the imitation of the operations of a system or process. By running a simulation, we are generating an artificial history of running the system.</p>
+<p>Modelling is the process of creating an alternate representation of the system, either physically or mathematically.</p>
+<p>Performance evaluation is the process of understanding the behaviour of a system by analysing its artificial history. By doing this, we can infer its operational characteristics.</p>
+<p>Essentially, for a particular model of a system, we need to create a simulation for the model and then analyse the data from the simulation. Then we can determine information about it, such as whether it is fast enough or accurate enough etc.</p>
+<p><br></p>
+
+<h2 id="performance-evaluation" class="note-heading">Performance Evaluation <a href="#performance-evaluation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Performance evaluation can be done in several ways, which is shown in the diagram below:</p>
+<figure class="note-figure"><img src="../images/note-01/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="380" height="296" style="width: min(100%, 380px); aspect-ratio: 380 / 296;" /></figure>
+
+<h3 id="actual-system" class="note-heading">Actual System <a href="#actual-system" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Consider that we decide to perform our experiment on the actual system. The good part of this is that no one can question the validity of our results. However, it is not usually feasible to work with the actual system. Perhaps it is too expensive or too disruptive. Consider a situation where we want to check if we can reduce the number of ATMs in the country for a particular bank. Actually, shutting down ATMs could lead to disastrous consequences for the bank. In many cases, the actual system may not even exist yet, or may be difficult to get access to for long enough to experiment with.</p>
+<p><br></p>
+
+<h3 id="physical-and-mathematical-models" class="note-heading">Physical and Mathematical Models <a href="#physical-and-mathematical-models" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">physical model</span></strong> is a replica of the <strong><span class="highlight-cyan">real system</span></strong>. It contains at least the <strong><span class="highlight-cyan">necessary components</span></strong> of the system related to the actual evaluation. For example, a physical model used to train pilots would contain the cockpit, not the entire plane.</p>
+<p>Sometimes however, it can be costly to build a physical model. For example, we cannot create a single IC just to test it. In these cases, we can use <strong><span class="highlight-cyan">mathematical models</span></strong>.</p>
+<p>Each component of the physical model can be defined using a set of <strong><span class="highlight-cyan">variables</span></strong>. The <strong><span class="highlight-cyan">relationships</span></strong> between the components can be described with <strong><span class="highlight-cyan">equations</span></strong>. The set of equations we obtain will describe the system. A simple example could be <span class="math-inline"><span class="math-run math-style-p">d=vt</span></span>, where <span class="math-inline"><span class="math-run math-style-p">v</span></span> represents the velocity, <span class="math-inline"><span class="math-run math-style-p">t</span></span> represents the time and <span class="math-inline"><span class="math-run math-style-p">d</span></span> gives us the distance travelled.</p>
+<p>The solution of the mathematical model produces the desired <strong><span class="highlight-cyan">characteristics</span></strong> of the system. However, we will need to <strong><span class="highlight-cyan">assume</span></strong> a lot of things. Even a very simple real-world system will produce an extremely complicated mathematical model. For example, in the equation we saw above, <span class="math-inline"><span class="math-run math-style-p">d=vt</span></span>, we are assuming that friction and air resistance are not present. If we take those into account, the equations get more and more complicated. However, when making assumptions, we still need to do so in a way such that the equations are <strong><span class="highlight-cyan">very close</span></strong> to the real-world system.</p>
+<p><br></p>
+
+<h3 id="analytical-solutions-and-simulations" class="note-heading">Analytical Solutions and Simulations <a href="#analytical-solutions-and-simulations" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If we choose to use a mathematical model, we can solve the system <strong><span class="highlight-cyan">analytically</span></strong>, or by using a <strong><span class="highlight-cyan">simulation</span></strong>.</p>
+<p>Solving the mathematical model analytically is easy for <strong><span class="highlight-cyan">simple models</span></strong>, but complex ones can require <strong><span class="highlight-cyan">vast computing resources</span></strong>. Additionally, a <strong><span class="highlight-cyan">close</span><span class="highlight-cyan">d</span><span class="highlight-cyan">-form solution</span></strong> may not even exist, meaning we cannot find an equation. However, if an analytical solution is available and is computationally efficient, it is preferred over simulations, since they are more reliable.</p>
+<p>A simulation on the other hand, needs to be created <strong><span class="highlight-cyan">very carefully</span></strong>. It needs to be <strong><span class="highlight-cyan">validated</span></strong> repeatedly to ensure there are no mistakes, since it is very easy to come up with a simulation that seems to mimic the real-world system perfectly but gives <strong><span class="highlight-cyan">imperfect results</span></strong> due to faulty assumptions or poor choices. It is best to have an <strong><span class="highlight-cyan">expert</span></strong> on the system nearby when developing the simulation.</p>
+<p><strong><span class="highlight-cyan">Numerical techniques</span></strong> are used to evaluate the system. Based on the equations created for the model, <strong><span class="highlight-cyan">inputs</span></strong> are provided to the simulation and <strong><span class="highlight-cyan">outputs</span></strong> are generated. The <strong><span class="highlight-cyan">behaviour</span></strong> of the system is studied based on the output. One issue here is that a <strong><span class="highlight-cyan">huge amount</span></strong> of data must be given as input, which means we cannot have <strong><span class="highlight-cyan">real</span></strong> data. We must <strong><span class="highlight-cyan">mathematically generate</span></strong> the input data.</p>
+<p>It can sometimes be difficult to tell if the output occurs due to the way the <strong><span class="highlight-cyan">input</span></strong> was given, or due to actual <strong><span class="highlight-cyan">behaviour</span></strong> of the system. To overcome this, we must run the simulation a <strong><span class="highlight-cyan">large number</span></strong> of times.</p>
+<p>The funny part is, even though analytical solutions are considered more reliable than simulations, experts suggest using a <strong><span class="highlight-cyan">simulation</span></strong> to <strong><span class="highlight-cyan">validate</span></strong> the results once an analytical solution has been found.</p>
+
+<h2 id="using-simulations" class="note-heading">Using Simulations <a href="#using-simulations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="appropriateness-of-simulations" class="note-heading">Appropriateness of Simulations <a href="#appropriateness-of-simulations" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Simulations are appropriate when we want:</p>
+
+<ul class="note-list">
+  <li>To know the <strong><span class="highlight-cyan">internal interaction</span></strong> of a complex system
+  </li>
+  <li>To know the <strong><span class="highlight-cyan">information</span></strong>, <strong><span class="highlight-cyan">organizational</span></strong> and <strong><span class="highlight-cyan">environmental</span></strong> changes
+  </li>
+  <li>To experiment with a <strong><span class="highlight-cyan">new system</span></strong>
+  </li>
+  <li>To verify the <strong><span class="highlight-cyan">analytical solution</span></strong>
+  </li>
+</ul>
+<p>Simulations are <strong><span class="highlight-cyan">not</span></strong> appropriate when:</p>
+
+<ul class="note-list">
+  <li>The problem can be solved with <strong><span class="highlight-cyan">common sense</span></strong>
+  </li>
+  <li>The problem can be solved <strong><span class="highlight-cyan">analytically</span></strong>
+  </li>
+  <li><strong><span class="highlight-cyan">Direct experiments</span></strong> can be easily performed
+  </li>
+  <li>The <strong><span class="highlight-cyan">cost</span></strong> of developing the simulation exceeds the savings
+  </li>
+  <li><strong><span class="highlight-cyan">Resources</span></strong> and <strong><span class="highlight-cyan">time</span></strong> are not available
+  </li>
+  <li><strong><span class="highlight-cyan">Sufficient data</span></strong> is not available
+  </li>
+  <li>The system’s <strong><span class="highlight-cyan">behaviour</span></strong> is too <strong><span class="highlight-cyan">complex</span></strong>
+  </li>
+</ul>
+<p><br></p>
+
+<h3 id="advantages-and-disadvantages-of-simulations" class="note-heading">Advantages and Disadvantages of Simulations <a href="#advantages-and-disadvantages-of-simulations" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The advantages of using simulations include:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Exploring</span></strong> new policies, operating procedures, decision rules, information rules, etc. <strong><span class="highlight-cyan">without disrupting</span></strong> the existing system
+  </li>
+  <li><strong><span class="highlight-cyan">Testing</span></strong> new hardware designs, physical layouts, transportation systems, communication protocols, etc.
+  </li>
+  <li><strong><span class="highlight-cyan">Understanding hypothesis</span></strong> about how and why certain phenomena occur
+  </li>
+  <li><strong><span class="highlight-cyan">Answering </span></strong>‘What if…’ questions, especially for new systems.
+  </li>
+</ul>
+<p>Disadvantages include:</p>
+
+<ul class="note-list">
+  <li>Building models requires <strong><span class="highlight-cyan">special training</span></strong>
+  </li>
+  <li>Simulation results can be <strong><span class="highlight-cyan">difficult to interpret</span></strong>
+  </li>
+  <li>Modelling and analysing can be <strong><span class="highlight-cyan">time consuming</span></strong>
+  </li>
+  <li>Many people <strong><span class="highlight-cyan">insist on using simulations</span></strong> instead of analytical solutions
+  </li>
+</ul>
+
+<h3 id="areas-of-simulation-applications" class="note-heading">Areas of Simulation Applications <a href="#areas-of-simulation-applications" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li>Manufacturing applications
+  </li>
+  <li>Semiconductor manufacturing
+  </li>
+  <li>Construction of engineering and project management
+  </li>
+  <li>Military applications
+  </li>
+  <li>Logistics, supply chain and distribution applications
+  </li>
+  <li>Transportation modes and traffic
+  </li>
+  <li>Business process simulation
+  </li>
+  <li>Healthcare
+  </li>
+</ul>
+
+<h2 id="systems" class="note-heading">Systems <a href="#systems" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A system is a <strong><span class="highlight-cyan">collection of components</span></strong> that each have a specific function. The components regularly <strong><span class="highlight-cyan">interact</span></strong> with each other in order to <strong><span class="highlight-cyan">achieve a goal</span></strong> that none of the components could have achieved individually. A system is associated with the <strong><span class="highlight-cyan">specific function</span></strong> that it is designed to perform.</p>
+<p>The above definition of a system is a qualitative definition. Quantitatively, a system can be defined by associating a set of <strong><span class="highlight-cyan">measurable variables</span></strong> with the system. By measuring these variables over time, we can describe the <strong><span class="highlight-cyan">behaviour</span></strong> of the system. Thus, we have some input variables and some output variables.</p>
+
+<h3 id="input-output-modelling" class="note-heading">Input-Output Modelling <a href="#input-output-modelling" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The quantitative definition describes the behaviour of the system, which means it can <strong><span class="highlight-cyan">relate</span></strong> the inputs and outputs. For simplicity, consider that we can create a function that relates the input variables and the output variables. This is the simplest possible modelling process, <strong><span class="highlight-cyan">input-output modelling</span></strong>.</p>
+<p>The problem here is that input-output modelling does not explore the <strong><span class="highlight-cyan">internal detail</span><span class="highlight-cyan">s</span></strong> of the system, which limits what we can do with the model. In fact, this model is so simple that we could even create it with trial-and-error.</p>
+<p><br></p>
+
+<h3 id="static-and-dynamic-systems" class="note-heading">Static and Dynamic Systems <a href="#static-and-dynamic-systems" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">static</span></strong> system is one in which <strong><span class="highlight-cyan">time</span></strong> has no role. If we consider a system where an input voltage is given and the circuit produces an output voltage, then time has no effect on the system.</p>
+<p>A <strong><span class="highlight-cyan">dynamic</span></strong> system is one where <strong><span class="highlight-cyan">time</span></strong> does have a role. If we hang a mass from a spring and measure the extension of the spring, the extension will vary over time from the moment the mass was hanged. For a dynamic system, <strong><span class="highlight-cyan">time</span></strong> is one of the <strong><span class="highlight-cyan">inputs</span></strong>.</p>
+<p>The problem with having a dynamic system is that the simple <strong><span class="highlight-cyan">input-output model</span></strong> we just learnt cannot give us the results. This is because the output depends on <strong><span class="highlight-cyan">previous inputs</span></strong> as well, which the input-output model does not take into account. It can only give us solutions where the output is a direct result of the input and nothing else.</p>
+<p>For example, if we know the position of the mass hung from a spring at a particular moment, we cannot tell where it will be in the next moment because we also needed to know whether the mass was moving upwards or downwards, i.e. the velocity of the mass. Using just the input, the time, we were unable to determine the output.</p>
+<p>To be able to solve this problem, we need to introduce the concept of <strong><span class="highlight-cyan">states</span></strong>.</p>
+<p><br></p>
+
+<h3 id="states" class="note-heading">States <a href="#states" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">state</span></strong> of a system at any time describes the <strong><span class="highlight-cyan">behaviour</span></strong> of the system at that time in some measurable way. The state of a system at time <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">0</span></sub></span> is the information required at <span class="math-inline"><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">0</span></sub></span> to <strong><span class="highlight-cyan">uniquely determine</span></strong> the output.</p>
+<p>For dynamic systems, we need to have a <strong><span class="highlight-cyan">variable</span></strong> or a set of variables that <strong><span class="highlight-cyan">captures the information</span></strong> required to determine the state of the system. In the example we used earlier, velocity would be this variable. Such a variable is called the <strong><span class="highlight-cyan">state variable</span></strong>. By <strong><span class="highlight-cyan">updating</span></strong> the state variable over time, we can determine the output of the dynamic system using just the input.</p>
+
+<h3 id="state-space-modelling" class="note-heading">State Space Modelling <a href="#state-space-modelling" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In <strong><span class="highlight-cyan">State Space Modelling</span></strong>, we have <strong><span class="highlight-cyan">input</span></strong> and <strong><span class="highlight-cyan">output</span></strong> <strong><span class="highlight-cyan">variables</span></strong>, but we also have a set of <strong><span class="highlight-cyan">state variables</span></strong>, <span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)</span>. The models themselves define the <strong><span class="highlight-cyan">relationship</span></strong> between <span class="math-inline"><span class="math-run math-style-p">u</span>(<span class="math-run math-style-p">t</span>)</span>, the inputs, <span class="math-inline"><span class="math-run math-style-p">y</span>(<span class="math-run math-style-p">t</span>)</span>, the outputs and <span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)</span>.</p>
+<p>The set of <strong><span class="highlight-cyan">equations</span></strong> required to specify the state, <span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)</span>, for all <span class="math-inline"><span class="math-run math-style-p">t≥</span><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">0</span></sub></span>, given <span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">0</span></sub>)</span>, the <strong><span class="highlight-cyan">initial state</span></strong>, and the function <span class="math-inline"><span class="math-run math-style-p">u</span>(<span class="math-run math-style-p">t</span>)</span>, where <span class="math-inline"><span class="math-run math-style-p">t≥</span><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">0</span></sub></span>, are called the <strong><span class="highlight-cyan">state equations</span></strong>.</p>
+<p>State equations of a system usually depend on the system. However, it might have the following form:</p>
+<div class="math-block"><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">x</span></span><span style="color:#66D9EE;">(<span style="color:#66D9EE;"><span class="math-run math-style-b">t</span></span>)</span><span style="color:#66D9EE;"><span class="math-run math-style-b">=f</span></span><span style="color:#66D9EE;">(<span style="color:#66D9EE;"><span class="math-run math-style-b">x</span></span><span style="color:#66D9EE;">(<span style="color:#66D9EE;"><span class="math-run math-style-b">t</span></span>)</span><span style="color:#66D9EE;"><span class="math-run math-style-b">, u</span></span><span style="color:#66D9EE;">(<span style="color:#66D9EE;"><span class="math-run math-style-b">t</span></span>)</span><span style="color:#66D9EE;"><span class="math-run math-style-b">, t</span></span>)</span></span></div>
+<p>The set of <strong><span class="highlight-cyan">all possible values</span></strong> that the state can take is called the <strong><span class="highlight-cyan">state space</span></strong> of the system, <span class="math-inline"><span class="math-run math-style-p">X</span></span>.</p>
+<p>The state space model needs to specify the following set of equations:</p>
+<p><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">x</span></span><span style="color:#66D9EE;">(<span style="color:#66D9EE;"><span class="math-run math-style-b">t</span></span>)</span><span style="color:#66D9EE;"><span class="math-run math-style-b">=f</span></span><span style="color:#66D9EE;">(<span style="color:#66D9EE;"><span class="math-run math-style-b">x</span></span><span style="color:#66D9EE;">(<span style="color:#66D9EE;"><span class="math-run math-style-b">t</span></span>)</span><span style="color:#66D9EE;"><span class="math-run math-style-b">, u</span></span><span style="color:#66D9EE;">(<span style="color:#66D9EE;"><span class="math-run math-style-b">t</span></span>)</span><span style="color:#66D9EE;"><span class="math-run math-style-b">, t</span></span>)</span></span><strong><span class="highlight-cyan">&nbsp;&nbsp;&nbsp;&nbsp;</span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">x</span></span><span style="color:#66D9EE;">(<span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-b">t</span></span><sub><span style="color:#66D9EE;"><span class="math-run math-style-b">0</span></span></sub></span>)</span><span style="color:#66D9EE;"><span class="math-run math-style-b">=</span></span><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-b">x</span></span><sub><span style="color:#66D9EE;"><span class="math-run math-style-b">0</span></span></sub></span></span></p>
+<div class="math-block"><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">y</span></span><span style="color:#66D9EE;">(<span style="color:#66D9EE;"><span class="math-run math-style-b">t</span></span>)</span><span style="color:#66D9EE;"><span class="math-run math-style-b">=g</span></span><span style="color:#66D9EE;">(<span style="color:#66D9EE;"><span class="math-run math-style-b">x</span></span><span style="color:#66D9EE;">(<span style="color:#66D9EE;"><span class="math-run math-style-b">t</span></span>)</span><span style="color:#66D9EE;"><span class="math-run math-style-b">, u</span></span><span style="color:#66D9EE;">(<span style="color:#66D9EE;"><span class="math-run math-style-b">t</span></span>)</span><span style="color:#66D9EE;"><span class="math-run math-style-b">, t</span></span>)</span></span></div>
+
+<h3 id="input-output-modelling-vs-state-space-modelling" class="note-heading">Input-Output Modelling vs State Space Modelling <a href="#input-output-modelling-vs-state-space-modelling" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In Input-Output Modelling:</p>
+
+<ul class="note-list">
+  <li>We take a <strong><span class="highlight-cyan">black-box</span></strong> approach
+  </li>
+  <li>System <strong><span class="highlight-cyan">behaviour</span></strong> is captured by <strong><span class="highlight-cyan">observing</span></strong> the output
+  </li>
+  <li>The <strong><span class="highlight-cyan">internal structure</span></strong> is <strong><span class="highlight-cyan">unspecified</span></strong>
+  </li>
+</ul>
+<p>In State Space Modelling:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">States</span></strong> of the system are defined
+  </li>
+  <li>A set of <strong><span class="highlight-cyan">state equations</span></strong> are derived
+  </li>
+  <li>Output variables are chosen based on <strong><span class="highlight-cyan">interest</span></strong>
+  </li>
+  <li>Output variables are calculated for different <strong><span class="highlight-cyan">input conditions</span></strong> and <strong><span class="highlight-cyan">system states</span></strong>
+  </li>
+</ul>
+<p><br></p>
+<p>Example</p>
+<p>Consider a water tank where water is entering at a rate <span class="math-inline"><span class="math-run math-style-p">λ</span>(<span class="math-run math-style-p">t</span>)</span> and exiting at a rate <span class="math-inline"><span class="math-run math-style-p">μ</span>(<span class="math-run math-style-p">t</span>)</span>. The state of the system tells us the amount of water stored in the system, measured by its height, <span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)</span>.</p>
+<p><span class="math-inline"><span class="math-run math-style-p">0≤x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">≤K</span></span>, <span class="math-inline"><span class="math-run math-style-p">t≥0</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;where <span class="math-inline"><span class="math-run math-style-p">K</span></span> is the maximum height of the tank.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">∴x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">if</span>[<span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=0 and λ</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">≤μ</span>(<span class="math-run math-style-p">t</span>)]</span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">or</span>[<span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=K and λ</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">&gt;μ</span>(<span class="math-run math-style-p">t</span>)]</span></span></span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">λ</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">-μ</span>(<span class="math-run math-style-p">t</span>)</span><span class="math-matrix-cell"><span class="math-run math-style-p">otherwise</span></span></span></span></span></div>
+<p>This is because the water level will be <span class="math-inline"><span class="math-run math-style-p">0</span></span> if it is already <span class="math-inline"><span class="math-run math-style-p">0</span></span> and water goes out faster than it comes in, or if the tank is full and water is coming in faster than it can go out (the tank overflows). If neither of these conditions are true, the water level will change at a rate equal to the difference between the input rate and the output rate.</p>
+<p>The complete model is:</p>
+<p>Input Variables:&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">1</span></sub>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=λ</span>(<span class="math-run math-style-p">t</span>)</span> and <span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">2</span></sub>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=μ</span>(<span class="math-run math-style-p">t</span>)</span></p>
+<p>Output Variables:&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">y</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=x</span>(<span class="math-run math-style-p">t</span>)</span></p>
+
+<h3 id="time-varying-and-time-invariant-systems" class="note-heading">Time-Varying and Time-Invariant Systems <a href="#time-varying-and-time-invariant-systems" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">time-invariant</span></strong> system is one in which the input-output relationship is independent of time. The same input always produces the same output, meaning the properties of the system do not change over time.</p>
+<p>A <strong><span class="highlight-cyan">time-variant</span></strong> system is one in which the output is a function of time, meaning the properties of the system change over time.</p>
+<p>Time-variant systems make life difficult for us, even though most real-world systems are time-variant. Thus, we will often assume that a system is time-invariant even though it is not.</p>
+
+<h3 id="continuous-and-discrete-state-systems" class="note-heading">Continuous and Discrete-State Systems <a href="#continuous-and-discrete-state-systems" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">continuous-state system</span></strong> is one in which the <strong><span class="highlight-cyan">state space</span></strong>, <span class="math-inline"><span class="math-run math-style-p">X</span></span>, is a <strong><span class="highlight-cyan">continuous</span></strong> set. The <strong><span class="highlight-cyan">state equations</span></strong> are represented using <strong><span class="highlight-cyan">differential equations</span></strong>. There are mathematical tools and solution techniques available for continuous-state systems.</p>
+<p>A <strong><span class="highlight-cyan">discrete-state system</span></strong> is one in which the <strong><span class="highlight-cyan">state space</span></strong>, <span class="math-inline"><span class="math-run math-style-p">X</span></span>, is a <strong><span class="highlight-cyan">discrete</span></strong> set. The <strong><span class="highlight-cyan">state equations</span></strong> are usually <strong><span class="highlight-cyan">logical statements</span></strong>, e.g. if event <span class="math-inline"><span class="math-run math-style-p">A</span></span> occurs and the current state is <span class="math-inline"><span class="math-run math-style-p">x</span></span>, the next state will be <span class="math-inline"><span class="math-run math-style-p">x&#39;</span></span>. Mathematical models for discrete-state systems are usually complex.</p>
+<p>Consider a situation where we have a state variable <span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)</span>, which measures the number of products in a warehouse and two input variables, <span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">1</span></sub>(<span class="math-run math-style-p">t</span>)</span>, which is <span class="math-inline"><span class="math-run math-style-p">1</span></span> if a product has arrived at time <span class="math-inline"><span class="math-run math-style-p">t</span></span> and <span class="math-inline"><span class="math-run math-style-p">0</span></span> otherwise, and <span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">2</span></sub>(<span class="math-run math-style-p">t</span>)</span>, which is <span class="math-inline"><span class="math-run math-style-p">1</span></span> is a product departs at time <span class="math-inline"><span class="math-run math-style-p">t</span></span> and <span class="math-inline"><span class="math-run math-style-p">0</span></span> otherwise.</p>
+<p>In this scenario, we can have a few logical statements to describe how the state variable is changing:</p>
+
+<ul class="note-list">
+  <li>If <span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">1</span></sub>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=1</span></span> and <span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">2</span></sub>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=0</span></span>, <span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">+1</span></span>
+  </li>
+  <li>If <span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">1</span></sub>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=0</span></span> and <span class="math-inline"><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">2</span></sub>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=1</span></span>, <span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">-1</span></span>
+  </li>
+  <li>Otherwise, <span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=x</span>(<span class="math-run math-style-p">t</span>)</span>
+  </li>
+</ul>
+<p>As can be seen, it is not possible to <strong><span class="highlight-cyan">derive equations</span></strong> to describe <span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)</span>. We can only describe it <strong><span class="highlight-cyan">logically</span></strong>. This is because this is a discrete-state system.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span><sup><span class="math-run math-style-p">+</span></sup>)<span class="math-run math-style-p">=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">+1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">if</span>(<span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">1</span></sub>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=1,</span><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">2</span></sub>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=0</span>)</span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">-1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">if</span>(<span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">1</span></sub>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=0,</span><span class="math-run math-style-p">u</span><sub><span class="math-run math-style-p">2</span></sub>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">=1, x</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">&gt;0</span>)</span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)</span><span class="math-matrix-cell"><span class="math-run math-style-p">otherwise</span></span></span></span></span></div>
+<p>Here, <span class="math-inline"><span class="math-run math-style-p">t</span><sup><span class="math-run math-style-p">+</span></sup></span> denotes the moment just after <span class="math-inline"><span class="math-run math-style-p">t</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-01/image4.svg" alt="Picture 1" loading="lazy" class="note-img" width="423" height="228" style="width: min(100%, 423px); aspect-ratio: 423 / 228;" /></figure>
+<p>The diagram above shows the values of <span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)</span> over time for a particular set of inputs. The path created is called a <strong><span class="highlight-cyan">sample path</span></strong>. In a simulation, as different sets of inputs are given, different sample paths will be seen. We can also have sample paths for continuous-state systems.</p>
+<p>Discrete-state systems are difficult to solve <strong><span class="highlight-cyan">mathematically</span></strong>, but they are very easy to solve <strong><span class="highlight-cyan">computationally</span></strong>. In the above example, we could just write a program with a few if-else statements.</p>
+
+<h3 id="deterministic-and-stochastic-systems" class="note-heading">Deterministic and Stochastic Systems <a href="#deterministic-and-stochastic-systems" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">stochastic system</span></strong> is one in which at least one of the <strong><span class="highlight-cyan">output</span></strong> variables is a <strong><span class="highlight-cyan">random variable</span></strong>. This causes the <strong><span class="highlight-cyan">state</span></strong> of the system to be a random or stochastic process. The state at time <span class="math-inline"><span class="math-run math-style-p">t</span></span> is a random vector and its <strong><span class="highlight-cyan">probability distribution</span></strong> function can be evaluated.</p>
+<p>A <strong><span class="highlight-cyan">deterministic system</span></strong> is one in which none of the output variables are random. Given <span class="math-inline"><span class="math-run math-style-p">u</span>(<span class="math-run math-style-p">t</span>)</span>, for all <span class="math-inline"><span class="math-run math-style-p">t≥0</span></span>, <span class="math-inline"><span class="math-run math-style-p">x</span>(<span class="math-run math-style-p">t</span>)</span> can be evaluated.</p>
+
+<h3 id="discrete-time-systems" class="note-heading">Discrete-Time Systems <a href="#discrete-time-systems" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In a <strong><span class="highlight-cyan">discrete-time model</span></strong>, the time line is a sequence of <strong><span class="highlight-cyan">intervals</span></strong> or a sequence of <strong><span class="highlight-cyan">points</span></strong>. All the intervals are of <strong><span class="highlight-cyan">equal length</span></strong>. Each interval is called a <strong><span class="highlight-cyan">slot</span></strong>.</p>
+<p>A discrete-time system can still have a <strong><span class="highlight-cyan">state variable</span></strong> that is <strong><span class="highlight-cyan">continuous or discrete</span></strong>. If it is continuous, we assume that it changes smoothly from one value to another. If it is discrete, we only change the values at the end of each time-slot.</p>
+<figure class="note-figure"><img src="../images/note-01/image6.svg" alt="Picture 2" loading="lazy" class="note-img" width="522" height="170" style="width: min(100%, 522px); aspect-ratio: 522 / 170;" /></figure>
+<p><br></p>
+
+<h2 id="discrete-event-systems" class="note-heading">Discrete-Event Systems <a href="#discrete-event-systems" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Consider a <strong><span class="highlight-cyan">state space</span></strong> that can be described by a <strong><span class="highlight-cyan">discrete set</span></strong> like <span class="math-inline">{<span class="math-run math-style-p">0, 1, 2,…</span>}</span>, and <strong><span class="highlight-cyan">state transitions</span></strong> are only observed at <strong><span class="highlight-cyan">discrete</span></strong> points of <strong><span class="highlight-cyan">time</span></strong>. In this scenario, each transition can be associated with special actions, called <strong><span class="highlight-cyan">events</span></strong>. For example, pressing a button could trigger an event.</p>
+<p>A <strong><span class="highlight-cyan">discrete-event system</span></strong> is one which is <strong><span class="highlight-cyan">stochastic</span></strong>, meaning at least some of the system state variables are stochastic, <strong><span class="highlight-cyan">dynamic</span></strong>, meaning the system state evolves over time, and have system state changes associated with <strong><span class="highlight-cyan">events</span></strong> that occur at discrete times.</p>
+
+<h3 id="time-driven-and-event-driven-systems" class="note-heading">Time-Driven and Event-Driven Systems <a href="#time-driven-and-event-driven-systems" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Continuous-state systems are usually <strong><span class="highlight-cyan">time-driven</span></strong>. This means the state changes continuous over time. Discrete-state systems change states are certain points of time, when an <strong><span class="highlight-cyan">event</span></strong> occurs.</p>
+<p>If the system is <strong><span class="highlight-cyan">time-driven</span></strong>, then at each clock-tick, either an event occurs, or it does not, i.e. transitions are synchronized with the <strong><span class="highlight-cyan">clock</span></strong>. For example, a computer is time-driven. Even if a user clicks a button, the actual event still occurs with the clock cycles.</p>
+<p>If the system is <strong><span class="highlight-cyan">event-driven</span></strong>, at certain time instances, an event occurs and the state changes. The transitions are <strong><span class="highlight-cyan">asynchronous</span></strong> and the events define a time instance of its occurrence. For example, the bell in a shop ringing to indicate a customer has arrived is an event-driven system, since the event does not wait for a clock-tick.</p>
+
+<h3 id="properties-of-discrete-event-systems" class="note-heading">Properties of Discrete Event Systems <a href="#properties-of-discrete-event-systems" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li>The <strong><span class="highlight-cyan">state space</span></strong> is a <strong><span class="highlight-cyan">discrete</span></strong> set.
+  </li>
+  <li>The <strong><span class="highlight-cyan">state transition</span></strong> mechanism is <strong><span class="highlight-cyan">event-driven</span></strong>.
+  </li>
+  <li><strong><span class="highlight-cyan">State evolutions</span></strong> depends entirely on the occurrence of <strong><span class="highlight-cyan">asynchronous discrete events</span></strong>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">sample path</span></strong> of the system <strong><span class="highlight-cyan">jumps</span></strong> from one state to another whenever an event occurs.
+  </li>
+  <li>The <strong><span class="highlight-cyan">system status</span></strong> can be represented as a <strong><span class="highlight-cyan">sequence of timed events</span></strong>. For example, <span class="math-inline">(<span class="math-run math-style-p">e</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">1</span></sub>)<span class="math-run math-style-p">, </span>(<span class="math-run math-style-p">e</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">t</span><sub><span class="math-run math-style-p">2</span></sub>)<span class="math-run math-style-p">, …</span></span> tells us what event occurs and what time they occur at. In between, nothing happens.
+  </li>
+</ul>
+<p><strong><span class="highlight-cyan">Discrete-event systems</span></strong> are a small part of the taxonomy of system classifications.</p>
+<figure class="note-figure"><img src="../images/note-01/image8.svg" alt="Picture 3" loading="lazy" class="note-img" width="371" height="259" style="width: min(100%, 371px); aspect-ratio: 371 / 259;" /></figure>
+<p><br></p>
+
+<h2 id="models" class="note-heading">Models <a href="#models" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span class="highlight-cyan">model</span></strong> is a simplified representation of some real object of physical situation which serves a particular purpose. It is an <strong><span class="highlight-cyan">abstract representation</span></strong> of a system with a number of <strong><span class="highlight-cyan">approximations</span></strong> and a <strong><span class="highlight-cyan">mathematical description</span></strong> of the system. We have already seen two types of models, <strong><span class="highlight-cyan">input-output</span></strong> models and <strong><span class="highlight-cyan">state-space</span></strong> models.</p>
+
+<h3 id="state-space-models" class="note-heading">State-Space Models <a href="#state-space-models" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">state-space model</span></strong> is described by a set of <strong><span class="highlight-cyan">attributes</span></strong>, <span class="math-inline">{<span class="math-run math-style-p">X, E, </span><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">X</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">, u</span>(<span class="math-run math-style-p">t</span>)<span class="math-run math-style-p">, y</span>(<span class="math-run math-style-p">t</span>)}</span>. Here,</p>
+
+<ul class="note-list">
+  <li><span class="math-inline"><span class="math-run math-style-p">X</span></span> is the <strong><span class="highlight-cyan">state space</span></strong> of the system
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">E</span></span> is the set of <strong><span class="highlight-cyan">events</span></strong> of the system
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">x</span></sub></span> is the <strong><span class="highlight-cyan">feasible set of events</span></strong> at state <span class="math-inline"><span class="math-run math-style-p">x</span></span>
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">0</span></sub></span> is the <strong><span class="highlight-cyan">initial system state</span></strong>
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">u</span>(<span class="math-run math-style-p">t</span>)</span> are the <strong><span class="highlight-cyan">input variables</span></strong>
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">y</span>(<span class="math-run math-style-p">t</span>)</span> are the <strong><span class="highlight-cyan">output variables</span></strong>
+  </li>
+</ul>
+<p> We also need</p>
+
+<ul class="note-list">
+  <li>The set of <strong><span class="highlight-cyan">state equations</span></strong>
+  </li>
+  <li>The set of <strong><span class="highlight-cyan">output equations</span></strong>
+  </li>
+</ul>
+<p>In state-space modelling, we need <strong><span class="highlight-cyan">input data modelling</span></strong>. We need to <strong><span class="highlight-cyan">collect</span></strong> the data from a real system, identify its <strong><span class="highlight-cyan">statistical properties</span></strong> and define the <strong><span class="highlight-cyan">distribution</span></strong> of the input data. Finally, using the state-space model, we can perform <strong><span class="highlight-cyan">output data analysis</span></strong> and make <strong><span class="highlight-cyan">decisions</span></strong>.</p>
+
+<h2 id="simulation-development-life-cycle" class="note-heading">Simulation Development Life Cycle <a href="#simulation-development-life-cycle" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-01/image10.svg" alt="Picture 4" loading="lazy" class="note-img" width="356" height="553" style="width: min(100%, 356px); aspect-ratio: 356 / 553;" /></figure>
+<p>The diagram above describes the <strong><span class="highlight-cyan">Simulation Development Life Cycle</span></strong>.</p>
+<p>The <strong><span class="highlight-cyan">Problem Statement</span></strong> tells us the <strong><span class="highlight-cyan">purpose</span></strong> behind the simulation.</p>
+<p><br></p>
+<p>The <strong><span class="highlight-cyan">Goals and Objectives</span></strong> tells us what we are trying to determine using the simulation. These are usually found by asking <strong><span class="highlight-cyan">questions</span></strong>. For example, how many servers are required for satisfactory performance. There may be some <strong><span class="highlight-cyan">qualitative decisions</span></strong> here, such as what exactly is ‘satisfactory’. This stage usually helps us identify the <strong><span class="highlight-cyan">output variables</span></strong>.</p>
+<p>The <strong><span class="highlight-cyan">Conceptual Model</span></strong> is informal. We define the system in an <strong><span class="highlight-cyan">abstract manner</span></strong>. We can still identify the <strong><span class="highlight-cyan">state variables</span></strong>, <strong><span class="highlight-cyan">input variables</span></strong> and <strong><span class="highlight-cyan">events</span></strong> though, as well as how they are related to one another. We can also remove variables that we think are <strong><span class="highlight-cyan">loosely connected</span></strong> or <strong><span class="highlight-cyan">not connected</span></strong>, since the fewer variables we have, the easier our work will be. We could even draw a <strong><span class="highlight-cyan">diagram</span></strong>.</p>
+<p>The <strong><span class="highlight-cyan">Specification Model</span></strong> is formal. We write the <strong><span class="highlight-cyan">state equations</span></strong> and the <strong><span class="highlight-cyan">output equations</span></strong>, identify the <strong><span class="highlight-cyan">state space</span></strong> and the <strong><span class="highlight-cyan">feasible events</span></strong> at each state and we also do the <strong><span class="highlight-cyan">input modelling</span></strong>. Essentially, we have the <strong><span class="highlight-cyan">state-space model</span></strong>.</p>
+<p>The <strong><span class="highlight-cyan">Computational Model</span></strong> consists of the <strong><span class="highlight-cyan">algorithms</span></strong>. We convert the model we created into a computer program. There will be a <strong><span class="highlight-cyan">simulation clock</span></strong> and we need to have a procedure to <strong><span class="highlight-cyan">update the clock</span></strong>. There also needs to be some <strong><span class="highlight-cyan">initialization procedure</span></strong>.</p>
+<p>We also have a <strong><span class="highlight-cyan">scheduler</span></strong>, which maintains the <strong><span class="highlight-cyan">feasible events</span></strong>. It <strong><span class="highlight-cyan">triggers</span></strong> the next event, runs the procedure to <strong><span class="highlight-cyan">update the clock</span></strong> and calls the <strong><span class="highlight-cyan">event handler</span></strong> of the next event.</p>
+<p>Associated with each event are a set of <strong><span class="highlight-cyan">actions</span></strong>, all of which are executed by the <strong><span class="highlight-cyan">event handler</span></strong>.</p>
+<p>During development of the Computational Model, we need to make decisions about whether to use an <strong><span class="highlight-cyan">object-oriented design</span></strong> or a <strong><span class="highlight-cyan">structured design</span></strong> and create <strong><span class="highlight-cyan">diagrams</span></strong> like UML Diagrams, Use-Case Diagrams, Sequences Diagrams and Flow-Charts for the routines.</p>
+<p>The <strong><span class="highlight-cyan">Verification</span></strong> stage is where we check whether the <strong><span class="highlight-cyan">Computational</span></strong> <strong><span class="highlight-cyan">Model</span></strong> we created is consistent with the <strong><span class="highlight-cyan">Specification Model</span></strong>. We can test the program with<strong><span class="highlight-cyan"> known data</span></strong>.</p>
+<p>The <strong><span class="highlight-cyan">Validation</span></strong> stage is where we check if the model we created is consistent with the <strong><span class="highlight-cyan">actual system</span></strong> we were studying. We need to <strong><span class="highlight-cyan">collect output data</span></strong> from the real system for <strong><span class="highlight-cyan">known inputs</span></strong> and check them against the simulation. This check could be done by an expert. If an expert cannot differentiate between the data, then the program works correctly.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <span></span>
+  <a href="note-02-single-server-queuing-system.html" class="next">02. Single Server Queuing System &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

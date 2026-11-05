@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11. Stacks - CSE 4303 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4303</a><span>/</span><span class="current">11. Stacks</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4303: Data Structures</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-asymptotic-complexity-and-big-o-notation.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Asymptotic Complexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-binary-search-trees-and-avl-trees.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Binary Search Tree</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-hashing.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Hash Tables</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-heaps-and-heapsort.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Heaps and Heapsort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-insertion-sort.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Insertion Sort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-introduction-to-algorithms.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Introduction to Algorithms</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-linked-list.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Linked List</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-priority-queue.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Priority Queue</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-queue.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Queue</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-segment-trees.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Segment Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-stacks.html" class="nav-link active">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Stacks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-trie-prefix-tree.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Trie/Prefix Tree</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 11</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4303</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204303%20%28Data%20Structures%29/Notes/Stacks.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Stacks</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (4 sections)</summary>
+  <ul>
+    <li ><a href="#function-stack">Function Stack</a></li>
+<li ><a href="#post-fix-notation">Post-Fix Notation</a></li>
+<li ><a href="#post-fix-to-infix-conversion">Post-Fix to Infix Conversion</a></li>
+<li ><a href="#in-fix-to-post-fix-conversion">In-Fix to Post-Fix Conversion</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>A stack is a data storing method that follows the principle of ‘Last in First Out’. The data that is inserted last (most recently) is also the one that is removed first.</p>
+<p>In Stack terminology, insertion is called push and removal is called pop. Thus, data can only be pushed to the end of the stack and popped from the end of the stack. In order to do this, we need to keep track of the end position. This is called the top of the stack. If the top tries to cross the array size or go below the 0<sup>th</sup> index, an error will display.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">void push (int arr[], int arrLen; int item; int &amp;top)
+{
+    if (top == arrLen) cout&lt;&lt;&quot;Error. Stack is full.&quot;;
+    else
+    {
+        arr[top] = item;
+        top++;
+    }
+}
+
+void pop (int arr[], int &amp;top)
+{
+    if (top == 0)  cout&lt;&lt;&quot;Error. Stack is empty.&quot;;
+    else
+    {
+        top--;
+        cout&lt;&lt;arr[top];
+    }
+}</code></pre>
+</div>
+<p><br></p>
+<p>Other functions we can implement in relation to the stack are:</p>
+
+<ul class="note-list">
+  <li><code><span class="highlight-magenta">boo</span><span class="highlight-magenta">l</span> isEmpty<span class="highlight-magenta">();</span></code>
+  </li>
+  <li><code><span class="highlight-magenta">bool</span> isFull<span class="highlight-magenta">();</span></code>
+  </li>
+  <li><code><span class="highlight-magenta">void</span> clear<span class="highlight-magenta">();</span></code>
+  </li>
+  <li><code><span class="highlight-magenta">int </span>top<span class="highlight-magenta">();</span></code>
+  </li>
+  <li><code><span class="highlight-magenta">int </span>size<span class="highlight-magenta">();</span></code>
+  </li>
+</ul>
+<p>An example of a real-life use of stacks in the way compilers work. When we use braces in our code, every opening brace has to have a closing brace, and the order of the braces has to be correct (<code><span class="highlight-magenta">{[}]</span></code> is incorrect usage).  The compiler does this by adding every opening brace to a stack. When the corresponding closing brace is found, the opening brace is popped. If an incorrect closing brace is found, or more or fewer closing braces are entered, an error is thrown.</p>
+<p><br></p>
+
+<h2 id="function-stack" class="note-heading">Function Stack <a href="#function-stack" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>When functions are used in programs, if we use a function inside a function, the outer function cannot end before the inner one does. To maintained this, every called function, at the time of the call, is added to a stack. Only when the function ends is it popped. This is also true for recursive functions.</p>
+<p><br></p>
+
+<h2 id="post-fix-notation" class="note-heading">Post-Fix Notation <a href="#post-fix-notation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Normally, arithmetic equations are given like this:</p>
+<div class="math-block"><span class="math-inline">(3+4)&#215;5-6</span></div>
+<p>The principle is that every operator has one operand on the left and one operand on the right. Although easy for humans, this notation, known as In-Fix Notation, is difficult to compute for computers. Instead, the computer converts this to Post-Fix Notation, which looks like this:</p>
+<div class="math-block"><span class="math-inline">34+5&#215;6-</span></div>
+<p>Here, the principle is that two numbers are taken, and the operation given by the operand following them is performed. For example, <span class="math-inline">3 4+</span> means <span class="math-inline">3+4=7</span>, <span class="math-inline">7 5&#215;</span> means <span class="math-inline">7&#215;5=35</span> and <span class="math-inline">35 6-</span> means <span class="math-inline">35-6=29</span>. Since there are no braces, this is easier to handle for the computer. The way 2 digit or more numbers are handled may seem confusing on paper, but to the computer, each number occupies a separate memory address. So, it is not two numbers the computer works on, it is the values in two memory addresses. This makes the length of each number irrelevant. There is also something called Pre-Fix Notation which is not being discussed here.</p>
+<p><strong><br></strong></p>
+
+<h2 id="post-fix-to-infix-conversion" class="note-heading">Post-Fix to Infix Conversion <a href="#post-fix-to-infix-conversion" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>To convert an equation from Post-Fix to In-Fix notation, we will be using the same method that a computer does while computing a Post-Fix equation. The computer handles Post-Fix Notation with the help of a stack. Whenever it encounters a number, it adds the number of a stack. When it encounters an operator, it pops two numbers from the stack, and places the first number of the right of the operator, and the second number on the left. It adds the result back to the stack.</p>
+<p>For example, consider the following equation in Post-Fix Notation (the stacks are given horizontally instead of the normal vertical, so the ‘top’ is the right side):</p>
+<div class="math-block"><span class="math-inline">345&#215;+6-</span></div>
+<p>The computer first encounters the three numbers, <span class="math-inline">3</span>, <span class="math-inline">4</span> and <span class="math-inline">5</span>. It adds these to the stack, so the stack looks like this:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">3</span></div></th><th><div class="math-block"><span class="math-inline">4</span></div></th><th><div class="math-block"><span class="math-inline">5</span></div></th></tr></thead></table></div><p>Next, it finds the <span class="math-inline">&#215;</span> operator, so it pops two elements, <span class="math-inline">5</span> then <span class="math-inline">4</span>. It places <span class="math-inline">5</span> on the right of the operator and <span class="math-inline">4</span> on the left. The result of <span class="math-inline">4&#215;5</span> is <span class="math-inline">20</span>, so <span class="math-inline">20</span> is added to the top of the stack.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">3</span></div></th><th><div class="math-block"><span class="math-inline">20</span></div></th></tr></thead></table></div><p>Then it encounters the <span class="math-inline">+</span> operator, so it again pops two elements, <span class="math-inline">20</span> then <span class="math-inline">3</span>. The result of <span class="math-inline">3+20</span> is <span class="math-inline">23</span>. This is added back to the stack.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">23</span></div></th></tr></thead></table></div><p>It encounters the number <span class="math-inline">6</span> and adds it to the stack.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">23</span></div></th><th><div class="math-block"><span class="math-inline">6</span></div></th></tr></thead></table></div><p>Finally, when the <span class="math-inline">–</span> operator is found, <span class="math-inline">6</span> and then <span class="math-inline">23</span> are popped and the result, <span class="math-inline">23-6=17</span> is put back in the stack.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">17</span></div></th></tr></thead></table></div><p>The end of the equation has been reached. The result is popped from the stack and printed. If at the end of the operation, there is more than one element in the stack, an error will be shown. If an operator is found while there are less than two elements in the stack, an error will be shown.</p>
+<p><br></p>
+
+<h2 id="in-fix-to-post-fix-conversion" class="note-heading">In-Fix to Post-Fix Conversion <a href="#in-fix-to-post-fix-conversion" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>To convert from In-Fix notation to Post-Fix Notation, we will again be using a stack. This procedure is for human beings, not for computers. In the stack, instead of operands, we will be storing operators this time.</p>
+<p>In mathematical equations, the priority of the operators is very important. In the equation <span class="math-inline">3&#215;4+5</span>, <span class="math-inline">(3&#215;4)+5</span> is not the same as <span class="math-inline">3&#215;(4+5)</span>. Humans know the priority order off the top of their head, but computers need to be told. Thus, the priority is defined for a program that performs this type of conversion. For all examples here, the priority will be considered to be <span class="math-inline">&#215; &gt; + &gt; - &gt;(</span>.</p>
+<p>Consider the equation below:</p>
+<div class="math-block"><span class="math-inline">A+B&#215;C-D&#215;E</span></div>
+<p>Every time we find a number (marked as alphabets here), we will take it directly to the Post-Fix equation, and every time we find an operator, it will be added to a stack. When adding an operator, if we find that the priority of the operator is lower than the operator currently on top, the entire stack will be popped and put into the equation, and then the current operator will be added.</p>
+<p>We first encounter <span class="math-inline">A</span>, and then the operator <span class="math-inline">+</span>.</p>
+<p>Equation:</p>
+<div class="math-block"><span class="math-inline">A</span></div>
+<p>Stack:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">+</span></div></th></tr></thead></table></div><p>&#173;&#173;&#173;</p>
+<p>Next, we find <span class="math-inline">B</span> and then the operator <span class="math-inline">&#215;</span>. Since <span class="math-inline">&#215;</span> has a higher priority than <span class="math-inline">+</span>, we add it to the stack.</p>
+<p>Equation:</p>
+<div class="math-block"><span class="math-inline">AB</span></div>
+<p>Stack:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">+</span></div></th><th><div class="math-block"><span class="math-inline">&#215;</span></div></th></tr></thead></table></div><p>Next, we find <span class="math-inline">C</span> and add it to the equation. But the operator after it, <span class="math-inline">-</span>, has a lower priority than <span class="math-inline">&#215;</span>, so we must pop each item from the stack one by one and add it to the equation before adding <span class="math-inline">-</span> to the stack.</p>
+<p>Equation:</p>
+<div class="math-block"><span class="math-inline">ABC&#215;+</span></div>
+<p>Stack:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">-</span></div></th></tr></thead></table></div><p>Then we find <span class="math-inline">D</span>, which we add to the equation, then <span class="math-inline">&#215;</span>, which is added to the stack since it has a higher priority than <span class="math-inline">-</span>, and finally <span class="math-inline">E</span> is added to the equation.</p>
+<p>Equation:</p>
+<div class="math-block"><span class="math-inline">ABC&#215;+DE</span></div>
+<p>Stack:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">-</span></div></th><th><div class="math-block"><span class="math-inline">&#215;</span></div></th></tr></thead></table></div><p>Since we have reached the end of the In-Fix equation, we will now pop each of the remaining operators in the stack one by one and add them to the end of the Post-Fix equation.</p>
+<p>Equation:</p>
+<div class="math-block"><span class="math-inline">ABC&#215;+DE&#215;-</span></div>
+<p>Now consider an example that uses brackets. Remember that the priority of the bracket is lowest amongst all, and that the bracket is not actually going to be added to the equation (since it is not needed). It will only be added to the stack to maintain priority.</p>
+<div class="math-block"><span class="math-inline">((A+B)&#215;C-D)&#215;E</span></div>
+<p>We first encounter two brackets, which we add to the stack, then <span class="math-inline">A</span>, which goes to the equation, then <span class="math-inline">+</span> which we add to the stack since it has a higher priority than the bracket, then <span class="math-inline">B</span>, which we add to the equation.</p>
+<p>Equation:</p>
+<div class="math-block"><span class="math-inline">AB</span></div>
+<p>Stack:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">(</span></div></th><th><div class="math-block"><span class="math-inline">(</span></div></th><th><div class="math-block"><span class="math-inline">+</span></div></th></tr></thead></table></div><p>Next, we find a closing bracket. When a closing bracket is found, we must pop all operands in the stack until an opening bracket is found. The opening bracket found is also popped, but not put in the equation. Thus,</p>
+<p>Equation:</p>
+<div class="math-block"><span class="math-inline">AB+</span></div>
+<p>Stack:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">(</span></div></th></tr></thead></table></div><p>Continuing with the original equation, we find <span class="math-inline">&#215;</span>, which goes to the stack, and then <span class="math-inline">C</span>, which goes to the equation. Thus,</p>
+<p>Equation:</p>
+<div class="math-block"><span class="math-inline">AB+C</span></div>
+<p>Stack:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">(</span></div></th><th><div class="math-block"><span class="math-inline">&#215;</span></div></th></tr></thead></table></div><p>Next, we encounter a <span class="math-inline">-</span> operator. The <span class="math-inline">-</span> operator has a lower priority than the <span class="math-inline">&#215;</span> operator, so we must pop all operators in the stack until an opening bracket is found. In this case, this means just the <span class="math-inline">&#215;</span> operator. We then add the <span class="math-inline">-</span> operator after the opening bracket in the stack.</p>
+<p>Equation:</p>
+<div class="math-block"><span class="math-inline">AB+C&#215;</span></div>
+<p>Stack:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline">(</span></div></th><th><div class="math-block"><span class="math-inline">-</span></div></th></tr></thead></table></div><p>Next, we find <span class="math-inline">D</span>, which we add to the equation, and then a closing bracket, which means we must again pop all operators until an opening bracket is found, and then pop the opening bracket as well.</p>
+<p>Equation:</p>
+<div class="math-block"><span class="math-inline">AB+C&#215;D-</span></div>
+<p>Stack:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th></th></tr></thead></table></div><p>Next, we find a <span class="math-inline">&#215;</span> operator, which is add to the stack, and then <span class="math-inline">E</span>, which we add to the equation. Since the end of the original equation has been reached, we must now pop all operators left in the stack, which consists of only the <span class="math-inline">&#215;</span> operator in this case.</p>
+<p>Equation:</p>
+<div class="math-block"><span class="math-inline">AB+C&#215;D-E&#215;</span></div>
+<p>Keep in mind that if we reach the end of the original equation and we still have opening braces left in the stack, that means the original equation missed the corresponding closing braces and is thus incorrect.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-10-segment-trees.html" class="prev">&larr; 10. Segment Trees</a>
+  <a href="note-12-trie-prefix-tree.html" class="next">12. Trie/Prefix Tree &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Chapter 08: Coloring, Covering and Partitioning - CSE 4803 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4803</a><span>/</span><span class="current">06. Chapter 08: Coloring, Covering and Partitioning</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4803: Graph Theory</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-00-pre-introduction-discarded-materials.html" class="nav-link ">
+    <span class="nav-num">00.</span>
+    <span class="nav-text">Pre-Introduction (Discarded Materials)</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-paths-and-circuits.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Paths and Circuits</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-trees.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-cut-sets-and-cut-vertices.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 04: Cut-Sets and Cut-Vertices</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-planar-and-dual-graphs.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 05: Planar and Dual Graphs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-08-coloring-covering-and-partitioning.html" class="nav-link active">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 08: Coloring, Covering and Partitioning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-09-directed-graphs.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 09: Directed Graphs</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-de-bruijn-sequences.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">De Bruijn Sequences</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-graph-traversal-algorithms.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Graph Traversal Algorithms</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 06</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4803</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2008/CSE%204803%20%28Graph%20Theory%29/Notes/06.%20Chapter%2008%20-%20Coloring%2C%20Covering%20and%20Partitioning.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 08: Coloring, Covering and Partitioning</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (7 sections)</summary>
+  <ul>
+    <li ><a href="#chromatic-partitioning">Chromatic Partitioning</a></li>
+<li style="padding-left: 1rem;"><a href="#independent-sets">Independent Sets</a></li>
+<li style="padding-left: 1rem;"><a href="#finding-maximal-independent-sets">Finding Maximal Independent Sets</a></li>
+<li style="padding-left: 1rem;"><a href="#dominating-set">Dominating Set</a></li>
+<li style="padding-left: 1rem;"><a href="#finding-minimal-dominating-sets">Finding Minimal Dominating Sets</a></li>
+<li ><a href="#matchings">Matchings</a></li>
+<li ><a href="#coverings">Coverings</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>The purpose of <strong><span style="color:#79B8FF;">graph coloring</span></strong> is to specify colours for each vertex in a graph such that no two adjacent vertices have the same colour. Of course, we can do this by specifying a different colour for each vertex, thus requiring <span class="math-inline">n</span> colours, but the challenge is to find the minimum number of colours with which this can be achieved.</p>
+<p>A graph that requires <span class="math-inline">k</span> different colours for proper colouring and no less is called a <span class="math-inline"><span style="color:#79B8FF;"><span class="math-run math-style-bi">k</span></span></span><strong><span style="color:#79B8FF;">-chromatic graph</span></strong>. Here, <span class="math-inline">k</span> is the <strong><span style="color:#79B8FF;">chromatic number</span></strong>. For example, for the graph below, the chromatic number if <span class="math-inline">3</span>.</p>
+<figure class="note-figure"><img src="../images/note-06/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="134" height="201" style="width: min(100%, 134px); aspect-ratio: 134 / 201;" /></figure>
+<p>When considering graph colouring, we only need to think about <strong><span style="color:#79B8FF;">simple, connected graphs</span></strong>. Disconnected graphs are meaningless to us since the colouring of one component will not affect any of the others. Parallel edges and self-loops also do not affect the colouring process.</p>
+<p>We will next be looking into a few specific types of graphs and how they can be coloured.</p>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Isolated Graphs</span></strong> – Since the graph is isolated, we can use a single colour for all of the vertices. Thus, these graphs are <strong><span style="color:#79B8FF;">1-chromatic</span></strong>.
+  </li>
+  <li>A graph with a <strong><span style="color:#79B8FF;">single edge</span></strong> must be at least <strong><span style="color:#79B8FF;">2-chromatic</span></strong>.
+  </li>
+  <li>A <strong><span style="color:#79B8FF;">complete graph</span></strong> with <span class="math-inline">n</span> vertices is <span class="math-inline"><span style="color:#79B8FF;"><span class="math-run math-style-bi">n</span></span></span><strong><span style="color:#79B8FF;">-</span><span style="color:#79B8FF;">chromatic</span></strong>, since each vertex is adjacent to all of the others. In fact, if any graph even has a <strong><span style="color:#79B8FF;">subgraph</span></strong> that is a complete graph with <span class="math-inline">r</span> vertices, the entire graph must be at least <span class="math-inline"><span style="color:#79B8FF;"><span class="math-run math-style-bi">r</span></span></span><strong><span style="color:#79B8FF;">-chromatic</span></strong>.
+  </li>
+  <li>If a graph consists of a <strong><span style="color:#79B8FF;">single circuit</span></strong> of an <strong><span style="color:#79B8FF;">even length</span></strong>, it is <span class="math-inline"><span style="color:#79B8FF;"><span class="math-run math-style-bi">2</span></span></span><strong><span style="color:#79B8FF;">-chromatic</span></strong>. If it is of <strong><span style="color:#79B8FF;">odd length</span></strong>, it is <span class="math-inline"><span style="color:#79B8FF;"><span class="math-run math-style-bi">3</span></span></span><strong><span style="color:#79B8FF;">-chromatic</span></strong>. This can be seen in the diagrams below:
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-06/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="327" height="261" style="width: min(100%, 327px); aspect-ratio: 327 / 261;" /></figure>
+<p>Theorem 8.1: Every tree with 2 or more vertices is <span class="math-inline">2</span>-chromatic.</p>
+<p>Proof:</p>
+<p>Every vertex that is an even distance away from the root, <span class="math-inline">v</span>, will have the same colour as <span class="math-inline">v</span>. Every vertex that is an odd distance away from <span class="math-inline">v</span> will have a different colour. Since there is a single path between any two vertices in the tree, there can be no adjacent vertices with the same colour (since we just coloured the only adjacent vertices possible with different colours).</p>
+<figure class="note-figure"><img src="../images/note-06/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="294" height="254" style="width: min(100%, 294px); aspect-ratio: 294 / 254;" /></figure>
+<p>Theorem 8.2: A graph where <span class="math-inline">|e|≥1</span> will be <span class="math-inline">2</span>-chromatic if and only if it has no circuits of odd length.</p>
+<p>Proof:</p>
+<p>Suppose we have a graph <span class="math-inline">G</span> which only has circuits of even length. The spanning tree of this graph is 2-chromatic. We can add chords to the spanning tree one by one to recreate <span class="math-inline">G</span>. Since there are no circuits of odd length, the end vertices of any chord we add will already have different colours.</p>
+<p>Conversely, if <span class="math-inline">G</span> has any circuit of odd length, we will need at least 3 colours just for that circuit.</p>
+<p>Theorem 8.3: The chromatic number of a complete graph is <span class="math-inline">1+d<sub>max</sub></span> at most, where <span class="math-inline">d<sub>max</sub></span> is the maximum degree of the vertices of the graph. If the graph is not complete, the chromatic number is <span class="math-inline">d<sub>max</sub></span> at most.</p>
+<p>Any <strong><span style="color:#79B8FF;">2-chr</span><span style="color:#79B8FF;">omatic</span></strong> graph is <strong><span style="color:#79B8FF;">bipartite</span></strong>. We can see this easily because we can separate the vertices that are of different colours into sets. The process of colouring ensures that the vertices in the same set are not adjacent to each other. In a similar manner, all bipartite graphs are also 2-chromatic with one exception: a graph of 2 isolated vertices, which is a bipartite graph but is 1-chromatic.</p>
+<p>We can extend this concept to <span class="math-inline"><span style="color:#79B8FF;"><span class="math-run math-style-bi">p</span></span></span><strong><span style="color:#79B8FF;">-partite</span></strong> graphs, where the vertices can be divided into <span class="math-inline">p</span> sets with the vertices in the same set not being adjacent. For such graphs, <span class="math-inline">k≤p</span>. A <strong><span style="color:#79B8FF;">complete </span></strong><span class="math-inline"><span style="color:#79B8FF;"><span class="math-run math-style-bi">p</span></span></span><strong><span style="color:#79B8FF;">-partite</span></strong> graph would be <span class="math-inline">p</span>-chromatic.</p>
+
+<h2 id="chromatic-partitioning" class="note-heading">Chromatic Partitioning <a href="#chromatic-partitioning" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="independent-sets" class="note-heading">Independent Sets <a href="#independent-sets" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Based on the colours we assign to the vertices of a graph, we can partition them into <strong><span style="color:#79B8FF;">independent sets</span></strong>. For example in the graph below, possible independent sets are <span class="math-inline">{v<sub>1</sub>,v<sub>4</sub>}</span>, <span class="math-inline">{v<sub>2</sub>}</span> and <span class="math-inline">{v<sub>3</sub>,v<sub>5</sub>}</span>. These are independent sets because no two vertices in any one of the sets are adjacent.</p>
+<figure class="note-figure"><img src="../images/note-06/image2.svg" alt="Graphic 9" loading="lazy" class="note-img" width="134" height="201" style="width: min(100%, 134px); aspect-ratio: 134 / 201;" /></figure>
+<p>If we have an independent set to which we cannot add any more vertices without breaking its independence, it is called a <strong><span style="color:#79B8FF;">maximal independent set</span></strong>. In the graph below, <span class="math-inline">{a,c,d,f}</span>, <span class="math-inline">{b,g}</span> and <span class="math-inline">{b,f}</span> are all maximal independent sets, but <span class="math-inline">{a,c,d}</span> is not.</p>
+<figure class="note-figure"><img src="../images/note-06/image8.svg" alt="Picture 5" loading="lazy" class="note-img" width="252" height="133" style="width: min(100%, 252px); aspect-ratio: 252 / 133;" /></figure>
+<p>The number of vertices in the largest independent set is called the <strong><span style="color:#79B8FF;">independence number</span></strong>, <span class="math-inline">β(G)</span>. For the graph above, this is <span class="math-inline">4</span>, for the set <span class="math-inline">{a,c,d,f}</span>.</p>
+
+<h3 id="finding-maximal-independent-sets" class="note-heading">Finding Maximal Independent Sets <a href="#finding-maximal-independent-sets" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>To find a maximal independent set, we can simply start at any vertex and keep adding vertices that are not adjacent to any of the vertices we have already added. This set, however, is not guaranteed to be the largest one. One (inefficient) method to find all the maximal independent sets (from which we can then select the largest) is to use <strong><span style="color:#79B8FF;">Boolean arithmetic</span></strong>.</p>
+<p>In Boolean arithmetic, we will consider <span class="math-inline">a+b</span> to mean that either vertex <span class="math-inline">a</span> or vertex <span class="math-inline">b</span> or both are being included in the set, <span class="math-inline">ab</span> to mean that both are being included and <span class="math-inline">a<sup>&#39;</sup></span> to mean <span class="math-inline">a</span> is being excluded.</p>
+<p>For any graph, the two vertices on either end of an edge can be expressed as <span class="math-inline">xy</span>. The sum of these products is given by <span class="math-inline">φ=∑xy ∀xy in G</span>. The complement of this can be expressed as <span class="math-inline">φ<sup>&#39;</sup>=f<sub>1</sub>+f<sub>2</sub>+…+f<sub>k</sub></span>.</p>
+<figure class="note-figure"><img src="../images/note-06/image8.svg" alt="Graphic 8" loading="lazy" class="note-img" width="252" height="133" style="width: min(100%, 252px); aspect-ratio: 252 / 133;" /></figure>
+<p>A given set is maximally independent if and only if <span class="math-inline">φ=0</span> (logical false), since none of the vertices in that set are on either end of an edge. Thus, <span class="math-inline">φ<sup>&#39;</sup>=1</span> (logical true), which can only be true if at least one of <span class="math-inline">f<sub>i</sub>=1</span>.</p>
+<p>For the entire graph, <span class="math-inline">φ=ab+bc+bd+be+ce+de+ef+eg+fg</span>. From here,</p>
+<div class="math-block"><span class="math-inline">φ<sup>&#39;</sup>=(a<sup>&#39;</sup>+b<sup>&#39;</sup>)(b<sup>&#39;</sup>+c<sup>&#39;</sup>)(b<sup>&#39;</sup>+d<sup>&#39;</sup>)(b<sup>&#39;</sup>+e<sup>&#39;</sup>)(c<sup>&#39;</sup>+e<sup>&#39;</sup>)(d<sup>&#39;</sup>+e<sup>&#39;</sup>)(e<sup>&#39;</sup>+f<sup>&#39;</sup>)(e<sup>&#39;</sup>+g<sup>&#39;</sup>)(f<sup>&#39;</sup>+g<sup>&#39;</sup>)</span></div>
+<p>We can multiply all of this using the usual properties of Boolean arithmetic such as:</p>
+
+<ul class="note-list">
+  <li><span class="math-inline">aa=a</span>
+  </li>
+  <li><span class="math-inline">a+a=a</span>
+  </li>
+  <li><span class="math-inline">a+ab=a</span>
+  </li>
+</ul>
+<p>From here, we get <span class="math-inline">φ<sup>&#39;</sup>=b<sup>&#39;</sup>e<sup>&#39;</sup>f<sup>&#39;</sup>+b<sup>&#39;</sup>e<sup>&#39;</sup>g<sup>&#39;</sup>+a<sup>&#39;</sup>c<sup>&#39;</sup>d<sup>&#39;</sup>e<sup>&#39;</sup>f<sup>&#39;</sup>+a<sup>&#39;</sup>c<sup>&#39;</sup>d<sup>&#39;</sup>e<sup>&#39;</sup>g<sup>&#39;</sup>+b<sup>&#39;</sup>c<sup>&#39;</sup>d<sup>&#39;</sup>f<sup>&#39;</sup>g<sup>&#39;</sup></span>. Each of these terms represent the vertices we must <strong><span style="color:#79B8FF;">exclude</span></strong> to get one maximal independent set. Thus, the maximal independent sets are <span class="math-inline">acdf</span>, <span class="math-inline">acdg</span>, <span class="math-inline">bg</span>, <span class="math-inline">bf</span> and <span class="math-inline">ae</span>. Thus, <span class="math-inline">β(G)=4</span>.</p>
+<p>The minimum number of maximal independent sets required to cover all the vertices will give us the <strong><span style="color:#79B8FF;">chromatic number</span></strong> of the graph. For this graph, we can use the maximal independent sets <span class="math-inline">acdf</span>, <span class="math-inline">bg</span> and <span class="math-inline">ae</span>. Thus, the chromatic number is <span class="math-inline">3</span>. We will assign one colour to each of these sets.</p>
+<p><strong><span style="color:#79B8FF;">Chromatic partitioning</span></strong> is the process of finding the smallest number of disjoint, independent sets which cover all the vertices. By going over all possible maximal independent sets and selecting the smallest number of sets that include all the vertices, we can solve this problem. This method is, of course, extremely inefficient.</p>
+<p>For the graph above, valid chromatic partitions include:</p>
+
+<ul class="note-list">
+  <li><span class="math-inline">{(a,c,d,f),(b,g)(e)}</span>
+  </li>
+  <li><span class="math-inline">{(a,c,d,g),(b,f),(e)}</span>
+  </li>
+  <li><span class="math-inline">{(c,d,f),(b,g),(a,e)}</span>
+  </li>
+  <li><span class="math-inline">{(c,d,g),(b,f),(a,e)}</span>
+  </li>
+</ul>
+<p>If a graph has only one chromatic partitioning, it is said to be <strong><span style="color:#79B8FF;">uniquely colourable</span></strong>. The graph above is not uniquely colourable, but the one below is.</p>
+<figure class="note-figure"><img src="../images/note-06/image10.svg" alt="Picture 7" loading="lazy" class="note-img" width="146" height="175" style="width: min(100%, 146px); aspect-ratio: 146 / 175;" /></figure>
+
+<h3 id="dominating-set" class="note-heading">Dominating Set <a href="#dominating-set" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-06/image8.svg" alt="Graphic 10" loading="lazy" class="note-img" width="252" height="133" style="width: min(100%, 252px); aspect-ratio: 252 / 133;" /></figure>
+<p>A <strong><span style="color:#79B8FF;">dominating set</span></strong> is a set of vertices such that every vertex in the graph is either included in the set, or is adjacent to a vertex that is included in the set. For the graph above, <span class="math-inline">{a,b,c,d,f}</span> forms a dominating set.</p>
+<p>A <strong><span style="color:#79B8FF;">minimal dominating set</span></strong> is a dominating set such that no vertex can be removed without destroying its dominance property. For the graph above, <span class="math-inline">{a,c,d,f}</span> is one possible minimal dominating set. The number of vertices in the <strong><span style="color:#79B8FF;">smallest minimal dominating set</span></strong> is known as the <strong><span style="color:#79B8FF;">domination number</span></strong>, <span class="math-inline">α(G)</span>.</p>
+<p>From the above definitions, we can make several observations:</p>
+
+<ul class="note-list">
+  <li>Any vertex in a complete graph constitutes a minimal dominating set.
+  </li>
+  <li>Every dominating set contains at least one minimal dominating set.
+  </li>
+  <li>A graph can have multiple minimal dominating sets of different sizes.
+  </li>
+  <li>A minimal dominating set may or may not be independent.
+  </li>
+  <li>Every maximal independent set is a dominating set. If this were not the case, there would have to be some vertex that is not in the set and is also not adjacent to any of the vertices in the set. Such a vertex could be added to the set without destroying its independence property, meaning the set is not currently maximally independent.
+  </li>
+  <li>An independent set has the dominance property if and only if it is maximally independent. Thus, an independent dominating set is just a maximal independent set.
+  </li>
+  <li>In any graph <span class="math-inline">G</span>, <span class="math-inline">α(G)≤β(G)</span>.
+  </li>
+</ul>
+
+<h3 id="finding-minimal-dominating-sets" class="note-heading">Finding Minimal Dominating Sets <a href="#finding-minimal-dominating-sets" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>For every vertex <span class="math-inline">v<sub>i</sub></span> in <span class="math-inline">G</span>, let us form a Boolean product of sums <span class="math-inline">(v<sub>i</sub>+v<sub>i1</sub>+v<sub>i2</sub>+…+v<sub>id</sub></span>), where <span class="math-inline">v<sub>i1</sub></span>, <span class="math-inline">v<sub>i2</sub></span>, <span class="math-inline">…</span>, <span class="math-inline">v<sub>id</sub></span> are the vertices adjacent to <span class="math-inline">v<sub>i</sub></span> and <span class="math-inline">d</span> is the degree of <span class="math-inline">v<sub>i</sub></span>. We only need one of these vertices (thus the OR operation). To form a minimal dominating set, this operation must be repeated for each of the vertices in the graph. Thus,</p>
+<div class="math-block"><span class="math-inline">θ=<span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∏</span></span><span class="math-nary-body">(v<sub>i</sub>+v<sub>i1</sub>+v<sub>i2</sub>+…+v<sub>id</sub>) ∀v<sub>i</sub> in G</span></span></span></div>
+<figure class="note-figure"><img src="../images/note-06/image8.svg" alt="Graphic 11" loading="lazy" class="note-img" width="252" height="133" style="width: min(100%, 252px); aspect-ratio: 252 / 133;" /></figure>
+<p>For the graph above,</p>
+<div class="math-block"><span class="math-inline">θ=(a+b)(b+c+d+e+a)(c+b+e)(d+b+e)(e+b+c+d+f+g)(f+e+g)(g+e+f)</span></div>
+<p>In Boolean arithmetic, <span class="math-inline">(x+y)x=x</span>, which allows us to reduce the above equation to:</p>
+<div class="math-block"><span class="math-inline">θ=(a+b)(b+c+e)(b+d+e)(e+f+g)</span></div>
+<div class="math-block"><span class="math-inline">=ae+be+bf+bg+acdf+acdg</span></div>
+<p>Each of these terms represents a minimal dominating set. Since the smallest set has 2 vertices, <span class="math-inline">α(G)=2</span>.</p>
+
+<h2 id="matchings" class="note-heading">Matchings <a href="#matchings" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Suppose we have four applications available for six open positions, and each application is qualified for a different subset of these positions. We can represent this information using a bipartite graph, with the edges between applications and positions representing that the application is qualified for the position.</p>
+<figure class="note-figure"><img src="../images/note-06/image11.png" alt="Picture 12" loading="lazy" class="note-img" width="413" height="219" style="width: min(100%, 413px); aspect-ratio: 413 / 219;" /></figure>
+<p>We want to assign each of the applicants to a position for which they are qualified. This problem is called <strong><span style="color:#79B8FF;">matching</span></strong> of one set of vertices to another. More formally, a matching in a graph is a subset of edges in which no two edges are adjacent. For the graph above, this is not possible.</p>
+<p>A <strong><span style="color:#79B8FF;">maximal matching</span></strong> is a matching in a graph such that no edge can be added to the set. For the graphs below, the bold lines form maximal matchings.</p>
+<figure class="note-figure"><img src="../images/note-06/image12.png" alt="Picture 13" loading="lazy" class="note-img" width="305" height="91" style="width: min(100%, 305px); aspect-ratio: 305 / 91;" /></figure>
+<p>The number of edges in the largest maximal matching of a graph is called its <strong><span style="color:#79B8FF;">matching number</span></strong>.</p>
+<p>Matching is generally studied in reference to bipartite graphs. In a bipartite graph with partitions <span class="math-inline">V<sub>1</sub></span> and <span class="math-inline">V<sub>2</sub></span>, if there is a matching such that every vertex in <span class="math-inline">V<sub>1</sub></span> is matched against some vertex in <span class="math-inline">V<sub>2</sub></span>, the matching is called a <strong><span style="color:#79B8FF;">complete matching</span></strong> or a <strong><span style="color:#79B8FF;">perfect matching</span></strong>. A perfect matching is guaranteed to be the largest maximal matching, but the largest maximal matching may not be a perfect matching (in cases where a perfect matching does not exist).</p>
+<p>A necessary condition to form a perfect matching is that the number of vertices in <span class="math-inline">V<sub>2</sub></span> (the number of vacant positions) be at least as large as the number of vertices in <span class="math-inline">V<sub>1</sub></span> (the number of applicants). This is a necessary condition but is not a sufficient one.</p>
+<p>Theorem 8.7: A complete matching of <span class="math-inline">V<sub>1</sub></span> into <span class="math-inline">V<sub>2</sub></span> in a bipartite graph exists if and only if every subset of <span class="math-inline">r</span> vertices in <span class="math-inline">V<sub>1</sub></span> is collectively adjacent to <span class="math-inline">r</span> or more vertices in <span class="math-inline">V<sub>2</sub></span> for all values of <span class="math-inline">r</span>. [Hall’s Theorem]</p>
+<p>To show that this theorem is correct, consider another problem. Suppose five senators are members of three committees as shown below. We want to select one distinct representative from each of the committees.</p>
+<figure class="note-figure"><img src="../images/note-06/image13.png" alt="Picture 4" loading="lazy" class="note-img" width="365" height="187" style="width: min(100%, 365px); aspect-ratio: 365 / 187;" /></figure>
+<figure class="note-figure"><img src="../images/note-06/image14.png" alt="Picture 6" loading="lazy" class="note-img" width="390" height="223" style="width: min(100%, 390px); aspect-ratio: 390 / 223;" /></figure>
+<p>For each case, we see that <span class="math-inline">|V<sub>1</sub>|≤|V<sub>2</sub>|</span>, which means we are guaranteed to find a perfect matching.</p>
+<p>In most cases however, we can use a simplified version of the previous theorem.</p>
+<p>Theorem 8.8: In a bipartite graph, a complete matching of <span class="math-inline">V<sub>1</sub></span> into <span class="math-inline">V<sub>2</sub></span> exists if (but not only if) there is a positive integer <span class="math-inline">m</span> for which the following condition is satisfied:</p>
+<p>degree of every vertex in <span class="math-inline">V<sub>1</sub>≥m≥</span> degree of every vertex in <span class="math-inline">V<sub>2</sub></span></p>
+<p>For the applicant-posting problem we saw earlier,</p>
+<p>Degrees in <span class="math-inline">V<sub>1</sub></span>: 2, 2, 5, 2</p>
+<p>Degrees in <span class="math-inline">V<sub>2</sub></span>: 1, 4, 1, 1, 3, 1</p>
+<p>As such, this theorem tells us that no perfect matching can be found.</p>
+<p>If we fail to find a perfect matching, we will most likely be interested in the maximal matching, pairing off as many vertices from <span class="math-inline">V<sub>1</sub></span> with those in <span class="math-inline">V<sub>2</sub></span> as possible. Suppose a set of <span class="math-inline">r</span> vertices from <span class="math-inline">V<sub>1</sub></span> is collectively incident on a set of <span class="math-inline">q</span> vertices from <span class="math-inline">V<sub>2</sub></span>. The maximum value of the number <span class="math-inline">r-q</span> taken over all values of <span class="math-inline">r</span> and all subsets of <span class="math-inline">V<sub>1</sub></span> is called the <strong><span style="color:#79B8FF;">deficiency</span></strong>, <span class="math-inline">δ(G)</span>.</p>
+<p>For the senator-committee problem, the table below shows us that <span class="math-inline">δ(G)=-1</span>.</p>
+<figure class="note-figure"><img src="../images/note-06/image15.png" alt="Picture 14" loading="lazy" class="note-img" width="465" height="211" style="width: min(100%, 465px); aspect-ratio: 465 / 211;" /></figure>
+<p>In terms of deficiency, we can re-write theorem 8.7 to state that a complete matching exists in a bipartite graph if and only if <span class="math-inline">δ(G)≤0</span>.</p>
+<p>Theorem 8.9: The maximal number of vertices is set <span class="math-inline">V<sub>1</sub></span> that can be matched into <span class="math-inline">V<sub>2</sub></span> is equal to the number of vertices in <span class="math-inline">V<sub>1</sub>-δ(G)</span>.</p>
+<p>The value <span class="math-inline">n(V<sub>1</sub>)-δ(G)</span> will thus give us the number of applicants we can hire for the applicant-posting problem.</p>
+
+<h2 id="coverings" class="note-heading">Coverings <a href="#coverings" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A set of edges in a graph is said to <strong><span style="color:#79B8FF;">cover</span></strong> the graph if every vertex in the graph is incident on at least one edge in the set. The set is called an <strong><span style="color:#79B8FF;">edge covering</span></strong>. For example, the set of edges of a connected graph itself forms a covering, as does a spanning tree or a Hamiltonian circuit.</p>
+<p>If the set is such that no edge can be removed without destroying the ability to cover the graph, the set is called a <strong><span style="color:#79B8FF;">minimal covering</span></strong>. The graphs below show two possible minimal coverings.</p>
+<figure class="note-figure"><img src="../images/note-06/image16.png" alt="Picture 15" loading="lazy" class="note-img" width="486" height="162" style="width: min(100%, 486px); aspect-ratio: 486 / 162;" /></figure>
+<p>There are several observations that can be made here:</p>
+
+<ul class="note-list">
+  <li>A covering exists if and only if the graph has no isolated vertices.
+  </li>
+  <li>A covering of an <span class="math-inline">n</span>-vertex graph will have at least <span class="math-inline">⌈<span class="math-frac"><span class="math-num">n</span><span class="math-den">2</span></span>⌉</span> edges.
+  </li>
+  <li>Every pendent edge in a graph must be included in every covering of the graph.
+  </li>
+  <li>Every covering contains a minimal covering.
+  </li>
+  <li>The set of edges <span class="math-inline">g</span> is a covering if and only if the degree for each vertex in <span class="math-inline">(G-g)≤(</span>the degree of the same vertex in <span class="math-inline">G)-1</span>.
+  </li>
+  <li>No minimal covering can contain a circuit. Thus, the minimal covering for an <span class="math-inline">n</span>-vertex graph can have at most <span class="math-inline">n-1</span> edges.
+  </li>
+  <li>A graph can have several minimal coverings. The number of edges in the smallest minimal covering is called the <strong><span style="color:#79B8FF;">covering number</span></strong>.
+  </li>
+</ul>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-05-chapter-05-planar-and-dual-graphs.html" class="prev">&larr; 05. Chapter 05: Planar and Dual Graphs</a>
+  <a href="note-07-chapter-09-directed-graphs.html" class="next">07. Chapter 09: Directed Graphs &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

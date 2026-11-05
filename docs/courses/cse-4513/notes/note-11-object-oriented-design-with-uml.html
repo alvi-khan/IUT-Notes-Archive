@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11. Object-Oriented Design with UML - CSE 4513 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4513</a><span>/</span><span class="current">11. Object-Oriented Design with UML</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4513: Software Engineering and Object-Oriented Design</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-software-engineering.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Software Engineering</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-software-development-life-cycle.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Software Development Life Cycle</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-software-size-estimation.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Software Size Estimation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-sdlc-models.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">SDLC Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-scrum.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Scrum</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-requirement-analysis-and-specification.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Requirement Analysis and Specifications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-user-interface-design.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">User Interface Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-software-design.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Software Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-solid.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">SOLID</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-component-principles.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Component Principles</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-object-oriented-design-with-uml.html" class="nav-link active">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Object-Oriented Design with UML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-design-patterns.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-clean-coding.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Clean Coding</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-debugging-and-unit-testing.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Debugging and Unit Testing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-version-control-system.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Version Control System</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-sofware-testing.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Software Testing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-open-source-compliance.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Open-Source Compliance</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-software-release-management.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Software Release Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-software-maintenance.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Software Maintenance</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 11</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4513</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204513%20%28Software%20Engineering%20and%20Object-Oriented%20Design%29/Notes/11.%20Object-Oriented%20Design%20with%20UML.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Object-Oriented Design with UML</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (26 sections)</summary>
+  <ul>
+    <li ><a href="#abstraction">Abstraction</a></li>
+<li ><a href="#multiple-inheritance">Multiple Inheritance</a></li>
+<li ><a href="#object-oriented-design">Object Oriented Design</a></li>
+<li ><a href="#uml-basics">UML Basics</a></li>
+<li ><a href="#uml-diagram-categories">UML Diagram Categories</a></li>
+<li ><a href="#use-case-diagrams">Use Case Diagrams</a></li>
+<li style="padding-left: 1rem;"><a href="#actors">Actors</a></li>
+<li style="padding-left: 1rem;"><a href="#use-cases">Use Cases</a></li>
+<li style="padding-left: 1rem;"><a href="#extends-and-includes-relationships">&lt;&lt;extends&gt;&gt; and &lt;&lt;includes&gt;&gt; Relationships</a></li>
+<li ><a href="#class-diagrams">Class Diagrams</a></li>
+<li style="padding-left: 1rem;"><a href="#classes-and-instances">Classes and Instances</a></li>
+<li style="padding-left: 1rem;"><a href="#class-notation">Class Notation</a></li>
+<li ><a href="#relationships">Relationships</a></li>
+<li style="padding-left: 1rem;"><a href="#dependencies">Dependencies</a></li>
+<li style="padding-left: 1rem;"><a href="#generalizations">Generalizations</a></li>
+<li style="padding-left: 1rem;"><a href="#association">Association</a></li>
+<li style="padding-left: 1rem;"><a href="#aggregations-and-compositions">Aggregations and Compositions</a></li>
+<li style="padding-left: 1rem;"><a href="#multiplicities">Multiplicities</a></li>
+<li ><a href="#object-diagram">Object Diagram</a></li>
+<li ><a href="#package-diagram">Package Diagram</a></li>
+<li ><a href="#sequence-diagram">Sequence Diagram</a></li>
+<li style="padding-left: 1rem;"><a href="#message-arrows">Message Arrows</a></li>
+<li ><a href="#activity-diagrams">Activity Diagrams</a></li>
+<li ><a href="#state-diagram">State Diagram</a></li>
+<li ><a href="#component-diagrams">Component Diagrams</a></li>
+<li ><a href="#deployment-diagram">Deployment Diagram</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="abstraction" class="note-heading">Abstraction <a href="#abstraction" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>An <strong><span class="highlight-cyan">abstract</span></strong> model is one that includes the most important details of a system while ignoring the less important ones.</p>
+<p>Abstraction allows us to <strong><span class="highlight-cyan">manage complexity</span></strong> by concentrating on essential characteristics that make an entity different from others.</p>
+<p>For example, if we are talking about an order processing system that has a salesman involved, we should not be concerned about which exact salesman will be present. The major point is that some salesman is there.</p>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="multiple-inheritance" class="note-heading">Multiple Inheritance <a href="#multiple-inheritance" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A single class can inherit from <strong><span class="highlight-cyan">multiple classes</span></strong>. However, we should not use this unless absolutely necessary, because it can quickly get messy.</p>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="object-oriented-design" class="note-heading">Object Oriented Design <a href="#object-oriented-design" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We use <strong><span class="highlight-cyan">object-oriented design</span></strong> because it makes managing the system easy. If we need to <strong><span class="highlight-cyan">add</span></strong> new features, having the existing system following an object-oriented design will make the work easy.</p>
+<p>Going back to the order processing system example, following an object-oriented design, we may have a <code>Customer</code> class involved. If we later decide to have multiple groups of customers, we can just create new classes that inherit from the <code>Customer</code> class. We do not have to modify, or even think about, the entire system.</p>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="uml-basics" class="note-heading">UML Basics <a href="#uml-basics" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The process of <strong><span class="highlight-cyan">modelling</span></strong> involves creating an abstraction of reality. As mentioned before, we ignore irrelevant details and only include relevant ones. What exactly is relevant depends on the <strong><span class="highlight-cyan">purpose</span></strong> of the model.</p>
+<p>Software is becoming increasing <strong><span class="highlight-cyan">complex</span></strong>. For large systems, there are sometimes millions of lines of code involved involving hundreds of developers. Sadly, code is sometimes difficult to understand for someone who did not write it. To deal with this and create a <strong><span class="highlight-cyan">simple representation</span></strong> of the complex system, we perform modelling.</p>
+<p>The <strong><span class="highlight-cyan">Unified Modelling Language</span></strong> (UML) is a modelling language used to express and design documents and software. It is particularly useful for object-oriented design. It works independently to the implementation language.</p>
+<p>The industry looks for techniques to <strong><span class="highlight-cyan">automate</span></strong> the production of software to <strong><span class="highlight-cyan">improve quality</span></strong> and <strong><span class="highlight-cyan">reduce cost</span></strong> and <strong><span class="highlight-cyan">time-to-market</span></strong>. Businesses also seek techniques to manage the <strong><span class="highlight-cyan">complexity</span></strong> of systems. UML was designed to do exactly this.</p>
+
+<ul class="note-list">
+  <li>It has an <strong><span class="highlight-cyan">open standard</span></strong>, <strong><span class="highlight-cyan">graphical notation</span></strong> for specifying, visualizing, constructing and documenting software systems.
+  </li>
+  <li>It <strong><span class="highlight-cyan">increases understanding</span></strong> of the product for customers and developers.
+  </li>
+  <li>It supports <strong><span class="highlight-cyan">diverse application areas</span></strong>.
+  </li>
+  <li>It is supported in many <strong><span class="highlight-cyan">software packages</span></strong>.
+  </li>
+</ul>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="uml-diagram-categories" class="note-heading">UML Diagram Categories <a href="#uml-diagram-categories" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are mainly two categories of UML diagrams:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Structure Diagrams
+  </li>
+  <li>Behavioural Diagrams
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-11/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="529" height="392" style="width: min(100%, 529px); aspect-ratio: 529 / 392;" /></figure>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="use-case-diagrams" class="note-heading">Use Case Diagrams <a href="#use-case-diagrams" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Use Case Diagrams</span></strong> are used during requirements elicitation to represent <strong><span class="highlight-cyan">external behaviour</span></strong>.</p>
+<p>It mainly consists of two things, actors and use cases. <strong><span class="highlight-cyan">Actors</span></strong> are users of the system. These are not necessarily humans. They can be other systems as well. <strong><span class="highlight-cyan">Use cases</span></strong> are sequences of interactions for a type of functionality.</p>
+<p>The advantages of using use case diagrams are:</p>
+
+<ul class="note-list">
+  <li>Use case diagrams give a graphical overview of the <strong><span class="highlight-cyan">actors</span></strong> involved in the system, different <strong><span class="highlight-cyan">functions</span></strong> used by the actors and how functions <strong><span class="highlight-cyan">interact</span></strong>.
+  </li>
+  <li>They make it easier to <strong><span class="highlight-cyan">determine new requirements</span></strong>. New use cases often generate new requirements as the system is analysed and the design formed.
+  </li>
+  <li>They make it easier to <strong><span class="highlight-cyan">communicate</span></strong> with clients, since they are so simple.
+  </li>
+  <li>They allow us to <strong><span class="highlight-cyan">generate test cases</span></strong>. Test cases are usually created for each use case.
+  </li>
+</ul>
+
+<h3 id="actors" class="note-heading">Actors <a href="#actors" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-11/image4.svg" alt="Picture 9" loading="lazy" class="note-img" width="62" height="108" style="width: min(100%, 62px); aspect-ratio: 62 / 108;" /></figure>
+<p>An <strong><span class="highlight-cyan">actor</span></strong> models an <strong><span class="highlight-cyan">external entity</span></strong> which communicates with the system. This could be a user, an external system or a physical environment. An actor has a <strong><span class="highlight-cyan">unique name</span></strong> and an optional <strong><span class="highlight-cyan">description</span></strong>.</p>
+<p>For example, a passenger on a train is an actor for the train system as is a GPS satellite that provides a system with GPS coordinates.</p>
+
+<h3 id="use-cases" class="note-heading">Use Cases <a href="#use-cases" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-11/image6.svg" alt="Picture 10" loading="lazy" class="note-img" width="103" height="73" style="width: min(100%, 103px); aspect-ratio: 103 / 73;" /></figure>
+<p>A <strong><span class="highlight-cyan">use case</span></strong> represents a class of <strong><span class="highlight-cyan">functionality</span></strong> provided by the system as an <strong><span class="highlight-cyan">event flow</span></strong>. A use case consists of:</p>
+
+<ul class="note-list">
+  <li>A <strong><span class="highlight-cyan">unique name</span></strong>
+  </li>
+  <li>Participating <strong><span class="highlight-cyan">actors</span></strong>
+  </li>
+  <li><strong><span class="highlight-cyan">Entry</span></strong> and <strong><span class="highlight-cyan">exit conditions</span></strong>
+  </li>
+  <li><strong><span class="highlight-cyan">Flow</span></strong> of events
+  </li>
+  <li><strong><span class="highlight-cyan">Special Requirements</span></strong>
+  </li>
+</ul>
+<p>For example, take the <code>PurchaseTicket</code> use case.</p>
+<p>Name:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Purchase Ticket</p>
+<p>Participating Actor:&nbsp;&nbsp;&nbsp;&nbsp;Passenger</p>
+<p>Entry Condition:&nbsp;&nbsp;&nbsp;&nbsp;Passenger standing in front of ticket distributor.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Passenger has sufficient money to purchase a ticket.</p>
+<p>Exit Condition:&nbsp;&nbsp;&nbsp;&nbsp;Passenger has a ticket.</p>
+<p>Event Flow:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. Passenger selects the number of zones to travel.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. Distributor displays the amount due.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3. Passenger inserts money of at least due amount.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4. Distributor returns change.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5. Distributor issues ticket.</p>
+<p>Exceptional Cases:&nbsp;&nbsp;&nbsp;&nbsp;1. Insufficient tickets.</p>
+
+<h3 id="extends-and-includes-relationships" class="note-heading"><code>&lt;&lt;extends&gt;&gt;</code> and <code>&lt;&lt;includes&gt;&gt;</code> Relationships <a href="#extends-and-includes-relationships" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Use cases may have special relationships between them. These fall into one of two categories:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><code>&lt;&lt;extends&gt;&gt;</code> relationships
+  </li>
+  <li><code>&lt;&lt;includes&gt;&gt;</code> relationships
+  </li>
+</ol>
+<p>An <code><strong><span class="highlight-cyan">&lt;&lt;extends&gt;&gt;</span></strong></code> relationship is one that is <strong><span class="highlight-cyan">seldom put to use</span></strong>. These tend to deal with exceptional cases, so they are factored out of the main event flow for simplicity. <code>&lt;&lt;extends&gt;&gt;</code> relationships are represented by a directional arrow from the extended use case to the main use case.</p>
+<figure class="note-figure"><img src="../images/note-11/image8.svg" alt="Picture 11" loading="lazy" class="note-img" width="399" height="275" style="width: min(100%, 399px); aspect-ratio: 399 / 275;" /></figure>
+<p>An <code><strong><span class="highlight-cyan">&lt;&lt;include</span><span class="highlight-cyan">s</span><span class="highlight-cyan">&gt;&gt;</span></strong></code> relationship is one that the main use case <strong><span class="highlight-cyan">cannot function without</span></strong>. It is absolutely necessary. The only reason it is being factored out is so that it can be reused elsewhere. An <code>&lt;&lt;includes&gt;&gt;</code> relationship is represented by a directional arrow from the main use case to the extended use case.</p>
+<figure class="note-figure"><img src="../images/note-11/image10.svg" alt="Picture 12" loading="lazy" class="note-img" width="250" height="397" style="width: min(100%, 250px); aspect-ratio: 250 / 397;" /></figure>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="class-diagrams" class="note-heading">Class Diagrams <a href="#class-diagrams" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Class diagrams</span></strong> give an overview of a system by showing its <strong><span class="highlight-cyan">classes</span></strong> and the <strong><span class="highlight-cyan">relationships</span></strong> among them. Class diagrams are <strong><span class="highlight-cyan">static</span></strong>. They display what <strong><span class="highlight-cyan">interacts</span></strong> but not what <strong><span class="highlight-cyan">happens</span></strong> when they interact.</p>
+<p>Class diagrams also show <strong><span class="highlight-cyan">attributes</span></strong> and <strong><span class="highlight-cyan">operations</span></strong> of each class. They are a good way to describe the overall <strong><span class="highlight-cyan">architecture</span></strong> of the system components.</p>
+
+<h3 id="classes-and-instances" class="note-heading">Classes and Instances <a href="#classes-and-instances" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">class</span></strong> represents a concept. It encapsulates <strong><span class="highlight-cyan">states</span></strong> and <strong><span class="highlight-cyan">behaviours</span></strong>. Each attribute has a type and each behaviour has a signature. The class <strong><span class="highlight-cyan">name</span></strong> is the only mandatory information.</p>
+<figure class="note-figure"><img src="../images/note-11/image12.svg" alt="Picture 13" loading="lazy" class="note-img" width="216" height="99" style="width: min(100%, 216px); aspect-ratio: 216 / 99;" /></figure>
+<p>An <strong><span class="highlight-cyan">instance</span></strong> represents a phenomenon. The name of an instance is underlined and may contain the class of the instance. The attributes are represented with their values.</p>
+<figure class="note-figure"><img src="../images/note-11/image14.svg" alt="Picture 14" loading="lazy" class="note-img" width="208" height="137" style="width: min(100%, 208px); aspect-ratio: 208 / 137;" /></figure>
+
+<h3 id="class-notation" class="note-heading">Class Notation <a href="#class-notation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Classes</span></strong> are denoted with <strong><span class="highlight-cyan">rectangles</span></strong> divided into three parts:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The class <strong><span class="highlight-cyan">name</span></strong>
+  </li>
+  <li>The <strong><span class="highlight-cyan">attributes</span></strong>
+  </li>
+  <li>The <strong><span class="highlight-cyan">operations</span></strong>
+  </li>
+</ol>
+<p>Each of these has a modifier:</p>
+
+<ul class="note-list">
+  <li>Private:&nbsp;&nbsp;&nbsp;&nbsp;<code>-</code>
+  </li>
+  <li>Public:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>+</code>
+  </li>
+  <li>Protected:&nbsp;&nbsp;&nbsp;&nbsp;<code>#</code>
+  </li>
+  <li>Static:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Underlined
+  </li>
+  <li>Abstract:&nbsp;&nbsp;&nbsp;&nbsp;Name in italics
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-11/image16.svg" alt="Picture 15" loading="lazy" class="note-img" width="370" height="160" style="width: min(100%, 370px); aspect-ratio: 370 / 160;" /></figure>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="relationships" class="note-heading">Relationships <a href="#relationships" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In UML, <strong><span class="highlight-cyan">object interconnections</span></strong>, both logical and physical, are modelled as <strong><span class="highlight-cyan">relationships</span></strong>.</p>
+<p>There are three kinds of relationships:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Dependencies
+  </li>
+  <li>Generalizations
+  </li>
+  <li>Associations
+  </li>
+</ol>
+
+<h3 id="dependencies" class="note-heading">Dependencies <a href="#dependencies" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">dependency</span></strong> is when one element requires another element to be able to function.</p>
+<p>In the diagram below, <code>CourseSchedule</code> has a <code>Course</code> object as a parameter in two different functions, so <code>CourseSchedule</code> is dependent on <code>Course</code>.</p>
+<figure class="note-figure"><img src="../images/note-11/image18.svg" alt="Picture 16" loading="lazy" class="note-img" width="299" height="87" style="width: min(100%, 299px); aspect-ratio: 299 / 87;" /></figure>
+
+<h3 id="generalizations" class="note-heading">Generalizations <a href="#generalizations" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">generalization</span></strong> connects a <strong><span class="highlight-cyan">subclass</span></strong> to its <strong><span class="highlight-cyan">superclass</span></strong>. It indicates an <strong><span class="highlight-cyan">inheritance</span></strong> of attributes and behaviours from the superclass to the subclass and indicates a specialization in the subclass of the more general superclass.</p>
+<figure class="note-figure"><img src="../images/note-11/image20.svg" alt="Picture 17" loading="lazy" class="note-img" width="106" height="158" style="width: min(100%, 106px); aspect-ratio: 106 / 158;" /></figure>
+<p>UML allows <strong><span class="highlight-cyan">multiple inheritance</span></strong>, even though some programming languages do not.</p>
+<figure class="note-figure"><img src="../images/note-11/image22.svg" alt="Picture 18" loading="lazy" class="note-img" width="261" height="157" style="width: min(100%, 261px); aspect-ratio: 261 / 157;" /></figure>
+
+<h3 id="association" class="note-heading">Association <a href="#association" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>An <strong><span class="highlight-cyan">association</span></strong> denotes two classes in a model that communicate with each other in some way.</p>
+<figure class="note-figure"><img src="../images/note-11/image24.svg" alt="Picture 19" loading="lazy" class="note-img" width="277" height="57" style="width: min(100%, 277px); aspect-ratio: 277 / 57;" /></figure>
+<p>We can indicate the <strong><span class="highlight-cyan">multiplicity</span></strong> of an association by adding the multiplicities to the line denoting an association.</p>
+<figure class="note-figure"><img src="../images/note-11/image26.svg" alt="Picture 20" loading="lazy" class="note-img" width="332" height="57" style="width: min(100%, 332px); aspect-ratio: 332 / 57;" /></figure>
+<p>We can also indicate the behaviour or <strong><span class="highlight-cyan">role</span></strong> of an object in the association using a <strong><span class="highlight-cyan">role</span><span class="highlight-cyan"> </span><span class="highlight-cyan">name</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-11/image28.svg" alt="Picture 21" loading="lazy" class="note-img" width="332" height="62" style="width: min(100%, 332px); aspect-ratio: 332 / 62;" /></figure>
+<p>The association can have a <strong><span class="highlight-cyan">name</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-11/image30.svg" alt="Picture 22" loading="lazy" class="note-img" width="332" height="57" style="width: min(100%, 332px); aspect-ratio: 332 / 57;" /></figure>
+<p>We can even have <strong><span class="highlight-cyan">multiple associations</span></strong> between classes.</p>
+<figure class="note-figure"><img src="../images/note-11/image32.svg" alt="Picture 23" loading="lazy" class="note-img" width="332" height="73" style="width: min(100%, 332px); aspect-ratio: 332 / 73;" /></figure>
+
+<h3 id="aggregations-and-compositions" class="note-heading">Aggregations and Compositions <a href="#aggregations-and-compositions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>An <strong><span class="highlight-cyan">aggregation</span></strong> is a special association which indicates that a <strong><span class="highlight-cyan">constituent part</span></strong> can exist independently from the <strong><span class="highlight-cyan">aggregated whole</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-11/image34.svg" alt="Picture 24" loading="lazy" class="note-img" width="332" height="123" style="width: min(100%, 332px); aspect-ratio: 332 / 123;" /></figure>
+<p>A <strong><span class="highlight-cyan">composition</span></strong> indicates an <strong><span class="highlight-cyan">ownership</span></strong>, where the <strong><span class="highlight-cyan">part</span></strong> lives and dies with the <strong><span class="highlight-cyan">whole</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-11/image36.svg" alt="Picture 25" loading="lazy" class="note-img" width="332" height="171" style="width: min(100%, 332px); aspect-ratio: 332 / 171;" /></figure>
+
+<h3 id="multiplicities" class="note-heading">Multiplicities <a href="#multiplicities" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Multiplicities</span></strong> in associations can be of four types:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th colspan="3"><p><strong>Multiplicities</strong></p></th><th><p><strong>Meaning</strong></p></th></tr></thead><tbody><tr><td colspan="3"><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0..1</span></span></div></td><td><p>Zero or one instance. The notation <span class="math-inline"><span class="math-run math-style-p">n..m</span></span> indicates <span class="math-inline"><span class="math-run math-style-p">n</span></span> to <span class="math-inline"><span class="math-run math-style-p">m</span></span> instances.</p></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0..*</span></span></div></td><td><p>or</p></td><td><div class="math-block"><span class="math-inline">*</span></div></td><td><p>No limit on the number of instances (including none).</p></td></tr><tr><td colspan="3"><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><p>Exactly one instance.</p></td></tr><tr><td colspan="3"><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1..*</span></span></div></td><td><p>At least one instance.</p></td></tr></tbody></table></div><p><br></p>
+<p>Example</p>
+<figure class="note-figure"><img src="../images/note-11/image38.svg" alt="Picture 27" loading="lazy" class="note-img" width="574" height="231" style="width: min(100%, 560px); aspect-ratio: 574 / 231;" /></figure>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="object-diagram" class="note-heading">Object Diagram <a href="#object-diagram" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In a live application, we do not directly use classes, but rather <strong><span class="highlight-cyan">instances</span></strong> or <strong><span class="highlight-cyan">objects</span></strong> of the classes. A pictorial representation of the relationships between these objects at any point of time is called an <strong><span class="highlight-cyan">object diagram</span></strong>.</p>
+<p>An object diagram is similar to a class diagram and uses similar notations for relationships. It reflects the picture of how classes interact with each other at <strong><span class="highlight-cyan">runtime</span></strong> and, in the actual system, how objects created at runtime are related to classes.</p>
+<p>The only difference is that a class diagram shows a class with <strong><span class="highlight-cyan">attributes</span></strong> and <strong><span class="highlight-cyan">methods</span></strong> without any values, while in the object diagram, they do have <strong><span class="highlight-cyan">values</span></strong>.</p>
+<p>For example, consider the following class diagram:</p>
+<figure class="note-figure"><img src="../images/note-11/image40.svg" alt="Picture 28" loading="lazy" class="note-img" width="414" height="123" style="width: min(100%, 414px); aspect-ratio: 414 / 123;" /></figure>
+<p>For this class diagram, we may get the following object diagram:</p>
+<figure class="note-figure"><img src="../images/note-11/image42.svg" alt="Picture 29" loading="lazy" class="note-img" width="471" height="263" style="width: min(100%, 471px); aspect-ratio: 471 / 263;" /></figure>
+<p>The object diagram also shows the <strong><span class="highlight-cyan">name</span></strong> of the instantiated objects, separated from the class name by a ‘<code>:</code>’ and <strong><span class="highlight-cyan">underlined</span></strong> to indicate instantiation.</p>
+<p>We should use object diagrams as a means of <strong><span class="highlight-cyan">debugging</span></strong> the functionality of the system and <strong><span class="highlight-cyan">check</span><span class="highlight-cyan">ing</span></strong> whether the system has been designed as per the <strong><span class="highlight-cyan">requirements</span></strong> and behaves how the business functionality needs the system to respond.</p>
+<p>We should avoid representing all the objects of the system though, since things can quickly become complex.</p>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="package-diagram" class="note-heading">Package Diagram <a href="#package-diagram" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>To organize complex class diagrams, we can <strong><span class="highlight-cyan">group classes</span></strong> into <strong><span class="highlight-cyan">packages</span></strong>. Thus, a package is a collection of logically related UML elements.</p>
+<p>Packages appear as <strong><span class="highlight-cyan">rectangles</span></strong> with <strong><span class="highlight-cyan">small tabs</span></strong> at the top. The package <strong><span class="highlight-cyan">name</span></strong> is on the tab or inside the rectangle. <strong><span class="highlight-cyan">Dotted arrows</span></strong> show dependencies, where if one package changes, it would force the other package to change as well.</p>
+<figure class="note-figure"><img src="../images/note-11/image44.svg" alt="Picture 30" loading="lazy" class="note-img" width="347" height="222" style="width: min(100%, 347px); aspect-ratio: 347 / 222;" /></figure>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="sequence-diagram" class="note-heading">Sequence Diagram <a href="#sequence-diagram" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span class="highlight-cyan">sequence diagram</span></strong> captures the <strong><span class="highlight-cyan">behaviour</span></strong> of a single scenario. It is very useful for the implementation state.</p>
+<p>A sequence diagram shows a number of example objects, represented as rectangles with their class names, and the messages that are exchanged between these objects, represented as directional arrows. It depicts the sequence of <strong><span class="highlight-cyan">actions</span></strong> that occur in the system.</p>
+<p>A sequence diagram is <strong><span class="highlight-cyan">two-dimensional</span></strong> in nature. On the horizontal axis, we have the life of the objects it represents, while on the vertical axis, it shows the sequence of the creation or invocations of these objects.</p>
+<p>The different parts of a sequence diagram can be seen in the diagrams below:</p>
+<figure class="note-figure"><img src="../images/note-11/image46.svg" alt="Picture 31" loading="lazy" class="note-img" width="288" height="201" style="width: min(100%, 288px); aspect-ratio: 288 / 201;" /></figure>
+<figure class="note-figure"><img src="../images/note-11/image48.svg" alt="Picture 32" loading="lazy" class="note-img" width="451" height="243" style="width: min(100%, 451px); aspect-ratio: 451 / 243;" /></figure>
+<p><strong><span class="highlight-cyan">Lifelines</span></strong> show the duration for which an object is alive, while the <strong><span class="highlight-cyan">activation bars</span></strong> show the duration for which an object is actively taking part in the system, meaning an instance of the object exists.</p>
+
+<h3 id="message-arrows" class="note-heading">Message Arrows <a href="#message-arrows" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A message has the following format:</p>
+<p><code>attribute = message_name(arguments) : return_type</code></p>
+<p>All parts except the <code>message_name</code> are optional.</p>
+<p>Message Arrows can actually be of several types:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Synchronous</span></strong> – These are messages where the sender waits for response before carrying on with other messages.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-11/image50.svg" alt="Picture 33" loading="lazy" class="note-img" width="136" height="24" style="width: min(100%, 136px); aspect-ratio: 136 / 24;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;" start="2">
+  <li><strong><span class="highlight-cyan">Asynchronous</span></strong> – These are messages where the sender does not wait for a response.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-11/image52.svg" alt="Picture 34" loading="lazy" class="note-img" width="272" height="28" style="width: min(100%, 272px); aspect-ratio: 272 / 28;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;" start="3">
+  <li><strong><span class="highlight-cyan">Return</span></strong> – These messages indicate that the message’s receiver is done processing the message and is returning control to the message caller.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-11/image54.svg" alt="Picture 35" loading="lazy" class="note-img" width="136" height="24" style="width: min(100%, 136px); aspect-ratio: 136 / 24;" /></figure>
+<p><strong><span class="highlight-cyan"><br></span></strong></p>
+
+<ol class="note-list" style="list-style-type: decimal;" start="4">
+  <li><strong><span class="highlight-cyan">Participant Creation</span></strong> – Objects do not always live for the entire duration of the sequence. These messages are used to create objects.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-11/image56.svg" alt="Picture 36" loading="lazy" class="note-img" width="251" height="113" style="width: min(100%, 251px); aspect-ratio: 251 / 113;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;" start="5">
+  <li><strong><span class="highlight-cyan">Participant Destruction</span></strong> – These messages are used to destroy objects.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-11/image58.svg" alt="Picture 38" loading="lazy" class="note-img" width="160" height="113" style="width: min(100%, 160px); aspect-ratio: 160 / 113;" /></figure>
+
+<ol class="note-list" style="list-style-type: decimal;" start="6">
+  <li><strong><span class="highlight-cyan">Reflexive</span></strong> – These are messages that an object sends to itself.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-11/image60.svg" alt="Picture 39" loading="lazy" class="note-img" width="126" height="113" style="width: min(100%, 126px); aspect-ratio: 126 / 113;" /></figure>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="activity-diagrams" class="note-heading">Activity Diagrams <a href="#activity-diagrams" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>An <strong><span class="highlight-cyan">activity diagram</span></strong> is just a fancy flowchart. It displays the <strong><span class="highlight-cyan">flow of activities</span></strong> involved in a single process.</p>
+<figure class="note-figure"><img src="../images/note-11/image62.svg" alt="Picture 5" loading="lazy" class="note-img" width="317" height="756" style="width: min(100%, 317px); aspect-ratio: 317 / 756;" /></figure>
+<p>The parts of an activity diagram are:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">States</span></strong> – These describe what is being processed. They are indicated by boxes with rounded corners.
+  </li>
+  <li><strong><span class="highlight-cyan">Swim Lanes</span></strong> – These indicate which object is responsible for which activity.
+  </li>
+  <li><strong><span class="highlight-cyan">Branch</span></strong> – These are for transitions that branch. They are indicated by a diamond.
+  </li>
+  <li><strong><span class="highlight-cyan">Fork</span></strong> – These are for transitions that fork into parallel activities. They are indicated by solid bars.
+  </li>
+  <li><strong><span class="highlight-cyan">Start</span></strong> and <strong><span class="highlight-cyan">End</span></strong>
+  </li>
+</ul>
+<p><br></p>
+
+<h2 id="state-diagram" class="note-heading">State Diagram <a href="#state-diagram" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">State diagrams</span></strong> are used to describe the <strong><span class="highlight-cyan">behaviour</span></strong> of the system. They describe all possible <strong><span class="highlight-cyan">states</span></strong> of an <strong><span class="highlight-cyan">object</span></strong> as an event occurs.</p>
+<figure class="note-figure"><img src="../images/note-11/image64.svg" alt="Picture 45" loading="lazy" class="note-img" width="351" height="130" style="width: min(100%, 351px); aspect-ratio: 351 / 130;" /></figure>
+<p>A state diagram includes the following parts:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Initial State</span></strong> – This is the starting point of a state diagram. It is denoted as a black circle.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-11/image66.svg" alt="Picture 40" loading="lazy" class="note-img" width="30" height="30" style="width: min(100%, 30px); aspect-ratio: 30 / 30;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">State</span></strong> – These represent the state of an object at an instance of time. It is denoted as a rounded rectangle.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-11/image68.svg" alt="Picture 41" loading="lazy" class="note-img" width="107" height="76" style="width: min(100%, 107px); aspect-ratio: 107 / 76;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Transition</span></strong> – These are arrows that indicate an object is transitioning from one state to another. The trigger event is shown above the arrow.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-11/image70.svg" alt="Picture 42" loading="lazy" class="note-img" width="165" height="25" style="width: min(100%, 165px); aspect-ratio: 165 / 25;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Self-Transitions</span></strong> – Sometimes, an object may be required to perform some action when it recognizes an event, but it ends up in the same state.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-11/image72.svg" alt="Picture 43" loading="lazy" class="note-img" width="144" height="76" style="width: min(100%, 144px); aspect-ratio: 144 / 76;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Final State</span></strong> – This is the end of the state diagram. It is indicated by a bull’s eye symbol.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-11/image74.svg" alt="Picture 44" loading="lazy" class="note-img" width="30" height="30" style="width: min(100%, 30px); aspect-ratio: 30 / 30;" /></figure>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="component-diagrams" class="note-heading">Component Diagrams <a href="#component-diagrams" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span class="highlight-cyan">component diagram</span></strong> displays the structural relationship of the components in a software system. These are mostly used when working with complex systems with many components. Components communicate with each other using <strong><span class="highlight-cyan">interfaces</span></strong>. The interfaces are linked using <strong><span class="highlight-cyan">connectors</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-11/image76.svg" alt="Picture 46" loading="lazy" class="note-img" width="341" height="376" style="width: min(100%, 341px); aspect-ratio: 341 / 376;" /></figure>
+<p>A component diagram has the following parts:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Component</span></strong> – These are shown using rectangles with two bars to the upper left.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-11/image78.svg" alt="Picture 4" loading="lazy" class="note-img" width="106" height="64" style="width: min(100%, 106px); aspect-ratio: 106 / 64;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Dependencies</span></strong> – These are shown with dashed arrows.
+  </li>
+  <li><strong><span class="highlight-cyan">Interfaces</span></strong> – These are shown as a circle with a solid line connected to the component.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-11/image80.svg" alt="Picture 5" loading="lazy" class="note-img" width="174" height="64" style="width: min(100%, 174px); aspect-ratio: 174 / 64;" /></figure>
+<p>A component diagram is very similar to a package diagram.</p>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="deployment-diagram" class="note-heading">Deployment Diagram <a href="#deployment-diagram" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span class="highlight-cyan">deployment diagram</span></strong> shows the physical architecture of the hardware and software of the <strong><span class="highlight-cyan">deployed system</span></strong>. There are <strong><span class="highlight-cyan">nodes</span></strong>, which typically contain components, packages or some kind of computational unit, such as a machine or device. The <strong><span class="highlight-cyan">physical relationship</span></strong> between software and hardware in the delivered system can explain how the system interacts with the external environment.</p>
+<p>Deployment diagrams are usually useful when the software is deployed across <strong><span class="highlight-cyan">multiple machines</span></strong>, each with its own, unique configuration.</p>
+<figure class="note-figure"><img src="../images/note-11/image82.svg" alt="Picture 4" loading="lazy" class="note-img" width="549" height="357" style="width: min(100%, 549px); aspect-ratio: 549 / 357;" /></figure>
+<p>In UML, a deployment diagram models the <strong><span class="highlight-cyan">physical deployment</span></strong> of artifacts on nodes. For example, for a website, we would show hardware components as nodes, what software components (artifacts) run on each node and how the different pieces are connected.</p>
+<p>The nodes appear as <strong><span class="highlight-cyan">boxes</span></strong> and the artifacts allocated to each node appear as <strong><span class="highlight-cyan">rectangles</span></strong> within the boxes. Nodes can have <strong><span class="highlight-cyan">subnodes</span></strong>, which appear as nested boxes. A single node may represent multiple physical nodes.</p>
+<p>There are two types of nodes:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Device Node
+  </li>
+  <li>Execution Environment Node
+  </li>
+</ol>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-10-component-principles.html" class="prev">&larr; 10. Component Principles</a>
+  <a href="note-12-design-patterns.html" class="next">12. Design Patterns &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

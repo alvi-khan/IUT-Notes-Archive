@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07. Android Permissions - CSE 4643 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4643</a><span>/</span><span class="current">07. Android Permissions</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4643: Mobile Application Development</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-types-of-mobile-applications.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Types of Mobile Applications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-android-versions.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Android Versions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-android-overview.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Android Overview</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-android-development-tools.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Android Development Tools</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-activities-and-intents.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Activities and Intents</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-android-basic-user-interface.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Android Basic User Interface: Layouts Overview</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-android-permissions.html" class="nav-link active">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Android Permissions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-android-data-storage-and-access.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Android Data Storage and Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-mobile-application-development-challenges.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Mobile Application Development Challenges</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-mobile-cloud-computing.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Mobile Cloud Computing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-android-sensors.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Android Sensors</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 07</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4643</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204643%20%28Mobile%20Application%20Development%29/Notes/07.%20Android%20Permissions.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Android Permissions</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (7 sections)</summary>
+  <ul>
+    <li ><a href="#permission-types">Permission Types</a></li>
+<li style="padding-left: 1rem;"><a href="#install-time-permissions">Install-Time Permissions</a></li>
+<li style="padding-left: 1rem;"><a href="#runtime-permissions">Runtime Permissions</a></li>
+<li ><a href="#workflow-of-permissions">Workflow of Permissions</a></li>
+<li ><a href="#workflow">Workflow</a></li>
+<li ><a href="#code">Code</a></li>
+<li ><a href="#best-practices">Best Practices</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>In an attempt to maintain security, Android applications are run in a <strong><span class="highlight-cyan">sandbox</span></strong>. A sandbox is an isolated environment where programs are executed without affecting the system or platform. If the program wishes to use any data or features outside the sandbox, it must ask for permission.</p>
+<p>By default, no application has permission to perform any operations that might adversely affect the system, other applications or the user. If the application wishes to access resources (e.g. camera, storage, network) or information (e.g. contacts), it must request permission to do so. The user reserves the right to decide whether to grant the permission or not.</p>
+<p>The permissions that an application requires must be specified by the developer manually in the <code>AndroidManifest.xml</code> file.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">XML</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-markup">&lt;uses-permission android:name=&quot;android.permission.WRITE_EXTERNAL_STORAGE&quot;/&gt;
+&lt;uses-permission android:name=&quot;android.permission.READ_EXTERNAL_STORAGE&quot;/&gt;</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="permission-types" class="note-heading">Permission Types <a href="#permission-types" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Prior to Android 6.0 (API level 23), applications would have to request all the permissions it needed during <strong><span class="highlight-cyan">install time</span></strong>. If the user refused to give the application the permissions it requested, it would simply not be installed.</p>
+<p>If an installed application tried to perform an operation it did not have permission for (i.e. the permission had been revoked), it would <strong><span class="highlight-cyan">crash</span></strong>.</p>
+<p>The permissions given to an application can be viewed from <code>Settings → Apps</code> or using the adb command <code>adb shell pm list permissions -s</code>.</p>
+<p>From Android 6.0 onwards, the way permissions are handled has changed. Permissions have been divided into three types, install-time permissions, runtime permissions and special permissions.</p>
+<figure class="note-figure"><img src="../images/note-07/image2.svg" alt="Picture 2" loading="lazy" class="note-img" width="426" height="251" style="width: min(100%, 426px); aspect-ratio: 426 / 251;" /></figure>
+
+<h3 id="install-time-permissions" class="note-heading">Install-Time Permissions <a href="#install-time-permissions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Install-time permissions</span></strong> are requested when the application is first installed. These permissions are <strong><span class="highlight-cyan">normal permissions</span></strong> which cannot adversely affect the system, other applications or the user. A few examples are given below:</p>
+
+<ul class="note-list">
+  <li>ACCESS_LOCATION_EXTRA_COMMANDS
+  </li>
+  <li>ACCESS_NETWORK_STATE
+  </li>
+  <li>ACCESS_NOTIFICATION_POLICY
+  </li>
+  <li>ACCESS_WIFI_STATE
+  </li>
+  <li>BLUETOOTH
+  </li>
+  <li>BLUETOOTH_ADMIN
+  </li>
+  <li>BROADCAST_STICKY
+  </li>
+  <li>CHANGE_NETWORK_STATE
+  </li>
+  <li>CHANGE_WIFI_MULTICAST_STATE
+  </li>
+  <li>CHANGE_WIFI_STATE
+  </li>
+  <li>DISABLE_KEYGUARD
+  </li>
+  <li>EXPAND_STATUS_BAR
+  </li>
+  <li>GET_PACKAGE_SIZE
+  </li>
+  <li>INSTALL_SHORTCUT
+  </li>
+  <li>INTERNET
+  </li>
+  <li>KILL_BACKGROUND_PROCESSES
+  </li>
+  <li>MODIFY_AUDIO_SETTINGS
+  </li>
+  <li>NFC
+  </li>
+  <li>READ_SYNC_SETTINGS
+  </li>
+  <li>READ_SYNC_STATS
+  </li>
+  <li>RECEIVE_BOOT_COMPLETED
+  </li>
+  <li>REORDER_TASKS
+  </li>
+  <li>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+  </li>
+  <li>REQUEST_INSTALL_PACKAGES
+  </li>
+  <li>SET_ALARM
+  </li>
+  <li>SET_TIME_ZONE
+  </li>
+  <li>SET_WALLPAPER
+  </li>
+  <li>SET_WALLPAPER_HINTS
+  </li>
+  <li>TRANSMIT_IR
+  </li>
+  <li>UNINSTALL_SHORTCUT
+  </li>
+  <li>USE_FINGERPRINT
+  </li>
+  <li>VIBRATE
+  </li>
+  <li>WAKE_LOCK
+  </li>
+  <li>WRITE_SYNC_SETTINGS
+  </li>
+</ul>
+<p>Since dangerous permissions are not requested at install-time, users have more confidence in installing the application. This was the primary reason behind dividing the permissions into groups.</p>
+
+<h3 id="runtime-permissions" class="note-heading">Runtime Permissions <a href="#runtime-permissions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Runtime permissions</span></strong> are requested at the time when the application requires the permission. These permissions are also called <strong><span class="highlight-cyan">dangerous permissions</span></strong>, since they might adversely affect the system, other applications or the user. When an application requires one of these permissions, a dialog box is shown to the user requesting the permissions.</p>
+<p>Some runtime permissions include:</p>
+
+<ul class="note-list">
+  <li>CALENDAR: READ_CALENDAR, WRITE_CALENDAR
+  </li>
+  <li>CAMERA: CAMERA
+  </li>
+  <li>CONTACTS: READ_CONTACTS, WRITE_CONTACTS, GET_ACCOUNTS
+  </li>
+  <li>LOCATION: ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION
+  </li>
+  <li>MICROPHONE: RECORD_AUDIO
+  </li>
+  <li>PHONE: READ_PHONE_STATE, CALL_PHONE, READ_CALL_LOG, WRITE_CALL_LOG, ADD_VOICEMAIL, USE_SIP  PROCESS_OUTGOING_CALLS
+  </li>
+  <li>SENSORS: BODY_SENSORS
+  </li>
+  <li>SMS: SEND_SMS, RECEIVE_SMS, READ_SMS, RECEIVE_WAP_PUSH, RECEIVE_MMS
+  </li>
+  <li>STORAGE: READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE
+  </li>
+</ul>
+<p>Notice that the permissions are divided into several groups. These are called <strong><span class="highlight-cyan">permission groups</span></strong>. Permission groups are used to minimize the number of dialogs shown to the user. When a specific permission is requested by an application, the system shows a single dialog asking the user to grant permission for the entire group. Thus, instead of individually asking for 5 permissions, the system may simply ask if the user wishes to allow the application to access their SMS.</p>
+
+<h2 id="workflow-of-permissions" class="note-heading">Workflow of Permissions <a href="#workflow-of-permissions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We need to decide whether or not we should ask for a permission. There are cases where we might not need a permission to achieve a goal.</p>
+<p>For example, consider that we have an application that needs to access the user’s camera. This requires a permission. However, an alternative would be to use an <strong><span class="highlight-cyan">intent</span></strong> to launch the built-in camera application. This would bypass the need for this specific permission.</p>
+<p>Thus, we should only ask for a permission if there is no way to achieve our goal without the permission. If our only objective is to take a picture, we can use an intent to use the phones built-in camera application. However, if we plan on giving some <strong><span class="highlight-cyan">extra features</span></strong> to the camera, such as filters, we need to use our own camera interface, which means we have to ask for permission. Applications such as Instagram do this.</p>
+<p>If we do decide to use permissions, we first have to declare all the permissions in the <code>AndroidManifest.xml</code> file. Once this is done, we need to check if we are using any runtime permissions. If we are, we also need to write code to show the user a dialog asking for the permission at the moment we need the permissions.</p>
+
+<h2 id="workflow" class="note-heading">Workflow <a href="#workflow" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-07/image4.svg" alt="Picture 1" loading="lazy" class="note-img" width="598" height="314" style="width: min(100%, 560px); aspect-ratio: 598 / 314;" /></figure>
+<p>The entire process of requesting permissions is provided in the diagram above.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The first step is to <strong><span class="highlight-cyan">declare</span></strong> all the permissions our application will need in the <code>AndroidManifest.xml </code>file. This includes both normal permissions and runtime permissions.
+  </li>
+  <li>We should <strong><span class="highlight-cyan">design</span></strong> our application so that everything is very clear and self-explanatory. If our application requires access to the user’s camera, it should be very obvious that the application is doing this. We should not try to do anything immoral, such as tricking the user into giving us permission for something that they do not realize.
+  </li>
+  <li>For dangerous permissions, we should <strong><span class="highlight-cyan">wait for the user</span></strong> to request a specific action before asking for the permissions.
+  </li>
+  <li>The rest of the steps detail how to handle requesting dangerous permissions. When the user performs an action that requires a dangerous permission, we first need to check if our application <strong><span class="highlight-cyan">already has the permission</span></strong>. If it does, we can just go ahead with the functionality.
+  </li>
+  <li>If this is the first time the user has tried to perform the action, a <strong><span class="highlight-cyan">system dialog</span></strong> should be shown that requests the required permissions. This system dialog is standard and cannot be modified.
+  </li>
+  <li>It is possible that the user has previously been requested this permission and has <strong><span class="highlight-cyan">denied</span></strong> it. In that case, we should create a custom dialog to inform the user about <strong><span class="highlight-cyan">why</span></strong> we need the permission. After this, the system dialog requesting the permission can be shown again.
+  </li>
+  <li>If the user does not give us the required permission, we should <strong><span class="highlight-cyan">gracefully degrade</span></strong> the application’s experience, i.e. we should prevent the user from accessing the feature without doing anything drastic like crashing the application.
+  </li>
+</ol>
+<p><br></p>
+
+<h2 id="code" class="note-heading">Code <a href="#code" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">// check if we already have the permissions
+int requestCode = 0;
+String[] requiredPermissions = {Manifest.permission.ACCESS_COARSE_LOCATION,
+                                Manifest.permission.ACCESS_FINE_LOCATION};
+int permissionStatus = ContextCompat.checkSelfPermission(this,&#32;
+        requiredPermissions[0]);
+
+if (permissionStatus == PackageManager.PERMISSION_GRANTED) {
+    // start action
+}
+else if (ActivityCompat.shouldShowRequestPermissionRationale(this,
+        requiredPermissions[0])) {
+    // user has previously denied this permission
+    // show dialog with explanation
+    // this section MUST be asynchronous
+}
+else {
+    // this is the first time the user is trying this feature
+    // show system dialog requesting permission
+    ActivityCompat.requestPermissions(this, requiredPermissions,&#32;
+            requestCode);
+}</code></pre>
+</div>
+<p>In the above code, we have an array of permissions we require. The first thing we do is to check if we already have the permission we need. If we do, we can go forth normally, giving the user access to the feature.</p>
+<p>The else-if block is somewhat interesting. <code><em><span style="color:#B392F0;">shouldShowRequestPermissionRationale</span></em></code> only returns true if the user has <strong><span class="highlight-cyan">previously denied</span></strong> the required permission. In that case, we can do whatever we want to explain why we need the permission.</p>
+<p>Finally, if the <code><em><span style="color:#B392F0;">shouldShowRequestPermissionRationale</span></em></code> method returns false, it means this is the first time the user is performing this action. In this case, we show the system dialog to the user asking for the permission.</p>
+<p>The last stage is where things get a little tricky. The <code><span style="color:#79B8FF;">requestCode</span></code> variable is defined by us to keep track of which permission we are requesting. When the system dialog is closed, a new method is automatically run, the one provided below. We need the request code in this method.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@Override
+public void onRequestPermissionsResult(int requestCode, String[] permissions,
+                                       int[] grantResults) {
+    switch (requestCode) {
+        case requestCode1:
+            if (grantResults.length &gt; 0 &amp;&amp;
+                    grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                // user gave permission
+            }
+            else {
+                // user denied permission
+            }
+            return;
+        case requestCode2:
+            // more permission types
+    }
+}</code></pre>
+</div>
+<p>The <code><span style="color:#B392F0;">onRequestPermissionsResult</span></code> method is called whenever the system dialog is shown. Our app can ask for <strong><span class="highlight-cyan">multiple permissions</span></strong>, with each permission showing a separate system dialog and thus running this method separately. This is why we need to check the result code, which will allow us to identify which specific permission caused the method to be triggered.</p>
+<p><code><span style="color:#FFAB70;">grantResults</span></code> holds the user response for each of the permissions we asked for, i.e. <code><span style="color:#79B8FF;">requiredPermissions</span></code>. We have to first check the <strong><span class="highlight-cyan">length</span></strong> of <code><span style="color:#FFAB70;">grantResults</span></code>. This is because granting and denying are not the only choices for the user. They can also cancel the process (by pressing the back button for example), which will cause <code><span style="color:#FFAB70;">grantResults</span></code> to be empty.</p>
+<p>The <code><span style="color:#B392F0;">onRequestPermissionsResult</span></code> method is very complicated. This is happening because we are handling the request codes by ourselves. Instead, we could allow the <strong><span class="highlight-cyan">system</span></strong> to handle the process for us.</p>
+<p>To do this, we first need to create the method which will handle the results of the user’s decision.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">ActivityResultLauncher&lt;String&gt; requestPermissionLauncher =
+    registerForActivityResult(new ActivityResultContracts.RequestPermission(),&#32;
+                isGranted -&gt; {
+            if (isGranted) { }
+            else { }
+    });</code></pre>
+</div>
+<p>Since this is a custom method which we are binding to a variable, we can have a different variable for each of the permissions we need to request. However, keep in mind that this method will only be <strong><span class="highlight-cyan">run </span><span class="highlight-cyan">once</span></strong>, when the system dialog is shown requesting the user for permission.</p>
+<p>Next, we call this method in the else block of the original code.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">String[] requiredPermissions = {Manifest.permission.ACCESS_COARSE_LOCATION,
+        Manifest.permission.ACCESS_FINE_LOCATION};
+int permissionStatus = ContextCompat.checkSelfPermission(this,
+        requiredPermissions[0]);
+
+if (permissionStatus == PackageManager.PERMISSION_GRANTED) {
+}
+else if (ActivityCompat.shouldShowRequestPermissionRationale(this,
+        requiredPermissions[0])) {
+}
+else {
+    requestPermissionLauncher.launch(requiredPermissions[0]);
+}</code></pre>
+</div>
+
+<h2 id="best-practices" class="note-heading">Best Practices <a href="#best-practices" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<ul class="note-list">
+  <li>Only use permissions absolutely necessary for the application.
+  </li>
+  <li>Pay attention to permissions required by libraries
+  </li>
+  <li>Be transparent about what permissions are being requested and why.
+  </li>
+  <li>Make it obvious when sensitive information is being accessed, e.g. by providing an indicator when the camera or microphone is being accessed. This will help gain the confidence of the user that the application is not trying to be secretive.
+  </li>
+</ul>
+<p>Additional information about best practices for permission usage can be found <a href="https://developer.android.com/training/permissions/usage-notes" target="_blank" rel="noopener" class="doc-link">here</a>.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-06-android-basic-user-interface.html" class="prev">&larr; 06. Android Basic User Interface: Layouts Overview</a>
+  <a href="note-08-android-data-storage-and-access.html" class="next">08. Android Data Storage and Access &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

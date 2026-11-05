@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09. SOLID - CSE 4513 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4513</a><span>/</span><span class="current">09. SOLID</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4513: Software Engineering and Object-Oriented Design</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-software-engineering.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Software Engineering</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-software-development-life-cycle.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Software Development Life Cycle</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-software-size-estimation.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Software Size Estimation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-sdlc-models.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">SDLC Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-scrum.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Scrum</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-requirement-analysis-and-specification.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Requirement Analysis and Specifications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-user-interface-design.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">User Interface Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-software-design.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Software Design</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-solid.html" class="nav-link active">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">SOLID</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-component-principles.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Component Principles</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-object-oriented-design-with-uml.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Object-Oriented Design with UML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-design-patterns.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-clean-coding.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Clean Coding</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-debugging-and-unit-testing.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Debugging and Unit Testing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-version-control-system.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Version Control System</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-sofware-testing.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Software Testing</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-open-source-compliance.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Open-Source Compliance</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-software-release-management.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Software Release Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-software-maintenance.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Software Maintenance</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 09</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4513</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204513%20%28Software%20Engineering%20and%20Object-Oriented%20Design%29/Notes/09.%20SOLID.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">SOLID</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (9 sections)</summary>
+  <ul>
+    <li ><a href="#principles">Principles</a></li>
+<li ><a href="#single-responsibility-principle">Single Responsibility Principle</a></li>
+<li style="padding-left: 1rem;"><a href="#cohesion-and-coupling">Cohesion and Coupling</a></li>
+<li style="padding-left: 1rem;"><a href="#responsibilities">Responsibilities</a></li>
+<li style="padding-left: 1rem;"><a href="#summary">Summary</a></li>
+<li ><a href="#open-closed-principle">Open/Closed Principle</a></li>
+<li ><a href="#liskov-substitution-principle">Liskov Substitution Principle</a></li>
+<li ><a href="#interface-segregation-principle">Interface Segregation Principle</a></li>
+<li ><a href="#dependency-inversion-principle">Dependency Inversion Principle</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="principles" class="note-heading">Principles <a href="#principles" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>SOLID consists of 5 principles:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Single Responsibility Principle</span></strong> (SRP)
+  </li>
+  <li><strong><span class="highlight-cyan">Open/Close Principle</span></strong> (OCP)
+  </li>
+  <li><strong><span class="highlight-cyan">Liskov Substitution Principle</span></strong> (LSP)
+  </li>
+  <li><strong><span class="highlight-cyan">Interface Segregation Principle</span></strong> (ISP)
+  </li>
+  <li><strong><span class="highlight-cyan">Dependency Inversion Principle</span></strong> (DIP)
+  </li>
+</ol>
+<p><br></p>
+
+<h2 id="single-responsibility-principle" class="note-heading">Single Responsibility Principle <a href="#single-responsibility-principle" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The Single Responsibility Principle (SRP) states that every <strong><span class="highlight-cyan">object</span></strong> should have a <strong><span class="highlight-cyan">single responsibility</span></strong>, and that responsibility must be entirely <strong><span class="highlight-cyan">encapsulated</span></strong> by the class.</p>
+<p>A single class should never change for <strong><span class="highlight-cyan">more than one reason</span></strong>. This is sometimes impossible to achieve, but we should still try.</p>
+<p>Before we can get into the details of what any of that means, we need to discuss <strong><span class="highlight-cyan">cohesion</span></strong> and <strong><span class="highlight-cyan">coupling</span></strong>.</p>
+
+<h3 id="cohesion-and-coupling" class="note-heading">Cohesion and Coupling <a href="#cohesion-and-coupling" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Cohesion</span></strong> refers to how <strong><span class="highlight-cyan">closely related</span></strong> the different <strong><span class="highlight-cyan">parts of a module</span></strong> are to each other, which means the parts are responsible for the same things. The more we <strong><span class="highlight-cyan">increase</span></strong> cohesion, the more it indicates that a particular module has a <strong><span class="highlight-cyan">specific task</span></strong> and does only that task.</p>
+<p><strong><span class="highlight-cyan">Coupling</span></strong> refers to the degree to which a particular module <strong><span class="highlight-cyan">relies on other modules</span></strong>. The <strong><span class="highlight-cyan">less coupling</span></strong> we have, the <strong><span class="highlight-cyan">less chances</span></strong> there are of causing <strong><span class="highlight-cyan">problems with other modules</span></strong> if we change one particular module.</p>
+<p>It is desirable to <strong><span class="highlight-cyan">increase cohesion</span></strong> and <strong><span class="highlight-cyan">decrease coupling</span></strong>.</p>
+<p><br></p>
+
+<h3 id="responsibilities" class="note-heading">Responsibilities <a href="#responsibilities" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Coming back to SRP, we still haven’t discussed what exactly we mean by responsibilities.</p>
+<p>A <strong><span class="highlight-cyan">responsibility</span></strong> is a single reason for change. From the user’s perspective, it is a difference in usage scenarios.</p>
+<p>Every <strong><span class="highlight-cyan">user requirement</span></strong> typically turns into a responsibility. Since user requirements <strong><span class="highlight-cyan">change</span></strong>, this means responsibilities can change. If we have lots of responsibilities packed within a <strong><span class="highlight-cyan">single module</span></strong>, then that module will <strong><span class="highlight-cyan">change frequently</span></strong>. This also means that there is an increased chance of introducing new <strong><span class="highlight-cyan">errors</span></strong>.</p>
+<p>SRP essentially deals with this. Each class should deal with a <strong><span class="highlight-cyan">single responsibility</span></strong> and therefore have a single reason to exist. It will do exactly one job, and therefore have just <strong><span class="highlight-cyan">one reason to change</span></strong>. If we have a class that changes a lot for different reasons, we need to break this class into smaller classes, each handling one of them. In this way, if there is an error, it will be very easy to find.</p>
+<p>Example</p>
+<figure class="note-figure"><img src="../images/note-09/image2.svg" alt="Picture 20" loading="lazy" class="note-img" width="445" height="90" style="width: min(100%, 445px); aspect-ratio: 445 / 90;" /></figure>
+<p>Say we have a <code>Rectangle</code> class that has two methods, <code>area<span class="highlight-magenta">()</span></code>, which returns the area of the rectangle, and <code>draw<span class="highlight-magenta">()</span></code>, which draws the rectangle on some user interface.</p>
+<p>The problem here is, if there are changes to the user interface, we will need to change the <code>Rectangle</code> class and if there are changes in the computational geometry, then we also need to change the <code>Rectangle</code> class. Thus, this setup does not follow SRP.</p>
+<p>We need to divide it into two classes, for example, <code>RectangleGeometry</code> and <code>RectangleView</code>, with the latter being connected to the former.</p>
+<figure class="note-figure"><img src="../images/note-09/image4.svg" alt="Picture 21" loading="lazy" class="note-img" width="559" height="62" style="width: min(100%, 559px); aspect-ratio: 559 / 62;" /></figure>
+<p>It will most likely not be possible to identify how the classes need to be divided at first. Once we start working and notice that we have to change a class frequently, then we can decide to <strong><span class="highlight-cyan">refactor</span></strong> our code and divide the class.</p>
+
+<h3 id="summary" class="note-heading">Summary <a href="#summary" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><span style="color:#2ACA7C;">☑</span> SRP <strong><span class="highlight-cyan">lowers coupling</span></strong> and <strong><span class="highlight-cyan">increases cohesion</span></strong>.</p>
+<p><span style="color:#2ACA7C;">☑</span> Having multiple <strong><span class="highlight-cyan">small classes</span></strong> with <strong><span class="highlight-cyan">distinct responsibilities</span></strong> leads to more <strong><span class="highlight-cyan">flexible design</span></strong>.</p>
+<p><span style="color:#2ACA7C;">☑</span> Splitting responsibilities between smaller methods and classes makes the system <strong><span class="highlight-cyan">easier to understand</span></strong>.</p>
+<p><span style="color:#2ACA7C;">☑</span> Components with a single responsibility are easier to <strong><span class="highlight-cyan">reuse</span></strong>.</p>
+<p><span style="color:#2ACA7C;">☑</span> Most methods with narrow responsibilities should have <strong><span class="highlight-cyan">no side effects</span></strong>.</p>
+<p><span style="color:#2ACA7C;">☑</span> It is easier to write and maintain <strong><span class="highlight-cyan">tests</span></strong> for methods and classes with focused, independent responsibilities.</p>
+<p><span style="color:#2ACA7C;">☑</span> Having methods with single responsibilities helps <strong><span class="highlight-cyan">quickly find performance issues</span></strong>.</p>
+<p><span style="color:#F03A47;">☒</span> The <strong><span class="highlight-cyan">more focused</span></strong> we make a component, the <strong><span class="highlight-cyan">more code</span></strong> we will need to write.</p>
+<p><span style="color:#F03A47;">☒</span> It takes <strong><span class="highlight-cyan">more time and effort</span></strong> to create an initial version of an application if we concentrate on finely separating responsibilities instead of just having large components.</p>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="open-closed-principle" class="note-heading">Open/Closed Principle <a href="#open-closed-principle" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">Open/Close</span><span class="highlight-cyan">d</span><span class="highlight-cyan"> Principle</span></strong> states that software entities, like classes, modules, functions, etc., should be <strong><span class="highlight-cyan">open for extension</span></strong> but <strong><span class="highlight-cyan">closed for modification</span></strong>. Essentially, this means that we should be able to <strong><span class="highlight-cyan">add new features</span></strong> without having to <strong><span class="highlight-cyan">change</span></strong> anything in the <strong><span class="highlight-cyan">existing code</span></strong>. The only reason for existing code to change should be to fix bugs. This allows extended functionality via implementation classes without necessitating changes in the base class.</p>
+<p>For example, consider the class below:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C#</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-csharp">public class Rectangle
+{
+    public double Width { get; set; }
+    public double Height { get; set; }
+}</code></pre>
+</div>
+<p>We need an application that can calculate the area of a collection of <code>Rectangle</code> objects.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C#</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-csharp">public class AreaCalculator
+{
+    public double Area(Rectangle[] shapes)
+    {
+        double area = 0;
+        foreach (var shape in shapes)
+        {
+            area += shape.Width * shape.Height;
+        }
+        return area;
+    }
+}</code></pre>
+</div>
+<p>This definitely works. Next, we are told that we also need to calculate the area of <code>Circle</code> objects. This requires us to change our code.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C#</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-csharp">public class AreaCalculator
+{
+    public double Area(Rectangle[] shapes)
+    {
+        double area = 0;
+        foreach (var shape in shapes)
+        {
+            if (shape is Rectangle)
+            {
+                Rectangle rectangle = (Rectangle) shape;
+                area += rectangle.Width * rectangle.Height;
+            }
+            else
+            {
+                Circle circle = (Circle) shape;
+                area += circle.Radius * circle.radius * Math.PI;
+            }
+        }
+        return area;
+    }
+}</code></pre>
+</div>
+<p>Next, we are again told that we also need to calculate the area for <code>Triangle</code> objects. The pattern should become clear by this point. The code we have created is not <strong><span class="highlight-cyan">closed for modification</span></strong>. If we want to extend its capabilities, we are forced to modify it. In other words, it is not <strong><span class="highlight-cyan">open for extension</span></strong>.</p>
+<p>Here, it may seem like a small problem, but in a real program, this could mean modifying hundreds of lines of code and redeploying new packages to several servers around the world.</p>
+<p>Instead of doing this, we could create an abstract <code>Shapes</code> class from which all the other classes inherit. In this way, we could force all the subclasses to have a method to calculate their own areas, and then just call those methods for each object in the <code>Area</code> method.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C#</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-csharp">public abstract class Shape
+{
+    public abstract double Area();
+}
+
+public class Rectangle : Shape
+{
+    public double Width { get; set; }
+    public double Height { get; set; }
+    public override double Area()
+    {
+        return Width * Height;
+    }
+}
+
+public class Circle : Shape
+{
+    public double Radius { get; set; }
+    public override double Area()
+    {
+        return Radius * Radius * Math.PI;
+    }
+}
+
+public class AreaCalculator
+{
+    public double Area(Rectangle[] shapes)
+    {
+        double area = 0;
+        foreach (var shape in shapes)
+        {
+            area += shape.Area();
+        }
+        return area;
+    }
+}</code></pre>
+</div>
+<p>This code follows OCP. We do not need to change the existing code to add new shapes to it.</p>
+<p>This brings up the question of how we would even know that our code did not initially follow OCP. The answer is, we wouldn’t. If we know from <strong><span class="highlight-cyan">experience</span></strong> that a particular set of changes is likely to occur, we can write our code in that way from the beginning. However, if we do not know this, then we go by trial an error. If we find <strong><span class="highlight-cyan">once</span></strong> that our code needed to be modified to accommodate changes, we should let it go, but as soon as we need to do this <strong><span class="highlight-cyan">twice</span></strong>, we should change our code completely so that it follows OCP.</p>
+<p>Remember that OCP adds <strong><span class="highlight-cyan">complexity</span></strong>, which is why we wait until the second change to apply it. Also, no design can ever be <strong><span class="highlight-cyan">completely closed</span></strong> against all changes.</p>
+<p><span class="highlight-cyan"><br></span></p>
+
+<h2 id="liskov-substitution-principle" class="note-heading">Liskov Substitution Principle <a href="#liskov-substitution-principle" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The <strong><span class="highlight-cyan">Liskov Substitution Principle</span></strong> states that a <strong><span class="highlight-cyan">child class</span></strong> should never break a <strong><span class="highlight-cyan">parent class’s type definitions</span></strong>. In simple terms, if it looks like a duck and quacks like a duck but needs batteries, you probably have the wrong abstraction.</p>
+<p>A <strong><span class="highlight-cyan">child class</span></strong> must not <strong><span class="highlight-cyan">remove base class behaviour</span></strong> or <strong><span class="highlight-cyan">violate base class invariants</span></strong>. Everywhere the code expects an object of the <strong><span class="highlight-cyan">parent class</span></strong>, we should be able to use a <strong><span class="highlight-cyan">child class</span></strong> object instead without any issues.</p>
+<p>In general, OOP describes child classes with an ‘is a’ relationship. LSP suggests we use the ‘is substitutable for’ relationship instead.</p>
+<p>Consider the following code:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">class Transportation
+{
+    String name;
+    String getName();
+    void setName(String n);
+    double speed;
+    double getSpeed();
+    void setSpeed(double d);
+    Engine engine;
+    Engine getEngine();
+    void setEngine(Engine e);
+    void startEngine();
+}
+
+class Car extends Transportation
+{
+    @Override
+    void startEngine();
+}</code></pre>
+</div>
+<p>There is no issue in this code. A <code>Car</code> object is after all sensibly a type of <code>Transportation</code> object, and it overrides the <code>startEngine<span class="highlight-magenta">()</span></code> method since it has its own engine type.</p>
+<p>Now consider this code:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">class Bicycle extends Transportation
+{
+    @Override
+    void startEngine();
+}</code></pre>
+</div>
+<p>This is a problem. A <code>Bicycle</code> object is still a type of <code>Transportation</code> object, but it does not have an engine. Yet, it still overrides the <code>startEngine<span class="highlight-magenta">()</span></code> method. In this case, a <code>Bicycle</code> object will be unable to act as a proper substitute for a <code>Transportation</code> object.</p>
+<p>Now say we refactor our code:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">class Transportation
+{
+    String name;
+    String getName();
+    void setName(String n);
+    double speed;
+    double getSpeed();
+    void setSpeed(double d);
+}</code></pre>
+</div>
+<p>Now we can extend the <code>Transportation</code> class for non-motorized vehicles and motorized vehicles without any issues.</p>
+<p><br></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">class TransportWithoutEngine extends Transportation
+{
+    void startMoving();
+}
+
+class TransportWithEngine extends Transportation
+{
+    Engine engine;
+    Engine getEngine();
+    void setEngine(Engine e);
+    void startEngine();
+}
+
+class Bicycle extends TransportWithoutEngine
+{
+    @Override
+    void startMoving();
+}</code></pre>
+</div>
+<p>Consider another example.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public static class Animal
+{
+    public String favoriteFood;
+    public Animal(String favoriteFood)
+    {
+        this.favoriteFood = favoriteFood;
+    }
+}
+
+public static class Dog extends Animal
+{
+    public Dog(String favoriteFood)
+    {
+        super(favoriteFood);
+    }
+}
+
+
+
+
+public static class Cat extends Animal
+{
+    public Cat(String favoriteFood)
+    {
+        super(favoriteFood);
+    }
+}</code></pre>
+</div>
+<p>Say we have an <code>Animal</code> class and a <code>Dog</code> and a <code>Cat</code> class that extends the <code>Animal</code> class. We now want to write a method that allows us to give treats to the animals.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public static void GiveTreatTo (Animal animal)
+{
+    String msg = &quot;You fed the &quot; + animal.getClass().getSimpleName()&#32;
+            + &quot; some &quot; + animal.favoriteFood;
+    System.out.println(msg);
+}</code></pre>
+</div>
+<p>Notice that this method can be used with any objects that extend form the <code>Animal</code> class. We are using LSP to ensure that the child objects can replace the parent object without any issues.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public static void main(String[] args)
+{
+    Dog rover = new Dog(&quot;bacon&quot;);
+    Cat bingo = new Cat(&quot;fish&quot;);
+    GiveTreatTo(rover);
+    GiveTreatTo(bingo);
+}</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="interface-segregation-principle" class="note-heading">Interface Segregation Principle <a href="#interface-segregation-principle" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>In SRP, we learnt that every module should have a single responsibility. The <strong><span class="highlight-cyan">Interface Segregation Principle</span></strong> (ISP) tells us something similar. A single interface can have many different <strong><span class="highlight-cyan">methods</span></strong> that each serve a different <strong><span class="highlight-cyan">client</span></strong>. ISP tells us that the methods should be broken down into <strong><span class="highlight-cyan">groups</span></strong> such that each group serves a single client. In this way, the client does not have to deal with the other methods.</p>
+<p>Interfaces that haves lots of methods in them serving multiple different clients are called <strong><span class="highlight-cyan">fat interfaces</span></strong>. Such interfaces, especially if they are large programs, can be difficult to manage and to change. Another issue is that <strong><span class="highlight-cyan">changes</span></strong> to any methods in the original interface will force all the clients to <strong><span class="highlight-cyan">recompile</span></strong> if we do not divide the interface. If we do divide it, only the client that is affected by the method change will have to recompile.</p>
+<figure class="note-figure"><img src="../images/note-09/image6.svg" alt="Picture 2" loading="lazy" class="note-img" width="498" height="336" style="width: min(100%, 498px); aspect-ratio: 498 / 336;" /></figure>
+<figure class="note-figure"><img src="../images/note-09/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="573" height="296" style="width: min(100%, 560px); aspect-ratio: 573 / 296;" /></figure>
+<p>Notice from the above example that ISP is actually just SRP.</p>
+<p>ISP should be used when we begin to face <strong><span class="highlight-cyan">issues</span></strong> with an interface. If we find ourselves depending on a fat interface where we are not using most of the methods, then it is time to implement ISP.</p>
+<p><br></p>
+
+<h2 id="dependency-inversion-principle" class="note-heading">Dependency Inversion Principle <a href="#dependency-inversion-principle" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span class="highlight-cyan">dependency</span></strong> is a class or value that the class we are creating depends on. For example, if our class has the following line of code:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">ConfigurationManager.AppSettings[&quot;someSettings&quot;];</code></pre>
+</div>
+<p>then <code>ConfigurationManager</code> is a dependency.</p>
+<p>A class that has lots of dependencies has <strong><span class="highlight-cyan">high coupling</span></strong>. Such a class would be difficult to change, since any changes will most likely require changes to be made to dependent modules as well.</p>
+<p>The <strong><span class="highlight-cyan">Dependency Inversion Principle</span></strong> (DIP) tells us that modules should depend on <strong><span class="highlight-cyan">interfaces</span></strong>. Interfaces are the most common form of <strong><span class="highlight-cyan">abstraction</span></strong>, which is an indirect representation of a concrete class or method.</p>
+<p>Suppose we have a very complex <code>Manager</code> class which works with another class, the <code>Worker</code> class. Now, we introduce a new class, <code>SuperWorker</code>. In order to introduce this class and get everything working, we now have to change the <code>Manager</code> class. This could be difficult and time consuming, not to mention the current functionality might be affected, which means unit testing has to be redone.</p>
+<p><br></p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">class Worker
+{
+    public void work()
+    {
+        // working
+    }
+}
+
+
+class Manager
+{
+    Worker worker;
+
+    public void setWorker (Worker w)
+    {
+        worker = w;
+    }
+
+    public void manager()
+    {
+        worker.work();
+    }
+}
+
+class SuperWorker
+{
+    public void work()
+    {
+        // working much more
+    }
+}</code></pre>
+</div>
+<p>This also violates OCP.</p>
+<p>Instead, if we follow DIP, the <code>Manager</code> class can use an <code>IWorker</code> interface, while the <code>Worker</code> class, the <code>SuperWorker</code> class and any future classes can just implement that interface.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">interface IWorker
+{
+    public void work();
+}
+
+class Worker implements IWorker
+{
+    public void work()
+    {
+        // working
+    }
+}
+
+class SuperWorker implements IWorker
+{
+    public void work()
+    {
+        // working much more
+    }
+}
+
+class Manager
+{
+    IWorker worker;
+
+    public void setWorker(IWorker w)
+    {
+        worker = w;
+    }
+
+    public void manage()
+    {
+        worker.work();
+    }
+}</code></pre>
+</div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-08-software-design.html" class="prev">&larr; 08. Software Design</a>
+  <a href="note-10-component-principles.html" class="next">10. Component Principles &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

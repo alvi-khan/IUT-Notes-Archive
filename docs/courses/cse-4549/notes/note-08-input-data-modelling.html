@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08. Input Data Modelling - CSE 4549 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4549</a><span>/</span><span class="current">08. Input Data Modelling</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4549: Simulation and Modelling</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-basic-simulation-modeling.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 01: Basic Simulation Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-single-server-queuing-system.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Single Server Queuing System</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-inventory-system-analysis.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Inventory System Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-analytical-modelling.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Analytical Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multiple-server-queueing-systems.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multiple Server Queuing Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-random-number-generation.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 07: Random Number Generation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-generating-random-variates.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 08: Generating Random Variates</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-input-data-modelling.html" class="nav-link active">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Input Data Modelling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-output-data-analysis.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Output Data Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-modelling-complex-systems.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 02: Modelling Complex Systems</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-variance-reduction-techniques.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Variance-Reduction Techniques</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-experimental-design-and-optimization.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Experimental Design and Optimization</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 08</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4549</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204549%20%28Simulation%20and%20Modelling%29/Notes/08.%20Input%20Data%20Modelling.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Input Data Modelling</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (22 sections)</summary>
+  <ul>
+    <li ><a href="#introduction">Introduction</a></li>
+<li style="padding-left: 1rem;"><a href="#histograms">Histograms</a></li>
+<li style="padding-left: 1rem;"><a href="#collected-data">Collected Data</a></li>
+<li style="padding-left: 1rem;"><a href="#empirical-distributions">Empirical Distributions</a></li>
+<li style="padding-left: 1rem;"><a href="#theoretical-distributions">Theoretical Distributions</a></li>
+<li ><a href="#useful-probability-distributions">Useful Probability Distributions</a></li>
+<li style="padding-left: 1rem;"><a href="#parameterization-of-continuous-distributions">Parameterization of Continuous Distributions</a></li>
+<li ><a href="#selecting-a-distribution">Selecting a Distribution</a></li>
+<li style="padding-left: 1rem;"><a href="#non-parametric-modelling">Non-Parametric Modelling</a></li>
+<li style="padding-left: 1rem;"><a href="#individual-data-discrete">Individual Data – Discrete</a></li>
+<li style="padding-left: 1rem;"><a href="#individual-data-continuous">Individual Data - Continuous</a></li>
+<li style="padding-left: 1rem;"><a href="#grouped-data">Grouped Data</a></li>
+<li ><a href="#fitting-data-to-theoretical-distributions">Fitting Data to Theoretical Distributions</a></li>
+<li style="padding-left: 1rem;"><a href="#verifying-independence">Verifying Independence</a></li>
+<li style="padding-left: 1rem;"><a href="#correlation-plot">Correlation Plot</a></li>
+<li style="padding-left: 1rem;"><a href="#scatter-diagram">Scatter Diagram</a></li>
+<li style="padding-left: 1rem;"><a href="#finding-a-distribution">Finding a Distribution</a></li>
+<li style="padding-left: 1rem;"><a href="#summary-statistics">Summary Statistics</a></li>
+<li style="padding-left: 1rem;"><a href="#histogram">Histogram</a></li>
+<li style="padding-left: 1rem;"><a href="#goodness-of-fit">Goodness of Fit</a></li>
+<li style="padding-left: 1rem;"><a href="#chi-square-test">Chi Square Test</a></li>
+<li style="padding-left: 1rem;"><a href="#kolmogorov-smirnov-test">Kolmogorov-Smirnov Test</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="introduction" class="note-heading">Introduction <a href="#introduction" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We have previously seen that our input data is based on some distribution or the other, but how do we know what the distribution is in the first place? The process of figuring that out is called <strong><span class="highlight-cyan">Input Data Modelling</span></strong>.</p>
+<p>If we did not perform input data modelling, we would be unable to generate random data based on the distribution. Of course, since simulations require huge amounts of data, not having the random data available would force us to use real data from real systems which is not always practical. However, we will still need to collect some data to perform input data modelling.</p>
+<p>The distributions we get could be <strong><span class="highlight-cyan">theoretical distributions</span></strong>, which produce nice graphs that are easy to use, or <strong><span class="highlight-cyan">empirical</span></strong> ones, which are less smooth but more or less represent the theoretical distributions. Alternatively, we could use the closest theoretical distribution.</p>
+
+<h3 id="histograms" class="note-heading">Histograms <a href="#histograms" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When we collect data from a system, we can <strong><span class="highlight-cyan">group</span></strong> the data. The groupings can be based on several things. For example, in the graph below, the groupings are done based on ranges of values.</p>
+<figure class="note-figure"><img src="../images/note-08/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="384" height="282" style="width: min(100%, 384px); aspect-ratio: 384 / 282;" /></figure>
+<p>A bar graph like this, where we measure the <strong><span class="highlight-cyan">frequency of groups</span></strong> of data, is called a <strong><span class="highlight-cyan">histogram</span></strong>.</p>
+<p>A histogram will give us a general idea about what the distribution of the data could be. For example, the histogram above looks a little like a normal distribution, so it could very well be a normal distribution. This is a good starting point.</p>
+
+<h3 id="collected-data" class="note-heading">Collected Data <a href="#collected-data" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>As mentioned before, there is no way to avoid <strong><span class="highlight-cyan">data collection</span></strong>. Even if we do not collect a huge amount of data to use directly, we still need to collect enough data to identify the underlying distributions.</p>
+<p>If we collect enough data to use <strong><span class="highlight-cyan">directly</span></strong>, the advantages are that we can validate our input model and make sure it is <strong><span class="highlight-cyan">accurate</span></strong>, and we can also <strong><span class="highlight-cyan">compare</span></strong> the existing system with the proposed one. The drawbacks however, are that the simulation can only reproduce what happened in the <strong><span class="highlight-cyan">past</span></strong> and collecting a <strong><span class="highlight-cyan">huge amount</span></strong> of data is difficult. This is made even more difficult in situations where we are uncertain about exactly how much data we will end up needing.</p>
+
+<h3 id="empirical-distributions" class="note-heading">Empirical Distributions <a href="#empirical-distributions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If we use <strong><span class="highlight-cyan">empirical distributions</span></strong>, we can overcome some of the shortcomings of using real data directly. For one, we can generate <strong><span class="highlight-cyan">any values</span></strong> we want within the valid range using random number generators.</p>
+<p>However, we might also face some <strong><span class="highlight-cyan">irregularities</span></strong>, especially if the data size is small. Also, since we are bounded by the range of data the distribution is based on, we might miss important <strong><span class="highlight-cyan">extreme situations</span></strong>.</p>
+
+<h3 id="theoretical-distributions" class="note-heading">Theoretical Distributions <a href="#theoretical-distributions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In <strong><span class="highlight-cyan">Theoretical Distributions</span></strong>, the <strong><span class="highlight-cyan">irregularities</span></strong> we see with Empirical distributions are <strong><span class="highlight-cyan">smoothed out</span></strong>. We can also use these to generate data <strong><span class="highlight-cyan">outside the original range</span></strong> we got from our observed data.</p>
+<p>Theoretical distributions have some added benefits. We can <strong><span class="highlight-cyan">modify</span></strong> the distribution easily, for example by increasing the mean for an exponential distribution.</p>
+<p>However, theoretical distributions <strong><span class="highlight-cyan">may not fit</span></strong> the input data. It is possible that the input data is a <strong><span class="highlight-cyan">mixture</span></strong> of different distributions or even a distribution that is <strong><span class="highlight-cyan">not defined</span></strong>. Even then though, workarounds exist.</p>
+<p><br></p>
+
+<h2 id="useful-probability-distributions" class="note-heading">Useful Probability Distributions <a href="#useful-probability-distributions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We generally denote a distribution with something like <span class="math-inline"><span class="math-run math-style-p">X~</span><span class="math-func"><span class="math-run math-style-p">exp</span></span> (<span class="math-run math-style-p">λ</span>)</span>, with the <strong><span class="highlight-cyan">parameters</span></strong> in the brackets. For each parameter value, we will have a <strong><span class="highlight-cyan">separate distribution</span></strong>. However, distributions that are the same with just the parameters changing are said to be from the same <strong><span class="highlight-cyan">family</span></strong> of distributions. For example, <span class="math-inline"><span class="math-run math-style-p">X~</span><span class="math-func"><span class="math-run math-style-p">exp</span></span> (<span class="math-run math-style-p">1.5</span>)</span> and <span class="math-inline"><span class="math-run math-style-p">X~</span><span class="math-func"><span class="math-run math-style-p">exp</span></span> (<span class="math-run math-style-p">2</span>)</span> are from the same family. The set of curves that a family of distributions creates is called a <strong><span class="highlight-cyan">family of curves</span></strong>.</p>
+
+<h3 id="parameterization-of-continuous-distributions" class="note-heading">Parameterization of Continuous Distributions <a href="#parameterization-of-continuous-distributions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Parameters can be of several types:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Location Parameter</span></strong> (<span class="math-inline"><span class="math-run math-style-p">γ</span></span>) – These parameters determine an <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">x</span></span></span><strong><span class="highlight-cyan"> – axis location</span></strong> point of a distribution’s range of values. Usually, <span class="math-inline"><span class="math-run math-style-p">γ</span></span> is the <strong><span class="highlight-cyan">mid-point</span></strong> (average) or <strong><span class="highlight-cyan">lower-end point</span></strong> (the starting value). Location parameters that determine the lower-end point are also called <strong><span class="highlight-cyan">shift parameters</span></strong>. Changing <span class="math-inline"><span class="math-run math-style-p">γ</span></span> <strong><span class="highlight-cyan">shifts</span></strong> the distribution left or right. For example, the <span class="math-inline"><span class="math-run math-style-p">μ</span></span> parameter in a normal distribution is a location parameter.
+  </li>
+  <li><strong><span class="highlight-cyan">Scale Parameter</span></strong> (<span class="math-inline"><span class="math-run math-style-p">β</span></span>) – These parameters determine the scale of values in the range of the distribution. Changing <span class="math-inline"><span class="math-run math-style-p">β</span></span> <strong><span class="highlight-cyan">compresses or expands</span></strong> the distribution. Essentially, they change the width. For example, the <span class="math-inline"><span class="math-run math-style-p">σ</span></span> parameter in a normal distribution is a scale parameter.
+  </li>
+  <li><strong><span class="highlight-cyan">Shape Parameter</span></strong> (<span class="math-inline"><span class="math-run math-style-p">α</span></span>) – These parameters define the shape of a distribution. Changing <span class="math-inline"><span class="math-run math-style-p">α</span></span> tends to change the properties of the distribution.
+  </li>
+</ul>
+<p>The distributions discussed from this section include:</p>
+
+<ul class="note-list">
+  <li>Uniform Distributions
+  </li>
+  <li>Exponential Distributions
+  </li>
+  <li>Gamma Distributions
+  </li>
+  <li>Weibull Distributions
+  </li>
+  <li>Normal Distributions
+  </li>
+  <li>Lognormal Distributions
+  </li>
+  <li>Beta Distributions
+  </li>
+  <li>Triangular Distributions<code><span style="color:#F03A47;"><br></span></code>
+  </li>
+</ul>
+
+<h2 id="selecting-a-distribution" class="note-heading">Selecting a Distribution <a href="#selecting-a-distribution" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>As discussed before, it is generally a bad idea to collect direct data. Instead, we will be collecting <strong><span class="highlight-cyan">sample data</span></strong> from which we can generate an <strong><span class="highlight-cyan">empirical distribution</span></strong>. Finally, we might use the empirical distribution and fit it to a <strong><span class="highlight-cyan">theoretical distribution</span></strong>.</p>
+<p>Say we are collecting sample data for service times. The data we get are:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">k</span></sub><span class="math-run math-style-p">=</span>{<span class="math-run math-style-p">56, 51, 73, 65, 84, 58, 62, 69, 44, 66</span>}</span></div>
+
+<h3 id="non-parametric-modelling" class="note-heading">Non-Parametric Modelling <a href="#non-parametric-modelling" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>One approach to using this data is to <strong><span class="highlight-cyan">not derive the empirical distribution</span></strong> at all. Instead, whenever we need some data, we randomly select one of the available values.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Generate a <strong><span class="highlight-cyan">random number</span></strong>, <span class="math-inline"><span class="math-run math-style-p">u~U</span>(<span class="math-run math-style-p">0, 1</span>)</span>.
+  </li>
+  <li>Find an <strong><span class="highlight-cyan">index</span></strong> <span class="math-inline"><span class="math-run math-style-p">k=</span>⌈<span class="math-run math-style-p">u&#215;n</span>⌉</span>, where <span class="math-inline"><span class="math-run math-style-p">n</span></span> is the total number of available values.
+  </li>
+  <li><strong><span class="highlight-cyan">Return</span></strong> the value at the <span class="math-inline"><span class="math-run math-style-p">k</span></span>th index as <span class="math-inline"><span class="math-run math-style-p">x=</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">k</span></sub></span>.
+  </li>
+</ol>
+<p>Thus, if <span class="math-inline"><span class="math-run math-style-p">u=0.356841</span></span>, then <span class="math-inline"><span class="math-run math-style-p">k=4</span></span> (for the above case where <span class="math-inline"><span class="math-run math-style-p">n=10</span></span>) and <span class="math-inline"><span class="math-run math-style-p">x=65</span></span>.</p>
+<p>The good part about this approach is that it is very <strong><span class="highlight-cyan">simple</span></strong>. If we have a <strong><span class="highlight-cyan">large amount</span></strong> of data available to us, then this approach will work perfectly well. Of course, in real scenarios, we would never be limited very small amounts of data like above, since these would be inaccurate.</p>
+<p>The <strong><span class="highlight-cyan">limitations</span></strong> are:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The input data is <strong><span class="highlight-cyan">fixed</span></strong>. We can only ever get data that is already available to us.
+  </li>
+  <li>Due to the above point, <strong><span class="highlight-cyan">extreme data</span></strong> is not possible. This limitation is true for all empirical distributions.
+  </li>
+  <li>The distribution we end up creating is <strong><span class="highlight-cyan">uniform</span></strong>, even though the actual data might not be uniformly distributed.
+  </li>
+</ol>
+
+<h3 id="individual-data-discrete" class="note-heading">Individual Data – Discrete <a href="#individual-data-discrete" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If instead, we wish to find the empirical distribution, we can have one of two scenarios. Either we can have <strong><span class="highlight-cyan">individual data</span></strong>, as we do above, or we can have <strong><span class="highlight-cyan">grouped data</span></strong>, where we have intervals of data instead.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Arrange the data in <strong><span class="highlight-cyan">ascending order</span></strong>.
+  </li>
+  <li>Find an <strong><span class="highlight-cyan">Empirical CDF</span></strong> (<span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">x</span>)</span>).
+  </li>
+  <li>Use the <strong><span class="highlight-cyan">Inverse Transform Method</span></strong> to generate new data.
+  </li>
+</ol>
+<p>Say we have <strong><span class="highlight-cyan">individual data</span></strong> that is arranged as <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">2</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">…</span></span>, <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub></span>. We can place these <span class="math-inline"><span class="math-run math-style-p">n</span></span> values on the <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">x</span></span></span><strong><span class="highlight-cyan">-axis</span></strong> of a graph and <strong><span class="highlight-cyan">divide the </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">y</span></span></span><strong><span class="highlight-cyan">-axis</span></strong>, which contains <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">x</span>)</span>, into <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">n-1</span></span></span><strong><span class="highlight-cyan"> sections</span></strong>. Thus, the value of <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">x</span>)</span> increases by one section for each value of <span class="math-inline"><span class="math-run math-style-p">X</span></span>.</p>
+<p><br></p>
+<p>For <span class="math-inline"><span class="math-run math-style-p">n=6</span></span>, the graph might look like this. Notice that the value at <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub></span> is <span class="math-inline"><span class="math-run math-style-p">0</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-08/image4.svg" alt="Picture 1" loading="lazy" class="note-img" width="406" height="219" style="width: min(100%, 406px); aspect-ratio: 406 / 219;" /></figure>
+<p>Of course, the exact graph will vary depending on the values of <span class="math-inline"><span class="math-run math-style-p">X</span></span>.</p>
+<p>We can define the CDF from here as:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span>{<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">x&lt;</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">i-1</span></span><span class="math-den"><span class="math-run math-style-p">n-1</span></span></span></span><span class="math-matrix-cell"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">&lt;x&lt;</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">1</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">x≥</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub></span></span></span></span></div>
+<p>From here, we can generate a random number <span class="math-inline"><span class="math-run math-style-p">u</span></span> and use it to find a value for <span class="math-inline"><span class="math-run math-style-p">i</span></span>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">u=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">i-1</span></span><span class="math-den"><span class="math-run math-style-p">n-1</span></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">i=1+u</span>(<span class="math-run math-style-p">n-1</span>)</span></div>
+<p><br></p>
+
+<h3 id="individual-data-continuous" class="note-heading">Individual Data - Continuous <a href="#individual-data-continuous" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Although the above method gives us a more accurate distribution, we still cannot generate any values we want. We are still limited to the data we already had.</p>
+<p>The problem is that we are using a <strong><span class="highlight-cyan">discrete</span></strong> CDF, when we need to be using a <strong><span class="highlight-cyan">continuous</span></strong> one.</p>
+<p>When <span class="math-inline"><span class="math-run math-style-p">x=</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">i-1</span></span><span class="math-den"><span class="math-run math-style-p">n-1</span></span></span></span> and when <span class="math-inline"><span class="math-run math-style-p">x=</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i+1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">i</span></span><span class="math-den"><span class="math-run math-style-p">n-1</span></span></span></span>. The difference between these two values of <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">x</span>)</span> is a <strong><span class="highlight-cyan">straight line</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-08/image6.svg" alt="Picture 2" loading="lazy" class="note-img" width="251" height="135" style="width: min(100%, 251px); aspect-ratio: 251 / 135;" /></figure>
+<p>Since it is a straight line, we can say that the equation for this part is:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">x-</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub></span><span class="math-den"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i+1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub></span></span><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n-1</span></span></span></span></div>
+<p>Essentially, depending on <strong><span class="highlight-cyan">how far between </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-b">X</span></span><sub><span style="color:#66D9EE;"><span class="math-run math-style-b">i+1</span></span></sub></span></span><strong><span class="highlight-cyan"> and </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span style="color:#66D9EE;"><span class="math-run math-style-b">X</span></span><sub><span style="color:#66D9EE;"><span class="math-run math-style-b">i</span></span></sub></span></span> the exact value of <span class="math-inline"><span class="math-run math-style-p">x</span></span> is, we are taking a <strong><span class="highlight-cyan">fraction of the total height</span></strong>, <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n-1</span></span></span></span>.</p>
+<p>Thus, the overall equation for <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">x</span>)</span> becomes:</p>
+<p><span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">i-1</span></span><span class="math-den"><span class="math-run math-style-p">n-1</span></span></span><span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">x-</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub></span><span class="math-den"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i+1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub></span></span><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n-1</span></span></span></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">&lt;x&lt;</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i+1</span></sub></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">i=1, 2, …,n-1</span></span></p>
+<p><br></p>
+<p>Now we can use the Inverse Transform Method:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Generate a <strong><span class="highlight-cyan">random number</span></strong> <span class="math-inline"><span class="math-run math-style-p">u~U</span>(<span class="math-run math-style-p">0, 1</span>)</span>.
+  </li>
+  <li><strong><span class="highlight-cyan">Find </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">i</span></span></span> such that <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub>)<span class="math-run math-style-p">&lt;u&lt;F</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i+1</span></sub>)</span>. We can use the CDF graph to determine this.
+  </li>
+  <li><span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">x-</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub></span><span class="math-den"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i+1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">u-F</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub>)</span><span class="math-den"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i+1</span></sub>)<span class="math-run math-style-p">-F</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub>)</span></span></span>
+  </li>
+</ol>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">x=</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">u-F</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub>)</span><span class="math-den"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i+1</span></sub>)<span class="math-run math-style-p">-F</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub>)</span></span><span class="math-run math-style-p">&#215;</span>(<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i+1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub>)</span></div>
+<p>The last line is true because <span class="math-inline"><span class="math-run math-style-p">u</span></span> covers a certain <strong><span class="highlight-cyan">fraction of the vertical height</span></strong> between two values of <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">x</span>)</span>, so it makes sense that the corresponding value of <span class="math-inline"><span class="math-run math-style-p">x</span></span> should cover the same <strong><span class="highlight-cyan">fraction of the horizontal distance</span></strong> between the corresponding values of <span class="math-inline"><span class="math-run math-style-p">X</span></span>. This is essentially the reverse of what we saw above.</p>
+<p>Instead of taking this <strong><span class="highlight-cyan">graphical</span></strong> approach, we could also go formally.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><span class="math-inline"><span class="math-run math-style-p">u=F</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">i-1</span></span><span class="math-den"><span class="math-run math-style-p">n-1</span></span></span><span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">x-</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub></span><span class="math-den"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i+1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub></span></span><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n-1</span></span></span></span>
+  </li>
+  <li><span class="math-inline"><span class="math-run math-style-p">x=</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">+</span>{<span class="math-run math-style-p">u</span>(<span class="math-run math-style-p">n-1</span>)<span class="math-run math-style-p">-</span>(<span class="math-run math-style-p">i-1</span>)}(<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i+1</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub>)</span>
+  </li>
+</ol>
+<p>In the last line, the value of <span class="math-inline"><span class="math-run math-style-p">u</span>(<span class="math-run math-style-p">n-1</span>)<span class="math-run math-style-p">-</span>(<span class="math-run math-style-p">i-1</span>)</span> will give us the same value as <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">u-F</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub>)</span><span class="math-den"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i+1</span></sub>)<span class="math-run math-style-p">-F</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub>)</span></span></span>.</p>
+<p>Clearly, the intuitive approach is easier.</p>
+<p><code><span style="color:#F03A47;"><br></span></code></p>
+
+<h3 id="grouped-data" class="note-heading">Grouped Data <a href="#grouped-data" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Suppose we have <span class="math-inline"><span class="math-run math-style-p">n</span></span> pieces of data, from <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub></span> to <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub></span>, which are divided into groups in <span class="math-inline"><span class="math-run math-style-p">k</span></span> <strong><span class="highlight-cyan">intervals</span></strong>, from <span class="math-inline"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">1</span></sub></span> to <span class="math-inline"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">k</span></sub></span>. The intervals would look like this:</p>
+<p><span class="math-inline">[<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">2</span></sub>)</span>, <span class="math-inline">[<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">3</span></sub>)</span>, <span class="math-inline"><span class="math-run math-style-p">…</span></span>, <span class="math-inline">[<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">k-1</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">k</span></sub>)</span></p>
+<p>In the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th interval, we have <span class="math-inline"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">i</span></sub></span> pieces of data, from <span class="math-inline"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">1</span></sub></span>to <span class="math-inline"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">k</span></sub></span>. Thus, <span class="math-inline"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">k</span></span></span><span class="math-nary-body"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">i</span></sub></span></span><span class="math-run math-style-p">=n</span></span>.</p>
+<p>Instead of using <span class="math-inline"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">i</span></sub></span>, we can also use <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">i</span></sub></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span>, which would give us the <strong><span class="highlight-cyan">fraction</span></strong> of values that are in the <span class="math-inline"><span class="math-run math-style-p">i</span></span>th interval, which is essentially the <strong><span class="highlight-cyan">probability</span></strong> of a value being in that interval. Thus, we have <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">0</span></sub>)<span class="math-run math-style-p">=0</span></span>, <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">1</span></sub>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">1</span></sub></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span>, <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">2</span></sub>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">2</span></sub></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span>, <span class="math-inline"><span class="math-run math-style-p">…</span></span>, <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">k</span></sub>)<span class="math-run math-style-p">=1</span></span>. From here,</p>
+<p><span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">=F</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i-1</span></sub>)<span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">x-</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i-1</span></sub></span><span class="math-den"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i-1</span></sub></span></span><span class="math-run math-style-p">&#215;</span>(<span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub>)<span class="math-run math-style-p">-F</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i-1</span></sub>))</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i-1</span></sub><span class="math-run math-style-p">≤x&lt;</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-inline"><span class="math-run math-style-p">i=1, 2, …, k</span></span></p>
+<p>Again, we are taking the <strong><span class="highlight-cyan">ratio</span></strong> of the <strong><span class="highlight-cyan">distance</span></strong> covered between <strong><span class="highlight-cyan">two points</span></strong> on the <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">x</span></span></span><strong><span class="highlight-cyan">-axis</span></strong> and multiplying that with the <strong><span class="highlight-cyan">distance</span></strong> between the <strong><span class="highlight-cyan">values</span></strong> for those two points. We cannot directly use a value like <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">n-1</span></span></span></span> as we did for individual data, since this time, the difference in values is not necessarily equal.</p>
+<p>We can now generate random values as:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Generate a <strong><span class="highlight-cyan">random number</span></strong>, <span class="math-inline"><span class="math-run math-style-p">u~U</span>(<span class="math-run math-style-p">0, 1</span>)</span>.
+  </li>
+  <li><strong><span class="highlight-cyan">Find </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">i</span></span></span> such that <span class="math-inline"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i-1</span></sub>)<span class="math-run math-style-p">≤u&lt;F</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub>)</span>.
+  </li>
+  <li><span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">x-</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i-1</span></sub></span><span class="math-den"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i-1</span></sub></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">u-F</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i-1</span></sub>)</span><span class="math-den"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub>)<span class="math-run math-style-p">-F</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i-1</span></sub>)</span></span></span>
+  </li>
+</ol>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">x=</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i-1</span></sub><span class="math-run math-style-p">+</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">u-F</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i-1</span></sub>)</span><span class="math-den"><span class="math-run math-style-p">F</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub>)<span class="math-run math-style-p">-F</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i-1</span></sub>)</span></span><span class="math-run math-style-p">&#215;</span>(<span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">-</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">i-1</span></sub>)</span></div>
+
+<h2 id="fitting-data-to-theoretical-distributions" class="note-heading">Fitting Data to Theoretical Distributions <a href="#fitting-data-to-theoretical-distributions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Say we have collected some data from a real system, <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">2</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">…</span></span>, <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub></span>. This data must be a <strong><span class="highlight-cyan">random sample</span></strong>. If it is, then we can find the <strong><span class="highlight-cyan">theoretical distribution</span></strong> that best fits the data and use that distribution to generate random values.</p>
+<p>Fitting data to a theoretical distribution is the most widely used method for input data modelling.</p>
+<p>We will be creating histograms from the data first and then use that, along with MLE, to derive the theoretical distribution. Since we will be using MLE, it is essential that the data we collect is a random sample, or IID, meaning each data follows the <strong><span class="highlight-cyan">same distribution</span></strong> but is <strong><span class="highlight-cyan">independent</span></strong>.</p>
+
+<h3 id="verifying-independence" class="note-heading">Verifying Independence <a href="#verifying-independence" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When we have the data in hand, we do not know the circumstances under which the data was collected. For example, if we consider an SSQS, when the queue is large then new customers will face a longer delay than if the queue were small. This means that the data is not independent since each data depends on the data before it. Thus, we have no way of knowing with the data in hand whether the data truly was independent. To verify this, we will be looking into two graphical approaches:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Correlation Plot
+  </li>
+  <li>Scatter Diagram
+  </li>
+</ol>
+<p><br></p>
+
+<h3 id="correlation-plot" class="note-heading">Correlation Plot <a href="#correlation-plot" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Consider again that we have <span class="math-inline"><span class="math-run math-style-p">n</span></span> pieces of data, <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">2</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">…</span></span>, <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub></span>. The <strong><span class="highlight-cyan">index</span></strong> of the data indicates the <strong><span class="highlight-cyan">order</span></strong> in which it was collected, i.e. <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub></span> was collected first, <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">2</span></sub></span> was collected next and so on. This also means that we know how many observations apart two pieces of data are, e.g. <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">4</span></sub></span> are two observations apart, since there are two observations between them.</p>
+<p>From this, we will create a <strong><span class="highlight-cyan">correlation plot</span></strong>. On the <span class="math-inline"><span class="math-run math-style-p">x</span></span>-axis, we have different values of <span class="math-inline"><span class="math-run math-style-p">j</span></span> and on the <span class="math-inline"><span class="math-run math-style-p">y</span></span>-axis we will have the <strong><span class="highlight-cyan">correlation</span></strong> between the data that is <span class="math-inline"><span class="math-run math-style-p">j</span></span> observations apart, denoted as <span class="math-inline"><span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body"><span class="math-run math-style-p">ρ</span><sub><span class="math-run math-style-p">J</span></sub></span></span></span>.</p>
+<figure class="note-figure"><img src="../images/note-08/image8.svg" alt="Picture 1" loading="lazy" class="note-img" width="394" height="342" style="width: min(100%, 394px); aspect-ratio: 394 / 342;" /></figure>
+<p>First, we find the <strong><span class="highlight-cyan">covariance</span></strong>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">n-j</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">-</span><span class="math-bar math-bar-top"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub></span>)(<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i+j</span></sub><span class="math-run math-style-p">-</span><span class="math-bar math-bar-top"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub></span>)</span></span></span><span class="math-den"><span class="math-run math-style-p">n-j</span></span></span></span></div>
+<p>Here, <span class="math-inline"><span class="math-bar math-bar-top"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">n</span></sub></span></span> is the <strong><span class="highlight-cyan">mean</span></strong> of the sample data.</p>
+<p>From this, we find the <strong><span class="highlight-cyan">correlation</span></strong>.</p>
+<div class="math-block"><span class="math-inline"><span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body"><span class="math-run math-style-p">ρ</span><sub><span class="math-run math-style-p">j</span></sub></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">j</span></sub></span><span class="math-den"><span class="math-run math-style-p">S</span><span class="math-scripts"><sub><span class="math-run math-style-p">n</span></sub><sup><span class="math-run math-style-p">2</span></sup></span></span></span></span></div>
+<p>Here <span class="math-inline"><span class="math-run math-style-p">S</span><span class="math-scripts"><sub><span class="math-run math-style-p">n</span></sub><sup><span class="math-run math-style-p">2</span></sup></span></span> is the <strong><span class="highlight-cyan">variance</span></strong> of the collected data.</p>
+<p>A <strong><span class="highlight-cyan">low</span></strong> correlation value indicates that the data is <strong><span class="highlight-cyan">uncorrelated</span></strong> while a <strong><span class="highlight-cyan">high</span></strong> correlation value indicates that the data is <strong><span class="highlight-cyan">correlated</span></strong>. Whether the value is positive or negative is not relevant for us right now, since that only tells us about whether both values increase together or whether one decreases when the other increases.</p>
+
+<h3 id="scatter-diagram" class="note-heading">Scatter Diagram <a href="#scatter-diagram" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In a <strong><span class="highlight-cyan">Scatter Diagram</span></strong>, the <span class="math-inline"><span class="math-run math-style-p">x</span></span>-axis has the value <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub></span> and the <span class="math-inline"><span class="math-run math-style-p">y</span></span>-axis has the value <span class="math-inline"><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i+1</span></sub></span>, for all <span class="math-inline"><span class="math-run math-style-p">i</span></span>. This results in a 2D graph.</p>
+<figure class="note-figure"><img src="../images/note-08/image10.svg" alt="Picture 2" loading="lazy" class="note-img" width="397" height="335" style="width: min(100%, 397px); aspect-ratio: 397 / 335;" /></figure>
+<p>Thus, the points are <span class="math-inline">(<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">2</span></sub>)</span>, <span class="math-inline">(<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">3</span></sub>)</span>, <span class="math-inline">(<span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">3</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">4</span></sub>)</span> and so on. Thus, for <span class="math-inline"><span class="math-run math-style-p">n</span></span> pieces of data, we will get <span class="math-inline">(<span class="math-run math-style-p">n-1</span>)</span> points.</p>
+<p>If the graph gives <strong><span class="highlight-cyan">completely scattered</span></strong> data like in the graph above, this indicates that there is <strong><span class="highlight-cyan">no correlation</span></strong>. If the graph plots the points in a way such that they seem to form a <strong><span class="highlight-cyan">line</span></strong>, it indicates that there is <strong><span class="highlight-cyan">correlation</span></strong>.</p>
+<p>Notice that a scatter plot can only tell us about the correlation between points that are exactly <span class="math-inline"><span class="math-run math-style-p">j</span></span> observations apart. If we wanted to see the correlation for other values of <span class="math-inline"><span class="math-run math-style-p">j</span></span>, we wound need a completely new graph. This is opposed to the correlation plot, where we can plot the correlations for different values of <span class="math-inline"><span class="math-run math-style-p">j</span></span> on the same graph.</p>
+
+<h3 id="finding-a-distribution" class="note-heading">Finding a Distribution <a href="#finding-a-distribution" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Once we have confirmed that our data truly is independent, we can create a <strong><span class="highlight-cyan">PDF or PMF graph</span></strong> using the data. From this graph we can hypothesize what the <strong><span class="highlight-cyan">theoretical distribution</span></strong> could be. We will have multiple hypotheses on hand from which we can decide what the graph is.</p>
+<p>Next, we take the most likely hypothesis and use <strong><span class="highlight-cyan">MLE</span></strong> to determine the <strong><span class="highlight-cyan">parameters</span></strong> for the graph. Once this is done, all we need to do is check that we have the correct graph. We can do this by placing the original data on the graph and seeing whether the graph is a <strong><span class="highlight-cyan">good fit</span></strong>. If it is not, then we start over with the next best hypothesis.</p>
+<p>There is no hard and fast method to hypothesizing a theoretical distribution. We can take one of two approaches:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Summary Statistics
+  </li>
+  <li>Histogram
+  </li>
+</ol>
+
+<h3 id="summary-statistics" class="note-heading">Summary Statistics <a href="#summary-statistics" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Summary statistics</span></strong> summarize the data. They represent some information that is common for all the data.</p>
+<figure class="note-figure"><img src="../images/note-08/image12.svg" alt="Picture 3" loading="lazy" class="note-img" width="602" height="244" style="width: min(100%, 560px); aspect-ratio: 602 / 244;" /></figure>
+<p>Note the difference between the <strong><span class="highlight-cyan">Function</span></strong> column, which deals with theoretical values for the distribution, and the <strong><span class="highlight-cyan">Sample Estimate</span></strong> column, which deals with values calculated from the actual sample data.</p>
+<p>Also note the <strong><span class="highlight-cyan">coefficient of variation</span></strong> and <strong><span class="highlight-cyan">lexis ratio</span></strong> values. The prior is used with continuous data while the latter is used with discrete data.</p>
+<p><strong><span class="highlight-cyan">Skewness</span></strong> tells us about the symmetry of the curve. A positive value means the tail of the curve is biased towards the right and vice versa.</p>
+<p>Summary statistics are used along with the <strong><span class="highlight-cyan">histogram</span></strong>. Multiple distributions might give us the same histogram, and under that circumstance, the summary statistics values might help differentiate among them. However, there is still no guarantee that it will always work.</p>
+
+<h3 id="histogram" class="note-heading">Histogram <a href="#histogram" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If we draw a <strong><span class="highlight-cyan">histogram</span></strong> using the data we have, then we can join the mid-points of each of the bars in the histogram using lines. From this, we can then assume what the distribution is.</p>
+<p>First, we divide the data into <strong><span class="highlight-cyan">intervals</span></strong>. Next, we find the <strong><span class="highlight-cyan">frequency</span></strong> of data in each of those intervals. Finally, we can draw the histogram with the intervals on the <span class="math-inline"><span class="math-run math-style-p">x</span></span>-axis and the frequencies on the <span class="math-inline"><span class="math-run math-style-p">y</span></span>-axis.</p>
+<figure class="note-figure"><img src="../images/note-08/image14.svg" alt="Picture 4" loading="lazy" class="note-img" width="369" height="285" style="width: min(100%, 369px); aspect-ratio: 369 / 285;" /></figure>
+<p>The challenge here comes in selecting the <strong><span class="highlight-cyan">size</span></strong> of the interval. If the intervals are too large, then the histogram will not accurately represent the variations in data, so the distribution we will hypothesize will be inaccurate. If the intervals are too small, there will be too much variation in the histogram and we will be unable to interpret a distribution.</p>
+<p>Generally, we should choose the number of intervals to create as</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">k=</span>⌊<span class="math-run math-style-p">1+</span><span class="math-func"><span class="math-run math-style-p">log</span><sub><span class="math-run math-style-p">2</span></sub></span> <span class="math-run math-style-p">n</span>⌋</span></div>
+<p>where <span class="math-inline"><span class="math-run math-style-p">n</span></span> is the total number of data.</p>
+<p>We can vary <span class="math-inline"><span class="math-run math-style-p">k</span></span> slightly to increase the smoothness of the curves.</p>
+<p>Mathematically, we can represent the frequencies as</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">h</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">={</span><span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">x&lt;</span><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">0</span></sub></span><span class="math-matrix-cell"><span class="math-run math-style-p"> </span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">j</span></sub></span><span class="math-matrix-cell"><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">j-1</span></sub><span class="math-run math-style-p">&lt;x&lt;</span><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">j</span></sub></span><span class="math-matrix-cell"><span class="math-run math-style-p">j=1,…,k</span></span></span><span class="math-matrix-row"><span class="math-matrix-cell"><span class="math-run math-style-p">0</span></span><span class="math-matrix-cell"><span class="math-run math-style-p">x&gt;</span><span class="math-run math-style-p">b</span><sub><span class="math-run math-style-p">k</span></sub></span><span class="math-matrix-cell"><span class="math-run math-style-p"> </span></span></span></span></span></div>
+<p>where <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">j</span></sub></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span> and <span class="math-inline"><span class="math-run math-style-p">n</span><sub><span class="math-run math-style-p">j</span></sub></span> is the number of data in the <span class="math-inline"><span class="math-run math-style-p">j</span></span>th bin.</p>
+<p>This is just a complicated mathematical representation of the same thing we already did above.</p>
+<p>We mentioned that the <strong><span class="highlight-cyan">Summary Statistics</span></strong> can help us correctly identify a distribution from a histogram.</p>
+<p>For example, if the mean and median are equal, it indicates that the graph should be symmetric.</p>
+<p>The most confusing distributions are the Poisson distribution, the Binomial distribution and the Negative Binomial or Geometric distribution. For these distributions, we can take the help of the <strong><span class="highlight-cyan">Lexis ratio</span></strong>. A value of <span class="math-inline"><span class="math-run math-style-p">1</span></span> indicates a Poisson distribution, a value less than <span class="math-inline"><span class="math-run math-style-p">1</span></span> indicates a Binomial distribution and a value greater than <span class="math-inline"><span class="math-run math-style-p">1</span></span> indicates a Negative Binomial distribution.</p>
+<p>Similarly, the <strong><span class="highlight-cyan">coefficient of variation</span></strong> can help differentiate between a Gamma distribution, a Weibull distribution and a Lognormal distribution. A <span class="math-inline"><span class="math-run math-style-p">cv</span></span> value less than <span class="math-inline"><span class="math-run math-style-p">1</span></span> with an <span class="math-inline"><span class="math-run math-style-p">α</span></span> value greater than <span class="math-inline"><span class="math-run math-style-p">1</span></span> indicates a Gamma distribution, while a <span class="math-inline"><span class="math-run math-style-p">cv</span></span> value greater than <span class="math-inline"><span class="math-run math-style-p">1</span></span> indicates a Lognormal distribution.</p>
+
+<h3 id="goodness-of-fit" class="note-heading">Goodness of Fit <a href="#goodness-of-fit" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are two tests to verify that a theoretical distribution fits the sample data well:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Chi Square Test
+  </li>
+  <li>Kolmogorov Smirnov Test
+  </li>
+</ol>
+
+<h3 id="chi-square-test" class="note-heading">Chi Square Test <a href="#chi-square-test" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Divide the data into <span class="math-inline"><span class="math-run math-style-p">k</span></span> <strong><span class="highlight-cyan">intervals</span></strong>.
+  </li>
+  <li>Find the <strong><span class="highlight-cyan">number of data</span></strong> in each interval, <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">j</span></sub></span>. Note that this is not the frequency, which is the ratio of the number of data in an interval to the total, so this is not the same as the previous histogram, even though this is also a histogram.
+  </li>
+  <li>Use the theoretical distribution, <span class="math-inline"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span>)</span>, to find the <strong><span class="highlight-cyan">probability</span></strong> of finding a piece of data in a specific interval.
+  </li>
+</ol>
+<p><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">=</span><span class="math-nary"><span class="math-nary-operator math-nary-subSup"><span class="math-nary-symbol">∫</span><span class="math-nary-lower"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">j-1</span></sub></span><span class="math-nary-upper"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">j</span></sub></span></span><span class="math-nary-body"><span class="math-run math-style-p">f</span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">dx</span></span></span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for a continuous distribution.</p>
+<p><span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">=</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">j-1</span></sub><span class="math-run math-style-p">≤</span><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">&lt;</span><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">j</span></sub></span></span><span class="math-nary-body"><span class="math-run math-style-p">p</span>(<span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">i</span></sub>)</span></span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for a discrete distribution</p>
+<p>where <span class="math-inline"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">j-1</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">a</span><sub><span class="math-run math-style-p">j</span></sub></span> denote the start and end of the interval.</p>
+<p>This is, simply put, the area under the curve for that interval.</p>
+
+<ol class="note-list" style="list-style-type: decimal;" start="4">
+  <li>Use the probability found to calculate the <strong><span class="highlight-cyan">number of data</span></strong> that should be in each interval, <span class="math-inline"><span class="math-run math-style-p">n</span><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">j</span></sub></span>, where <span class="math-inline"><span class="math-run math-style-p">n</span></span> is the total number of data.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-08/image16.svg" alt="Picture 5" loading="lazy" class="note-img" width="448" height="211" style="width: min(100%, 448px); aspect-ratio: 448 / 211;" /></figure>
+<p>The difference between <span class="math-inline"><span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">j</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">n</span><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">j</span></sub></span> should be low for a good fit. Finally, we can find the Chi Square Distribution value.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">χ</span><sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">=</span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">j=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">k</span></span></span><span class="math-nary-body"><span class="math-frac"><span class="math-num">(<span class="math-run math-style-p">N</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">-n</span><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">j</span></sub>)<sup><span class="math-run math-style-p">2</span></sup></span><span class="math-den"><span class="math-run math-style-p">n</span><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">j</span></sub></span></span></span></span></span></div>
+<p>A <strong><span class="highlight-cyan">lower</span></strong> value indicates a better fit. There will be a <strong><span class="highlight-cyan">threshold</span></strong>, and if the value is below this threshold, we <strong><span class="highlight-cyan">do not reject</span></strong><span class="highlight-cyan"> </span>the <strong><span class="highlight-cyan">null hypothesis</span></strong>, i.e. the hypothesis that this theoretical distribution represents the data. If the value is <strong>above</strong> this threshold, we <strong><span class="highlight-cyan">reject</span></strong> it.</p>
+<figure class="note-figure"><img src="../images/note-08/image18.svg" alt="Picture 6" loading="lazy" class="note-img" width="399" height="228" style="width: min(100%, 399px); aspect-ratio: 399 / 228;" /></figure>
+<p>Here, <span class="math-inline"><span class="math-run math-style-p">α</span></span> is the <strong><span class="highlight-cyan">significance level</span></strong>.</p>
+<p>When using the <span class="math-inline"><span class="math-run math-style-p">χ</span><sup><span class="math-run math-style-p">2</span></sup></span> test, there is one issue we will come across. Say we have <span class="math-inline"><span class="math-run math-style-p">m</span></span> parameters that were <strong><span class="highlight-cyan">estimated</span></strong> from the data. This will cause the CDF curve to vary from what we would have gotten had there been no estimations.</p>
+<figure class="note-figure"><img src="../images/note-08/image20.svg" alt="Picture 1" loading="lazy" class="note-img" width="448" height="328" style="width: min(100%, 448px); aspect-ratio: 448 / 328;" /></figure>
+<p>Obviously, if <span class="math-inline"><span class="math-run math-style-p">χ</span><span class="math-scripts"><sub><span class="math-run math-style-p">1-α</span></sub><sup><span class="math-run math-style-p">2</span></sup></span><span class="math-run math-style-p">&lt;</span><span class="math-run math-style-p">χ</span><span class="math-scripts"><sub><span class="math-run math-style-p">k-m-1, 1-α</span></sub><sup><span class="math-run math-style-p">2</span></sup></span></span>, we <strong><span class="highlight-cyan">do not reject</span></strong> the hypothesis and if <span class="math-inline"><span class="math-run math-style-p">χ</span><span class="math-scripts"><sub><span class="math-run math-style-p">1-α</span></sub><sup><span class="math-run math-style-p">2</span></sup></span><span class="math-run math-style-p">&gt;</span><span class="math-run math-style-p">χ</span><span class="math-scripts"><sub><span class="math-run math-style-p">k-1, 1-α</span></sub><sup><span class="math-run math-style-p">2</span></sup></span></span> we <strong><span class="highlight-cyan">do reject</span></strong> the hypothesis, but what if the value is in between? There is some ambiguity here. In reality, the values of <span class="math-inline"><span class="math-run math-style-p">k-m-1</span></span> and <span class="math-inline"><span class="math-run math-style-p">k-1</span></span> are almost always <strong><span class="highlight-cyan">very close</span></strong>, because <span class="math-inline"><span class="math-run math-style-p">m</span></span> is very small, <span class="math-inline"><span class="math-run math-style-p">1</span></span> or <span class="math-inline"><span class="math-run math-style-p">2</span></span>. Because of this, we assume that there is just one point, <span class="math-inline"><span class="math-run math-style-p">k-1</span></span>, and we <strong><span class="highlight-cyan">do not reject</span></strong> the hypothesis if the value is below this point.</p>
+<p>There are two bigger challenges here. Firstly, we need to ensure that <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">j</span></sub></span> is equal for all intervals. This means that we need to <strong><span class="highlight-cyan">vary interval lengths</span></strong> to keep <span class="math-inline"><span class="math-run math-style-p">P</span><sub><span class="math-run math-style-p">j</span></sub></span> equal. The other condition is that the number of values in each interval must be <strong><span class="highlight-cyan">greater than </span></strong><span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">5</span></span></span>. We also need to ensure that <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">k≥3</span></span></span>.</p>
+
+<h3 id="kolmogorov-smirnov-test" class="note-heading">Kolmogorov-Smirnov Test <a href="#kolmogorov-smirnov-test" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In the <strong><span class="highlight-cyan">Kolmogorov-Smirnov Test</span></strong>, we compare the fitted distribution with the <strong><span class="highlight-cyan">empirical distribution</span></strong>.</p>
+<p>Say the empirical distribution is denoted as <span class="math-inline"><span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">n</span></sub>(<span class="math-run math-style-p">x</span>)</span> and the fitted distribution is denoted as <span class="math-inline"><span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body"><span class="math-run math-style-p">F</span></span></span>(<span class="math-run math-style-p">x</span>)</span>. By comparing these distributions, we find the <strong><span class="highlight-cyan">largest deviation</span></strong>. If the largest deviation is less than the <strong><span class="highlight-cyan">critical value</span></strong>, we do not reject the distribution.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">n</span></sub><span class="math-run math-style-p">=</span><span class="math-func"><span class="math-limit math-limLow"><span class="math-limit-body"><span class="math-run math-style-p">sup</span></span><span class="math-limit-script"><span class="math-run math-style-p">x</span></span></span></span> (|<span class="math-run math-style-p">F</span><sub><span class="math-run math-style-p">n</span></sub>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">-</span><span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body"><span class="math-run math-style-p">F</span></span></span>(<span class="math-run math-style-p">x</span>)|)</span></div>
+<p>This equation consists of two parts:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">D</span><span class="math-scripts"><sub><span class="math-run math-style-p">n</span></sub><sup><span class="math-run math-style-p">+</span></sup></span><span class="math-run math-style-p">=</span><span class="math-func"><span class="math-limit math-limLow"><span class="math-limit-body"><span class="math-run math-style-p">max</span></span><span class="math-limit-script"><span class="math-run math-style-p">1≤i≤n</span></span></span></span> (<span class="math-frac"><span class="math-num"><span class="math-run math-style-p">i</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span><span class="math-run math-style-p">-</span><span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body"><span class="math-run math-style-p">F</span></span></span>(<span class="math-run math-style-p">x</span>))</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">D</span><span class="math-scripts"><sub><span class="math-run math-style-p">n</span></sub><sup><span class="math-run math-style-p">-</span></sup></span><span class="math-run math-style-p">=</span><span class="math-func"><span class="math-limit math-limLow"><span class="math-limit-body"><span class="math-run math-style-p">max</span></span><span class="math-limit-script"><span class="math-run math-style-p">1≤i≤n</span></span></span></span> (<span class="math-accent " data-math-accent="̂"><span class="math-accent-mark">ˆ</span><span class="math-accent-body"><span class="math-run math-style-p">F</span></span></span>(<span class="math-run math-style-p">x</span>)<span class="math-run math-style-p">-</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">i-1</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">n</span></sub><span class="math-run math-style-p">=</span><span class="math-func"><span class="math-run math-style-p">max</span></span> (<span class="math-run math-style-p">D</span><span class="math-scripts"><sub><span class="math-run math-style-p">n</span></sub><sup><span class="math-run math-style-p">+</span></sup></span><span class="math-run math-style-p">, </span><span class="math-run math-style-p">D</span><span class="math-scripts"><sub><span class="math-run math-style-p">n</span></sub><sup><span class="math-run math-style-p">-</span></sup></span>)</span></div>
+<p>Here, the empirical distribution is denoted as <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">i</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span>, which translates to <span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">number of </span><span class="math-run math-style-p">X</span><sub><span class="math-run math-style-p">i</span></sub><span class="math-run math-style-p">≤x</span></span><span class="math-den"><span class="math-run math-style-p">n</span></span></span></span>.</p>
+<p><br></p>
+<p>Consider that we have these graphs:</p>
+<figure class="note-figure"><img src="../images/note-08/image22.svg" alt="Picture 5" loading="lazy" class="note-img" width="454" height="313" style="width: min(100%, 454px); aspect-ratio: 454 / 313;" /></figure>
+<p><span class="math-inline"><span class="math-run math-style-p">D</span><span class="math-scripts"><sub><span class="math-run math-style-p">n</span></sub><sup><span class="math-run math-style-p">+</span></sup></span></span> gives us the maximum value of the difference between the blue line and each of the blue points in the graphs above. <span class="math-inline"><span class="math-run math-style-p">D</span><span class="math-scripts"><sub><span class="math-run math-style-p">n</span></sub><sup><span class="math-run math-style-p">-</span></sup></span></span> gives us the maximum value of the difference between the blue line and each of the red points. Thus, comparing these, we get the <strong><span class="highlight-cyan">maximum deviation</span></strong>.</p>
+<p>The values of <span class="math-inline"><span class="math-run math-style-p">D</span><sub><span class="math-run math-style-p">n</span></sub></span> for which we will <strong><span class="highlight-cyan">accept</span></strong> the distribution varies from situation to situation:</p>
+<figure class="note-figure"><img src="../images/note-08/image24.svg" alt="Picture 6" loading="lazy" class="note-img" width="538" height="168" style="width: min(100%, 538px); aspect-ratio: 538 / 168;" /></figure>
+<p>Note that the test was designed for when all parameters are <strong><span class="highlight-cyan">known</span></strong>. When this is not the case, the <strong><span class="highlight-cyan">adjusted test statistics</span></strong> varies from distribution to distribution. Only three examples are shown in the table, but there are values for other distributions as well.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-07-generating-random-variates.html" class="prev">&larr; 07. Chapter 08: Generating Random Variates</a>
+  <a href="note-09-output-data-analysis.html" class="next">09. Output Data Analysis &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

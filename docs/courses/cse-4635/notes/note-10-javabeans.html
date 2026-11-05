@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10. JavaBeans - CSE 4635 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4635</a><span>/</span><span class="current">10. JavaBeans</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4635: Web Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-web-architecture.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Web Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-http.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">HTTP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-xml.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">XML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-document-type-definition.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Document Type Definition</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-servlets.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Servlets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-request-dispatchers.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Request Dispatchers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-session-management.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Session Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-servlet-filters.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Servlet Filters</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-jsp.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">JSP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-javabeans.html" class="nav-link active">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">JavaBeans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-architectural-patterns.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Architectural Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-jsp-expression-language.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">JSP Expression Language</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-jsp-standard-tag-libraries.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">JSP Standard Tag Libraries</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-javascript.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">JavaScript</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-dom-manipulation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">DOM Manipulation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-json.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">JSON</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-distributed-objects.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Distributed Objects</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-web-services.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Web Services</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-component-architecture.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Component Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-20-jakarta-ee.html" class="nav-link ">
+    <span class="nav-num">20.</span>
+    <span class="nav-text">Jakarta EE</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-21-design-patterns.html" class="nav-link ">
+    <span class="nav-num">21.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-22-enterprise-java-beans.html" class="nav-link ">
+    <span class="nav-num">22.</span>
+    <span class="nav-text">Enterprise Java Beans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-23-java-persistence-api.html" class="nav-link ">
+    <span class="nav-num">23.</span>
+    <span class="nav-text">Java Persistence API</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 10</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4635</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204635%20%28Web%20Architecture%29/Notes/10.%20JavaBeans.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">JavaBeans</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (8 sections)</summary>
+  <ul>
+    <li ><a href="#scoped-parameters-and-attributes">Scoped Parameters and Attributes</a></li>
+<li style="padding-left: 1rem;"><a href="#servletconfig-params">ServletConfig Params</a></li>
+<li style="padding-left: 1rem;"><a href="#servletcontext-params">ServletContext Params</a></li>
+<li style="padding-left: 1rem;"><a href="#session-attributes">Session Attributes</a></li>
+<li style="padding-left: 1rem;"><a href="#request-attributes">Request Attributes</a></li>
+<li style="padding-left: 1rem;"><a href="#page-scope-attributes">Page Scope Attributes</a></li>
+<li ><a href="#javabeans">JavaBeans</a></li>
+<li style="padding-left: 1rem;"><a href="#jsp-actions">JSP Actions</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="scoped-parameters-and-attributes" class="note-heading">Scoped Parameters and Attributes <a href="#scoped-parameters-and-attributes" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We have examined several types of parameters and attributes so far. Each of these have a specific scope, which we will examine now.</p>
+
+<h3 id="servletconfig-params" class="note-heading">ServletConfig Params <a href="#servletconfig-params" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><code><em><span style="color:#B392F0;">ServletConfig</span></em></code> is an instance in the Servlet API and is used to initialize a servlet.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">XML</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-markup">&lt;web-app&gt;
+    &lt;servlet&gt;
+        &lt;servlet-name&gt;ServletConfigTest&lt;/servlet-name&gt;
+        &lt;servlet-class&gt;ServletConfigTest&lt;/servlet-class&gt;
+        &lt;init-param&gt;
+            &lt;param-name&gt;topicName&lt;/param-name&gt;
+            &lt;param-value&gt;ServletConfigParams&lt;/param-value&gt;
+        &lt;/init-param&gt;
+    &lt;/servlet&gt;
+&lt;/web-app&gt;</code></pre>
+</div>
+<p>The parameters defined in the <code>web.xml</code> file are accessible by the servlet through the <code><em><span style="color:#B392F0;">ServletConfig</span></em></code> object. Since these parameters are only available to a specific servlet, their scope is limited to the <strong><span class="highlight-cyan">servlet</span></strong>.</p>
+<p><br></p>
+
+<h3 id="servletcontext-params" class="note-heading">ServletContext Params <a href="#servletcontext-params" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Unlike <code><em><span style="color:#B392F0;">ServletConfig</span></em></code> objects, there is only a <strong><span class="highlight-cyan">single </span></strong><code><em><strong><span class="highlight-cyan">ServletCon</span></strong><strong><span class="highlight-cyan">text</span></strong></em></code><strong><span class="highlight-cyan"> object</span></strong> per web application. All servlets use this same object. It is used to hold information about the whole web application or the execution environment. Thus, its scope is <strong><span class="highlight-cyan">application wide</span></strong>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">&lt;web-app&gt;
+    &lt;context-param&gt;
+        &lt;param-name&gt;globalVariable&lt;/param-name&gt;
+        &lt;param-value&gt;javacodegeek.com&lt;/param-value&gt;
+    &lt;/context-param&gt;
+&lt;/web-app&gt;
+XML
+
+
+String value = getServletContext().getInitParameter(&quot;globalVariable&quot;);</code></pre>
+</div>
+<p>Another difference between <code><em><span style="color:#B392F0;">ServletConfig</span></em></code> and <code><em><span style="color:#B392F0;">ServletContext</span></em></code> objects is that <code><em><span style="color:#B392F0;">ServletContext</span></em></code> objects allow <strong><span class="highlight-cyan">attributes</span></strong> as well as parameters. Parameters are defined in the <code>web.xml</code> file, are read-only and can only be strings. Attributes on the other hand, can be written and modified in code as shown below, and can hold any object type:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">ArrayList&lt;String&gt; studentNames = new ArrayList&lt;&gt;();
+getServletContext().setAttribute(&quot;Students&quot;, studentNames);
+ArrayList&lt;String&gt; students = (ArrayList&lt;String&gt;) getServletContext().getAttribute(&quot;Students&quot;);</code></pre>
+</div>
+
+<h3 id="session-attributes" class="note-heading">Session Attributes <a href="#session-attributes" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We have previously used <code><em><span style="color:#B392F0;">HttpSession</span></em></code> objects. These objects allow us to set attributes which are limited to the <strong><span class="highlight-cyan">current session</span></strong>. The attributes are destroyed as soon as the session ends.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">ArrayList shoppingCart = new ArrayList();
+HttpSession session = request.getSession();
+session.setAttribute(&quot;CartObject&quot;, shoppingCart);
+ArrayList shoppingCard = (ArrayList) session.getAttribute(&quot;CartObject&quot;);</code></pre>
+</div>
+
+<h3 id="request-attributes" class="note-heading">Request Attributes <a href="#request-attributes" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The <strong><span class="highlight-cyan">request objects</span></strong> which come from client requests have both parameters and attributes. The parameters contain form information submitted by the client which we cannot change. The attributes can be set by us. These attributes have a scope limited to the <strong><span class="highlight-cyan">lifetime of the request</span></strong>. Once we send back a response to the client, these attributes are lost.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">ArrayList shoppingCart = new ArrayList();
+request.setAttribute(&quot;CartObject&quot;, shoppingCart);
+ArrayList shoppingCart = (ArrayList) request.getAttribute(&quot;CartObject&quot;);</code></pre>
+</div>
+
+<h3 id="page-scope-attributes" class="note-heading">Page Scope Attributes <a href="#page-scope-attributes" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We can also have attributes that have scopes limited to a <strong><span class="highlight-cyan">JSP page</span></strong>. These attributes are discarded when the request for the JSP page is completed. Page scope attributes are defined using <strong><span class="highlight-cyan">JavaBeans</span></strong>, which we will explore next.</p>
+
+<h2 id="javabeans" class="note-heading">JavaBeans <a href="#javabeans" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A <strong><span class="highlight-cyan">JavaBean</span></strong> is actually a standard. Classes that follow the JavaBean standard must:</p>
+
+<ul class="note-list">
+  <li>Provide a <strong><span class="highlight-cyan">public, no-argument constructor</span></strong>
+  </li>
+  <li>Implement the <code><strong><span class="highlight-cyan">java.io.</span></strong><em><strong><span class="highlight-cyan">Serializable</span></strong></em></code> interface, which is used to convert objects to streams of bytes to be stored in files and convert streams of bytes from files back into objects
+  </li>
+  <li>Optionally have getter and setter methods for private properties
+  </li>
+</ul>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public class CounterBean implements Serializable {
+    private int counter;
+    CounterBean() {
+        counter = 0;
+    }
+    int getCounter() {
+        return counter;
+    }
+    void setCounter(int c) {
+        counter = c;
+    }
+}</code></pre>
+</div>
+<p>JavaBean classes such as the one shown above can be used for one of two purposes, either to execute business logic, or to carry data between layers.</p>
+
+<h3 id="jsp-actions" class="note-heading">JSP Actions <a href="#jsp-actions" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If we want to use a JavaBean class inside a <strong><span class="highlight-cyan">scriplet</span></strong>, it would look like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">&lt;%
+    CounterBean counterBean = new CounterBean();
+    counterBean.setCounter(5);
+    int count = counterBean.getCounter();
+%&gt;
+JSP</code></pre>
+</div>
+<p>However, this can quickly become quite a lot of code. Additionally, combining lots of Java and HTML code together <strong><span class="highlight-cyan">decreases readability</span></strong>. Instead, it is better to use <strong><span class="highlight-cyan">JSP Actions</span></strong>.</p>
+<p>We can use JSP Actions with JavaBean classes as follows:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">&lt;%@page import=&quot;com.beans.PersonBean&quot;%&gt;
+&lt;html&gt;
+&lt;body&gt;
+&lt;jsp:useBean id=&quot;date&quot; class=&quot;java.util.Date&quot; scope=&quot;page&quot; type=&quot;java.util.Date&quot;/&gt;
+&lt;h1&gt;Current Date: &lt;%=date%&gt;&lt;/h1&gt;
+&lt;jsp:useBean id=&quot;person&quot; class=&quot;com.beans.PersonBean&quot; scope=&quot;page&quot;/&gt;
+&lt;jsp:setProperty name=&quot;person&quot; property=&quot;nid&quot; value=&quot;256&quot;/&gt;
+&lt;jsp:setProperty name=&quot;person&quot; property=&quot;firstName&quot; value=&quot;Adam&quot;/&gt;
+&lt;h3&gt;First name and NID of user:
+&lt;jsp:getProperty name=&quot;person&quot; property=&quot;firstName&quot;/&gt;
+and &lt;jsp:getProperty name=&quot;person&quot; property=&quot;nid&quot;/&gt;&lt;/h3&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-09-jsp.html" class="prev">&larr; 09. JSP</a>
+  <a href="note-11-architectural-patterns.html" class="next">11. Architectural Patterns &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

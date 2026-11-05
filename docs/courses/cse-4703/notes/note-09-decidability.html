@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09. Decidability - CSE 4703 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4703</a><span>/</span><span class="current">09. Decidability</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4703: Theory of Computing</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-finite-state-machines.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Finite State Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-non-deterministic-finite-state-machines.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Non-Deterministic Finite State Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-regular-expressions.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Regular Expressions</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-pumping-lemma.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Pumping Lemma</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-context-free-grammar.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Context Free Grammar</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-pushdown-automata.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Pushdown Automata</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-turing-machines.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Turing Machines</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-decidability.html" class="nav-link active">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Decidability</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 09</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4703</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2007/CSE%204703%20%28Theory%20of%20Computing%29/Notes/09.%20Decidability.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Decidability</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (8 sections)</summary>
+  <ul>
+    <li ><a href="#acceptance-problem-for-dfas">Acceptance Problem for DFAs</a></li>
+<li ><a href="#acceptance-problem-for-nfas">Acceptance Problem for NFAs</a></li>
+<li ><a href="#emptiness-problem-for-dfas">Emptiness Problem for DFAs</a></li>
+<li ><a href="#equivalence-problem-for-dfas">Equivalence Problem for DFAs</a></li>
+<li ><a href="#acceptance-problem-for-cfgs">Acceptance Problem for CFGs</a></li>
+<li ><a href="#emptiness-problem-for-cfgs">Emptiness Problem for CFGs</a></li>
+<li ><a href="#equivalence-problem-for-cfgs">Equivalence Problem for CFGs</a></li>
+<li ><a href="#acceptance-problem-for-tms">Acceptance Problem for TMs</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>We have seen that Turing machines can be used to solve any problem. For some language <span class="math-inline">L</span>, if the Turing machine halts on all inputs of the language, the language is said to be <strong><span style="color:#79B8FF;">decidable</span></strong>.</p>
+
+<h2 id="acceptance-problem-for-dfas" class="note-heading">Acceptance Problem for DFAs <a href="#acceptance-problem-for-dfas" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>When talking about decidability, one of the first questions to occur is how do we know if a language is decidable? This brings us to our first problem, called the <strong><span style="color:#79B8FF;">acceptance problem for DFAs</span></strong>. The problem itself is described as follows:</p>
+<div class="math-block"><span class="math-inline">A<sub>DFA</sub>={〈B,w〉| B is a DFA and B accepts w}</span></div>
+<p>To prove this, we need to create a TM that decides the problem, <span class="math-inline">A<sub>DFA</sub></span>. The algorithm for this is:</p>
+<p><span class="math-inline">D<sub>A-DFA</sub>=</span> On input <span class="math-inline">s</span>,</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Check if <span class="math-inline">s</span> has the form <span class="math-inline">〈B,w〉</span>. If not, reject.
+  </li>
+  <li>Simulate the computation of <span class="math-inline">B</span> on <span class="math-inline">w</span>.
+  </li>
+  <li>If <span class="math-inline">B</span> ends at an accept state, then accept. Otherwise reject.
+  </li>
+</ol>
+<p>For every problem going forward, we will first need to check if it has the <strong><span style="color:#79B8FF;">correct form</span></strong>. Instead of writing it out every time, we can simply say ‘On input <span class="math-inline">〈B,w〉</span>’.</p>
+<p>For the above problem, notice that we just proved that this language is <strong><span style="color:#79B8FF;">decidable</span></strong>. A DFA takes a single step on each character of its input. <span class="math-inline">B</span> will never enter an infinite loop. It will at most take a number of steps equal to the length of <span class="math-inline">w</span>. At the end of <span class="math-inline">w</span>, <span class="math-inline">B</span> must be in either an accept or a reject state (even if that reject is implicit). Thus, <span class="math-inline">A<sub>DFA</sub></span> is a decidable language.</p>
+
+<h2 id="acceptance-problem-for-nfas" class="note-heading">Acceptance Problem for NFAs <a href="#acceptance-problem-for-nfas" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<div class="math-block"><span class="math-inline">A<sub>NFA</sub>={〈B,w〉 | B is an NFA and B accepts w}</span></div>
+<p><span class="math-inline">D<sub>A-NFA</sub>=</span> On input <span class="math-inline">〈B,w〉</span>:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Convert <span class="math-inline">B</span> into the equivalent DFA, <span class="math-inline">B<sup>&#39;</sup></span>.
+  </li>
+  <li>Run TM <span class="math-inline">D<sub>A-DFA</sub></span> on input <span class="math-inline">〈B<sup>&#39;</sup>,w〉</span>.
+  </li>
+  <li>Accept if <span class="math-inline">D<sub>A-DFA</sub></span> accepts. Otherwise, reject.
+  </li>
+</ol>
+<p>The reason we convert the NFA to a DFA is to avoid loops. An NFA has <span class="math-inline">ε</span> transitions, which can result in us looping forever for some NFAs. Converting it to a DFA gets rid of those transitions, and since every NFA has an equivalent DFA, this conversion can be done.</p>
+<p>Here, <span class="math-inline">D<sub>A-DFA</sub></span> is the TM that was used to decide the problem <span class="math-inline">A<sub>DFA</sub></span>. We are using <span class="math-inline">D<sub>A-DFA</sub></span> as a <strong><span style="color:#79B8FF;">subroutine</span></strong>. Since we are performing a conversion and giving it that same TM which we already showed works with a decidable language, <span class="math-inline">A<sub>NFA</sub></span> must also be decidable.</p>
+
+<h2 id="emptiness-problem-for-dfas" class="note-heading">Emptiness Problem for DFAs <a href="#emptiness-problem-for-dfas" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The emptiness problem requires us to check if the DFA accepts any strings at all or whether it rejects everything (i.e., <span class="math-inline">L(B)=∅</span>).</p>
+<div class="math-block"><span class="math-inline">E<sub>DFA</sub>={〈B〉 | B is a DFA and L(B)=∅}</span></div>
+<p><span class="math-inline">D<sub>E-DFA</sub>=</span> On input <span class="math-inline">〈B〉</span>:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Mark the start state.
+  </li>
+  <li>Repeat until no new state is marked:
+  <ol class="note-list" style="list-style-type: lower-alpha;">
+    <li>Mark every state that has an incoming arrow from a previously marked state.
+    </li>
+  </ol>
+  </li>
+  <li>Accept if none of the accept states are marked. Reject otherwise.
+  </li>
+</ol>
+<p>Here, we are simply checking if there is <strong><span style="color:#79B8FF;">some path</span></strong> from the start of the DFA to an accept state. We do this by marking the states we have already visited. If, at the end of it, none of the accept states are marked, it means we were unable to find any path at all that reaches the accept state. This means the DFA <strong><span style="color:#79B8FF;">reject all inputs</span></strong>, so the <strong><span style="color:#79B8FF;">problem is accepted</span></strong>. Notice that in this case, we accept the problem if the DFA rejects everything, because that is what the problem asks for.</p>
+
+<h2 id="equivalence-problem-for-dfas" class="note-heading">Equivalence Problem for DFAs <a href="#equivalence-problem-for-dfas" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<div class="math-block"><span class="math-inline">EQ<sub>DFA</sub>={〈A,B〉 | A and B are DFAs and L(A)=L(B)}</span></div>
+<p><span class="math-inline">D<sub>EQ-DFA</sub>=</span> On input <span class="math-inline">〈A,B〉</span>:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Construct a DFA <span class="math-inline">C</span> where <span class="math-inline">L(C)=(L(A)∩<span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body">L(B)</span></span>)∪(<span class="math-accent math-accent-bar" data-math-accent="̅"><span class="math-accent-mark">&#175;</span><span class="math-accent-body">L(A)</span></span>∩L(B))</span> (i.e., the set of strings where <span class="math-inline">A</span> and <span class="math-inline">B</span> are not the same).
+  </li>
+  <li>Run <span class="math-inline">D<sub>E-DFA</sub></span> on <span class="math-inline">〈C〉</span>.
+  </li>
+  <li>Accept if <span class="math-inline">D<sub>E-DFA</sub></span> accepts. Otherwise reject.
+  </li>
+</ol>
+<p>Thus, we are checking if the set of strings that cause <span class="math-inline">A</span> and <span class="math-inline">B</span> to be different is an empty set.</p>
+
+<h2 id="acceptance-problem-for-cfgs" class="note-heading">Acceptance Problem for CFGs <a href="#acceptance-problem-for-cfgs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<div class="math-block"><span class="math-inline">A<sub>CFG</sub>={〈G,w〉 | G is a CFG and w∈L(G)}</span></div>
+<p><span class="math-inline">D<sub>A-CFG</sub>=</span> On input <span class="math-inline">〈G,w〉</span>:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Convert <span class="math-inline">G</span> to CNF.
+  </li>
+  <li>Try all derivations of length <span class="math-inline">2|w|-1</span>.
+  </li>
+  <li>Accept if any of the derivations are <span class="math-inline">w</span>. Otherwise reject.
+  </li>
+</ol>
+<p>The reason we are checking only the derivations of length <span class="math-inline">2|w|-1</span> is because there is a lemma which states that if <span class="math-inline">G</span> is in CNF and <span class="math-inline">w∈L(G)</span>, then every possible derivation of <span class="math-inline">w</span> has exactly <span class="math-inline">2|w|-1</span> steps. Since we have a bound, the problem is decidable.</p>
+<p>There is a <strong><span style="color:#79B8FF;">corollary</span></strong> that can be proven from this: “Every CFL is decidable.”</p>
+<p>Suppose we have some CFL, <span class="math-inline">A</span>, that was generated using a CFG, <span class="math-inline">G</span>. On any input <span class="math-inline">w</span> where <span class="math-inline">w∈L(G)</span>, we can use <span class="math-inline">D<sub>A-CFG</sub></span> to prove that the problem is decidable.</p>
+<p>The above also in turn shows that <span class="math-inline">A<sub>PDA</sub></span> is decidable.</p>
+
+<h2 id="emptiness-problem-for-cfgs" class="note-heading">Emptiness Problem for CFGs <a href="#emptiness-problem-for-cfgs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<div class="math-block"><span class="math-inline">E<sub>CFG</sub>={〈G〉 | G is a CFG and L(G)=∅}</span></div>
+<p>To prove this, we have to work backwards from the terminals. Suppose we have a simple CFG like this:</p>
+<div class="math-block"><span class="math-inline">S→RTa</span></div>
+<div class="math-block"><span class="math-inline">R→Tb</span></div>
+<div class="math-block"><span class="math-inline">T→a</span></div>
+<p>First, we can mark every terminal symbol:</p>
+<div class="math-block"><span class="math-inline">S→RT<span style="color:#79B8FF;">a</span></span></div>
+<div class="math-block"><span class="math-inline">R→T<span style="color:#79B8FF;">b</span></span></div>
+<div class="math-block"><span class="math-inline">T→<span style="color:#79B8FF;">a</span></span></div>
+<p>Next, we mark every string that goes to a list of completely marked symbols.</p>
+<div class="math-block"><span class="math-inline">S→R<span style="color:#79B8FF;">Tb</span></span></div>
+<div class="math-block"><span class="math-inline">R→<span style="color:#79B8FF;">Tb</span></span></div>
+<div class="math-block"><span class="math-inline"><span style="color:#79B8FF;">T</span>→<span style="color:#79B8FF;">a</span></span></div>
+<div class="math-block"><span class="math-inline">S→<span style="color:#79B8FF;">RTb</span></span></div>
+<div class="math-block"><span class="math-inline"><span style="color:#79B8FF;">R</span>→<span style="color:#79B8FF;">Tb</span></span></div>
+<div class="math-block"><span class="math-inline"><span style="color:#79B8FF;">T</span>→<span style="color:#79B8FF;">a</span></span></div>
+<p>Notice that <span class="math-inline">S</span> will be marked next. Thus, this language is not empty. The algorithm for this is as follows:</p>
+<p><span class="math-inline">D<sub>E-CFG</sub>=</span> On input <span class="math-inline">〈G〉</span>:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Mark all terminal symbols in <span class="math-inline">G</span>.
+  </li>
+  <li>Repeat until there is nothing new to mark:
+  <ol class="note-list" style="list-style-type: lower-alpha;">
+    <li>Mark all occurrences of variable <span class="math-inline">A</span> if <span class="math-inline">A→B<sub>1</sub>B<sub>2</sub>…B<sub>k</sub></span> where <span class="math-inline">∀i B<sub>i</sub></span> is marked.
+    </li>
+  </ol>
+  </li>
+  <li>Reject if the start variable is marked. Accept otherwise.
+  </li>
+</ol>
+
+<h2 id="equivalence-problem-for-cfgs" class="note-heading">Equivalence Problem for CFGs <a href="#equivalence-problem-for-cfgs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<div class="math-block"><span class="math-inline">EQ<sub>CFG</sub>={〈G,H〉 | G,H are CFGs and L(G)=L(H)}</span></div>
+<p>This problem is not decidable. The reason we cannot use the same mechanism we did to decide the equivalence of DFAs is that CFLs are not closed under complement and intersection.</p>
+<p>There are also other problems that are not decidable, such as testing if a CFG is ambiguous, i.e., a string can be generated in two possible ways.</p>
+
+<h2 id="acceptance-problem-for-tms" class="note-heading">Acceptance Problem for TMs <a href="#acceptance-problem-for-tms" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<div class="math-block"><span class="math-inline">A<sub>TM</sub>={〈M,w〉 | M is a TM and M accpets w}</span></div>
+<p>This is not a decidable problem. However, it is <strong><span style="color:#79B8FF;">recognizable</span></strong>. If we have some TM, <span class="math-inline">U</span>, that recognizes <span class="math-inline">A</span>:</p>
+<p><span class="math-inline">U=</span> On input <span class="math-inline">〈M,w〉</span>:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Simulate <span class="math-inline">M</span> on <span class="math-inline">w</span>.
+  </li>
+  <li>Accept if <span class="math-inline">M</span> halts and accepts.
+  </li>
+  <li>Reject if <span class="math-inline">M</span> halts and rejects.
+  </li>
+</ol>
+<p>The reason we are calling this recognizable is because it is possible to simulate <span class="math-inline">M</span>, but we do not know for sure whether the simulation will ever halt.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-08-turing-machines.html" class="prev">&larr; 08. Turing Machines</a>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Chapter 6: Registers and Counters - CSE 4205 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4205</a><span>/</span><span class="current">06. Chapter 6: Registers and Counters</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4205: Digital Logic Design</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Boolean Algebra – Defined with a set of elements, a set of operators and a number of unproved axioms or postulates</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06.html" class="nav-link active">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6: Registers and Counters</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 06</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4205</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2002/CSE%204205%20%28Digital%20Logic%20Design%29/Notes/Chapter%2006.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 6: Registers and Counters</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (3 sections)</summary>
+  <ul>
+    <li ><a href="#registers">Registers</a></li>
+<li ><a href="#shift-registers">Shift Registers</a></li>
+<li ><a href="#counters">Counters</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+
+<h2 id="registers" class="note-heading">Registers <a href="#registers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A register is a group of flip flops, each of which is capable of storing one bit of information. An <span class="math-inline"><span class="math-run math-style-p">n</span></span>-bit register is a group of <span class="math-inline"><span class="math-run math-style-p">n</span></span> flip flops, and can thus store <span class="math-inline"><span class="math-run math-style-p">n</span></span> bits. A register may also contain a combinational circuit that controls the operation of the flip flops.</p>
+<p>The simplest register is a 4-bit register consisting of 4 D Flip Flops. Each flip flop is connected to the same clock, and are thus operational at the same time. This means 4-bits of information given to the flip flops are stored simultaneously. Each flip flop is also connected to a single CLEAR input. This allows the entire register to be reset at once before new information is stored.</p>
+<p>This type of register still poses a small problem. If for example, the clock has a frequency of <span class="math-inline"><span class="math-run math-style-p">1MHz</span></span>, the information will only be stored for <span class="math-inline"><span class="math-run math-style-p">1μs</span></span>, and will then be replaced by new information. To prevent this from happening, a single load input is connected to each of the flip flops. This essentially acts as a switch. If the load input is low, regardless of the other inputs, the flip flops will not be active and the data in the register will be stored. A register with a load input is called an <span class="math-inline"><span class="math-run math-style-p">n</span></span>-bit register with parallel load.</p>
+<figure class="note-figure"><img src="../images/note-06/image2.svg" alt="Picture 2" loading="lazy" class="note-img" width="421" height="173" style="width: min(100%, 421px); aspect-ratio: 421 / 173;" /></figure>
+<p>Notice the symbol for the clock in the diagram. This symbol indicates a negative-edge triggered clock.</p>
+
+<h2 id="shift-registers" class="note-heading">Shift Registers <a href="#shift-registers" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A shift register is capable of shifting the information held in one cell to its neighbor. The simplest possible shift register is a group of D Flip Flops as shown below.</p>
+<figure class="note-figure"><img src="../images/note-06/image4.svg" alt="Picture 1" loading="lazy" class="note-img" width="624" height="158" style="width: min(100%, 560px); aspect-ratio: 624 / 158;" /></figure>
+<p>At each clock pulse, the contents of the shift register are shifted one bit position to the right. The configuration only supports shifting from left to right. Input is given serially to the left-most flip flop and output is received serially from the right-most flip flop. Thus, this is known as a Serial Input, Serial Output (SISO) register. Serial registers take values one by one as opposed to parallel registers, that take inputs all at once.</p>
+<p>Other types of shift registers include Serial Input, Parallel Output (SIPO) registers, Parallel Input, Serial Output (PISO) registers and Parallel Input, Parallel Output (PIPO) registers.</p>
+<p>Bidirectional shift registers also exist that allows information to be shifted both from left to right and right to left.</p>
+<p>A Universal Shift register is capable of both serial and parallel transfer and is bidirectional. It makes use of multiplexers to control its operation.</p>
+
+<h2 id="counters" class="note-heading">Counters <a href="#counters" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A counter is a specific type of register that goes through a predetermined sequence of states upon application of input pulses. There are multiple types of counters such as up-counters, down counters and up-down counters (which can be set to count in either direction). Counters do not take user input.</p>
+<p>Consider the following circuit. It is two JK Flip Flops, with every input set to <span class="math-inline"><span class="math-run math-style-p">1</span></span> (thus both are acting as T Flip Flops). The output from <span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">0</span></sub></span> goes to the clock of the second flip flop.</p>
+<figure class="note-figure"><img src="../images/note-06/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="228" height="160" style="width: min(100%, 228px); aspect-ratio: 228 / 160;" /></figure>
+<p>The signal diagram for the circuit is given below:</p>
+<figure class="note-figure"><img src="../images/note-06/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="513" height="162" style="width: min(100%, 513px); aspect-ratio: 513 / 162;" /></figure>
+<p>Since the circuit is negative edge triggered, every time the CLK input goes from <span class="math-inline"><span class="math-run math-style-p">1</span></span> to <span class="math-inline"><span class="math-run math-style-p">0</span></span>, the output of <span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">0</span></sub></span> changes. This results in <span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">0</span></sub></span> giving the same output as the clock, but with double the time period. <span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">0</span></sub></span> in turn is the clock for <span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">1</span></sub></span>, which again gives <span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">1</span></sub></span> double the time period of <span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">0</span></sub></span>, or four times the time period of the initial CLK input.</p>
+<p>Thus, the following pattern is set up:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">CLK</span></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">1</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">0</span></sub></span></div></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">2</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">3</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">4</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td></tr></tbody></table></div><p>Taking the output in binary form as <span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">1</span></sub></span>, for each clock pulse, the output increases by <span class="math-inline"><span class="math-run math-style-p">1</span></span> in binary. Since this is a 2-bit counter, it goes from <span class="math-inline"><span class="math-run math-style-p">0</span></span> to <span class="math-inline"><span class="math-run math-style-p">3</span></span>, and then starts again from <span class="math-inline"><span class="math-run math-style-p">0</span></span>.</p>
+<p>An <span class="math-inline"><span class="math-run math-style-p">n</span></span>-bit counter would go from <span class="math-inline"><span class="math-run math-style-p">0</span></span> to <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">n</span></sup><span class="math-run math-style-p">-1</span></span>, with the time period of the last flip flop output being <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">n</span></sup></span> times the time period of the initial CLK input.</p>
+<p>The counter shown above is an asynchronous counter. The clocks of such counters are not synced, with the output of one flip flop acting as the clock for the next flip flop. This results in a simple circuit, but a slow counter. A synchronous counter on the other hand uses the same clock, but results in a more complicated circuit. However, the counter is as fast as an actual clock.</p>
+<p>The counter shown above is also called a ripple up counter. For a ripple down counter, the clock inputs for each flip flop would come from the negative result of the previous flip flop, i.e. from <span class="math-inline"><span class="math-run math-style-p">Q&#39;</span></span> instead of <span class="math-inline"><span class="math-run math-style-p">Q</span></span>. For a ripple up-down counter, we would need to place a small circuit in front of each clock that would check the value of <span class="math-inline"><span class="math-run math-style-p">x</span></span> and use <span class="math-inline"><span class="math-run math-style-p">Q</span></span> or <span class="math-inline"><span class="math-run math-style-p">Q&#39;</span></span> accordingly. This can be done using two AND gates and an OR gate.</p>
+<p>For a positive edge triggered circuit, the reverse would occur with the output from <span class="math-inline"><span class="math-run math-style-p">Q&#39;</span></span> being used as the clock of the next flip flop for up counters and the output from <span class="math-inline"><span class="math-run math-style-p">Q</span></span> being used as the clock of the next flip flop for down counters.</p>
+<p>We will now follow the design procedure to create a 2-bit synchronous up counter.</p>
+<p>State Diagram:</p>
+<figure class="note-figure"><img src="../images/note-06/image10.svg" alt="Picture 5" loading="lazy" class="note-img" width="151" height="140" style="width: min(100%, 151px); aspect-ratio: 151 / 140;" /></figure>
+<p>Note that a counter does not take any input, and the output is just the state that has just been reached.</p>
+<p>For a 2-bit synchronous down counter, the arrows would be pointed in the opposite directions.</p>
+<p><br></p>
+<p>State Table:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th colspan="2"><p>Present State</p></th><th colspan="2"><p>Next State</p></th><th colspan="2"><p>Output</p></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">A</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">B</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">A+1</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">B+1</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">A+1</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">B+1</span></sub></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td></tr></tbody></table></div><p>Notice that the input column has not been included since there is no input.</p>
+<p>Next, we must decide which flip flop we would like to use and how many of them are required. For this example, a JK Flip Flop will be used. Since this is a 2-bit counter, 2 JK Flip Flops will be required.</p>
+<p>The excitation table for a single JK Flip Flop (covered in Chapter 5) looks like this:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">n</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">n+1</span></sub></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">J</span></span></div></th><th><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">K</span></span></div></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td></tr></tbody></table></div><p><br></p>
+<p>Thus, the circuit excitation table looks like this:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th colspan="2"><p>Present State</p></th><th colspan="2"><p>Next State</p></th><th colspan="4"><p>Flip Flop Inputs</p></th><th colspan="2"><p>Outputs</p></th></tr></thead><tbody><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">A</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">B</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">A+1</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">B+1</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">J</span><sub><span class="math-run math-style-p">A</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">K</span><sub><span class="math-run math-style-p">A</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">J</span><sub><span class="math-run math-style-p">B</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">K</span><sub><span class="math-run math-style-p">B</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">A+1</span></sub></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">B+1</span></sub></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td></tr><tr><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">X</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">1</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td><td><div class="math-block"><span class="math-inline"><span class="math-run math-style-p">0</span></span></div></td></tr></tbody></table></div><p>Thus,</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">J</span><sub><span class="math-run math-style-p">A</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">B</span></sub></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">K</span><sub><span class="math-run math-style-p">A</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">Q</span><sub><span class="math-run math-style-p">B</span></sub></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">J</span><sub><span class="math-run math-style-p">B</span></sub><span class="math-run math-style-p">=1</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">K</span><sub><span class="math-run math-style-p">B</span></sub><span class="math-run math-style-p">=1</span></span></div>
+<p>And thus, the circuit:</p>
+<figure class="note-figure"><img src="../images/note-06/image12.svg" alt="Picture 6" loading="lazy" class="note-img" width="390" height="199" style="width: min(100%, 390px); aspect-ratio: 390 / 199;" /></figure>
+<p><br></p>
+<p>Now let us consider a 4-bit BCD counter. This can also be created as a synchronous or asynchronous counter as required. The main difference between a 4-bit BCD counter and a 4-bit binary counter is that BCD codes are only allowed to go up to 9. Thus, when the counter has reached counter has reached 10, i.e. <span class="math-inline"><span class="math-run math-style-p">1010</span></span>, it must be reset to <span class="math-inline"><span class="math-run math-style-p">0000</span></span>. This can be done with the help of the preset and clear functions. When <span class="math-inline"><span class="math-run math-style-p">1010</span></span> is reached, we will set preset to <span class="math-inline"><span class="math-run math-style-p">1</span></span> and clear to <span class="math-inline"><span class="math-run math-style-p">0</span></span> for each flip flop, thus setting them all to <span class="math-inline"><span class="math-run math-style-p">0</span></span>. This is done using a NAND gate (since clear must be set to <span class="math-inline"><span class="math-run math-style-p">0</span></span>, not <span class="math-inline"><span class="math-run math-style-p">1</span></span>). Note that preset can constantly be set to <span class="math-inline"><span class="math-run math-style-p">1</span></span>, since that will have no effect on the circuit. Also make note of how the preset and clear connections are made.</p>
+<figure class="note-figure"><img src="../images/note-06/legacy-421f9398a7d1ce2ca34f09a9c3c3e62b0668321efe27c993d910a33a3dbd403f.png" alt="T Q Q B T Q Q C T Q Q D T Q Q A CLK 1 S S S S 3 2 1 0" loading="lazy" class="note-img" width="630" height="289" style="width: min(100%, 550px); aspect-ratio: 630 / 289;" /></figure>
+<p>Notice that this same process can be followed to make any given counter count up to a specific value.</p>
+<p>The number of states a counter counts is known as its modulus value. For example, the above circuit can be called a MOD-10 counter since it goes over 10 states from 0000 to 1001. A normal 4-bit counter would be a MOD-16 counter. A MOD-11 counter designed using a MOD-16 counter would be a 4-bit counter that counts from 0000 to 1010, over 11 states.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-05-chapter-05.html" class="prev">&larr; 05. Chapter 5</a>
+  <span></span>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

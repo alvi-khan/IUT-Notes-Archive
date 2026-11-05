@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10. Training Neural Networks – Part 1 - CSE 4835 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4835</a><span>/</span><span class="current">10. Training Neural Networks – Part 1</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4835: Pattern Recognition</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-deep-learning-for-computer-vision.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Deep Learning for Computer Vision</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-image-classification.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Image Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-linear-classifiers.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Linear Classifiers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-optimization.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Optimization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-neural-networks.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-convolutional-networks.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Convolutional Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-backpropagation.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Backpropagation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-cnn-architectures.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">CNN Architectures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-training-neural-networks-part-1.html" class="nav-link active">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Training Neural Networks – Part 1</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-training-neural-networks-part-2.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Training Neural Networks – Part 2</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 10</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4835</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2008/CSE%204835%20%28Pattern%20Recognition%29/Notes/10.%20Training%20Neural%20Networks%20-%20Part%201.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Training Neural Networks – Part 1</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (13 sections)</summary>
+  <ul>
+    <li ><a href="#activation-functions">Activation Functions</a></li>
+<li style="padding-left: 1rem;"><a href="#sigmoid">Sigmoid</a></li>
+<li style="padding-left: 1rem;"><a href="#hyperbolic-tangent">Hyperbolic Tangent</a></li>
+<li style="padding-left: 1rem;"><a href="#rectified-linear-unit">Rectified Linear Unit</a></li>
+<li ><a href="#data-preprocessing">Data Preprocessing</a></li>
+<li ><a href="#weight-initialization">Weight Initialization</a></li>
+<li style="padding-left: 1rem;"><a href="#residual-networks">Residual Networks</a></li>
+<li ><a href="#regularization">Regularization</a></li>
+<li style="padding-left: 1rem;"><a href="#dropout">Dropout</a></li>
+<li style="padding-left: 1rem;"><a href="#dropout-during-testing">Dropout During Testing</a></li>
+<li style="padding-left: 1rem;"><a href="#dropout-architectures">Dropout Architectures</a></li>
+<li style="padding-left: 1rem;"><a href="#data-augmentation">Data Augmentation</a></li>
+<li style="padding-left: 1rem;"><a href="#other-regularization-techniques">Other Regularization Techniques</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="activation-functions" class="note-heading">Activation Functions <a href="#activation-functions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We have previously studied <strong><span style="color:#79B8FF;">activation functions</span></strong> and how they are used to introduced non-linearity into a network. There are several types of activation functions, and we will now be studied the benefits and drawbacks of a few of the common ones.</p>
+
+<h3 id="sigmoid" class="note-heading">Sigmoid <a href="#sigmoid" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-10/image1.png" alt="Picture 1" loading="lazy" class="note-img" width="222" height="170" style="width: min(100%, 222px); aspect-ratio: 222 / 170;" /></figure>
+<div class="math-block"><span class="math-inline">σ(x)=1/(1+e<sup>-x</sup>)</span></div>
+<p>The <strong><span style="color:#79B8FF;">sigmoid</span></strong> activation function has been historically popular due to its interpretation as a probability, i.e., the probability of a neuron being ‘on’. However, it has three issues:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The first issue is the most major one. For very high or very low values of <span class="math-inline">x</span>, the output becomes <strong><span style="color:#79B8FF;">saturated</span></strong>. This ‘kills’ the gradient in that it becomes meaningless.
+  </li>
+  <li>The outputs are <strong><span style="color:#79B8FF;">not zero-centered</span></strong>. For the case of sigmoid, this means we can never have a <strong><span style="color:#79B8FF;">negative output</span></strong>.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-10/image2.png" alt="Picture 2" loading="lazy" class="note-img" width="196" height="231" style="width: min(100%, 196px); aspect-ratio: 196 / 231;" /></figure>
+<p>The graph above has a 2D vector, so we should be getting gradients in four possible directions. However, since the sigmoid activation does not allow for negative values, we become limited to just two directions: the case where both gradients are positive and the case where both gradients are negative. The only way for the gradient to move in the required direction is to use an awkward zig-zag motion. The diagonal direction would require one of the gradients to be positive while the other is negative, which it cannot achieve.</p>
+<p>This issue can be somewhat mitigated by the use of <strong><span style="color:#79B8FF;">mini-batches</span></strong>. Suppose we have four inputs, two of which has positive gradients and two of which have negative gradients. The gradient update would depend on the average values of each of the two gradients across the four inputs, which has the possibility of being a combination of a positive and a negative value. As such, the issue of sigmoid being unable to produce negative values is a relatively minor one.</p>
+
+<ol class="note-list" style="list-style-type: decimal;" start="3">
+  <li>The third issue is that the <strong><span style="color:#79B8FF;">exp</span></strong> function is computationally expensive to use.
+  </li>
+</ol>
+
+<h3 id="hyperbolic-tangent" class="note-heading">Hyperbolic Tangent <a href="#hyperbolic-tangent" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-10/image3.png" alt="Picture 3" loading="lazy" class="note-img" width="268" height="206" style="width: min(100%, 268px); aspect-ratio: 268 / 206;" /></figure>
+<div class="math-block"><span class="math-inline"><span class="math-func"><span class="math-run math-style-p">tanh</span></span> (x)</span></div>
+<p>The <strong><span style="color:#79B8FF;">hyperbolic tangent</span></strong> activation function is similar to the sigmoid function. It is <strong><span style="color:#79B8FF;">zero-centered</span></strong>, so it solves the issues that sigmoid has with being unable to update gradients in any direction, but the issue of <strong><span style="color:#79B8FF;">saturated outputs</span></strong> still remains. Additionally, it also uses the <strong><span style="color:#79B8FF;">exp</span></strong> function, making it equally computationally expensive.</p>
+
+<h3 id="rectified-linear-unit" class="note-heading">Rectified Linear Unit <a href="#rectified-linear-unit" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-10/image4.png" alt="Picture 4" loading="lazy" class="note-img" width="238" height="198" style="width: min(100%, 238px); aspect-ratio: 238 / 198;" /></figure>
+<div class="math-block"><span class="math-inline">f(x)=<span class="math-func"><span class="math-run math-style-p">max</span></span> (0,x)</span></div>
+<p>The Rectified Linear Unit, or <strong><span style="color:#79B8FF;">ReLU</span></strong>, activation function is possibly the most commonly used activation function due to the various benefits it provides. It does not saturate the output (at least not in the positive region), is very computationally inexpensive and has been shown to converge faster than either sigmoid or tanh. It is <strong><span style="color:#79B8FF;">not zero-centered</span></strong>, but the fact that it works well suggests that this is not a big issue.</p>
+<p>The problem with ReLU is that it does not produce any output for <span class="math-inline">x&lt;0</span>. If the entire dataset happens to have values of <span class="math-inline">x&lt;0</span>, then the network will never learn. This situation is called <strong><span style="color:#79B8FF;">dead ReLU</span></strong>. One trick that people have used to get around this is to add a slightly <strong><span style="color:#79B8FF;">positive bias</span></strong> to the ReLU, preventing the final output from being <span class="math-inline">0</span>.</p>
+<figure class="note-figure"><img src="../images/note-10/image5.png" alt="Picture 5" loading="lazy" class="note-img" width="205" height="165" style="width: min(100%, 205px); aspect-ratio: 205 / 165;" /></figure>
+<p>There have been various variations of the ReLU activation function which attempt to solve its issues. One of the more famous variations is called <strong><span style="color:#79B8FF;">Leaky ReLU</span></strong>, where <span class="math-inline">f(x)=<span class="math-func"><span class="math-run math-style-p">max</span></span> (0.01x,x)</span>. This solves the problem of the gradient dying for <span class="math-inline">x&lt;0</span>. Another variation makes the multiplier a <strong><span style="color:#79B8FF;">learnable parameter</span></strong>, <span class="math-inline">f(x)=<span class="math-func"><span class="math-run math-style-p">max</span></span> (αx,x)</span>, and is called <strong><span style="color:#79B8FF;">Parametric Rectified Linear Unit</span></strong> (PReLU).</p>
+<figure class="note-figure"><img src="../images/note-10/image6.png" alt="Picture 6" loading="lazy" class="note-img" width="252" height="199" style="width: min(100%, 252px); aspect-ratio: 252 / 199;" /></figure>
+<p>A different variation, the <strong><span style="color:#79B8FF;">Exponential Linear Unit</span></strong> (ELU), which brings the output closer to being <strong><span style="color:#79B8FF;">zero-centered</span></strong>. Here, <span class="math-inline">f(x)={<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">x</span><span class="math-matrix-cell">if x&gt;0</span></span><span class="math-matrix-row"><span class="math-matrix-cell">α(<span class="math-func"><span class="math-run math-style-p">exp</span></span> (x)-1)</span><span class="math-matrix-cell">if x≤0</span></span></span></span>. The negative regime for ELU is more comparable to the sigmoid function, creating a negative saturation regime which the authors claim adds robustness to noise. The issue with this is that it adds back the computationally expensive <strong><span style="color:#79B8FF;">exp</span></strong> function.</p>
+<figure class="note-figure"><img src="../images/note-10/image7.png" alt="Picture 7" loading="lazy" class="note-img" width="328" height="210" style="width: min(100%, 328px); aspect-ratio: 328 / 210;" /></figure>
+<p>Yet another variation is the <strong><span style="color:#79B8FF;">Scaled Exponential Linear Unit</span></strong> (SELU), which is a scaled version of ELU that works well with deeper networks. Here, <span class="math-inline">selu(x)={<span class="math-matrix"><span class="math-matrix-row"><span class="math-matrix-cell">λx</span><span class="math-matrix-cell">if x&lt;0</span></span><span class="math-matrix-row"><span class="math-matrix-cell">λ(αe<sup>x</sup>-α)</span><span class="math-matrix-cell">if x≥0</span></span></span></span>. The authors proposed very specific values for <span class="math-inline">α</span> and <span class="math-inline">λ</span> (<span class="math-inline">α=1.673<span class="math-run math-style-p">2632423543772848170429916717</span></span> and <span class="math-inline">λ=<span class="math-run math-style-p">1.0507009873554804934193349852946</span></span>), which they showed allows for convergence without using batch normalization.</p>
+<p>Despite the large number of variants of ReLU, there is not specific guideline about which one to use in which scenario. Different variants have been shown to work well on different networks. Even then, the variations are of a point of a percentage, as can be seen in the graph below for the CIFAR10 dataset. For general use cases, it is best to just use the original ReLU function. However, we should avoid using sigmoid or tanh.</p>
+<figure class="note-figure"><img src="../images/note-10/image8.png" alt="Picture 8" loading="lazy" class="note-img" width="602" height="277" style="width: min(100%, 560px); aspect-ratio: 602 / 277;" /></figure>
+
+<h2 id="data-preprocessing" class="note-heading">Data Preprocessing <a href="#data-preprocessing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-10/image9.png" alt="Picture 9" loading="lazy" class="note-img" width="602" height="234" style="width: min(100%, 560px); aspect-ratio: 602 / 234;" /></figure>
+<p>Two of the most common data preprocessing techniques used are to <strong><span style="color:#79B8FF;">zero-center</span></strong> the data and to <strong><span style="color:#79B8FF;">normalize</span></strong> the data.</p>
+<p>Not zero-centering the data will result in all the gradients being positive or negative. This will make it difficult for gradient updates to take place in exactly the same way that the sigmoid activation function did.</p>
+<p>Normalization makes the data less sensitive to small changes in weight, in turn making it easier to optimize. For unnormalized data, such as in the graph below, a small variation in the decision boundary towards the center of the graph will result in a large variation in the area where the data actually lies.</p>
+<figure class="note-figure"><img src="../images/note-10/image10.png" alt="Picture 10" loading="lazy" class="note-img" width="260" height="228" style="width: min(100%, 260px); aspect-ratio: 260 / 228;" /></figure>
+<p>These two techniques have been used in a variety of ways in different architectures:</p>
+
+<ul class="note-list">
+  <li>AlexNet – Subtracted the mean of the 32x32x3 images.
+  </li>
+  <li>VGGNet – Subtracted the per-channel mean, i.e., the mean for all images for each channel individually.
+  </li>
+  <li>ResNet – Subtracted the per-channel mean and divided by the per-channel standard deviation.
+  </li>
+</ul>
+<p>Other data pre-processing techniques include PCA and whitening, but these are less commonly used.</p>
+<figure class="note-figure"><img src="../images/note-10/image11.png" alt="Picture 11" loading="lazy" class="note-img" width="602" height="258" style="width: min(100%, 560px); aspect-ratio: 602 / 258;" /></figure>
+
+<h2 id="weight-initialization" class="note-heading">Weight Initialization <a href="#weight-initialization" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p> We have previously learnt that we should not initialize the weights of a network to be all zeroes since that results in all of the outputs being zero, which in turn means all of the gradients are the same, thus preventing learning. To break this symmetry, we initialize weights to <strong><span style="color:#79B8FF;">small random numbers</span></strong>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PYTHON</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-python">W=0.01*np.random.randn(Din,Dout)</code></pre>
+</div>
+<p>This works well for smaller networks, but begins to cause issues for larger ones.</p>
+<figure class="note-figure"><img src="../images/note-10/image12.png" alt="Picture 12" loading="lazy" class="note-img" width="602" height="115" style="width: min(100%, 560px); aspect-ratio: 602 / 115;" /></figure>
+<p>For deep networks, this process results in the deeper layers having their activations tend towards zero. This means the gradients will be zero, which means the network will fail to learn.</p>
+<p>What if we change the weight initialization from using a 0.01 standard deviation to a 0.05 standard deviation? Perhaps the issue lies with the fact that we stayed too close to zero values.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PYTHON</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-python">W=0.05*np.random.randn(Din,Dout)</code></pre>
+</div>
+<figure class="note-figure"><img src="../images/note-10/image13.png" alt="Picture 13" loading="lazy" class="note-img" width="602" height="116" style="width: min(100%, 560px); aspect-ratio: 602 / 116;" /></figure>
+<p>Now our activation values have become saturated (we used a tanh activation function here). This is also bad, because it means the weight initializations have become too large now.</p>
+<p>The ‘just right’ initialization is achieved through <strong><span style="color:#79B8FF;">Xavier initialization</span></strong>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PYTHON</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-python">W = np.random.randn(Din,Dout) / np.sqrt(Din)</code></pre>
+</div>
+<p>The equation above assumes that a fully connected layer is being used. For a convolution layer, <span class="math-inline">D<sub>in</sub>=(kernel size)<sup>2</sup>&#215;(input channels)</span>.</p>
+<figure class="note-figure"><img src="../images/note-10/image14.png" alt="Picture 14" loading="lazy" class="note-img" width="602" height="120" style="width: min(100%, 560px); aspect-ratio: 602 / 120;" /></figure>
+<p>The derivation of this is being skipped, but the main point is that the variance of the input should be equal to the variance of the output.</p>
+<p>Unfortunately, if we switch out the tanh activation function for a ReLU one, the Xavier initialization results in the activations again collapsing to zero as the network gets deeper. This is because this initialization method expects a zero-centered activation function.</p>
+<figure class="note-figure"><img src="../images/note-10/image15.png" alt="Picture 15" loading="lazy" class="note-img" width="602" height="117" style="width: min(100%, 560px); aspect-ratio: 602 / 117;" /></figure>
+<p>A correction to deal with this issue is to use <strong><span style="color:#79B8FF;">MSRA Initialization</span></strong>, which uses a standard deviation of <span class="math-inline">2/D<sub>in</sub></span>.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PYTHON</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-python">W = np.random.randn(Din,Dout) * np.sqrt(2 / Din)</code></pre>
+</div>
+<figure class="note-figure"><img src="../images/note-10/image16.png" alt="Picture 16" loading="lazy" class="note-img" width="602" height="118" style="width: min(100%, 560px); aspect-ratio: 602 / 118;" /></figure>
+
+<h3 id="residual-networks" class="note-heading">Residual Networks <a href="#residual-networks" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The basic idea behind using <strong><span style="color:#79B8FF;">MSRA Initialization</span></strong> is that we want the variance of the output to be equal to the variance of the input, i.e., <span class="math-inline">Var(F(x))=Var(x)</span>. This doesn’t work too well for <strong><span style="color:#79B8FF;">residual networks</span></strong> which add the input to the output after the residual block. This means we will always have <span class="math-inline">Var(F(x)+x)&gt;Var(x)</span>. This means the variance will keep growing as the number of layers increases, which will lead to terrible performance.</p>
+<figure class="note-figure"><img src="../images/note-10/image17.png" alt="Picture 18" loading="lazy" class="note-img" width="189" height="229" style="width: min(100%, 189px); aspect-ratio: 189 / 229;" /></figure>
+<p>To resolve this, we modify the process a little and initialize just the first convolution block using MSRA. The second block is initialized to zero. Then <span class="math-inline">Var(F(x)+x)=Var(x)</span>.</p>
+
+<h2 id="regularization" class="note-heading">Regularization <a href="#regularization" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>We have already seen the most basic form of <strong><span style="color:#79B8FF;">regularization</span></strong> which involves adding a term to the loss.</p>
+<figure class="note-figure"><img src="../images/note-10/image18.png" alt="Picture 19" loading="lazy" class="note-img" width="539" height="50" style="width: min(100%, 539px); aspect-ratio: 539 / 50;" /></figure>
+<p>Commonly used regularization terms include L1 regularization, L2 regularization (weight decay) and Elastic net (the sum of L1 and L2).</p>
+<figure class="note-figure"><img src="../images/note-10/image19.png" alt="Picture 20" loading="lazy" class="note-img" width="488" height="91" style="width: min(100%, 488px); aspect-ratio: 488 / 91;" /></figure>
+<p>Other commonly used regularization techniques include dropout and data augmentation.</p>
+
+<h3 id="dropout" class="note-heading">Dropout <a href="#dropout" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In <strong><span style="color:#79B8FF;">dropout</span></strong>, we randomly set a portion of the neurons from the last layer to zero. The ratio of neurons discarded is a hyperparameter.</p>
+<figure class="note-figure"><img src="../images/note-10/image20.png" alt="Picture 21" loading="lazy" class="note-img" width="464" height="187" style="width: min(100%, 464px); aspect-ratio: 464 / 187;" /></figure>
+<p>The implementation for this just uses a <strong><span style="color:#79B8FF;">binary mask</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-10/image21.png" alt="Picture 22" loading="lazy" class="note-img" width="493" height="291" style="width: min(100%, 493px); aspect-ratio: 493 / 291;" /></figure>
+<p>The reason dropout works is because it forces the network to learn <strong><span style="color:#79B8FF;">redundant representations</span></strong> and prevents <strong><span style="color:#79B8FF;">co-adaptation of features</span></strong>. What this means is that each neuron has a tendency to learn a different features. For example, if we are building a cat classifier and each neuron represents a different feature, the network will learn to classify the image as a cat even if not all of these features are present (since we are literally removing some of the features).</p>
+<figure class="note-figure"><img src="../images/note-10/image22.png" alt="Picture 23" loading="lazy" class="note-img" width="413" height="200" style="width: min(100%, 413px); aspect-ratio: 413 / 200;" /></figure>
+<p>Another interpretation is that removing some neurons during one pass essentially results in a completely different network. This means that we are creating multiple networks in each pass and then creating an <strong><span style="color:#79B8FF;">ensemble</span></strong> of the networks.</p>
+
+<h3 id="dropout-during-testing" class="note-heading">Dropout During Testing <a href="#dropout-during-testing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Then randomness of dropout creates a problem during the test phase. We cannot have neurons randomly being discarded during the test phase because that will mean we won’t always get the same result for the same input.</p>
+<p>Instead, we use the expected value. The actual expected value is given by an integral that is difficult to compute for arbitrary networks.</p>
+<figure class="note-figure"><img src="../images/note-10/image23.png" alt="Picture 24" loading="lazy" class="note-img" width="436" height="58" style="width: min(100%, 436px); aspect-ratio: 436 / 58;" /></figure>
+<p>As a compromise, we use an approximation instead. If there are two inputs to a neuron, there are four possible cases: either both inputs are zeroed out, or neither are, or one is but the other isn’t. Thus,</p>
+<figure class="note-figure"><img src="../images/note-10/image24.png" alt="Picture 25" loading="lazy" class="note-img" width="318" height="167" style="width: min(100%, 318px); aspect-ratio: 318 / 167;" /></figure>
+<p>In practice, this means that during the test phase, we <strong><span style="color:#79B8FF;">do not drop anything</span></strong> and <strong><span style="color:#79B8FF;">multiply</span></strong> the output by the <strong><span style="color:#79B8FF;">dropout probability</span></strong>.</p>
+<figure class="note-figure"><img src="../images/note-10/image25.png" alt="Picture 26" loading="lazy" class="note-img" width="521" height="95" style="width: min(100%, 521px); aspect-ratio: 521 / 95;" /></figure>
+<p>In summary, we are dropping values during the training phase and scaling them during the test phase.</p>
+<figure class="note-figure"><img src="../images/note-10/image26.png" alt="Picture 27" loading="lazy" class="note-img" width="602" height="300" style="width: min(100%, 560px); aspect-ratio: 602 / 300;" /></figure>
+<p>In practice however, <strong><span style="color:#79B8FF;">inverted dropout</span></strong> is used. This involves dropping and scaling the output during the training phase and doing nothing during the test phase.</p>
+<figure class="note-figure"><img src="../images/note-10/image27.png" alt="Picture 28" loading="lazy" class="note-img" width="602" height="281" style="width: min(100%, 560px); aspect-ratio: 602 / 281;" /></figure>
+<p>This pattern of adding randomness during training and averaging out the randomness during the test phase is also seen in other regularization techniques. For example, in batch normalization, the outputs from one batch depend on the outputs from all other batches. This adds randomness to the output since it depends on which random elements happen to get shuffled into that mini batch. This is removed during the test phase since the normalization process becomes fixed.</p>
+
+<h3 id="dropout-architectures" class="note-heading">Dropout Architectures <a href="#dropout-architectures" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We have seen with AlexNet or VGG-16 that the vast majority of learnable parameters exist in the fully connected layers. This is where dropout is used. Later architectures like GoogLeNet and ResNet use global average pooling and do not use dropout at all.</p>
+
+<h3 id="data-augmentation" class="note-heading">Data Augmentation <a href="#data-augmentation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span style="color:#79B8FF;">Data Augmentation</span></strong> is not generally considered a regularization technique, but since it involves randomly manipulating the data in order to increase the robustness of the model, it can still be classified as regularization.</p>
+<p>There are several data augmentation techniques that are commonly used:</p>
+
+<ul class="note-list">
+  <li>Horizontal Flips
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-10/image28.png" alt="Picture 29" loading="lazy" class="note-img" width="394" height="218" style="width: min(100%, 394px); aspect-ratio: 394 / 218;" /></figure>
+
+<ul class="note-list">
+  <li>Random crops and scales, which involves taking a random crop of the image of resizing the image to a random size
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-10/image29.png" alt="Picture 30" loading="lazy" class="note-img" width="151" height="225" style="width: min(100%, 151px); aspect-ratio: 151 / 225;" /></figure>
+<p>Under this technique, we need to use a fixed set of crops of an image and take to average output during the test phase so as to avoid random outputs.</p>
+
+<ul class="note-list">
+  <li>Color jitter, which involves randomizing the contrast and brightness.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-10/image30.png" alt="Picture 31" loading="lazy" class="note-img" width="364" height="201" style="width: min(100%, 364px); aspect-ratio: 364 / 201;" /></figure>
+
+<ul class="note-list">
+  <li>Other techniques including translation, rotation, stretching, shearing, lens distortion, etc.
+  </li>
+</ul>
+<p>We do however need to be careful about whether the augmentation technique being used makes sense in our context. For example, a model being trained to differentiate between right and left hands would be harmed if we used horizontal flipping as an augmentation technique.</p>
+
+<h3 id="other-regularization-techniques" class="note-heading">Other Regularization Techniques <a href="#other-regularization-techniques" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Dropconnect</span></strong> – Dropout, but we remove connections instead of neurons.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-10/image31.png" alt="Picture 32" loading="lazy" class="note-img" width="431" height="207" style="width: min(100%, 431px); aspect-ratio: 431 / 207;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Fractional Max-Pooling</span></strong> – Use random sizes of pooling regions for pooling layers.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Stochastic Depth</span></strong> – Skip some blocks in a residual network.
+  </li>
+  <li><strong><span style="color:#79B8FF;">Cutout</span></strong> – Remove a random region from the image.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-10/image32.png" alt="Picture 33" loading="lazy" class="note-img" width="246" height="230" style="width: min(100%, 246px); aspect-ratio: 246 / 230;" /></figure>
+
+<ul class="note-list">
+  <li><strong><span style="color:#79B8FF;">Mixup</span></strong> – Blend two images at a certain ratio.
+  </li>
+</ul>
+<figure class="note-figure"><img src="../images/note-10/image33.png" alt="Picture 17" loading="lazy" class="note-img" width="502" height="227" style="width: min(100%, 502px); aspect-ratio: 502 / 227;" /></figure>
+<p>Which of these techniques we use depends on our use case. Generally, dropout is good for large fully connected layers, batch normalization and data augmentation are almost always good and cutout and mixup are good for small classification datasets.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-09-cnn-architectures.html" class="prev">&larr; 09. CNN Architectures</a>
+  <a href="note-11-training-neural-networks-part-2.html" class="next">11. Training Neural Networks – Part 2 &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

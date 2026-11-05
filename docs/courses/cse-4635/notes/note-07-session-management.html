@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07. Session Management - CSE 4635 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4635</a><span>/</span><span class="current">07. Session Management</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4635: Web Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-web-architecture.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Web Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-http.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">HTTP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-xml.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">XML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-document-type-definition.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Document Type Definition</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-servlets.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Servlets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-request-dispatchers.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Request Dispatchers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-session-management.html" class="nav-link active">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Session Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-servlet-filters.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Servlet Filters</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-jsp.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">JSP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-javabeans.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">JavaBeans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-architectural-patterns.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Architectural Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-jsp-expression-language.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">JSP Expression Language</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-jsp-standard-tag-libraries.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">JSP Standard Tag Libraries</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-javascript.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">JavaScript</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-dom-manipulation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">DOM Manipulation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-json.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">JSON</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-distributed-objects.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Distributed Objects</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-web-services.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Web Services</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-component-architecture.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Component Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-20-jakarta-ee.html" class="nav-link ">
+    <span class="nav-num">20.</span>
+    <span class="nav-text">Jakarta EE</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-21-design-patterns.html" class="nav-link ">
+    <span class="nav-num">21.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-22-enterprise-java-beans.html" class="nav-link ">
+    <span class="nav-num">22.</span>
+    <span class="nav-text">Enterprise Java Beans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-23-java-persistence-api.html" class="nav-link ">
+    <span class="nav-num">23.</span>
+    <span class="nav-text">Java Persistence API</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 07</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4635</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204635%20%28Web%20Architecture%29/Notes/07.%20Session%20Management.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Session Management</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (4 sections)</summary>
+  <ul>
+    <li ><a href="#cookies">Cookies</a></li>
+<li ><a href="#httpsessions">HttpSessions</a></li>
+<li ><a href="#url-re-writing">URL Re-Writing</a></li>
+<li ><a href="#hidden-form-field">Hidden Form Field</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>There are mainly four methods that are used to <strong><span class="highlight-cyan">manage sessions</span></strong> in servlets. Two of these, using <code><span style="color:#B392F0;">Cookie</span></code> objects and using <code><em><span style="color:#B392F0;">HttpSession</span></em></code> objects, are used only if the client has <strong><span class="highlight-cyan">cookies enabled</span></strong>. The other two, <strong><span class="highlight-cyan">URL Re-Writing</span></strong> and <strong><span class="highlight-cyan">Hidden Form Fields</span></strong> are used only if the client has <strong><span class="highlight-cyan">cookies disabled</span></strong>.</p>
+
+<h2 id="cookies" class="note-heading">Cookies <a href="#cookies" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>As we have discussed before, <strong><span class="highlight-cyan">Cookies</span></strong> are <strong><span class="highlight-cyan">temporary files</span></strong> stored on the <strong><span class="highlight-cyan">client’s browser</span></strong>. The steps involved in handling cookies are as follows:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Create a cookie with some value and an expiry time
+  </li>
+  <li>Add the cookie to a <code><span style="color:#FFAB70;">response</span></code> object
+  </li>
+  <li>For subsequent requests, check if the cookie is valid
+  </li>
+  <li>On user logout, invalidate the cookie
+  </li>
+</ol>
+<p>Suppose a user logs in. The servlet which handles logins will verify that the credentials are correct and then attach a cookie to the response. The cookie’s value will be the unique username of the user. Afterwards, the user can be sent to a new page automatically.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">Cookie usernameCookie = new Cookie(&quot;currentUser&quot;, username);
+usernameCookie.setMaxAge(30 * 60);  // 30 minutes
+response.addCookie(usernameCookie);
+
+RequestDispatcher rd = request.getRequestDispatcher(&quot;LoginSuccessful&quot;);
+rd.forward(request, response);</code></pre>
+</div>
+<p>Now, suppose, instead of sending the user to a <strong><span class="highlight-cyan">servlet</span></strong> (like we have above), we send them directly to an <strong><span class="highlight-cyan">HTML page</span></strong>. What would happen? Since the HTML page is a resource, we would have no way of verifying the user’s credentials. Because of this, anyone could directly enter the path to the HTML page and access the resource without logging in. To avoid this, we have used a servlet which will send a respond with the required HTML code.</p>
+<p>When <strong><span class="highlight-cyan">verifying</span></strong> the cookie, we actually have to first retrieve <strong><span class="highlight-cyan">all the cookies</span></strong> in an array and loop through them to find the right one.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">Cookie [] cookies = request.getCookies();
+String user = null;
+
+if (cookies == null)    response.sendRedirect(&quot;Login.html&quot;);
+else {
+    for (Cookie cookie : cookies) {
+        if (cookie.getName().equals(&quot;currentUser&quot;)) user = cookie.getValue();
+    }
+}</code></pre>
+</div>
+<p>Finally, we can delete the cookie again by first retrieving it from the array and then setting its <strong><span class="highlight-cyan">expiry time</span></strong> to 0. There is no explicit method to delete a cookie.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">Cookie [] cookies = request.getCookies();
+Cookie currentUserCookie = null;
+if (cookies != null) {
+    for (Cookie cookie:cookies) {
+        if (cookie.getName().equals(&quot;currentUser&quot;))currentUserCookie = cookie;
+    }
+}
+if (currentUserCookie != null) {
+    currentUserCookie.setMaxAge(0);
+    response.addCookie(currentUserCookie);
+}
+response.sendRedirect(&quot;Login.html&quot;);</code></pre>
+</div>
+
+<h2 id="httpsessions" class="note-heading">HttpSessions <a href="#httpsessions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>If we choose to use an <code><em><span style="color:#B392F0;">HttpSession</span></em></code> object instead of a <code><span style="color:#B392F0;">Cookie</span></code> object, the method of handling things remains the same. However, the <code><em><span style="color:#B392F0;">HttpSession</span></em></code> object provides several benefits. This object creates a <strong><span class="highlight-cyan">unique ID</span></strong> for each client, unlike the <code><span style="color:#B392F0;">Cookie</span></code> object, where we have to essentially create the unique ID ourselves. This unique ID is automatically stored inside an auto-generated <code><span style="color:#B392F0;">Cookie</span></code> object with <code><span style="color:#9ECBFF;">JSESSIONID</span></code> as the key and the unique ID as the value.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    String username = request.getParameter(&quot;username-field&quot;);
+
+    HttpSession session = request.getSession();
+    session.setAttribute(&quot;currentUser&quot;, username);  // we can add more attributes
+    session.setMaxInactiveInterval(30 * 60);    // expiry time in seconds
+
+    RequestDispatcher rd = request.getRequestDispatcher(&quot;loginsuccessful&quot;);
+    rd.include(request, response);
+}</code></pre>
+</div>
+<p>The <code><span style="color:#FFAB70;">request</span><span style="color:#D1D5DA;">.</span><span style="color:#B392F0;">getSession</span><span style="color:#D1D5DA;">()</span></code> method creates a new session if one does not already exist. Otherwise, it retrieves the old one.</p>
+<p><br></p>
+<p><code><em><span style="color:#B392F0;">HttpSession</span></em></code> objects include several other important methods:</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p><strong>Methods</strong></p></th><th><p><strong>Description</strong></p></th></tr></thead><tbody><tr><td><p><code><span style="color:#B392F0;">getSession</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code></p></td><td><p>Always returns a session. Returns a previous session if it already exists. Otherwise, returns a new session.</p></td></tr><tr><td><p><code><span style="color:#B392F0;">get</span><span style="color:#B392F0;">CreationTime</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code></p></td><td><p>Returns the time when the session was created, measured in milliseconds, since midnight January 1, 1970 GMT.</p></td></tr><tr><td><p><code><span style="color:#B392F0;">get</span><span style="color:#B392F0;">Id</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code></p></td><td><p>Returns a string containing the unique identifier assigned to the session.</p></td></tr><tr><td><p><code><span style="color:#B392F0;">get</span><span style="color:#B392F0;">LastAccessedTime</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code></p></td><td><p>Returns the last time the client sent a request associated with the session.</p></td></tr><tr><td><p><code><span style="color:#B392F0;">get</span><span style="color:#B392F0;">MaxInactiveInterval</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code></p></td><td><p>Returns the maximum time interval, in seconds.</p></td></tr><tr><td><p><code><span style="color:#B392F0;">invalidate</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code></p></td><td><p>Destroys the session.</p></td></tr><tr><td><p><code><span style="color:#B392F0;">isNew</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code></p></td><td><p>Returns true if the session is new.</p></td></tr><tr><td><p><code><span style="color:#B392F0;">setMaxInactiveInterval</span><span style="color:#D1D5DA;">(</span><span style="color:#FFAB70;">interval</span><span style="color:#D1D5DA;">)</span></code></p></td><td><p>Specifies the time in seconds after which the servlet container will invalidate the session.</p></td></tr></tbody></table></div><p><br></p>
+
+<h2 id="url-re-writing" class="note-heading">URL Re-Writing <a href="#url-re-writing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>If the client has <strong><span class="highlight-cyan">cookies disabled</span></strong>, we cannot use cookies. Instead, we can make use of <strong><span class="highlight-cyan">URL Re-Writing</span></strong>, which involves adding the <code><span style="color:#9ECBFF;">JSESSIONID</span></code> cookie created by an <code><em><span style="color:#B392F0;">HttpSession</span></em></code> object and attaching it to the URL using either the <code><span style="color:#B392F0;">encodeURL</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> method or the <code><span style="color:#B392F0;">encode</span><span style="color:#B392F0;">Redirect</span><span style="color:#B392F0;">URL</span><span style="color:#D1D5DA;">(</span><span style="color:#D1D5DA;">)</span></code> method if the client is simultaneously being redirected. Literally nothing else changes.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    String username = request.getParameter(&quot;username-field&quot;);
+
+    HttpSession session = request.getSession();
+    session.setAttribute(&quot;currentUser&quot;, username);
+    session.setMaxInactiveInterval(30 * 60);
+
+    // encoding with JSESSIONID
+    String encodedUrl = response.encodeURL(&quot;LoginSuccessful&quot;);
+    response.sendRedirect(encodedUrl);
+}</code></pre>
+</div>
+<p>The encoded URL looks like this:</p>
+<p><a href="http://www.example.com/jsessionid=1234" target="_blank" rel="noopener" class="doc-link"><code>www.example.com/jsessionid=1234</code></a></p>
+<p>The good thing is URL re-writing only gets activated if the client has cookies disabled, so it is like a fallback approach.</p>
+
+<h2 id="hidden-form-field" class="note-heading">Hidden Form Field <a href="#hidden-form-field" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A final and unrecommended approach is to simply add a <strong><span class="highlight-cyan">hidden field</span></strong> inside a form to store the session identifier. This is not recommended because this adds the extra overhead of having a form on every page.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    String username = request.getParameter(&quot;username-field&quot;);
+
+    PrintWriter out = response.getWriter();
+    out.println(&quot;&lt;form action=\&quot;SecondServlet\&quot;&gt;\n&quot; +
+            &quot;    &lt;input type=\&quot;hidden\&quot; name=\&quot;user\&quot; value=\&quot;&quot; + username + &quot;\&quot;&gt;\n&quot; +
+            &quot;    &lt;input type=\&quot;submit\&quot; value=\&quot;submit\&quot;&gt;\n&quot; +
+            &quot;    &lt;/form&gt;&quot;);
+}</code></pre>
+</div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-06-request-dispatchers.html" class="prev">&larr; 06. Request Dispatchers</a>
+  <a href="note-08-servlet-filters.html" class="next">08. Servlet Filters &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

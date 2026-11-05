@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10. Segment Trees - CSE 4303 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4303</a><span>/</span><span class="current">10. Segment Trees</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4303: Data Structures</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-asymptotic-complexity-and-big-o-notation.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Asymptotic Complexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-binary-search-trees-and-avl-trees.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Binary Search Tree</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-hashing.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Hash Tables</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-heaps-and-heapsort.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Heaps and Heapsort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-insertion-sort.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Insertion Sort</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-introduction-to-algorithms.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Introduction to Algorithms</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-linked-list.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Linked List</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-priority-queue.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Priority Queue</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-queue.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Queue</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-segment-trees.html" class="nav-link active">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Segment Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-stacks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Stacks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-trie-prefix-tree.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Trie/Prefix Tree</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 10</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4303</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2003/CSE%204303%20%28Data%20Structures%29/Notes/Segment%20Trees.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Segment Trees</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (4 sections)</summary>
+  <ul>
+    <li ><a href="#initialization">Initialization</a></li>
+<li ><a href="#updating-values">Updating Values</a></li>
+<li ><a href="#making-queries">Making Queries</a></li>
+<li ><a href="#displaying-the-tree">Displaying the Tree</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><strong><br></strong></p>
+<p>Say we have an array of integers with 10,000 items and we need to perform a large number of queries on them, say 10,000 queries. The queries are all of a certain type called a range-based query, i.e. they ask for some information about the members of the array within some range. For example, a query could ask to find the sum of all numbers within a range <span class="math-inline"><span class="math-run math-style-p">i</span></span> to <span class="math-inline"><span class="math-run math-style-p">j</span></span>, or the maximum value or the minimum value.</p>
+<p>A simple approach to solving a range-based query is to run a loop over the range. To find the sum, we would add the values of all the members from <span class="math-inline"><span class="math-run math-style-p">i</span></span> to <span class="math-inline"><span class="math-run math-style-p">j</span></span>. However, this is a linear solution. When we have a very large number of queries, this will make the time complexity <code>O(n<sup>2</sup>)</code>, since we essentially have to go over the range of length <span class="math-inline"><span class="math-run math-style-p">n</span></span>, <span class="math-inline"><span class="math-run math-style-p">n</span></span> times.</p>
+<p>Another approach could be to keep track of the cumulative sum at every index position, so each index would also keep track of the total sum of all the members up to and including itself. To find the total sum within a range, we simply retrieve the cumulative sum value at the <span class="math-inline"><span class="math-run math-style-p">j</span></span>th index and subtract the cumulative sum value at the <span class="math-inline"><span class="math-run math-style-p">(i-1)</span></span>th index. In this case, performing the actual query has a time complexity of <code>O(1)</code>, but setting up the array of cumulative sums has a time complexity of <code>O(n)</code>. The problem here is if even one of the values in the array is changed, the entire array for cumulative sums needs to be updated. Thus, even this is a poor method to use if our system needs to be updated frequently.</p>
+<p>Now to look at segment trees. Segment trees help solve range-minimum queries. They can get the maximum or minimum value in a range, and also the sum of all values in the range. It has a time complexity of <code>O(log n)</code>. It can also update values maintaining the same time complexity, and even update multiple values within a range. The latter requires the use of Lazy-propagation, which will be studied later on.</p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th><p>4</p></th><th><p>-9</p></th><th><p>3</p></th><th><p>7</p></th><th><p>1</p></th><th><p>0</p></th><th><p>2</p></th></tr></thead></table></div><p>A segment tree, though it is stored in an array, can be visualized using a conceptual tree. This is similar to how we visualized heaps. The idea is that each of the values of the array are leaf nodes, and any intermediate nodes will be the result of the range-minimum query on the left and right subtrees.</p>
+<p>Array:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<figure class="note-figure"><img src="../images/note-10/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="358" height="133" style="width: min(100%, 358px); aspect-ratio: 358 / 133;" /></figure>
+<p>Here, the value of each intermediate node is the result of the summation of the left and right subtrees, i.e. the sum of a segment (hence the naming).</p>
+<p>To be able to create this sort of structure, we need to divide our array in this manner:</p>
+<figure class="note-figure"><img src="../images/note-10/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="227" height="161" style="width: min(100%, 227px); aspect-ratio: 227 / 161;" /></figure>
+<p>We have made partitions in the middle repeatedly until we are left with single items. Note that this is <strong>not</strong> a segment tree. It is just a figure to help us see how the division was done.</p>
+<p>The segment tree we saw earlier was specifically for a scenario where the summation of the values in a range is of importance. If we had a different query, like the maximum or minimum value in a range, the segment tree would look entirely different. The thought process however, remains the same.</p>
+<figure class="note-figure"><img src="../images/note-10/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="331" height="123" style="width: min(100%, 331px); aspect-ratio: 331 / 123;" /></figure>
+<p>Since these are conceptual binary trees, we can store the entire tree in an array, with the root node being index 1.</p>
+<figure class="note-figure"><img src="../images/note-10/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="462" height="225" style="width: min(100%, 462px); aspect-ratio: 462 / 225;" /></figure>
+<p>Just like a heap, the index of a node can be found using these formulae</p>
+
+<ul class="note-list">
+  <li>Index of left child of a node = 2 x index of parent node
+  </li>
+  <li>Index of right child of a node = (2 x index of parent node) + 1
+  </li>
+  <li>Index of parent of a node = floor (index of either child / 2)
+  </li>
+</ul>
+
+<h2 id="initialization" class="note-heading">Initialization <a href="#initialization" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-10/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="462" height="225" style="width: min(100%, 462px); aspect-ratio: 462 / 225;" /></figure>
+<p>Before we can start building our segment tree, we need to make an important observation. Leaf nodes have the same start and end indices (from the original array) for their range. We can use this information to detect leaf nodes in our segment tree.</p>
+<p>For every node from the top one, we find the value by adding up the values in its left and right children. To find these, we have to add up the values in each of their respective children and so on until we have leaf nodes, which have no children. Obviously, this requires a recursive algorithm. This will require a bottom-up approach.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">int main()
+{
+    int n=7, m=(4*n), arr[n+1], tree[m+1];
+    for (int i=1; i&lt;=n; i++)    cin&gt;&gt;arr[i]; // taking input
+    init(1, 1, n, tree, arr);   // initializing segment tree
+}</code></pre>
+</div>
+<p>From the <code>main</code> function, we are calling an <code>init</code> function with five parameters. The first number represents which node we are building from. The second number represents the beginning of the range. The third number represents the end of the range. The other two parameters are the original array and the array for the tree. Note that we are considering arrays to start from index <code><span style="color:#AE81FF;">1</span></code>, which also means our arrays have one index more than needed. Also note that the size of the array for the tree is four times the size of the original array. It has been found that the maximum index any leaf node will be at falls into this range, since not all indices are filled.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">void init(int node, int begin, int end, int tree[], int arr[])
+{
+    if (begin == end)   // leaf node; insert directly
+    {
+        tree[node] = arr[begin];
+        return;
+    }
+    int leftChild = node * 2;           // left child of tree node
+    int rightChild = (node * 2) + 1;    // right child of tree node
+    int midPoint = (begin + end) / 2;   // mid-point of range
+
+    init(leftChild, begin, midPoint, tree, arr);    // initialize children
+    init(rightChild, midPoint + 1, end, tree, arr);
+
+    tree[node] = tree[leftChild] + tree[rightChild];    // store sum
+}</code></pre>
+</div>
+<p>Inside the <code>init</code> function, we first check if the node we are working with is a leaf node. If it is, we insert it directly into the <code>tree</code> array. If it is not a leaf node, then we need to perform calculations. First, we find the segment tree indices for the left and right children of the current node, and then we find the mid-point of the range. For the mid-point, we use the floor value. The left child will hold the result for the range from <code><span style="color:#FE9720;">begin</span></code> to <code>midPoint</code> and the right child will hold the result for the range from <code>midPoint <span class="highlight-magenta">+</span> <span style="color:#AE81FF;">1</span></code> to <code><span style="color:#FE9720;">end</span></code>. Next, we call the <code>init</code> function on the left and right children, and we store their sum in the current node once they have been initialized.</p>
+<p>The entire set of recursive function calls for the array we used as an example is given below. The stack is used in actual computers to maintain the recursive call order. Matching it with the visual tree should make things clear.</p>
+<p><br></p>
+<div class="table-wrapper"><table class="note-table"><thead><tr><th colspan="5"><p><code>init <span class="highlight-magenta">(</span><span style="color:#AE81FF;">1</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">1</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">7</span><span class="highlight-magenta">)</span></code></p></th></tr></thead><tbody><tr><td rowspan="25"></td><td colspan="4"><p><code>init <span class="highlight-magenta">(</span><span style="color:#AE81FF;">2</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">1</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">4</span><span class="highlight-magenta">)</span></code></p></td></tr><tr><td rowspan="13"></td><td colspan="3"><p><code>init <span class="highlight-magenta">(</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">1</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">2</span><span class="highlight-magenta">)</span></code></p></td></tr><tr><td rowspan="5"></td><td colspan="2"><p><code>init <span class="highlight-magenta">(</span><span style="color:#AE81FF;">8</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">1</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">1</span><span class="highlight-magenta">)</span></code></p></td></tr><tr><td></td><td><p><code>tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">8</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> arr<span class="highlight-magenta">[</span><span style="color:#AE81FF;">1</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> <span style="color:#AE81FF;">4</span></code></p></td></tr><tr><td colspan="2"><p><code>init <span class="highlight-magenta">(</span><span style="color:#AE81FF;">9</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">2</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">2</span><span class="highlight-magenta">)</span></code></p></td></tr><tr><td></td><td><p><code>tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">9</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> arr<span class="highlight-magenta">[</span><span style="color:#AE81FF;">2</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> <span class="highlight-magenta">-</span><span style="color:#AE81FF;">9</span></code></p></td></tr><tr><td colspan="2"><p><code>tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">8</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">+</span> tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">9</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> <span class="highlight-magenta">-</span><span style="color:#AE81FF;">5</span></code></p></td></tr><tr><td colspan="3"><p><code>init <span class="highlight-magenta">(</span><span style="color:#AE81FF;">5</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">3</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">4</span><span class="highlight-magenta">)</span></code></p></td></tr><tr><td rowspan="5"></td><td colspan="2"><p><code>init <span class="highlight-magenta">(</span><span style="color:#AE81FF;">10</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">3</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">3</span><span class="highlight-magenta">)</span></code></p></td></tr><tr><td></td><td><p><code>tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">10</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> arr<span class="highlight-magenta">[</span><span style="color:#AE81FF;">3</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> <span style="color:#AE81FF;">3</span></code></p></td></tr><tr><td colspan="2"><p><code>init <span class="highlight-magenta">(</span><span style="color:#AE81FF;">11</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">4</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">4</span><span class="highlight-magenta">)</span></code></p></td></tr><tr><td></td><td><p><code>tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">11</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> arr<span class="highlight-magenta">[</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> <span style="color:#AE81FF;">7</span></code></p></td></tr><tr><td colspan="2"><p><code>tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">5</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">10</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">+</span> tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">11</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> <span style="color:#AE81FF;">10</span></code></p></td></tr><tr><td colspan="3"><p><code>tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">2</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">4</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">+</span> tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">5</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> <span style="color:#AE81FF;">5</span></code></p></td></tr><tr><td colspan="4"><p><code>init <span class="highlight-magenta">(</span><span style="color:#AE81FF;">3</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">5</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">7</span><span class="highlight-magenta">)</span></code></p></td></tr><tr><td rowspan="9"></td><td colspan="3"><p><code>init <span class="highlight-magenta">(</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">5</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></td></tr><tr><td rowspan="5"></td><td colspan="2"><p><code>init <span class="highlight-magenta">(</span><span style="color:#AE81FF;">12</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">5</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">5</span><span class="highlight-magenta">)</span></code></p></td></tr><tr><td></td><td><p><code>tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">12</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> arr<span class="highlight-magenta">[</span><span style="color:#AE81FF;">5</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> <span style="color:#AE81FF;">1</span></code></p></td></tr><tr><td colspan="2"><p><code>init <span class="highlight-magenta">(</span><span style="color:#AE81FF;">13</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">6</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">6</span><span class="highlight-magenta">)</span></code></p></td></tr><tr><td></td><td><p><code>tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">13</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> arr<span class="highlight-magenta">[</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> <span style="color:#AE81FF;">0</span></code></p></td></tr><tr><td colspan="2"><p><code>tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">12</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">+</span> tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">13</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> <span style="color:#AE81FF;">1</span></code></p></td></tr><tr><td colspan="3"><p><code>init <span class="highlight-magenta">(</span><span style="color:#AE81FF;">7</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">7</span><span class="highlight-magenta">,</span> <span style="color:#AE81FF;">7</span><span class="highlight-magenta">)</span></code></p></td></tr><tr><td></td><td colspan="2"><p><code>tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">7</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> arr<span class="highlight-magenta">[</span><span style="color:#AE81FF;">7</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> <span style="color:#AE81FF;">2</span></code></p></td></tr><tr><td colspan="3"><p><code>tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">3</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">6</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">+</span> tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">7</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> <span style="color:#AE81FF;">3</span></code></p></td></tr><tr><td colspan="4"><p><code>tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">1</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">2</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">+</span> tree<span class="highlight-magenta">[</span><span style="color:#AE81FF;">3</span><span class="highlight-magenta">]</span> <span class="highlight-magenta">=</span> <span style="color:#AE81FF;">8</span></code></p></td></tr></tbody></table></div><p>The time complexity is <code>O(n log n)</code>. The <code>log n</code> comes from the height of the tree, and we have to traverse the height <code>n</code> times for <code>n</code> leaves. Of course, this is not exact, since we do not repeatedly traverse from the top of the tree to a leaf node for every leaf node. However, it is a roughly accurate estimation, which is what the time complexity is supposed to be.</p>
+<p><br></p>
+
+<h2 id="updating-values" class="note-heading">Updating Values <a href="#updating-values" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Say we need to update the value of nodes within range <code>3…3</code>. Since the beginning and end of the range is the same, we must be updating a particular leaf node. Of course, it would be invalid to update anything else. Updating a leaf node will cause all its ancestors to be updated as well. However, the entire subtree will not be affected due to updating a single leaf node. Thus, the maximum time complexity is <code>O(log n)</code>.</p>
+<p>First, we need to locate the leaf node. At each node from the top, we will check if both the beginning and end of the range match the given index. If they do not, then we will check both its left and right children. If a node has a range that does not contain the required index, we will immediately return from that node since its subtrees cannot contain the index either. Once the node is located, we update its value and then keep returning upwards and updating its ancestor’s values in turn.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">void update(int node, int begin, int end, int index, int tree[], int newValue)
+{
+    if (index &gt; end || index &lt; begin)   return; // out of range
+    if (begin == index &amp;&amp; end == index)
+    {
+        tree[node] = newValue;  // node found
+        return;
+    }
+    // node not found
+    int leftChild = node * 2;
+    int rightChild = (node * 2) + 1;
+    int midPoint = (begin + end) / 2;
+    update(leftChild, begin, midPoint, index, tree, newValue);  // check left
+    update(rightChild, midPoint+1, end, index, tree, newValue);// check right
+    tree[node] = tree[leftChild] + tree[rightChild];    // update ancestor
+}</code></pre>
+</div>
+<p>From the <code>main</code> function, the <code>update</code> function is called like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">update(1, 1, 7, 6, tree, 43);</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="making-queries" class="note-heading">Making Queries <a href="#making-queries" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-10/image8.svg" alt="Picture 4" loading="lazy" class="note-img" width="462" height="225" style="width: min(100%, 462px); aspect-ratio: 462 / 225;" /></figure>
+<p>If we want to know the sum for a range of values that is readily present in the tree, then it should be easy enough. However, we need to create a method that will allow us to find the summation in any range we want.</p>
+<p>Say we want to find the summation of the values in the range <code>1</code> to <code>5</code>. Starting from the root, we can see that the root has a range that is larger than the required range. Thus, we need to check its left and right subtrees.</p>
+<p>Checking the left subtree (index <code>2</code>), we can see that its range falls completely within the required range. This is called a complete intersection. In this case, we do not need to go further. We can simply return the value at this position and go back to the parent.</p>
+<p>Checking the right subtree (index <code>3</code>), we can see that its range falls partially within the required range. This is called a partial intersection. In this case, we need to go further.</p>
+<p>From index <code>3</code>, checking the left subtree, we can see another partial intersection so we need to go to the left child (index <code>6</code>).</p>
+<p>From index <code>6</code>, the left subtree has a complete intersection and simply returns its value. The right subtree has no intersection and thus returns <code>0</code>. If we were looking for the maximum or minimum value, the right subtree would return the minimum or maximum allowed integer value respectively instead, so as to not affect the results. Thus, index <code>6</code> returns the sum of the values returned by its left and right subtree, which is <code>1 + 0 = 1</code>. We can now return to index <code>3</code>.</p>
+<p>Back at index <code>3</code>, we check the right subtree to find that there is no intersection. Thus, index <code>3</code> will return <code>1 + 0 = 1</code>. We can now go back to index <code>1</code>.</p>
+<p>At index <code>1</code>, we have checked both left and right subtrees and can now return the result which is <code>5</code> from index <code>2</code> added with <code>1</code> from index <code>3</code>, thus <code>6</code>.</p>
+<p>For no intersection, both the beginning and end of the index’s range is outside the required range. For partial intersections, either the beginning or the end is outside the required range. For complete intersections, both are inside the required range. These three statements will help us create the function we need.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">int sumQuery (int node, int rangeBegin, int rangeEnd, int sumBegin, int sumEnd, int tree[])
+{
+    // no intersection
+    if (rangeBegin &gt; sumEnd || rangeEnd &lt; sumBegin) return 0;&#32;
+    // complete intersection
+    if (rangeBegin &gt;= sumBegin &amp;&amp; rangeEnd &lt;= sumEnd) return tree[node];
+    // partial intersection; return sum of left and right subtrees
+    int leftChild = node * 2;
+    int rightChild = (node * 2) + 1;
+    int midPoint = (rangeBegin + rangeEnd) / 2;
+    return (sumQuery(leftChild, rangeBegin, midPoint, sumBegin, sumEnd, tree) + sumQuery(rightChild, midPoint + 1, rangeEnd, sumBegin, sumEnd, tree));
+}</code></pre>
+</div>
+<p>From the <code>main</code> function, we call the query like this:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">cout&lt;&lt;sumQuery(1, 1, 7, 1, 5, tree);</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="displaying-the-tree" class="note-heading">Displaying the Tree <a href="#displaying-the-tree" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The display function for the tree uses the same traversal method that the initialization function used. We simply keep going downwards until we locate a leaf node, we print the leaf node first, and then we go back upwards and print its ancestors. This uses the post-order traversal method. We could of course use a different traversal method simply by switching the positions of the print statements.</p>
+<p>Note that if we tried to print the entire array for the tree instead of following this traversal pattern, we would end up printing a few garbage values. This is because there are indices in the array that were unused.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">// post-order traversal
+void display(int node, int begin, int end, int tree[], int treeLength)&#32;
+{
+    if (begin == end)   // leaf node; display and return
+    {
+        cout&lt;&lt;tree[node]&lt;&lt;&quot; &quot;;
+        return;
+    }
+    int leftChild = node * 2;           // left child of tree node
+    int rightChild = (node * 2) + 1;    // right child of tree node
+    int midPoint = (begin + end) / 2;   // mid-point of range
+
+    display(leftChild, begin, midPoint, tree, treeLength);
+    display(rightChild, midPoint + 1, end, tree, treeLength);
+    cout&lt;&lt;tree[node]&lt;&lt;&quot; &quot;;
+}</code></pre>
+</div>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-09-queue.html" class="prev">&larr; 09. Queue</a>
+  <a href="note-11-stacks.html" class="next">11. Stacks &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

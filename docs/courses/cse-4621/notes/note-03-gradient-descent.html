@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Gradient Descent - CSE 4621 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4621</a><span>/</span><span class="current">03. Gradient Descent</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4621: Machine Learning</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-simple-linear-regression.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Simple Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-gradient-descent.html" class="nav-link active">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Gradient Descent</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-convexity.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Convexity</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-multivariate-linear-regression.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Multivariate Linear Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-polynomial-regression.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Polynomial Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-normal-equation.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Normal Equation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-logistic-regression.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Logistic Regression</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-multiclass-classification.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Multiclass Classification</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-regularization.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Regularization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-neural-networks.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-evaluating-a-learning-algorithm.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Evaluating a Learning Algorithm</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-convolutional-neural-networks.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">Convolutional Neural Networks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-na-ve-bayes-classifier.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">Na&#239;ve Bayes Classifier</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-decision-trees.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">Decision Trees</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-unsupervised-learning.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">Unsupervised Learning</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-cluster-analysis.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Cluster Analysis</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-support-vector-machines.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Support Vector Machines</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 03</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4621</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204621%20%28Machine%20Learning%29/Notes/03.%20Gradient%20Descent.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Gradient Descent</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (7 sections)</summary>
+  <ul>
+    <li ><a href="#intuition">Intuition</a></li>
+<li ><a href="#formulae">Formulae</a></li>
+<li ><a href="#learning-rate">Learning Rate</a></li>
+<li ><a href="#generic-functions">Generic Functions</a></li>
+<li ><a href="#number-of-iterations">Number of Iterations</a></li>
+<li ><a href="#derivatives">Derivatives</a></li>
+<li ><a href="#batch-vs-stochastic-vs-mini-batch-gradient-descent">Batch vs Stochastic vs Mini-Batch Gradient Descent</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>As a reminder, our objective is to find <span class="math-inline"><span class="math-func"><span class="math-limit math-limLow"><span class="math-limit-body"><span class="math-run math-style-p">min</span></span><span class="math-limit-script"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub></span></span></span> <span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub>)</span>. Although we are currently using <strong><span class="highlight-cyan">gradient descent</span></strong> for just two parameters, it can be used with any number of parameters as well.</p>
+
+<h2 id="intuition" class="note-heading">Intuition <a href="#intuition" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-03/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="210" height="218" style="width: min(100%, 210px); aspect-ratio: 210 / 218;" /></figure>
+<p>Consider that we have a <strong><span class="highlight-cyan">convex graph</span></strong> in a <strong><span class="highlight-cyan">2D space</span></strong>, such as the one above. For such a graph, if we have a point that is on the <strong><span class="highlight-cyan">right-side</span></strong> of the graph, we need to <strong><span class="highlight-cyan">decrease</span></strong> <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span> to reach the minima point, and if we have a point that is on the <strong><span class="highlight-cyan">left-side</span></strong> of the graph, we need to <strong><span class="highlight-cyan">increase</span></strong> <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span> to reach the minima point.</p>
+<p>Another way of looking at this is that we need to subtract the gradient, multiplied by some constant, to find the value of <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span> for which we reach the minima point. The <strong><span class="highlight-cyan">gradient</span></strong> on the <strong><span class="highlight-cyan">right side</span></strong> of this graph is <strong><span class="highlight-cyan">positive</span></strong>, while the gradient on the <strong><span class="highlight-cyan">left side</span></strong> of this graph is <strong><span class="highlight-cyan">negative</span></strong>, so subtracting the gradient <strong><span class="highlight-cyan">decreases</span></strong> and <strong><span class="highlight-cyan">increases</span></strong> the value of <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span> respectively, which is exactly what we need. If we are already at the minima, the gradient will be <span class="math-inline"><span class="math-run math-style-p">0</span></span>, so subtracting it will make no difference.</p>
+<p>This is essentially what happens in gradient descent, albeit in a multi-dimensional space.</p>
+
+<h2 id="formulae" class="note-heading">Formulae <a href="#formulae" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Firstly, we pick a random point <span class="math-inline">(<span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub>)</span>. Normally, the point picked is <span class="math-inline">(<span class="math-run math-style-p">0, 0</span>)</span>.</p>
+<p>Next, we apply the following equations.</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">temp0≔</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">-α</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">δ</span></span><span class="math-den"><span class="math-run math-style-p">δ</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span></span><span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">temp1≔</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">-α</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">δ</span></span><span class="math-den"><span class="math-run math-style-p">δ</span><sub><span class="math-run math-style-p">1</span></sub></span></span><span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub>)</span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">≔temp0</span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">≔temp1</span></span></div>
+<p>We repeatedly apply the above formula until we reach <strong><span class="highlight-cyan">convergence</span></strong>, i.e. the values of <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub></span> stop changing.</p>
+<p>There’s a whole lot to unpack here, so lets go step-by-step.</p>
+<p>Firstly, notice that the <strong><span class="highlight-cyan">assignment</span></strong> operator, <span class="math-inline"><span class="math-run math-style-p">≔</span></span>, is being used instead of a normal <span class="math-inline"><span class="math-run math-style-p">=</span></span> sign. This is because we will be using the <span class="math-inline"><span class="math-run math-style-p">=</span></span> sign to show that two values are <strong><span class="highlight-cyan">equivalent</span></strong>.</p>
+<p>Secondly, the <span class="math-inline"><span class="math-run math-style-p">α</span></span> here is called the <strong><span class="highlight-cyan">step size</span></strong> or the <strong><span class="highlight-cyan">learning rate</span></strong>. This is a value that we specify. We will get back to the details and significance of this later on.</p>
+<p>Finally, we are doing things a little weirdly in the equations above. Why did we take the values of the actual equations and store them in <strong><span class="highlight-cyan">temporary variables</span></strong>, only to go and assign them to <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span> and <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub></span> respectively in just the next step? The reason is, at the first equation, if we <strong><span class="highlight-cyan">directly set</span></strong> the result to <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span>, then we will end up using the <strong><span class="highlight-cyan">new value</span></strong> of <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span> to calculate the <strong><span class="highlight-cyan">new value</span></strong> of <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub></span> in the next equation. What we need however, is to use the <strong><span class="highlight-cyan">old value</span></strong> of <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span>. To deal with that, we have to store the results in temporary variables. What we did above is called a <strong><span class="highlight-cyan">simultaneous update</span></strong>. The actual equation mathematically (ignoring the problems of directly assigning the value) would look like this:</p>
+<div class="math-block"><span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">≔</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub><span class="math-run math-style-p">-α</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">δ</span></span><span class="math-den"><span class="math-run math-style-p">δ</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub></span></span><span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">,…,</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">n</span></sub>)</span></div>
+
+<h2 id="learning-rate" class="note-heading">Learning Rate <a href="#learning-rate" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Coming back to <span class="math-inline"><span class="math-run math-style-p">α</span></span>, the <strong><span class="highlight-cyan">learning rate</span></strong>, this value determines how large the <strong><span class="highlight-cyan">change</span></strong> from one value of <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub></span> to the next value is.</p>
+<figure class="note-figure"><img src="../images/note-03/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="219" height="226" style="width: min(100%, 219px); aspect-ratio: 219 / 226;" /></figure>
+<p>If we set the value to a <strong><span class="highlight-cyan">very small number</span></strong>, then we will need to change <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub></span> many times before we reach the point of convergence.</p>
+<figure class="note-figure"><img src="../images/note-03/image6.svg" alt="Picture 3" loading="lazy" class="note-img" width="210" height="217" style="width: min(100%, 210px); aspect-ratio: 210 / 217;" /></figure>
+<p>If we set the value to be <strong><span class="highlight-cyan">too large</span></strong>, then when we get close to the point of convergence, we might <strong><span class="highlight-cyan">overshoot</span></strong> it. Worse still, for <strong><span class="highlight-cyan">extremely large values</span></strong>, we might even <strong><span class="highlight-cyan">diverge</span></strong> instead of converging.</p>
+<p>Thus, it would be best if we could somehow have a <strong><span class="highlight-cyan">large value</span></strong> of <span class="math-inline"><span class="math-run math-style-p">α</span></span> towards the <strong><span class="highlight-cyan">start</span></strong>, and gradually <strong><span class="highlight-cyan">decrease</span></strong> it the closer we get to the point of convergence. We can actually do this by setting <span class="math-inline"><span class="math-run math-style-p">α=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">t</span></span></span></span>, where <span class="math-inline"><span class="math-run math-style-p">t</span></span> is the number of <strong><span class="highlight-cyan">iterations</span></strong>.</p>
+<p>Normally though, we set the value of <span class="math-inline"><span class="math-run math-style-p">α</span></span> to a <strong><span class="highlight-cyan">constant</span></strong> <span class="math-inline"><span class="math-run math-style-p">≤1</span></span>. This is because as we get close to the point of convergence, the <strong><span class="highlight-cyan">gradient</span></strong> becomes <strong><span class="highlight-cyan">smaller</span></strong>, which in turn makes the changes in <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub></span> automatically smaller without having to modify <span class="math-inline"><span class="math-run math-style-p">α</span></span>.</p>
+
+<h2 id="generic-functions" class="note-heading">Generic Functions <a href="#generic-functions" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<figure class="note-figure"><img src="../images/note-03/image7.png" alt="Picture 5" loading="lazy" class="note-img" width="397" height="217" style="width: min(100%, 397px); aspect-ratio: 397 / 217;" /></figure>
+<p>For a random function <span class="math-inline"><span class="math-run math-style-p">J</span></span>, we can have <strong><span class="highlight-cyan">multiple local minima</span></strong>. Depending on our starting point <span class="math-inline"><span class="math-run math-style-p">(</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span>, <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub></span>), we could end up at <strong><span class="highlight-cyan">different minima</span></strong>. So how do we tell if the minima we are at is the <strong><span class="highlight-cyan">global minima</span></strong>?</p>
+<p>One solution could be to <strong><span class="highlight-cyan">repeatedly run</span></strong> the algorithm for different starting values and then take the result which is <strong><span class="highlight-cyan">least</span></strong>.</p>
+<p>Luckily for us though, the <strong><span class="highlight-cyan">optimization problems</span></strong> we will be working with are guaranteed to always be a <strong><span class="highlight-cyan">convex shape</span></strong>, as shown below. We will look into the proof for this soon.</p>
+<figure class="note-figure"><img src="../images/note-03/image8.png" alt="Picture 6" loading="lazy" class="note-img" width="388" height="240" style="width: min(100%, 388px); aspect-ratio: 388 / 240;" /></figure>
+
+<h2 id="number-of-iterations" class="note-heading">Number of Iterations <a href="#number-of-iterations" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>What if we end up repeatedly changing <span class="math-inline"><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub></span> by extremely small values and we never fully converge? How long do we keep going?</p>
+<p>One way to deal with this could be to set a <strong><span class="highlight-cyan">maximum iteration count</span></strong>, say <span class="math-inline"><span class="math-run math-style-p">100,000</span></span>, but even this may be too large.</p>
+<p>Another way could be to specify a certain <strong><span class="highlight-cyan">error threshold</span></strong>, say <span class="math-inline"><span class="math-run math-style-p">0.01</span></span>. If the change in the value of the cost function, <span class="math-inline"><span class="math-run math-style-p">∇</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">dJ</span></span><span class="math-den"><span class="math-run math-style-p">dθ</span></span></span></span>, is less than this value, then we stop. This is the level of imperfection in our algorithm that we are willing to accept.</p>
+
+<h2 id="derivatives" class="note-heading">Derivatives <a href="#derivatives" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">δ</span></span><span class="math-den"><span class="math-run math-style-p">δ</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub></span></span><span class="math-run math-style-p">J</span>(<span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">, </span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub>)<span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">δ</span></span><span class="math-den"><span class="math-run math-style-p">δ</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub></span></span><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<sup><span class="math-run math-style-p">2</span></sup></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">δ</span></span><span class="math-den"><span class="math-run math-style-p">δ</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub></span></span><span class="math-run math-style-p">&#215;</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">2m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup><span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<sup><span class="math-run math-style-p">2</span></sup></span></span></span></div>
+<p>For <span class="math-inline"><span class="math-run math-style-p">j=0</span></span>,</p>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">δ</span></span><span class="math-den"><span class="math-run math-style-p">δ</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)</span></span></span></div>
+<p>For <span class="math-inline"><span class="math-run math-style-p">j=1</span></span>,</p>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">δ</span></span><span class="math-den"><span class="math-run math-style-p">δ</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">⋅</span><span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup></span></span></span></div>
+<p><br></p>
+<p>If <span class="math-inline"><span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup></span> is <strong><span class="highlight-cyan">multi-dimensional</span></strong>, meaning <span class="math-inline"><span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub><span class="math-run math-style-p">=</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">+</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">x</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">+…</span></span>,</p>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">δ</span></span><span class="math-den"><span class="math-run math-style-p">δ</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">0</span></sub></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)</span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">δ</span></span><span class="math-den"><span class="math-run math-style-p">δ</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">1</span></sub></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">⋅</span><span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">1</span></sub><sup>(<span class="math-run math-style-p">i</span>)</sup></span></span></span></span></div>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">δ</span></span><span class="math-den"><span class="math-run math-style-p">δ</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">2</span></sub></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">⋅</span><span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">2</span></sub><sup>(<span class="math-run math-style-p">i</span>)</sup></span></span></span></span></div>
+<p>and so on.</p>
+<p>Thus,</p>
+<div class="math-block"><span class="math-inline"><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">δ</span></span><span class="math-den"><span class="math-run math-style-p">δ</span><span class="math-run math-style-p">θ</span><sub><span class="math-run math-style-p">j</span></sub></span></span><span class="math-run math-style-p">=</span><span class="math-frac"><span class="math-num"><span class="math-run math-style-p">1</span></span><span class="math-den"><span class="math-run math-style-p">m</span></span></span><span class="math-nary"><span class="math-nary-operator math-nary-undOvr"><span class="math-nary-symbol">∑</span><span class="math-nary-lower"><span class="math-run math-style-p">i=1</span></span><span class="math-nary-upper"><span class="math-run math-style-p">m</span></span></span><span class="math-nary-body">(<span class="math-run math-style-p">h</span><sub><span class="math-run math-style-p">θ</span></sub>(<span class="math-run math-style-p">x</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">-</span><span class="math-run math-style-p">y</span><sup>(<span class="math-run math-style-p">i</span>)</sup>)<span class="math-run math-style-p">⋅</span><span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">j</span></sub><sup>(<span class="math-run math-style-p">i</span>)</sup></span></span></span></span></div>
+<p>given that <span class="math-inline"><span class="math-run math-style-p">x</span><span class="math-scripts"><sub><span class="math-run math-style-p">0</span></sub><sup>(<span class="math-run math-style-p">i</span>)</sup></span><span class="math-run math-style-p">=1 ∀ i</span></span>.</p>
+
+<h2 id="batch-vs-stochastic-vs-mini-batch-gradient-descent" class="note-heading">Batch vs Stochastic vs Mini-Batch Gradient Descent <a href="#batch-vs-stochastic-vs-mini-batch-gradient-descent" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The details we have covered above fall specifically into the category of <strong><span class="highlight-cyan">batch gradient descent</span></strong>. Under this method, we consider all of the data at each step (which is the part of us taking the sum of the values). This method is inconvenient when we have a very large amount of data.</p>
+<p>Another option is <strong><span class="highlight-cyan">stochastic gradient descent</span></strong>, in which we consider just one of the training examples at each step. By doing this, we are making things more convenient for us, but at the same time, the results will be <strong><span class="highlight-cyan">less accurate</span></strong> and noisy. This is because we are optimizing the algorithm with respect to just one training example. We will still reach the solution eventually, but it will be <strong><span class="highlight-cyan">slower</span></strong>, due to the noise. However, for each step, this process is faster.</p>
+<p>We also have <strong><span class="highlight-cyan">mini-batch gradient descent</span></strong>, in which we take a subset of the samples, <span class="math-inline"><span class="math-run math-style-p">B</span></span>. This is the mid-point between batch gradient descent and stochastic gradient descent. It is the best method, even though we cannot prove it theoretically.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-02-simple-linear-regression.html" class="prev">&larr; 02. Simple Linear Regression</a>
+  <a href="note-04-convexity.html" class="next">04. Convexity &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>22. Enterprise Java Beans - CSE 4635 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4635</a><span>/</span><span class="current">22. Enterprise Java Beans</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4635: Web Architecture</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-introduction-to-web-architecture.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Introduction to Web Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-http.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">HTTP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-xml.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">XML</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-document-type-definition.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Document Type Definition</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-servlets.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Servlets</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-request-dispatchers.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Request Dispatchers</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-session-management.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Session Management</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-servlet-filters.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Servlet Filters</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-jsp.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">JSP</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-javabeans.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">JavaBeans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-architectural-patterns.html" class="nav-link ">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Architectural Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-jsp-expression-language.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">JSP Expression Language</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-jsp-standard-tag-libraries.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">JSP Standard Tag Libraries</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-javascript.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">JavaScript</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-15-dom-manipulation.html" class="nav-link ">
+    <span class="nav-num">15.</span>
+    <span class="nav-text">DOM Manipulation</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-16-json.html" class="nav-link ">
+    <span class="nav-num">16.</span>
+    <span class="nav-text">JSON</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-17-distributed-objects.html" class="nav-link ">
+    <span class="nav-num">17.</span>
+    <span class="nav-text">Distributed Objects</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-18-web-services.html" class="nav-link ">
+    <span class="nav-num">18.</span>
+    <span class="nav-text">Web Services</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-19-component-architecture.html" class="nav-link ">
+    <span class="nav-num">19.</span>
+    <span class="nav-text">Component Architecture</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-20-jakarta-ee.html" class="nav-link ">
+    <span class="nav-num">20.</span>
+    <span class="nav-text">Jakarta EE</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-21-design-patterns.html" class="nav-link ">
+    <span class="nav-num">21.</span>
+    <span class="nav-text">Design Patterns</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-22-enterprise-java-beans.html" class="nav-link active">
+    <span class="nav-num">22.</span>
+    <span class="nav-text">Enterprise Java Beans</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-23-java-persistence-api.html" class="nav-link ">
+    <span class="nav-num">23.</span>
+    <span class="nav-text">Java Persistence API</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 22</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4635</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2006/CSE%204635%20%28Web%20Architecture%29/Notes/22.%20Enterprise%20Java%20Beans.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Enterprise Java Beans</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (13 sections)</summary>
+  <ul>
+    <li ><a href="#types-of-ejbs">Types of EJBs</a></li>
+<li ><a href="#session-beans">Session Beans</a></li>
+<li style="padding-left: 1rem;"><a href="#stateful-session-beans">Stateful Session Beans</a></li>
+<li style="padding-left: 1rem;"><a href="#stateless-session-beans">Stateless Session Beans</a></li>
+<li style="padding-left: 1rem;"><a href="#singleton-session-beans">Singleton Session Beans</a></li>
+<li ><a href="#dependency-injection">Dependency Injection</a></li>
+<li ><a href="#lifecycle-callback-methods">Lifecycle Callback Methods</a></li>
+<li style="padding-left: 1rem;"><a href="#stateful-session-beans-1">Stateful Session Beans</a></li>
+<li style="padding-left: 1rem;"><a href="#stateless-session-beans-1">Stateless Session Beans</a></li>
+<li style="padding-left: 1rem;"><a href="#singleton-session-beans-1">Singleton Session Beans</a></li>
+<li ><a href="#accessing-ejbs">Accessing EJBs</a></li>
+<li style="padding-left: 1rem;"><a href="#local-clients">Local Clients</a></li>
+<li style="padding-left: 1rem;"><a href="#remote-clients">Remote Clients</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><strong><span class="highlight-cyan">Enterprise Java Beans</span></strong> (EJBs) are standard building blocks that encapsulate the business logic for enterprise applications. We have previously seen how servlets and JSP pages reside in a Web Container. EJBs on the other hand, reside inside an <strong><span class="highlight-cyan">EJB container</span></strong>. The EJB Container handles the system-level services (transaction management, security authorization, etc.), so the EJB itself can concentrate on the business logic. The fact that EJBs are modularized also helps with reuse.</p>
+<p>We should use EJBs:</p>
+
+<ul class="note-list">
+  <li>For scalable applications
+  </li>
+  <li>For transaction management
+  </li>
+  <li>For different types of clients like web clients, application clients, etc.
+  </li>
+</ul>
+<p>Unfortunately, the Tomcat server we have used so far is unable to deploy EJB containers. Because of this, in order to use EJBs, we must use the <a href="https://www.wildfly.org/" target="_blank" rel="noopener" class="doc-link">Wildfly</a> server.</p>
+
+<h2 id="types-of-ejbs" class="note-heading">Types of EJBs <a href="#types-of-ejbs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are two types of EJBs:</p>
+
+<ul class="note-list">
+  <li><strong><span class="highlight-cyan">Session Beans</span></strong> – These perform a task for the client, which may implement a web service.
+  </li>
+  <li><strong><span class="highlight-cyan">Message-Drive Beans</span></strong> – These act as a listener for a particular message type, such as Java Message Service API.
+  </li>
+</ul>
+<p>We will only be studying Session Beans.</p>
+
+<h2 id="session-beans" class="note-heading">Session Beans <a href="#session-beans" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p><strong><span class="highlight-cyan">Session Beans</span></strong> encapsulate business logic that can be invoked by a client. Session beans are <strong><span class="highlight-cyan">not persistent</span></strong>, i.e. data is not saved to a database. They can be of three types, stateful, stateless and singleton.</p>
+
+<h3 id="stateful-session-beans" class="note-heading">Stateful Session Beans <a href="#stateful-session-beans" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In <strong><span class="highlight-cyan">stateful session beans</span></strong>, the ‘state’ represents the instance variables of individual clients. Since the client directly ‘talks’ to the bean, this state is also called the <strong><span class="highlight-cyan">conversational state</span></strong>.</p>
+<p>The state is only retained for the duration of the client session. If the client <strong><span class="highlight-cyan">terminates</span></strong> or removes the bean, the <strong><span class="highlight-cyan">session </span><span class="highlight-cyan">ends</span></strong> and the state disappears.</p>
+<p>Stateful session beans should be used when the bean needs to hold information that will be used in future method invocations by the same client.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@Stateful
+public class TestBean implements TestInterface{}</code></pre>
+</div>
+<p><br></p>
+
+<h3 id="stateless-session-beans" class="note-heading">Stateless Session Beans <a href="#stateless-session-beans" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Stateless session beans</span></strong> are the opposite of stateful ones. Any information from the client side only exists for the duration of a single method invocation. This allows better scalability. Stateless session beans can also implement web services, unlike stateful ones.</p>
+<p>Stateless session beans should be used when the bean’s state does not have any information for a specific client. The methods that are invoked should be <strong><span class="highlight-cyan">generic</span></strong>, for example to send an email to confirm an order.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@Stateless
+public class TestBean implements TestInterface{}</code></pre>
+</div>
+
+<h3 id="singleton-session-beans" class="note-heading">Singleton Session Beans <a href="#singleton-session-beans" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Singleton session beans</span></strong> are a variant of stateful ones, but there is only <strong><span class="highlight-cyan">one bean session per application</span></strong>. These beans exist to be <strong><span class="highlight-cyan">shared</span></strong> by all clients, and the fact that they exist for the lifecycle of the application means they can be used for <strong><span class="highlight-cyan">start-up and shutdown tasks</span></strong>. Singleton session beans can also implement web services.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">// for concurrent access
+@ConcurrencyManagement(ConcurrencyManagementType.CONTAINER)
+@Singleton
+public class TestBean implements TestInterface{}</code></pre>
+</div>
+<p>Singleton session beans can be accessed by <strong><span class="highlight-cyan">multiple clients simultaneously</span></strong>, which introduces some issues with writing data. To deal with this, we use locks. We can add a read or a write lock to specific methods.</p>
+<p>The <strong><span class="highlight-cyan">read lock</span></strong> allows multiple concurrent accesses to the method.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@Lock(LockType.READ)
+public void incrementCount() {
+    count++;
+}</code></pre>
+</div>
+<p>The <strong><span class="highlight-cyan">write lock</span></strong> prevents the method from being accessed by other clients when one client has accessed it. This client may only use it for the specified period of time at most.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@Lock(LockType.WRITE)
+@AccessTimeout(value = 60, unit = TimeUnit.SECONDS)
+public void setCount(int count) { this.count = count; }</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="dependency-injection" class="note-heading">Dependency Injection <a href="#dependency-injection" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Consider the code below:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public class SampleClass {
+    SampleService1 service = new SampleService1();
+    SampleClass() {}
+    String message = service.getService1Info();
+}
+
+public class SampleService1{
+    public String getService1Info() {
+        return &quot;This is sample service 1&quot;;
+    }
+}</code></pre>
+</div>
+<p>This is an example of a <strong><span class="highlight-cyan">hard dependency</span></strong>, where one class contains an object of another class. Hard dependencies make code inflexible and difficult to maintain, extend, reuse test or collaborate on.</p>
+<p>Instead, we should use a <strong><span class="highlight-cyan">soft dependency</span></strong>. Essentially, this means the first class should include an <strong><span class="highlight-cyan">interface</span></strong> instead of a second class directly. This immediately removes all of the issues we see with hard dependencies.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public class SampleClass {
+    private SampleService service;
+    SampleClass(SampleService service) {
+        this.service = service;
+    }
+    String message = service.getServiceInfo();
+    public void printMessage() {
+        System.out.println(message);
+    }
+}
+
+
+
+
+public interface SampleService {
+    public String getServiceInfo();
+}
+
+public class SampleService1 implements SampleService {
+    public String getServiceInfo() {
+        return &quot;This is sample service 1&quot;;
+    }
+}
+
+public class SampleService2 implements SampleService {
+    public String getServiceInfo() {
+        return &quot;This is sample service 2&quot;;
+    }
+}
+
+public class SampleService3 implements SampleService {
+    public String getServiceInfo() {
+        return &quot;This is sample service 3&quot;;
+    }
+}</code></pre>
+</div>
+<p>An alternative to this is to use <strong><span class="highlight-cyan">dependency injection</span></strong>, where the exact object to be used is injected later on by an <strong><span class="highlight-cyan">injector</span></strong>, either through the object’s constructor or through a setter method.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">public class SampleClass {
+    private SampleService service;
+    public SampleClass() {};
+    public SampleClass(SampleService service) { // constructor injection
+        this.service = service;
+    }
+    public void setService(SampleService service) { // setter injection
+        this.service = service;
+    }
+    public void printMessage() {
+        System.out.println(message);
+    }
+}
+
+
+
+
+public class Injector {
+    SampleService service2 = new SampleService2();
+    SampleClass sampleClass1 = new SampleClass(service2);
+    SampleClass sampleClass2 = new SampleClass();
+
+    public Injector() {
+        sampleClass2.setService(service2);
+        sampleClass2.printMessage();
+    }
+}</code></pre>
+</div>
+
+<h2 id="lifecycle-callback-methods" class="note-heading">Lifecycle Callback Methods <a href="#lifecycle-callback-methods" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>There are several stages in the lifecycle of an EJB. At each of these stages, we can cause a method to be executed. These methods are not specified beforehand. Instead, we can create our own methods and simply add an <strong><span class="highlight-cyan">annotation</span></strong> to cause that method to be executed. Depending on which annotation we use, we can cause the method to be executed at a different stage of the lifecycle.</p>
+<p>Note that all lifecycle methods must return <code>void</code> and cannot have any parameters.</p>
+<p>The different annotations we can use are:</p>
+
+<ul class="note-list">
+  <li><code><span style="color:#F97583;">@PostConstruct</span></code> – These methods are invoked by the container on newly constructed bean instances after all dependency injection has completed and before the first business method is invoked.
+  </li>
+  <li><code><span style="color:#F97583;">@Remove</span></code> – These methods will cause the EJB to be removed once the method completes. The removal may be normal or abnormal.
+  </li>
+  <li><code><span style="color:#F97583;">@PreDestroy</span></code> – These methods are invoked after any <code><span style="color:#F97583;">@Remove</span></code> method and before the container removes the EJB.
+  </li>
+  <li><code><span style="color:#F97583;">@PostActivate</span></code> – These methods are invoked after the container moves the bean from secondary storage to the active status.
+  </li>
+  <li><code><span style="color:#F97583;">@PrePassivate</span></code> – These methods are invoked before the bean is put in the passive state.
+  </li>
+</ul>
+
+<h3 id="stateful-session-beans-1" class="note-heading">Stateful Session Beans <a href="#stateful-session-beans-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>For <strong><span class="highlight-cyan">Stateful Session Beans</span></strong>, the lifecycle is initiated by the client obtaining a reference to the session bean. Next, we have dependency injections, followed by the <code><span style="color:#F97583;">@PostConstruct</span></code> methods. At this point, the session bean is in the <strong><span class="highlight-cyan">ready state</span></strong>, where business methods can be invoked.</p>
+<figure class="note-figure"><img src="../images/note-22/image2.svg" alt="Picture 1" loading="lazy" class="note-img" width="472" height="296" style="width: min(100%, 472px); aspect-ratio: 472 / 296;" /></figure>
+<p>The EJB container might decide to <strong><span class="highlight-cyan">deactivate</span></strong> or <strong><span class="highlight-cyan">passivate</span></strong> the bean by moving it from memory to secondary storage. Before doing this, the <code><span style="color:#F97583;">@PrePassivate</span></code> methods are called. If the client calls a business method on a deactivated bean, it is brought back into memory. The <code><span style="color:#F97583;">@PreActivate</span></code> methods are called, after which the bean is in the <strong><span class="highlight-cyan">ready stage</span></strong>.</p>
+<p>At the end of the lifecycle, the <code><span style="color:#F97583;">@Remove</span></code> methods are called, after which the <code><span style="color:#F97583;">@PreDestroy</span></code> methods are called. Once this is done, the bean is ready for <strong><span class="highlight-cyan">garbage collection</span></strong>.</p>
+
+<h3 id="stateless-session-beans-1" class="note-heading">Stateless Session Beans <a href="#stateless-session-beans-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">Stateless Session Bean</span></strong> is never passivated. Thus, it only has two stages, non-existent and ready.</p>
+<p>The EJB container usually has a pool of stateless session beans, which is where the lifecycle begins. Like before, dependency injection and the <code><span style="color:#F97583;">@PreConstruct</span></code> methods are invoked, which puts the bean in the <strong><span class="highlight-cyan">ready stage</span></strong>. At the end of the bean’s lifecycle, the <code><span style="color:#F97583;">@PreDestroy</span></code> method is invoked, and the bean is ready for garbage collection.</p>
+<p><br></p>
+
+<h3 id="singleton-session-beans-1" class="note-heading">Singleton Session Beans <a href="#singleton-session-beans-1" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Singleton Session Beans</span></strong> also have just two stages, non-existent and ready. The lifecycle starts when the container creates the singleton instance. If the <code><span style="color:#F97583;">@Startup</span></code> annotation is used with the bean, then this happens at application deployment. This is followed by dependency injection and the <code><span style="color:#F97583;">@PostConstruct</span></code> methods, at which point the bean is in the <strong><span class="highlight-cyan">ready stage</span></strong>. At the end of the lifecycle, the <code><span style="color:#F97583;">@PreDestroy</span></code> methods are called, which puts the bean up for garbage collection.</p>
+
+<h2 id="accessing-ejbs" class="note-heading">Accessing EJBs <a href="#accessing-ejbs" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The business methods of a session bean can be exposed to clients in one of three ways, over a local view, a remote view or a no-interface view.</p>
+<p>The difference between a local and a remote client is that a <strong><span class="highlight-cyan">local client</span></strong> resides on the same machine, while a <strong><span class="highlight-cyan">remote client</span></strong> resides on a different machine. Having remote clients gives us the benefit of loose coupling and increased scalability, but introduces some increased latency.</p>
+<p>We also have the concept of <strong><span class="highlight-cyan">no-interface EJBs</span></strong>, where, instead of exposing an interface for the client to use, the actual <strong><span class="highlight-cyan">classes</span></strong> are exposed. In this case, the client has a reference to an instance of an enterprise bean either through dependency injection, or through the Java Naming and Directory Interface (JNDI) lookup.</p>
+
+<h3 id="local-clients" class="note-heading">Local Clients <a href="#local-clients" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>For <strong><span class="highlight-cyan">local clients</span></strong>, the location of the enterprise bean is <strong><span class="highlight-cyan">not transparent</span></strong>. If we choose to use <strong><span class="highlight-cyan">no-interface EJBs</span></strong>, we just have to mark the EJB as stateless.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@Stateless
+public class TestBean {}</code></pre>
+</div>
+<p>Alternatively, we can create an <strong><span class="highlight-cyan">interface</span></strong> and mark it as local. We can then create classes that implement that interface, with the classes also being marked as local.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@Local
+public interface TestInterface {}
+JAVA
+
+
+@Local(TestInterface.class)
+public class TestBean implements TestInterface{}</code></pre>
+</div>
+<p>To use <code><span style="color:#B392F0;">TestBean</span></code> in a servlet, we use the <code><span style="color:#F97583;">@EJB</span></code> annotation.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@EJB
+TestInterface testInterface;</code></pre>
+</div>
+<p>We can directly use this interface and call its methods now, without having to deal with the actual classes. We are not having to initialize the class. The EJB container does that for us.</p>
+<p>An alternative to the <code><span style="color:#F97583;">@</span><span style="color:#F97583;">EJB</span></code> annotation is the <code><span style="color:#F97583;">@Inject</span></code> annotation, but it is recommended to not use this.</p>
+<p>However, what if we use the interface approach and we have multiple beans that implement that interface? In that case, there will be an <strong><span class="highlight-cyan">ambiguity error</span></strong>. To avoid this, we can specify exactly which class to use.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">JAVA</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-java">@EJB(beanName = &quot;TestBean&quot;)
+TestInterface testInterface;</code></pre>
+</div>
+
+<h3 id="remote-clients" class="note-heading">Remote Clients <a href="#remote-clients" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>For <strong><span class="highlight-cyan">remote</span> clients</strong>, the process is exactly the same except that we use the <code><span style="color:#F97583;">@Remote</span></code> attribute instead of the <code><span style="color:#F97583;">@Local</span></code> attribute.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-21-design-patterns.html" class="prev">&larr; 21. Design Patterns</a>
+  <a href="note-23-java-persistence-api.html" class="next">23. Java Persistence API &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Chapter 3: Processes - CSE 4501 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4501</a><span>/</span><span class="current">03. Chapter 3: Processes</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4501: Operating Systems</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1: Introduction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-operating-system-structures.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 02: Operating System Structures</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-processes.html" class="nav-link active">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Processes</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-threads.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 04: Threads</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-process-synchronization.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 05: Process Synchronization</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-cpu-scheduling.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 06: CPU Scheduling</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-deadlocks.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 07: Deadlocks</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-main-memory.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 08: Main Memory</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 03</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4501</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2005/CSE%204501%20%28Operating%20Systems%29/Notes/Chapter%2003%20-%20Processes.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 3: Processes</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (28 sections)</summary>
+  <ul>
+    <li ><a href="#process-control-block">Process Control Block</a></li>
+<li ><a href="#process-scheduling">Process Scheduling</a></li>
+<li style="padding-left: 1rem;"><a href="#queuing-diagram">Queuing Diagram</a></li>
+<li style="padding-left: 1rem;"><a href="#schedulers">Schedulers</a></li>
+<li ><a href="#process-creation">Process Creation</a></li>
+<li style="padding-left: 1rem;"><a href="#resource-sharing">Resource Sharing</a></li>
+<li style="padding-left: 1rem;"><a href="#process-execution">Process Execution</a></li>
+<li style="padding-left: 1rem;"><a href="#address-spaces">Address Spaces</a></li>
+<li style="padding-left: 1rem;"><a href="#process-creation-code">Process Creation Code</a></li>
+<li style="padding-left: 1rem;"><a href="#process-termination">Process Termination</a></li>
+<li style="padding-left: 1rem;"><a href="#cascading-termination">Cascading Termination</a></li>
+<li style="padding-left: 1rem;"><a href="#zombie-processes">Zombie Processes</a></li>
+<li style="padding-left: 1rem;"><a href="#orphan-processes">Orphan Processes</a></li>
+<li ><a href="#inter-process-communication">Inter-Process Communication</a></li>
+<li style="padding-left: 1rem;"><a href="#shared-memory">Shared Memory</a></li>
+<li style="padding-left: 1rem;"><a href="#message-passing">Message Passing</a></li>
+<li style="padding-left: 1rem;"><a href="#direct-and-indirect-communication">Direct and Indirect Communication</a></li>
+<li style="padding-left: 1rem;"><a href="#synchronization">Synchronization</a></li>
+<li style="padding-left: 1rem;"><a href="#buffering">Buffering</a></li>
+<li ><a href="#communication-in-client-server-systems">Communication in Client-Server Systems</a></li>
+<li style="padding-left: 1rem;"><a href="#sockets">Sockets</a></li>
+<li style="padding-left: 1rem;"><a href="#working-procedure">Working Procedure</a></li>
+<li style="padding-left: 1rem;"><a href="#advantages-and-disadvantages">Advantages and Disadvantages</a></li>
+<li style="padding-left: 1rem;"><a href="#remote-procedure-calls">Remote Procedure Calls</a></li>
+<li style="padding-left: 1rem;"><a href="#issues">Issues</a></li>
+<li style="padding-left: 1rem;"><a href="#remote-method-invocation">Remote Method Invocation</a></li>
+<li style="padding-left: 1rem;"><a href="#stubs-and-skeletons">Stubs and Skeletons</a></li>
+<li style="padding-left: 1rem;"><a href="#behaviour-of-parameter-passing">Behaviour of Parameter Passing</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          <p><br></p>
+<p>A <strong><span class="highlight-cyan">program</span></strong> is a <strong><span class="highlight-cyan">passive</span></strong> entity, while a <strong><span class="highlight-cyan">process</span></strong> is an <strong><span class="highlight-cyan">active</span></strong> entity. Basically, a program that is currently being <strong><span class="highlight-cyan">executed</span></strong> is a process.</p>
+<p>A program may have <strong><span class="highlight-cyan">multiple processes</span></strong>, for example if a browser has multiple tabs open, each tab could be considered a process.</p>
+<p>A process can have <strong><span class="highlight-cyan">five states</span></strong>:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">New</span></strong> State – A new process has just been <strong><span class="highlight-cyan">created</span></strong>. The new process will immediately be sent into the <strong><span class="highlight-cyan">ready</span></strong> state.
+  </li>
+  <li><strong><span class="highlight-cyan">Running</span></strong> State – The process is currently <strong><span class="highlight-cyan">executing</span></strong>. While executing, if an interrupt occurs, the process will be sent back to the <strong><span class="highlight-cyan">ready</span></strong> state.
+  </li>
+  <li><strong><span class="highlight-cyan">Waiting</span></strong> State – The process is waiting for some event to occur, such as some I/O operation. Once this event is complete, the process goes back to the <strong><span class="highlight-cyan">ready</span></strong> state.
+  </li>
+  <li><strong><span class="highlight-cyan">Ready</span></strong> State – The process is waiting to be assigned to the processor. 
+  </li>
+  <li><strong><span class="highlight-cyan">Terminated</span></strong> State – The process has finished execution.
+  </li>
+</ol>
+<figure class="note-figure"><img src="../images/note-03/image2.svg" alt="Picture 3" loading="lazy" class="note-img" width="478" height="186" style="width: min(100%, 478px); aspect-ratio: 478 / 186;" /></figure>
+<p><br></p>
+
+<h2 id="process-control-block" class="note-heading">Process Control Block <a href="#process-control-block" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>When the CPU switches from one program to another, some information about the program being switched out of (also called the <strong><span class="highlight-cyan">state</span></strong>, confusingly) must be stored. This information is stored in a <strong><span class="highlight-cyan">Process Control Block (PCB)</span></strong>. When we return to the program, the information is restored from the PCB. Each program has its own PCB.</p>
+<figure class="note-figure"><img src="../images/note-03/image4.svg" alt="Picture 2" loading="lazy" class="note-img" width="462" height="380" style="width: min(100%, 462px); aspect-ratio: 462 / 380;" /></figure>
+<p>The process of changing from one program to another is called a <strong><span class="highlight-cyan">context switch</span></strong>. The time during which the CPU is saving the PCB for one program and loading the PCB of another, it is not doing any ‘useful’ work, so this time is purely an overhead. We must try to minimize this time.</p>
+<p><br></p>
+<p>The PCB has the following parts:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Process State</span></strong> – The state the process was in when it was stopped.
+  </li>
+  <li><strong><span class="highlight-cyan">Program Counter</span></strong> – The address of the instruction that would have been executed next.
+  </li>
+  <li><strong><span class="highlight-cyan">CPU Registers</span></strong> – Memory components from inside the CPU.
+  </li>
+  <li><strong><span class="highlight-cyan">CPU Scheduling Information</span></strong> – The priority and position of the process in different scheduling queues.
+  </li>
+  <li><strong><span class="highlight-cyan">Memory Management Information</span></strong> – These are memory locations associated with the process.
+  </li>
+  <li><strong><span class="highlight-cyan">Accounting Information</span></strong> – This is data about the process, such as how long it has been running.
+  </li>
+  <li><strong><span class="highlight-cyan">I/O Status Information</span></strong> – This is information related to the I/O devices the process is using.
+  </li>
+</ol>
+<p><br></p>
+
+<h2 id="process-scheduling" class="note-heading">Process Scheduling <a href="#process-scheduling" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Processes are scheduled using different <strong><span class="highlight-cyan">queues</span></strong>. For example, all processes that are in the <strong><span class="highlight-cyan">ready</span></strong> state are kept in the <strong><span class="highlight-cyan">ready queue</span></strong> while processes that are waiting for I/O operations to complete are kept in the <strong><span class="highlight-cyan">I/O Queue</span></strong>.</p>
+<p>Each of these queues have a common shape. There is a <strong><span class="highlight-cyan">head</span></strong> pointer and a <strong><span class="highlight-cyan">tail</span></strong> pointer. The <strong><span class="highlight-cyan">head</span></strong> pointer points to the <strong><span class="highlight-cyan">first PCB</span></strong> in the queue. The <strong><span class="highlight-cyan">tail</span></strong> pointer points to the <strong><span class="highlight-cyan">last PCB</span></strong> in the queue. Each PCB in turn points to the <strong><span class="highlight-cyan">next PCB</span></strong> in the queue.</p>
+
+<h3 id="queuing-diagram" class="note-heading">Queuing Diagram <a href="#queuing-diagram" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<figure class="note-figure"><img src="../images/note-03/image6.svg" alt="Picture 1" loading="lazy" class="note-img" width="449" height="259" style="width: min(100%, 449px); aspect-ratio: 449 / 259;" /></figure>
+<p>The <strong><span class="highlight-cyan">queuing diagram</span></strong> above explains the way a process goes through the different queues.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The process enters the <strong><span class="highlight-cyan">ready queue</span></strong> first, from where it is taken to the <strong><span class="highlight-cyan">CPU</span></strong>.
+  </li>
+  <li>If the process makes an <strong><span class="highlight-cyan">I/O Request</span></strong>, it is put in the <strong><span class="highlight-cyan">I/O Queue</span></strong> while the I/O request is dealt with. Once the I/O request is dealt with, the process goes back to the <strong><span class="highlight-cyan">ready</span></strong> queue.
+  </li>
+  <li>Each process is given a limited number of <strong><span class="highlight-cyan">processor </span><span class="highlight-cyan">cycle</span><span class="highlight-cyan">s</span></strong> while it is being executed. Once the provided number of cycles <strong><span class="highlight-cyan">expires</span></strong>, it is said that the <strong><span class="highlight-cyan">time slice</span></strong> has expired. The process goes back to the <strong><span class="highlight-cyan">ready queue</span></strong>. This is done so that a single process does not take up all our resources.
+  </li>
+  <li>If an <strong><span class="highlight-cyan">interrupt</span></strong> occurs, the process goes back to the <strong><span class="highlight-cyan">ready queue</span></strong>.
+  </li>
+  <li>It is possible that a process creates a <strong><span class="highlight-cyan">child process</span></strong> and waits for that child process to finish executing. The process is said to have <strong><span class="highlight-cyan">forked a child</span></strong>. In this scenario, the main process goes back to the <strong><span class="highlight-cyan">ready queue</span></strong> until the child process has finished executing.
+  </li>
+</ol>
+
+<h3 id="schedulers" class="note-heading">Schedulers <a href="#schedulers" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When a process is put into the <strong><span class="highlight-cyan">ready queue</span></strong>, it is said to be <strong><span class="highlight-cyan">swapped in</span></strong>. When it is brought to the <strong><span class="highlight-cyan">processor</span></strong>, it is said to be <strong><span class="highlight-cyan">swapped out</span></strong>. Which processes need to be swapped in and which need to be swapped out is managed by <strong><span class="highlight-cyan">schedulers</span></strong>.</p>
+<p>There are three types of schedulers:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Long-Term Schedulers
+  </li>
+  <li>Short-Term Schedulers
+  </li>
+  <li>Mid-Term Schedulers
+  </li>
+</ol>
+<p>The <strong><span class="highlight-cyan">L</span><span class="highlight-cyan">ong-</span><span class="highlight-cyan">T</span><span class="highlight-cyan">erm </span><span class="highlight-cyan">S</span><span class="highlight-cyan">cheduler</span></strong> deals with the <strong><span class="highlight-cyan">job pool</span></strong> and the <strong><span class="highlight-cyan">I/O Queue</span></strong>, since I/O operations tend to take relatively more time. It decides which processes need to be brought in from the job-pool or the I/O queue to the <strong><span class="highlight-cyan">ready queue</span></strong>. Since the job pool is in the <strong><span class="highlight-cyan">ROM</span></strong> and I/O operations are slow, the long-term scheduler can afford to have <strong><span class="highlight-cyan">long-decision times</span></strong>. Additionally, it is also executed much <strong><span class="highlight-cyan">less frequently</span></strong> compared to the other schedulers.</p>
+<p>The <strong><span class="highlight-cyan">S</span><span class="highlight-cyan">hort-</span><span class="highlight-cyan">T</span><span class="highlight-cyan">erm </span><span class="highlight-cyan">S</span><span class="highlight-cyan">cheduler</span></strong> deals with the processes in the <strong><span class="highlight-cyan">ready queue</span></strong>, which is in the <strong><span class="highlight-cyan">RAM</span></strong>. As such, it needs to have <strong><span class="highlight-cyan">s</span><span class="highlight-cyan">hort-decision times</span></strong>, since if it takes too long, it will make it pointless for the RAM to be so fast. It is executed <strong><span class="highlight-cyan">more-frequently</span></strong>.</p>
+<p>The <strong><span class="highlight-cyan">Mid-Term Scheduler</span></strong> is a bit special and requires that we discuss <strong><span class="highlight-cyan">CPU-bound</span></strong> and <strong><span class="highlight-cyan">I/O-bound</span></strong> processes first.</p>
+<p>A process which spends most of its time doing <strong><span class="highlight-cyan">calculations</span></strong> is said to be <strong><span class="highlight-cyan">CPU-bound</span></strong>. A process which spends most of its time doing <strong><span class="highlight-cyan">I/O Operations</span></strong> is said to be <strong><span class="highlight-cyan">I/O-bound</span></strong>. If we have a lot of <strong><span class="highlight-cyan">I/O-bound</span></strong> processes, the <strong><span class="highlight-cyan">ready-</span><span class="highlight-cyan">queue</span></strong> will be mostly empty, which means the <strong><span class="highlight-cyan">S</span><span class="highlight-cyan">hort-</span><span class="highlight-cyan">T</span><span class="highlight-cyan">erm </span><span class="highlight-cyan">S</span><span class="highlight-cyan">cheduler</span></strong> has no work while the <strong><span class="highlight-cyan">Long-Term Scheduler</span></strong> has a lot of work. On the flip side, if most of the processes are <strong><span class="highlight-cyan">CPU-bound</span></strong>, the <strong><span class="highlight-cyan">S</span><span class="highlight-cyan">hort-</span><span class="highlight-cyan">T</span><span class="highlight-cyan">erm </span><span class="highlight-cyan">S</span><span class="highlight-cyan">cheduler</span></strong> will have a lot of work while the <strong><span class="highlight-cyan">I/O Queue</span></strong> remains mostly empty, meaning the <strong><span class="highlight-cyan">Long-Term Scheduler</span></strong> has no work.</p>
+<p>Both of these scenarios are undesirable. To deal with it, the <strong><span class="highlight-cyan">Mid-Term Scheduler</span></strong> was introduced. The Mid-Term Scheduler is a mixture of the Short-Term Scheduler and the Long-Term Scheduler. It ensures that the Long-Term Scheduler and the Short-Term Scheduler are executed in a way such that the system remains <strong><span class="highlight-cyan">balanced</span></strong>. It is responsible for dealing with <strong><span class="highlight-cyan">batch processes</span></strong>, which are processes that are executed in <strong><span class="highlight-cyan">bulk</span></strong>.</p>
+<p><br></p>
+
+<h2 id="process-creation" class="note-heading">Process Creation <a href="#process-creation" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>A process <span class="math-inline"><span class="math-run math-style-p">p</span><sub><span class="math-run math-style-p">i</span></sub></span> may create several processes, say <span class="math-inline"><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">1</span></sub><span class="math-run math-style-p">,</span><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">2</span></sub><span class="math-run math-style-p">,…,</span><span class="math-run math-style-p">c</span><sub><span class="math-run math-style-p">n</span></sub></span>. The creating process, <span class="math-inline"><span class="math-run math-style-p">p</span><sub><span class="math-run math-style-p">i</span></sub></span>, is called the <strong><span class="highlight-cyan">parent</span></strong> process, while the created processes are called <strong><span class="highlight-cyan">child</span></strong> processes. Each of those processes could go on to create other processes.</p>
+<p>Every process is given an identifier in the OS, called the <strong><span class="highlight-cyan">Process ID</span></strong> (PID). This is used for various purposes, such as to access attributes related to the process.</p>
+
+<h3 id="resource-sharing" class="note-heading">Resource Sharing <a href="#resource-sharing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>There are two ways in which <strong><span class="highlight-cyan">resources</span></strong> are allocated by the OS when discussing parent-child processes:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Directly from the <strong><span class="highlight-cyan">CPU</span></strong>. This means that the child process is just treated like a <strong><span class="highlight-cyan">normal process</span></strong> and provided resources in the same manner than the parent process was provided.
+  </li>
+  <li>From the <strong><span class="highlight-cyan">parent process</span></strong>. This means that the resources that were provided to the parent process must be divided amongst the child processes by the parent process. This method prevents the parent process from creating too many child processes and <strong><span class="highlight-cyan">overloading</span></strong> the system.
+  </li>
+</ol>
+<p>The second scenario, where resources from the parent process are divided amongst the child processes, could be handled in two ways:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The parent process might <strong><span class="highlight-cyan">share</span></strong> resources. This means while one child process is using some resource, any other child process that requires that resource needs to wait for it to become free.
+  </li>
+  <li>The parent process might <strong><span class="highlight-cyan">partition</span></strong> resources. This means the available resources are simply divided amongst the child processes.
+  </li>
+</ol>
+
+<h3 id="process-execution" class="note-heading">Process Execution <a href="#process-execution" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>In terms of parent-child processes, <strong><span class="highlight-cyan">process execution</span></strong> could occur in two ways:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>Parent and child processes execute <strong><span class="highlight-cyan">concurrently</span></strong>.
+  </li>
+  <li>The parent process <strong><span class="highlight-cyan">waits</span></strong> for some or all of the child processes to terminate to continue executing.
+  </li>
+</ol>
+
+<h3 id="address-spaces" class="note-heading">Address Spaces <a href="#address-spaces" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Address space</span></strong> refers to where a particular process is executing. For example, a child process could be part of the <strong><span class="highlight-cyan">same program</span></strong> as its parent process and use the same data. It is said to have a <strong><span class="highlight-cyan">duplicate</span></strong> address space. Alternatively, it could have a <strong><span class="highlight-cyan">new program</span></strong> to work with. In that case, the address space for the child process will be different.</p>
+<p><br></p>
+
+<h3 id="process-creation-code" class="note-heading">Process Creation Code <a href="#process-creation-code" class="heading-anchor" aria-label="Anchor">#</a></h3>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">#include&lt;sys/types.h&gt;
+#include&lt;stdio.h&gt;
+#include&lt;unistd.h&gt;
+
+int main()
+{
+    pid_t pid;
+    pid = fork();    // creating a child process
+    if (pid &lt; 0)     // could not create child process
+    {
+        fprintf(stderr, &quot;Fork failed&quot;);
+        return 1;
+    }
+    // parent and child processes continue execution
+    else if (pid == 0)  execlp();
+    else    wait(NULL); // child process is executing; wait
+    return 0;
+}</code></pre>
+</div>
+<p>The first thing that was done was a <strong><span class="highlight-cyan">new process</span></strong> was created using the <code>fork<span class="highlight-magenta">()</span></code> command. This command can return one of several values. If the child process could not be created for any reason, it returns a negative value. If the child process was created successfully, the child process is returned a value <span class="math-inline"><span class="math-run math-style-p">0</span></span>, while the parent process is returned the actual PID of the child process.</p>
+<p>After the <code>fork<span class="highlight-magenta">()</span></code> command, both the parent and child processes <strong><span class="highlight-cyan">continue execution</span></strong>. The rest of the code deals with that. If the child process looks at the code, it will find that its PID is <span class="math-inline"><span class="math-run math-style-p">0</span></span> and it will execute the <code><span class="highlight-magenta">else if</span></code> block. If the parent process looks at the code, it will end up waiting for the child process to terminate.</p>
+<p>The <code>execlp<span class="highlight-magenta">()</span></code> command that the child process executes actually starts a <strong><span class="highlight-cyan">new program</span></strong> which takes away control from the current program. Control is only returned once the new program has terminated.</p>
+<figure class="note-figure"><img src="../images/note-03/image8.svg" alt="Picture 1" loading="lazy" class="note-img" width="534" height="88" style="width: min(100%, 534px); aspect-ratio: 534 / 88;" /></figure>
+
+<h3 id="process-termination" class="note-heading">Process Termination <a href="#process-termination" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Say a child process <strong><span class="highlight-cyan">terminates</span></strong> via the <code>exit<span class="highlight-magenta">()</span></code> system call. Once this happens, the child process returns a <strong><span class="highlight-cyan">status value</span></strong> to its parent process via the <code>wait<span class="highlight-magenta">()</span></code> system call. All resources that were allocated to the child process must now be <strong><span class="highlight-cyan">deallocated</span></strong>.</p>
+<p>Alternatively, the child process could be <strong><span class="highlight-cyan">forcefully terminated</span></strong> via a <strong><span class="highlight-cyan">system call</span></strong>. This system call is only invoked by the parent. A child process can never terminate a parent process. A child process could be terminated for a few reasons.</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The child process has exceeded its allocated <strong><span class="highlight-cyan">resource usage</span></strong>.
+  </li>
+  <li>The task assigned to the child process is <strong><span class="highlight-cyan">no longer required</span></strong>.
+  </li>
+  <li>The parent process is <strong><span class="highlight-cyan">exiting</span></strong>, and the OS will not allow the child process to continue without any parent process.
+  </li>
+</ol>
+
+<h3 id="cascading-termination" class="note-heading">Cascading Termination <a href="#cascading-termination" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If a <strong><span class="highlight-cyan">parent process</span></strong> is exiting, all its <strong><span class="highlight-cyan">child processes</span></strong> must be terminated. This process is called <strong><span class="highlight-cyan">cascading termination</span></strong>.</p>
+<p><br></p>
+
+<h3 id="zombie-processes" class="note-heading">Zombie Processes <a href="#zombie-processes" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>When a child process has finished execution, its resources are immediately <strong><span class="highlight-cyan">deallocated</span></strong>. However, its entry from the <strong><span class="highlight-cyan">process table</span></strong> is not removed until the parent process invokes the <code>wait<span class="highlight-magenta">()</span></code> system call. This is because the process table contains the <strong><span class="highlight-cyan">exit status</span></strong> of the child process, which the parent process needs. In between the time when a child process has been terminated but has not been removed from the process table, it is called a <strong><span class="highlight-cyan">zombie process</span></strong>.</p>
+
+<h3 id="orphan-processes" class="note-heading">Orphan Processes <a href="#orphan-processes" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If, for some reason, the <strong><span class="highlight-cyan">parent process</span></strong> itself <strong><span class="highlight-cyan">terminates</span></strong> before invoking the <code>wait<span class="highlight-magenta">()</span></code> system call, the <strong><span class="highlight-cyan">child process</span></strong> is called an <strong><span class="highlight-cyan">orphan process</span></strong>. In some operating systems, like Linux or UNIX, a <strong><span class="highlight-cyan">new process</span></strong> is assigned as the parent of the orphan process. In case of Linux or UNIX, this is the <code>init</code> process. If this is not done, the child process will remain in the process table forever and its exit status and PID will not be cleared.</p>
+<p>All orphan processes were zombie processes recently but not all zombie processes will become orphan processes.</p>
+<p><br></p>
+
+<h2 id="inter-process-communication" class="note-heading">Inter-Process Communication <a href="#inter-process-communication" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Processes can be of two types, <strong><span class="highlight-cyan">independent processes</span></strong> and <strong><span class="highlight-cyan">cooperating processes</span></strong>. An independent process does not share data with any other processes. They do not affect other processes and cannot be affected by other processes. A cooperating process shares data with other processes. They can affect other processes and be affected by other processes. These processes could be on the same system or on different systems, communicating over a network.</p>
+<p>There are several advantages to a process being a cooperating process:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Information Sharing</span></strong> – Cooperating processes are able to share information.
+  </li>
+  <li><strong><span class="highlight-cyan">Computational Speedup</span></strong> – Processes that cooperate with each other are able to perform tasks faster than their independent counterparts.
+  </li>
+  <li><strong><span class="highlight-cyan">Modularity</span></strong> – Allowing cooperation between processes allows us to break down tasks into different processes. For example, the main calculator program’s process could use other processes to perform specific mathematical operations.
+  </li>
+  <li><strong><span class="highlight-cyan">Convenience</span></strong> – Cooperating processes make operations more convenient.
+  </li>
+</ol>
+<p>Inter-process communication (IPC) is handled in one of two ways: <strong><span class="highlight-cyan">Shared Memory</span></strong> and <strong><span class="highlight-cyan">Message Passing</span></strong>.</p>
+<p><br></p>
+
+<h3 id="shared-memory" class="note-heading">Shared Memory <a href="#shared-memory" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>If <strong><span class="highlight-cyan">shared memory</span></strong> is used, then one process creates a shared memory segment within its <strong><span class="highlight-cyan">address space</span></strong>. Other processes can attach themselves to this address space in order to use the shared memory. The OS would normally prevent this, so all the processes involved must agree to it first. If they do, the processes will be responsible for determining the <strong><span class="highlight-cyan">form</span></strong> and <strong><span class="highlight-cyan">location</span></strong> of data and for ensuring they do not write to the same location simultaneously.</p>
+<p>The region of memory in the address space that is being shared is a <strong><span class="highlight-cyan">buffer</span></strong>. The buffer can be of two types, an <strong><span class="highlight-cyan">unbound buffer</span></strong>, with no size limitations, or a <strong><span class="highlight-cyan">bound buffer</span></strong>, with limited size.</p>
+<p>The advantage of shared memory is its <strong><span class="highlight-cyan">speed</span></strong>, which makes it convenient for <strong><span class="highlight-cyan">large amounts of data</span></strong>. Sadly, for <strong><span class="highlight-cyan">distributed systems</span></strong>, i.e. processes on different devices communicating over a network, using shared memory is not possible.</p>
+
+<h3 id="message-passing" class="note-heading">Message Passing <a href="#message-passing" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Message Passing</span></strong> is ideal for distributed systems. Additionally, the OS provides the means for processes to communicate, which removes the burdens placed on the programmer by the shared memory method.</p>
+<p>If two processes want to communicate, they must <strong><span class="highlight-cyan">send and receive messages</span></strong> via a <strong><span class="highlight-cyan">communication link</span></strong>. The messages themselves could be of a <strong><span class="highlight-cyan">fixed</span></strong> or a <strong><span class="highlight-cyan">variable size</span></strong>. Each feature of the communication link could be implemented in two ways:</p>
+
+<ul class="note-list">
+  <li>Direct or indirect communication
+  </li>
+  <li>Synchronous or asynchronous communication
+  </li>
+  <li>Automatic or explicit buffering
+  </li>
+</ul>
+
+<h4 id="direct-and-indirect-communication" class="note-heading">Direct and Indirect Communication <a href="#direct-and-indirect-communication" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>In <strong><span class="highlight-cyan">direct</span></strong> communication, a process must provide the <strong><span class="highlight-cyan">name</span></strong> of the process with which it wishes to communicate. This name must be provided by the sender with ever message being sent and by the receiver for every message they wish to receive.</p>
+<p>This scheme exhibits <strong><span class="highlight-cyan">symmetry</span></strong>, since both parties must identify the other. If only the sender where required to provide the name of the receiving process, the scheme would be <strong><span class="highlight-cyan">asymmetrical</span></strong>. Regardless, the issue with this scheme is that if the process identifier changes, it has to be found again manually and all previous data must be updated with the new identifier.</p>
+<p>In <strong><span class="highlight-cyan">indirect</span></strong> communication, a <strong><span class="highlight-cyan">mailbox</span></strong> is used. Any processes that wish to communicate must use a shared mailbox to which their messages will go. This allows <strong><span class="highlight-cyan">multiple processes</span></strong> to be connected at the same time.</p>
+<p>An issue arises with multiple processes connected to the same mailbox. Who will <strong><span class="highlight-cyan">receive</span></strong> a message that has been sent if more than one process tries to receive it? This could be dealt with in one of three ways. Either allow only two processes to use the mailbox, or allow at most one process to execute the <code>receive</code> operation, or allow the OS to select a receiver randomly or based on some algorithm.</p>
+<p>A mailbox could also be owned by a <strong><span class="highlight-cyan">process</span></strong> itself, which means the mailbox resides in the process’s <strong><span class="highlight-cyan">address space</span></strong>. In this case, there is no question of who the messages should be received by, since other processes would only be able to send messages. This is opposed to the situation where the mailbox is owned by the <strong><span class="highlight-cyan">OS</span></strong>, which means the OS must allow processes to request a new mailbox, use it and delete it.</p>
+
+<h4 id="synchronization" class="note-heading">Synchronization <a href="#synchronization" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The sending and receiving processes could be <strong><span class="highlight-cyan">synchronous</span></strong> or <strong><span class="highlight-cyan">asynchronous</span></strong>.</p>
+<p>For a <strong><span class="highlight-cyan">synchronous</span></strong> scheme, the sending process is blocked until the message sent previously has been received. Similarly, the receiving process is blocked until some message has been sent.</p>
+<p>For an <strong><span class="highlight-cyan">asynchronous</span></strong> scheme, both processes can execute freely, even though the latter may not retrieve anything.</p>
+
+<h4 id="buffering" class="note-heading">Buffering <a href="#buffering" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The <strong><span class="highlight-cyan">temporary queue</span></strong> in which messages will be received can be implemented in one of three ways:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li><strong><span class="highlight-cyan">Zero</span><span class="highlight-cyan">-</span><span class="highlight-cyan">Capacity</span></strong> – There is no queue. The sender must be blocked until the receiver receives the message.
+  </li>
+  <li><strong><span class="highlight-cyan">Bounded Capacity</span></strong> – A limited number of messages can be sent at once. If the receiver does not receive messages and the limit has been exceeded, the sending operation is blocked.
+  </li>
+  <li><strong><span class="highlight-cyan">Unbounded Capacity</span></strong> – The queue length is potentially infinite. The sender is never blocked.
+  </li>
+</ol>
+<p>The zero-capacity case is often called <strong><span class="highlight-cyan">no buffering</span></strong> while the other two are called <strong><span class="highlight-cyan">automatic buffering</span></strong>.</p>
+<p><br></p>
+
+<h2 id="communication-in-client-server-systems" class="note-heading">Communication in Client-Server Systems <a href="#communication-in-client-server-systems" class="heading-anchor" aria-label="Anchor">#</a></h2>
+
+<h3 id="sockets" class="note-heading">Sockets <a href="#sockets" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">socket</span></strong> is an end-point of communication. For processes communicating over a <strong><span class="highlight-cyan">network</span></strong>, there needs to be 1 socket for every process.</p>
+<p>Say we have a pair of processes that are communicating over a network. To be able to do this, we need the <strong><span class="highlight-cyan">IP addresses</span></strong> and the <strong><span class="highlight-cyan">port numbers</span></strong> on which the processes are running. A socket is the IP address concatenated with the port number in the format <span class="math-inline"><span style="color:#66D9EE;"><span class="math-run math-style-b">IP :Port Number</span></span></span>.</p>
+
+<h4 id="working-procedure" class="note-heading">Working Procedure <a href="#working-procedure" class="heading-anchor" aria-label="Anchor">#</a></h4>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>The <strong><span class="highlight-cyan">client process</span></strong> requests a connection. The host PC assigns a <strong><span class="highlight-cyan">port number</span></strong> greater than 1024. Port numbers below that are reserved.
+  </li>
+  <li>A <strong><span class="highlight-cyan">web socket</span></strong> is created using the <strong><span class="highlight-cyan">IP address</span></strong> and the <strong><span class="highlight-cyan">port number</span></strong>. For example, if the host has an IP address <span class="math-inline">146⋅86⋅5⋅20</span> and the port number assigned is <span class="math-inline">1625</span>, then the web socket will be <span class="math-inline">146⋅86⋅5⋅20 :1625</span>.
+  </li>
+  <li>The <strong><span class="highlight-cyan">web server</span></strong> the client process wants to connect to also has an IP address and a port number. The connection is made between these two sockets. Packets are delivered from one IP address to the other, and the machines on either end decide which process the packets need to go to based on the port numbers.
+  </li>
+  <li>If another client process wishes to create a connection with the same web server, it must be assigned a different port number. All connections must be <strong><span class="highlight-cyan">unique</span></strong>.
+  </li>
+</ol>
+
+<h4 id="advantages-and-disadvantages" class="note-heading">Advantages and Disadvantages <a href="#advantages-and-disadvantages" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Although sockets are <strong><span class="highlight-cyan">common and efficient</span></strong>, it is still considered a <strong><span class="highlight-cyan">low-level</span></strong> form of communication. This is because it does not have any data structure. It is said to transfer an <strong><span class="highlight-cyan">unstructured stream</span></strong> of data. This means the client and server need to manually define a data structure in order to communicate.</p>
+
+<h3 id="remote-procedure-calls" class="note-heading">Remote Procedure Calls <a href="#remote-procedure-calls" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>A <strong><span class="highlight-cyan">Remote Procedure Call</span></strong> (RPC) is used when one machine (the client) wishes to <strong><span class="highlight-cyan">execute a function</span></strong> on another machine (the server). This requires a <strong><span class="highlight-cyan">daemon</span></strong> to be running on a specific port that supports the required RPC. For example, if the server wished to allow client devices to view a list of all its current users, then the server would have a daemon that supports such an RPC attached to a specific port. Clients could then connect to that port and run the function that retrieves the list for them. This does not require any special coding. The actual function is written as though it were running locally.</p>
+<p>On both the client and the server, there is a piece of code called a <strong><span class="highlight-cyan">stub</span></strong>. When the client calls an RPC, the stub on the client side is responsible for packaging some information required to make the call into a transmittable form. This information includes things like the unique identifier for the function, the parameters for the function and the relevant IP addresses and port numbers. The packaging process is called <strong><span class="highlight-cyan">marshalling</span></strong>. On the server’s end, the server’s stub <strong><span class="highlight-cyan">unmarshalls</span></strong> the package to retrieve the information.</p>
+
+<h4 id="issues" class="note-heading">Issues <a href="#issues" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The first and foremost issue is <strong><span class="highlight-cyan">data representation</span></strong>. It is entirely possible that the client and the server use different representations for the data they are transmitting. One could use the big-endian notation while the other uses little-endian notation.</p>
+<p>To deal with this, the <strong><span class="highlight-cyan">stub</span></strong> converts the data on the client side to a machine-independent data representation format called the <strong><span class="highlight-cyan">External Data Representation</span></strong> format (XDR). On the server’s end, the stub converts the data from XDR to the relevant data representation format for the machine.</p>
+<p>The second issue is the <strong><span class="highlight-cyan">semantics</span></strong> of the call. Local procedure calls are very unlikely to fail, but RPC calls can fail, be duplicated or be executed repeatedly due to common network errors (think about dropped ACKs).</p>
+<p>This issue can be dealt with by ensuring that each message is acted upon <strong><span class="highlight-cyan">exactly once</span></strong> instead of <strong><span class="highlight-cyan">at most once</span></strong>.</p>
+<p>For the <strong><span class="highlight-cyan">at most once</span></strong> semantic, each message has a <strong><span class="highlight-cyan">timestamp</span></strong> attached to it. In this way, if the exact same message is received again by the server, it will see that the timestamp is repeated and will ignore the message.</p>
+<p>With the at most once semantic, we still run the risk that the RPC call was received by the server but that it failed to execute the call. In order to deal with this issue, we use the <strong><span class="highlight-cyan">exactly once</span></strong> semantic, where RPC calls are given all the functionality of at most once and on top of that, an <strong><span class="highlight-cyan">ACK</span></strong> is sent to the client once the RPC is executed successfully. Until the ACK is received, the client will repeatedly send the RPC message.</p>
+<p>A third issue is <strong><span class="highlight-cyan">communication</span></strong> between the server and the client. We mentioned that the client needs to connect to the RPC daemon on the server, but how would it know what the port number for the daemon is? The two systems do not share memory, so they cannot know information about each other beforehand.</p>
+<p>There are two approaches to solving this. The first approach is that the information is <strong><span class="highlight-cyan">predetermined</span></strong>, i.e. a fixed port address is used. The port number is assigned during program compilation and cannot be changed by the server. The second approach is to use a <strong><span class="highlight-cyan">rendezvous</span></strong> daemon, provided by the OS. The client connects to this rendezvous daemon, which itself has a fixed port address, and requests the port address of the RPC daemon it needs by mentioning the name of the RPC. The second approach has more overhead, but it is more flexible.</p>
+<p><br></p>
+
+<h3 id="remote-method-invocation" class="note-heading">Remote Method Invocation <a href="#remote-method-invocation" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p><strong><span class="highlight-cyan">Remote Method Invocation</span></strong> (RMI) is similar to RPC, but with one major difference. It is a <strong><span class="highlight-cyan">Java</span></strong> feature that allows us to invoke remote <strong><span class="highlight-cyan">objects</span></strong>. The object might be on the same machine, or on a different host. Java uses the Java Virtual Machine (JVM), so it is possible that RMI is being used for an object that is on the same physical machine, but on a different JVM.</p>
+<p>There are two major differences between RPCs and RMIs:</p>
+
+<ol class="note-list" style="list-style-type: decimal;">
+  <li>RPC allows only <strong><span class="highlight-cyan">function calls</span></strong>, following the <strong><span class="highlight-cyan">procedural programming</span></strong> approach. RMI is <strong><span class="highlight-cyan">object-oriented</span></strong>, meaning we can invoke <strong><span class="highlight-cyan">methods</span></strong> of <strong><span class="highlight-cyan">remote objects</span></strong>.
+  </li>
+  <li>For RPC, the <strong><span class="highlight-cyan">parameters</span></strong> are ordinary <strong><span class="highlight-cyan">data structures</span></strong>. For RMI, the parameters can be <strong><span class="highlight-cyan">objects</span></strong> as well.
+  </li>
+</ol>
+
+<h4 id="stubs-and-skeletons" class="note-heading">Stubs and Skeletons <a href="#stubs-and-skeletons" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>RMI implements remote objects using two things, <strong><span class="highlight-cyan">stubs</span></strong> and <strong><span class="highlight-cyan">skeletons</span></strong>.</p>
+<p>The remote server provides an <strong><span class="highlight-cyan">interface</span></strong>, which is what tells the client what methods of the remote object it can use. The actual implementation for these methods is on the remote server. The interface is part of the <strong><span class="highlight-cyan">skeleton</span></strong>.</p>
+<p>When a particular method is called, the <strong><span class="highlight-cyan">stub</span></strong> marshals<strong><span class="highlight-cyan"> </span></strong>a <strong><span class="highlight-cyan">parcel</span></strong>, which includes the name of the <strong><span class="highlight-cyan">method</span></strong> to be called and the <strong><span class="highlight-cyan">parameters</span></strong> to pass. This parcel is sent to the remote server.</p>
+<p>On the remote server, the <strong><span class="highlight-cyan">skeleton</span></strong> is what receives the parcel. It unmarshalls it and <strong><span class="highlight-cyan">invokes the method</span></strong> required using the parameters provided. The method being called may also <strong><span class="highlight-cyan">return</span></strong> some data. This data is marshalled by the skeleton into another <strong><span class="highlight-cyan">parcel</span></strong>, which is sent back to the client.</p>
+<p>Back on the client end, the <strong><span class="highlight-cyan">stub</span></strong> unmarshalls the returned packet, extracts the data and passes it on to the client.</p>
+<p>Say a client invokes the following remote method:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">bool returnValue = someObject.someMethod(firstArgument, secondArgument);</code></pre>
+</div>
+<p>On the server, we have this remote object that has the method defined:</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-cpp">bool someMethod(firstParameter, secondParameter)
+{
+    // some code
+    return someBooleanVariable;
+}</code></pre>
+</div>
+<p>On the client side, the stub creates a parcel for the skeleton on the server end. The skeleton invokes the method. The method returns some value to the skeleton. The skeleton sends the Boolean value to the stub on the client side.</p>
+<p><br></p>
+
+<h4 id="behaviour-of-parameter-passing" class="note-heading">Behaviour of Parameter Passing <a href="#behaviour-of-parameter-passing" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>If the object we are passing as an argument is a <strong><span class="highlight-cyan">local variable</span></strong>, then we need to send a <strong><span class="highlight-cyan">copy</span></strong> of the object, since the remote server does not have that object. If the object is also on the remote server, then we can <strong><span class="highlight-cyan">pass by reference</span></strong>.</p>
+<p>If we are passing an object by copying it, we need to <strong><span class="highlight-cyan">serialize</span></strong> it. This process is called <strong><span class="highlight-cyan">object serialization</span></strong>. This uses the <code>java<span class="highlight-magenta">.</span>io<span class="highlight-magenta">.</span>serializable</code> interface. The interface will contain the object’s <strong><span class="highlight-cyan">declarations</span></strong>. The serialization process encodes the objects into a <strong><span class="highlight-cyan">byte stream</span></strong> which is then sent over to the remote server by the stub. The remote object uses the same interface to decode the byte stream.</p>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-02-chapter-02-operating-system-structures.html" class="prev">&larr; 02. Chapter 02: Operating System Structures</a>
+  <a href="note-04-chapter-04-threads.html" class="next">04. Chapter 04: Threads &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

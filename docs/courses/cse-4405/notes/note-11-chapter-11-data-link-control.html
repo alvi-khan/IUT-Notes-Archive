@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11. Chapter 11: Data Link Control - CSE 4405 | IUT Notes Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-site-root="../../../">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="../../../index.html" class="site-logo">IUT Notes Archive</a>
+      <nav class="breadcrumbs"><a href="../../../index.html">Semesters</a><span>/</span><a href="../index.html">CSE 4405</a><span>/</span><span class="current">11. Chapter 11: Data Link Control</span></nav>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/alvi-khan/IUT-Notes-Archive" class="btn-support-icon" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <button class="btn-support-icon" id="support-btn" type="button" title="Buy me tea" aria-label="Buy me tea">
+        <span class="support-icon">&#9749;</span>
+      </button>
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" aria-label="Search course notes" placeholder="Search course... (/ to focus)" autocomplete="off">
+        <div id="search-results-panel" class="search-results-panel" role="listbox" style="display: none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-course-title">CSE 4405: Data and Telecommunications</div>
+        <div class="sidebar-course-links">
+          <a href="../index.html">Course Hub</a>
+          <span>&bull;</span>
+          <a href="../index.html#resources">Resources</a>
+          <span>&bull;</span>
+          <a href="../index.html#assignments">Assignments</a>
+        </div>
+      </div>
+      <div class="sidebar-label">Lecture Notes</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+  <a href="note-01-chapter-01-introduction-to-data-and-telecommunications.html" class="nav-link ">
+    <span class="nav-num">01.</span>
+    <span class="nav-text">Chapter 1 - Introduction to Data and Telecommunications</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-02-chapter-02-network-models.html" class="nav-link ">
+    <span class="nav-num">02.</span>
+    <span class="nav-text">Chapter 2: Network Models</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-03-chapter-03-data-and-signals.html" class="nav-link ">
+    <span class="nav-num">03.</span>
+    <span class="nav-text">Chapter 3: Data and Signals</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-04-chapter-04-digital-transmission.html" class="nav-link ">
+    <span class="nav-num">04.</span>
+    <span class="nav-text">Chapter 4: Digital Transmission</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-05-chapter-05-analogue-transmission.html" class="nav-link ">
+    <span class="nav-num">05.</span>
+    <span class="nav-text">Chapter 5: Analogue Transmission</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-06-chapter-06-bandwidth-utilization.html" class="nav-link ">
+    <span class="nav-num">06.</span>
+    <span class="nav-text">Chapter 6: Bandwidth Utilization – Multiplexing and Spreading</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-07-chapter-07-transmission-media.html" class="nav-link ">
+    <span class="nav-num">07.</span>
+    <span class="nav-text">Chapter 7: Transmission Media</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-08-chapter-08-switching.html" class="nav-link ">
+    <span class="nav-num">08.</span>
+    <span class="nav-text">Chapter 8: Switching</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-09-chapter-09-introduction-to-data-link-layer.html" class="nav-link ">
+    <span class="nav-num">09.</span>
+    <span class="nav-text">Chapter 9: Introduction to Data-Link Layer</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-10-chapter-10-error-detection-and-correction.html" class="nav-link ">
+    <span class="nav-num">10.</span>
+    <span class="nav-text">Chapter 10: Error Detection and Correction</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-11-chapter-11-data-link-control.html" class="nav-link active">
+    <span class="nav-num">11.</span>
+    <span class="nav-text">Chapter 11: Data Link Control</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-12-chapter-12-multiple-access.html" class="nav-link ">
+    <span class="nav-num">12.</span>
+    <span class="nav-text">Chapter 12: Multiple Access</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-13-gsm.html" class="nav-link ">
+    <span class="nav-num">13.</span>
+    <span class="nav-text">GSM</span>
+  </a>
+</li><li class="nav-item">
+  <a href="note-14-the-cellular-concept.html" class="nav-link ">
+    <span class="nav-num">14.</span>
+    <span class="nav-text">The Cellular Concept</span>
+  </a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="content-inner">
+        <!-- Note Header -->
+        <div class="study-note-header">
+          <div class="study-note-meta">
+            <span>Lecture 11</span>
+            <span class="sep">&bull;</span>
+            <span>CSE 4405</span>
+            <span class="sep">&bull;</span>
+            <a href="https://raw.githubusercontent.com/alvi-khan/IUT-Notes-Archive/main/Semester%2004/CSE%204405%20%28Data%20and%20Telecommunications%29/Notes/Chapter%2011%20-%20Data%20Link%20Control.docx" download>Download .docx</a>
+          </div>
+          <h1 class="note-title">Chapter 11: Data Link Control</h1>
+        </div>
+
+        <!-- Table of Contents -->
+        <details class="toc-box" open>
+  <summary>Table of Contents (19 sections)</summary>
+  <ul>
+    <li ><a href="#1-framing">11.1 Framing</a></li>
+<li style="padding-left: 1rem;"><a href="#character-oriented-protocols">Character-Oriented Protocols</a></li>
+<li style="padding-left: 1rem;"><a href="#bit-oriented-protocols">Bit-Oriented Protocols</a></li>
+<li ><a href="#2-flow-and-error-control">11.2 Flow and Error Control</a></li>
+<li ><a href="#3-protocols">11.3 Protocols</a></li>
+<li ><a href="#4-noiseless-channels">11.4 Noiseless Channels</a></li>
+<li style="padding-left: 1rem;"><a href="#simplest-protocol">Simplest Protocol</a></li>
+<li style="padding-left: 1rem;"><a href="#pseudocode">Pseudocode</a></li>
+<li style="padding-left: 1rem;"><a href="#stop-and-wait-protocol">Stop-and-Wait Protocol</a></li>
+<li style="padding-left: 1rem;"><a href="#pseudocode-1">Pseudocode</a></li>
+<li ><a href="#5-noisy-channels">11.5 Noisy Channels</a></li>
+<li style="padding-left: 1rem;"><a href="#stop-and-wait-arq">Stop-and-Wait ARQ</a></li>
+<li style="padding-left: 1rem;"><a href="#frame-numbering">Frame Numbering</a></li>
+<li style="padding-left: 1rem;"><a href="#pseudocode-2">Pseudocode</a></li>
+<li style="padding-left: 1rem;"><a href="#go-back-n-arq">Go-Back-N ARQ</a></li>
+<li style="padding-left: 1rem;"><a href="#sliding-window-theory">Sliding Window Theory</a></li>
+<li style="padding-left: 1rem;"><a href="#window-size">Window Size</a></li>
+<li style="padding-left: 1rem;"><a href="#selective-repeat-arq">Selective Repeat ARQ</a></li>
+<li style="padding-left: 1rem;"><a href="#window-size-1">Window Size</a></li>
+
+  </ul>
+</details>
+
+        <!-- Note Body -->
+        <article class="note-body">
+          
+<h2 id="1-framing" class="note-heading">11.1 Framing <a href="#1-framing" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>The data-link layer takes the datagram from the transport layer and adds a header and a trailer. The result is called a frame. The header holds information like the physical addresses of the sender and receiver as well as some other information obtained from the ARP protocol. We will be discussing details about the format of the header in a later topic. The trailer holds the different error-detection and error-correction codes we have studied.</p>
+<p>Frames can be of a fixed size or of a variable size.</p>
+<p>Typically, fixed-size framing is used. Since the size of each frame is fixed, there is no need to use any delimiters. Say each frame is <span class="math-inline"><span class="math-run math-style-p">20</span></span> bytes. The receiver will simply take the data in groups of <span class="math-inline"><span class="math-run math-style-p">20</span></span> bytes each.</p>
+<p>If instead variable-size framing is used, we also need to use delimiters. This is where character-oriented protocols and bit-oriented protocols come in.</p>
+
+<h3 id="character-oriented-protocols" class="note-heading">Character-Oriented Protocols <a href="#character-oriented-protocols" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Character-oriented protocols are used when the data being carried are <span class="math-inline"><span class="math-run math-style-p">8</span></span>-bit characters from a coding system. Before and after the header and trailer respectively, an <span class="math-inline"><span class="math-run math-style-p">8</span></span>-bit flag is placed. These flags are used as delimiters to separate frames.</p>
+<figure class="note-figure"><img src="../images/note-11/image2.svg" alt="Picture 5" loading="lazy" class="note-img" width="425" height="58" style="width: min(100%, 425px); aspect-ratio: 425 / 58;" /></figure>
+<p>Of course, it is possible that the pattern used for the flags is also a part of the actual data. As such, the receiver would mistake that pattern in the data for a flag which would cause errors. To fix this, byte-stuffing is used. Essentially, an extra byte is added next to that pattern in the data. This byte, called the escape character, has a predefined pattern. Again, if the pattern for the escape character is also present in the actual data, this pattern must be escaped too.</p>
+<figure class="note-figure"><img src="../images/note-11/image4.svg" alt="Picture 7" loading="lazy" class="note-img" width="482" height="211" style="width: min(100%, 482px); aspect-ratio: 482 / 211;" /></figure>
+<p>On the receiver’s end, the escape characters as simply removed.</p>
+
+<h3 id="bit-oriented-protocols" class="note-heading">Bit-Oriented Protocols <a href="#bit-oriented-protocols" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Bit-oriented protocols are used when the data is a sequence of bits that can only be interpreted as text/graphics/audio/video/etc. by the upper layers. Again, we place a flag before and after the header and trailer respectively. In most protocols, the flag uses the special <span class="math-inline"><span class="math-run math-style-p">8</span></span>-bit pattern <span class="math-inline"><span class="math-run math-style-p">01111110</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-11/image6.svg" alt="Picture 5" loading="lazy" class="note-img" width="458" height="66" style="width: min(100%, 458px); aspect-ratio: 458 / 66;" /></figure>
+<p>Again, the actual data may have the pattern used by the flags, which means we need bit stuffing. In bit stuffing, a single bit is stuffed instead of a byte. Whenever the pattern <span class="math-inline"><span class="math-run math-style-p">011111</span></span> (with five <span class="math-inline"><span class="math-run math-style-p">1</span></span>s instead of six) is found, a <span class="math-inline"><span class="math-run math-style-p">0</span></span> is stuffed after it. This stuffed bit is removed at the receiver’s end.</p>
+<figure class="note-figure"><img src="../images/note-11/image8.svg" alt="Picture 5" loading="lazy" class="note-img" width="435" height="222" style="width: min(100%, 435px); aspect-ratio: 435 / 222;" /></figure>
+<p><br></p>
+
+<h2 id="2-flow-and-error-control" class="note-heading">11.2 Flow and Error Control <a href="#2-flow-and-error-control" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Two concepts that are extremely important in the data-link layer are flow control and error control.</p>
+<p>Consider that the sender is sending data very fast, faster than the receiver can receive the data. At one point, the buffer available at the receiver will overflow, so any further incoming data will be lost.</p>
+<p>To avoid this, there are a set of procedures that limit the amount of data that the sender can send at once before waiting for acknowledgement that the data has been received. This set of procedures is called flow control.</p>
+<p>Error control involves procedures for both error-detection and error-correction. It is based on the concept of automatic repeat requests, which is the retransmission of data.</p>
+<p><br></p>
+
+<h2 id="3-protocols" class="note-heading">11.3 Protocols <a href="#3-protocols" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Now we will look at how the data-link layer achieves the different things we just saw that it is meant to do. This is where protocols come in. The protocols are implemented in software using one of the common programming languages. To keep things simple, we will be using pseudocode in place of the actually programming code in our discussion about protocols.</p>
+<p>There are five different protocols we will study, divided into two categories.</p>
+<figure class="note-figure"><img src="../images/note-11/image10.svg" alt="Picture 6" loading="lazy" class="note-img" width="417" height="184" style="width: min(100%, 417px); aspect-ratio: 417 / 184;" /></figure>
+<p>The first two protocols are Simplest, and Stop-and-Wait. These deal with noiseless channels. Noiseless channels of course, do not exist in the real world, but these two protocols were still the starting point for the development of the other protocols.</p>
+<p>The three protocols that deal with noisy channels are Stop-and-Wait ARQ, Go-Back-N ARQ and Selective Repeat ARQ.</p>
+<p><br></p>
+
+<h2 id="4-noiseless-channels" class="note-heading">11.4 Noiseless Channels <a href="#4-noiseless-channels" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>Let’s assume we have an ideal noiseless channel. This means no frames are lost, duplicated or corrupted. Based on this assumption, we can have two different protocols.</p>
+
+<h3 id="simplest-protocol" class="note-heading">Simplest Protocol <a href="#simplest-protocol" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>This is literally the simplest protocol, thus the name. It has no flow control or error control mechanisms. This protocol is unidirectional, since frames only travel from the sender to the receiver. We assume that the receiver can immediately handle any frame that it receives with a processing time that is negligible. In other words, it is assumed the problem of the buffer at the receiver’s end overflowing does not occur, which removes the need for any flow control.</p>
+<figure class="note-figure"><img src="../images/note-11/image12.svg" alt="Picture 6" loading="lazy" class="note-img" width="332" height="204" style="width: min(100%, 332px); aspect-ratio: 332 / 204;" /></figure>
+<figure class="note-figure"><img src="../images/note-11/image14.svg" alt="Picture 6" loading="lazy" class="note-img" width="514" height="300" style="width: min(100%, 514px); aspect-ratio: 514 / 300;" /></figure>
+
+<h4 id="pseudocode" class="note-heading">Pseudocode <a href="#pseudocode" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Let’s take a look at what the pseudocode for the protocol might look like at the sender and receiver’s end.</p>
+<p>On the sender’s side, we wait for an event to occur. This event is the request from the network layer to send some data. We take the data, make a frame and send it.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">while(true)                     // Repeat forever
+{
+    WaitForEvent();             // Sleep until an event occurs
+    if(Event(RequestToSend))    // There is a packet to send
+    {
+        GetData();
+        MakeFrame();
+        SendFrame();            // Send the frame
+    }
+}</code></pre>
+</div>
+<p>On the receiver’s end, a similar process occurs. The event this time is the notification from the physical layer that a frame has arrived. We take the frame, extract the data and deliver the data to the network layer.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">while(true)                         // Repeat forever
+{
+    WaitForEvent();                 // Sleep until an event occurs
+    if(Event(ArrivalNotification))  // Data frame arrived
+    {
+        ReceiveFrame();
+        ExtractData();
+        DeliverData();              // Deliver data to network layer
+    }
+}</code></pre>
+</div>
+<p>Notice that both the algorithms run forever. They keep looking for new events till the end of time.</p>
+
+<h3 id="stop-and-wait-protocol" class="note-heading">Stop-and-Wait Protocol <a href="#stop-and-wait-protocol" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The stop-and-wait protocol takes into account that maybe the receiver’s buffer does get overflooded if we just keep sending data. Thus, flow control is added. The sender sends a frame, waits for an acknowledgement from the receiver, and then sends the next frame. We still have unidirectional communication for the data frames themselves, but we are also now receiving ACK (acknowledgement) frames from the other direction.</p>
+<figure class="note-figure"><img src="../images/note-11/image16.svg" alt="Graphic 3" loading="lazy" class="note-img" width="296" height="221" style="width: min(100%, 296px); aspect-ratio: 296 / 221;" /></figure>
+<figure class="note-figure"><img src="../images/note-11/image18.svg" alt="Picture 6" loading="lazy" class="note-img" width="483" height="320" style="width: min(100%, 483px); aspect-ratio: 483 / 320;" /></figure>
+
+<h4 id="pseudocode-1" class="note-heading">Pseudocode <a href="#pseudocode-1" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>In terms of pseudocode, the sender side’s algorithm gets a little bigger. Firstly, we now need to track two events, requests from the network layer and notifications from the physical layer for when we get ACKs. Secondly, we need to keep track of whether or not we got an acknowledgement. If we did not, we cannot send another frame, even if the network layer is making a request.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">canSend = true;                     // Allow the first frame to go
+while(true)                         // Repeat forever
+{
+    WaitForEvent();                 // Sleep until an event occurs
+    if(Event(RequestToSend) AND canSend)
+    {
+        GetData();
+        MakeFrame();
+        SendFrame();                // Send the data frame
+        canSend = false;            // Cannot send until ACK arrives
+    }
+    WaitForEvent();                 // Sleep until an event occurs
+    if(Event(ArrivalNotification))  // An ACK has arrived
+    {
+        ReceiveFrame();             // Receive the ACK frame
+        canSend = true;
+    }
+}</code></pre>
+</div>
+<p>On the receiver’s side, the only change is that we need to send an ACK frame once we receive a frame.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">while(true)                         // Repeat forever
+{
+    WaitForEvent();                 // Sleep until an event occurs
+    if(Event(ArrivalNotification))  // Data frame arrives
+    {
+        ReceiveFrame();
+        ExtractData();
+        Deliver(data);              // Deliver data to network layer
+        SendFrame();                // Send an ACK frame
+    }
+}</code></pre>
+</div>
+<p><br></p>
+
+<h2 id="5-noisy-channels" class="note-heading">11.5 Noisy Channels <a href="#5-noisy-channels" class="heading-anchor" aria-label="Anchor">#</a></h2>
+<p>As discussed earlier, we don’t actually have noiseless channels in real life. So, we need protocols that deal with noisy channels. This is where the next three protocols come in. All three of them use error-control.</p>
+<p>You’ll notice that all three have the term ARQ in them. ARQ stands for Automatic Repeat Request. When we send a frame, that frame is marked as an outstanding frame, meaning we have not yet received an ACK for it. A certain amount of time is required to send the frame and get an acknowledgement from the receiver. This time is called the round-trip time (RTT). The concept of ARQ is, if the sender does not get an acknowledgement for quite some time after the RTT (the exact time is predefined), it will automatically resend the packet.</p>
+
+<h3 id="stop-and-wait-arq" class="note-heading">Stop-and-Wait ARQ <a href="#stop-and-wait-arq" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>We know that Stop-and-Wait sends frames one at a time and waits for an acknowledgement before sending another, so adding error-control to this is relatively easy. A copy of the frame being sent is kept, and if the timer expires before an ACK is received for that frame, the frame is resent.</p>
+
+<h4 id="frame-numbering" class="note-heading">Frame Numbering <a href="#frame-numbering" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The thing to notice here is that the ACK must be for the frame currently being sent. What if, for some reason, we send one frame but the ACK is delayed so we send it again. Immediately after sending it the second time, we finally get the ACK for our first attempt and thus send out the second frame. However, we will soon get an ACK for the second attempt we made with the first frame. We need to be able to identify that this ACK is not for the second frame that we just sent. To do this, we use frame numbers.</p>
+<p>In the Stop-and-Wait ARQ protocol in particular, we just need two numbers, <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">1</span></span>, since we are sending frames one by one. If the ACK we get tells us that frame <span class="math-inline"><span class="math-run math-style-p">0</span></span> has been received, we can send the next frame, which will be given the number <span class="math-inline"><span class="math-run math-style-p">1</span></span>. Once we get an ACK telling us that frame <span class="math-inline"><span class="math-run math-style-p">1</span></span> has been received, we can again number the next frame <span class="math-inline"><span class="math-run math-style-p">0</span></span> and send it.</p>
+<p>This numbering scheme is based on modulo-2 arithmetic. The sequence of numbers is <span class="math-inline"><span class="math-run math-style-p">0→</span><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">m</span></sup><span class="math-run math-style-p">-1</span></span>, where <span class="math-inline"><span class="math-run math-style-p">m</span></span> is the number of frames being sent at a time.</p>
+<p>Another important fact to remember is that the ACK always tells us the number of the next frame that needs to be sent, not the number of the frame received. In Stop-and-Wait ARQ, if the ACK has the number <span class="math-inline"><span class="math-run math-style-p">1</span></span>, it means that the previous frame that had the number <span class="math-inline"><span class="math-run math-style-p">0</span></span> has been received and the next frame with the number <span class="math-inline"><span class="math-run math-style-p">1</span></span> should be sent. In other protocols, where the frame numbers can be higher, if the ACK has say the number <span class="math-inline"><span class="math-run math-style-p">20</span></span>, it means frames <span class="math-inline"><span class="math-run math-style-p">0</span></span> to <span class="math-inline"><span class="math-run math-style-p">19</span></span> have all been received. Note that the actual sequence of ACKs received is irrelevant here. If, the receiver sends an ACK with the number <span class="math-inline"><span class="math-run math-style-p">20</span></span>, it means it got all the frames prior to that, even if the sender did not get the ACKs for those frames. It is possible that the ACKs got lost.</p>
+<figure class="note-figure"><img src="../images/note-11/image20.svg" alt="Picture 6" loading="lazy" class="note-img" width="506" height="377" style="width: min(100%, 506px); aspect-ratio: 506 / 377;" /></figure>
+<p>Notice that at the top of the diagram we have images with arrows keeping track of which frame needs to be sent next. This uses the concept of a window, which will be explained in further detail soon. For now, just keep in mind that this is like having a window of size <span class="math-inline"><span class="math-run math-style-p">1</span></span>.</p>
+
+<h4 id="pseudocode-2" class="note-heading">Pseudocode <a href="#pseudocode-2" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>Now for the pseudocode. The sender has three separate events it needs to deal with. Firstly, requests from the network layer are only entertained if there is nothing preventing us from sending another frame. Once we send a frame, we increment the frame number (<span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">n</span></sub></span>) and set the Boolean variable to false. We also start a timer.</p>
+<p>If we receive an ACK, we must check that the ACK matches with the value of <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">n</span></sub></span> (since <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">n</span></sub></span> was incremented). If it does and the data that was sent was not corrupted, we stop the timer and throw away the copy of the <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">n-1</span></sub></span> frame we had stored. We also set the Boolean variable to true to indicate that we can send the next frame now.</p>
+<p>If instead we do not receive an ACK for the correct frame that also tells us that the data was not corrupted, the timer will eventually run out. Once this happens, we resend frame <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">n-1</span></sub></span> and start the timer again.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">Sn = 0;                                         // Frame 0 sent first
+canSend = true;                                 // Allow first request to go
+while(true)                                     // Repeat forever
+{
+    WaitForEvent();                             // Sleep until an event occurs
+    if(Event(RequestToSend) AND canSend)
+    {
+        GetData();
+        MakeFrame(Sn);                          // The seqNo is Sn
+        StoreFrame(Sn);                         // Keep copy
+        SendFrame(Sn);
+        StartTimer();
+        Sn = Sn + 1;
+        canSend = false;
+    }
+    WaitForEvent();                             // Sleep
+    if(Event(ArrivalNotification))              // An ACK has arrived
+    {
+        ReceiveFrame(ackNo);                    // Receive the ACK frame
+        if (!corrupted(frame) AND ackNo == Sn)  // Valid ACK
+        {
+            StopTimer();
+            PurgeFrame(Sn - 1);                 // Copy is not needed
+            canSend = true;
+        }
+    }
+    if(Event(TimeOut))                          // The timer expired
+    {
+        StartTimer();
+        ResendFrame(Sn - 1);                    // Resend a copy check
+    }
+}</code></pre>
+</div>
+<p>On the receiver’s end, we keep track of which frame we are expecting using another variable (<span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">n</span></sub></span>). Once we get a frame, we check if it is corrupted. If it is, we sit tight. The sender will send the packet again. If it is uncorrupted, and this is the frame number we were expecting, we accept it, increment the value of <span class="math-inline"><span class="math-run math-style-p">R</span><sub><span class="math-run math-style-p">n</span></sub></span> and send an ACK with this value to tell the receiver to send the next frame.</p>
+
+<div class="code-container">
+  <div class="code-header">
+    <span class="code-lang">PSEUDOCODE</span>
+    <button class="btn-copy" type="button" aria-label="Copy code">
+      <span class="copy-text">Copy</span>
+    </button>
+  </div>
+  <pre class="line-numbers"><code class="language-none">Rn = 0;                             // Frame 0 expected to arrive first
+while(true)
+{
+    WaitForEvent();                 // Sleep until an event occurs
+    if(Event(ArrivalNotification))  // Data frame arrives
+    {
+        ReceiveFrame();
+        if(corrupted(frame));
+            sleep();
+        if(seqNo == Rn)             // Valid data frame
+        {
+            ExtractData();
+            DeliverData();          // Deliver data
+            Rn = Rn + 1;
+        }
+        sendFrame(Rn);              // Send an ACK
+    }
+}</code></pre>
+</div>
+<p><br></p>
+<p>Example</p>
+<figure class="note-figure"><img src="../images/note-11/image22.svg" alt="Picture 6" loading="lazy" class="note-img" width="534" height="469" style="width: min(100%, 534px); aspect-ratio: 534 / 469;" /></figure>
+<p>Frame <span class="math-inline"><span class="math-run math-style-p">0</span></span> is sent first, and ACK <span class="math-inline"><span class="math-run math-style-p">1</span></span> is sent back. Frame <span class="math-inline"><span class="math-run math-style-p">1</span></span> is lost though, so after the timer runs out, it is resent. ACK <span class="math-inline"><span class="math-run math-style-p">0</span></span> is sent in return. Frame <span class="math-inline"><span class="math-run math-style-p">0</span></span> is sent successfully, but ACK <span class="math-inline"><span class="math-run math-style-p">1</span></span> is lost. Since the sender does not get the ACK, it sends Frame <span class="math-inline"><span class="math-run math-style-p">0</span></span> again after the timer runs out. Frame <span class="math-inline"><span class="math-run math-style-p">0</span></span> is not what the receiver was looking for, so it does not actually do anything with it. However, it does still send ACK <span class="math-inline"><span class="math-run math-style-p">1</span></span> to tell the sender that he needs to send Frame <span class="math-inline"><span class="math-run math-style-p">1</span></span>. This last bit is an inefficiency, since Frame <span class="math-inline"><span class="math-run math-style-p">0</span></span> did not need to be sent again, but there is nothing we can do about this. There is no way for the sender to know that Frame <span class="math-inline"><span class="math-run math-style-p">0</span></span> was delivered successfully, since the acknowledgement itself was lost. Thus, we need to live with this inefficiency.</p>
+<p><br></p>
+
+<h3 id="go-back-n-arq" class="note-heading">Go-Back-N ARQ <a href="#go-back-n-arq" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>Consider that the distance between the sender and receiver is huge and the connection is slow. Thus, the bandwidth-delay product will be large. If we use the Stop-and-Wait ARQ protocol in this scenario, it will be extremely inefficient since we have to repeatedly send data frame by frame across this huge, slow connection.</p>
+<p>Instead of sending data frame by frame, we could send several frames at once, so as to make the process more efficient. For each frame, we keep a copy until we receive an ACK for that particular frame. This is the concept of Go-Back-N ARQ.</p>
+<p>The process of doing more tasks before the previous ones have finished is called pipelining. Pipelining was not available in Stop-and-Wait ARQ, but it is used in Go-Back-N ARQ and Selective Repeat ARQ.</p>
+
+<h4 id="sliding-window-theory" class="note-heading">Sliding Window Theory <a href="#sliding-window-theory" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The concept of a sliding window is very important in the Go-Back-N ARQ protocol. Consider the image below:</p>
+<figure class="note-figure"><img src="../images/note-11/image24.svg" alt="Picture 5" loading="lazy" class="note-img" width="525" height="279" style="width: min(100%, 525px); aspect-ratio: 525 / 279;" /></figure>
+<p>The frames on the left of the orange box have already been received by the receiver and ACKs have been sent. Inside the orange box are the frames that have been sent but no ACKs have been received for them. <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">F</span></sub></span> marks the marks the left boundary of the window, and <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">n</span></sub></span> marks the next frame that will be sent once it is ready to be sent.</p>
+<p>When ACKs are received, <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">F</span></sub></span> moves forwards. This process is called the closing of the window. When more frames are sent, <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">n</span></sub></span> moves forwards, increasing the window size. This is called opening of the window. There is another concept where <span class="math-inline"><span class="math-run math-style-p">S</span><sub><span class="math-run math-style-p">n</span></sub></span> moves backward. That is called shrinking of the window. However, for our purposes and applications, shrinking of the window is strictly forbidden. It simply cannot happen.</p>
+<p>On the receiver’s end, the window is just one frame large. When the required frame is received, the window slides forward. If some other frame is received, it is discarded, even if the frame will be needed in the future.</p>
+<figure class="note-figure"><img src="../images/note-11/image26.svg" alt="Picture 6" loading="lazy" class="note-img" width="526" height="230" style="width: min(100%, 526px); aspect-ratio: 526 / 230;" /></figure>
+<p>This behaviour on the receiver’s end leads to a problem. Say frame <span class="math-inline"><span class="math-run math-style-p">4</span></span> is lost for some reason, but frame <span class="math-inline"><span class="math-run math-style-p">5</span></span> to <span class="math-inline"><span class="math-run math-style-p">10</span></span> arrive properly. The receiver will discard all of them. Since frame <span class="math-inline"><span class="math-run math-style-p">4</span></span> was lost, no ACK was sent to the sender. Eventually the sender’s timer for frame <span class="math-inline"><span class="math-run math-style-p">4</span></span> will run out. At this point, the sender knows something went wrong and frame <span class="math-inline"><span class="math-run math-style-p">4</span></span> needs to be resent. It also knows that the fact that frame <span class="math-inline"><span class="math-run math-style-p">4</span></span> was not delivered properly means every frame that was sent after it must have been discarded and must also be resent. Thus, every frame in the window has to be resent. This is why the protocol is called Go-Back-N ARQ.</p>
+
+<h4 id="window-size" class="note-heading">Window Size <a href="#window-size" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>An important note is that the maximum number of frames in the window cannot exceed <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">m</span></sup><span class="math-run math-style-p">-1</span></span>, where <span class="math-inline"><span class="math-run math-style-p">m</span></span> is the number of bits required to represent the maximum frame number. Here, the maximum frame number is <span class="math-inline"><span class="math-run math-style-p">15</span></span>, so <span class="math-inline"><span class="math-run math-style-p">m=4</span></span>.</p>
+<p>Consider why that is. Say we have four frames, numbered from <span class="math-inline"><span class="math-run math-style-p">0</span></span> to <span class="math-inline"><span class="math-run math-style-p">3</span></span>, so the maximum window size if <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">2</span></sup><span class="math-run math-style-p">-1=3</span></span>. Thus, the first three frames, from <span class="math-inline"><span class="math-run math-style-p">0</span></span> to <span class="math-inline"><span class="math-run math-style-p">2</span></span>, are in the window. Say all three of these frames are successfully received, but all three ACKs are lost for some reason. This will prompt the sender to resend the three frames. However, the receiver is expecting frame <span class="math-inline"><span class="math-run math-style-p">3</span></span> now, so it will discard all three frames from frame <span class="math-inline"><span class="math-run math-style-p">0</span></span> to frame <span class="math-inline"><span class="math-run math-style-p">2</span></span>.</p>
+<figure class="note-figure"><img src="../images/note-11/image28-view-ecf52a5190ac.svg" alt="Picture 6" loading="lazy" class="note-img" width="225" height="248" style="width: min(100%, 225px); aspect-ratio: 225 / 248;" /></figure>
+<p>Now say the window size was increased by just <span class="math-inline"><span class="math-run math-style-p">1</span></span>. Thus, the window would hold frames <span class="math-inline"><span class="math-run math-style-p">0</span></span> through <span class="math-inline"><span class="math-run math-style-p">3</span></span>, all of which will be successfully delivered to the receiver. Thus, the receiver has the current ‘set’ of frames and is moving on to the next set, which means it requests frame <span class="math-inline"><span class="math-run math-style-p">0</span></span> from the next set. However, since none of the ACKs are coming through, the sender will think none of the frames from the previous set had been delivered, so it will send frame <span class="math-inline"><span class="math-run math-style-p">0</span></span> of the previous set again. This frame has the same number as the frame the receiver is expecting, so the receiver accepts it. Thus, we have an error.</p>
+<figure class="note-figure"><img src="../images/note-11/image30-view-250f11f36636.svg" alt="Picture 6" loading="lazy" class="note-img" width="249" height="313" style="width: min(100%, 249px); aspect-ratio: 249 / 313;" /></figure>
+
+<h3 id="selective-repeat-arq" class="note-heading">Selective Repeat ARQ <a href="#selective-repeat-arq" class="heading-anchor" aria-label="Anchor">#</a></h3>
+<p>The main difference between Go-Back-N ARQ and Selective Repeat ARQ is that in Selective Repeat ARQ, the receiver window is the same size as the sender window. Thus, it does not discard any future frames when a frame in between is dropped or damaged. Instead, once the last frame for the window is received, the receiver sends negative acknowledgements (NAKs). One NAK is sent for each frame in the window that is missing. This NAK allows the sender to understand which frames were lost and thus retransmit just those frames. Additionally, ACKs are also sent for each frame that is received correctly.</p>
+<figure class="note-figure"><img src="../images/note-11/image32.svg" alt="Picture 6" loading="lazy" class="note-img" width="532" height="356" style="width: min(100%, 532px); aspect-ratio: 532 / 356;" /></figure>
+
+<h4 id="window-size-1" class="note-heading">Window Size <a href="#window-size-1" class="heading-anchor" aria-label="Anchor">#</a></h4>
+<p>The window size for both the sender and receiver is the same in Selective Repeat ARQ, but it is much smaller. The window size is limited to <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">m-1</span></sup></span>, i.e. half the total number of frames.</p>
+<p>Say we have four frames numbered <span class="math-inline"><span class="math-run math-style-p">0</span></span> to <span class="math-inline"><span class="math-run math-style-p">3</span></span>. Thus, the maximum window size is <span class="math-inline"><span class="math-run math-style-p">2</span><sup><span class="math-run math-style-p">2-1</span></sup><span class="math-run math-style-p">=2</span></span>. If both the first frames are delivered successfully, but the ACKs for both are lost, the sender will resend frame <span class="math-inline"><span class="math-run math-style-p">0</span></span>. However, the window at the receiver’s end has moved and the receiver is expecting frame <span class="math-inline"><span class="math-run math-style-p">3</span></span> and <span class="math-inline"><span class="math-run math-style-p">4</span></span> now. As such, the receiver will discard the frames that the sender is sending. This will continue until the sender gets one of the ACKs informing it that the previous frames have been received already and thus sends the next set of frames.</p>
+<figure class="note-figure"><img src="../images/note-11/image34-view-34d5b8cdbdc3.svg" alt="Picture 6" loading="lazy" class="note-img" width="257" height="229" style="width: min(100%, 257px); aspect-ratio: 257 / 229;" /></figure>
+<p>Now consider what would happen if the window size was increased by just <span class="math-inline"><span class="math-run math-style-p">1</span></span>. We would have frames <span class="math-inline"><span class="math-run math-style-p">0</span></span> through <span class="math-inline"><span class="math-run math-style-p">2</span></span> in the window. All three would be received by the receiver, so the receiver’s window would now be waiting for frame <span class="math-inline"><span class="math-run math-style-p">3</span></span> from the current set and frames <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">1</span></span> from the next set. However, since all the ACKs are lost, the sender will think that the first three frames from the previous set were not delivered and will resend them. The receiver will mistake frames <span class="math-inline"><span class="math-run math-style-p">0</span></span> and <span class="math-inline"><span class="math-run math-style-p">1</span></span> from the previous set for the corresponding frames from the next set, since the numbers match. The receiver will thus accept those frames, causing an error.</p>
+<figure class="note-figure"><img src="../images/note-11/image36-view-02180cfd42d5.svg" alt="Picture 6" loading="lazy" class="note-img" width="280" height="263" style="width: min(100%, 280px); aspect-ratio: 280 / 263;" /></figure>
+
+        </article>
+
+        <!-- Pagination -->
+        <nav class="study-pagination">
+  <a href="note-10-chapter-10-error-detection-and-correction.html" class="prev">&larr; 10. Chapter 10: Error Detection and Correction</a>
+  <a href="note-12-chapter-12-multiple-access.html" class="next">12. Chapter 12: Multiple Access &rarr;</a>
+</nav>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="site-footer-inner support-tea-section">
+            <button class="btn-tea-support" type="button" aria-label="Buy me tea">
+              <span class="tea-icon">&#9749;</span>
+              <span>Buy me tea</span>
+            </button>
+            <div class="footer-github-links">
+              <a href="https://github.com/alvi-khan/IUT-Notes-Archive" target="_blank" rel="noopener noreferrer" class="btn-github-bottom" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/alvi-khan" target="_blank" rel="noopener noreferrer" class="footer-github-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>alvi-khan</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../search-data.js"></script>
+  <script src="../../../assets/js/prism.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>
