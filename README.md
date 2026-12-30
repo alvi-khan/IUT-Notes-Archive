@@ -1,10 +1,12 @@
 # IUT-Notes-Archive
 Archive of my old notes from IUT courses.
 
-## Contributing
-If you notice any mistakes, please create an issue and describe the error in as much detail as you can. If you can tell me how to fix it, that would be great! Some of these notes are pretty old and I honestly don't remember a lot of it.
+https://alvi-khan.github.io/IUT-Notes-Archive/
 
-If you think you can improve on my work, or if you have anything new you want to contribute, please create a fork of this repository, make your changes and make a pull request. I'll review it as soon as I can, and even if I'm slow, other people will be able to check out your work. The pull requests are public too!
+## Contributing
+If you notice any mistakes, please [create an issue](https://github.com/alvi-khan/IUT-Notes-Archive/issues/new/choose) and describe the error in as much detail as you can.
+
+If you have anything new you want to contribute or improvements on the existing work, please [create a fork](https://github.com/alvi-khan/IUT-Notes-Archive/fork) of this repository, make your changes and make a pull request.
 
 ## Course List
 
